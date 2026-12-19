@@ -64,6 +64,9 @@ const before7 = new Map(chapters('2a77045').map(chapter => [chapter.id, chapter]
 const recoveryBefore9 = read('recovery', '57393dc');
 const before9 = new Map(read('A1', '57393dc').flatMap(chapter =>
   addRecoveryChecks(chapter, recoveryBefore9).exercises.map(item => [item.id, exerciseText(item)])));
+const expandedId = 'G.A1.24.practice.04';
+const lastA1 = read('A1', '10de894').find(chapter => chapter.id === 'G.A1.24');
+const rules9 = exerciseText(lastA1.exercises.find(item => item.id === expandedId));
 const correctedTranslations = new Set(['G.A1.10.control.vorba-cu-sora', 'G.A1.19.retention.a279']);
 // The last release before the listening and speaking replacements. Keep the
 // previous rubric and key even when neither early snapshot had this chapter.
@@ -87,15 +90,22 @@ for (const chapter of chapters()) {
     const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, current);
     const previous = third.get(item.id) ?? null;
     if (!equal(previous, current)) entry.before7 = previous;
+    const priorText = item.id === expandedId ? rules9 : current;
+    if (item.id === expandedId) {
+      if (!equal(current, {...rules9, answers: [...rules9.answers, 'după care']})) {
+        throw new Error('Expected only the additional answer după care for ' + item.id);
+      }
+      entry.before10 = gradingKey(rules9);
+    }
     const earlier = before9.get(item.id);
-    if (earlier && !equal(earlier, current)) {
+    if (earlier && !equal(earlier, priorText)) {
       const {prompt, hint, explanation} = earlier;
       const wording = {prompt, hint, explanation};
       if (correctedTranslations.has(item.id) && earlier.translation !== current.translation
         && earlier.translation?.trim() && current.translation?.trim()) {
         wording.translation = earlier.translation;
       }
-      if (!equal(earlier, {...current, ...wording})) {
+      if (!equal(earlier, {...priorText, ...wording})) {
         throw new Error('Review changes beyond A1 wording for ' + item.id);
       }
       entry.before9 = wording;
@@ -103,6 +113,7 @@ for (const chapter of chapters()) {
     if (!Object.keys(entry).length) continue;
     exercises[item.id] = entry;
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base), before7: gradingKey(entry.before7)};
+    if (entry.before10) ids[item.id].before10 = entry.before10;
     if (entry.before9) {
       ids[item.id].before9 = true;
       // Only editions identical to the last A1 bank can keep drafts across this wording change.
@@ -165,10 +176,11 @@ for (const chapter of chapters()) {
   if (Object.keys(ids).length) index[chapter.id] = ids;
 }
 
+if (!exercises[expandedId]?.before10) throw new Error('Missing ' + expandedId);
 writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exercises, productive, listening}) + '\n');
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
-  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9` : '';
+  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10` : '';
   console.log(`${label}: ${count('published')} published, ${count('base')} base${extra}`);
 }

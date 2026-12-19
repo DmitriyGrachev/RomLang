@@ -47,6 +47,31 @@ for (const rules of [7, 8]) {
   });
 }
 
+test('an added answer preserves old practice drafts and combines rule 9 keys with earlier wording', () => {
+  const before10 = {kind: item.kind, answers: item.answers};
+  const expanded = {...item, answers: [...item.answers, 'Bună!']};
+  const owner = {...chapter, exercises: [expanded], editionIndex: {[id]: {before9: true as const, before10}}};
+  const archive = {exercises: {[id]: {before9, before10}}, productive: {}};
+  const draft = readPracticeDraft(null, chapterId, chapter, 'practice', []);
+  for (const rules of [7, 8, 9]) {
+    const receipt = {rules, answer: 'Bună!', status: 'incorrect'} as StudyEvidence;
+    const review = attemptReview(expanded, receipt, archive);
+    assert.deepEqual(review.exercise, rules === 9 ? item : {...item, ...before9});
+    assert.equal(review.result.status, 'incorrect');
+    assert.equal(previousExerciseText(owner, id, rules), true);
+    assert.equal(importAnswerKey(owner, expanded, rules), before10);
+    const sessionStorage = {getItem: () => JSON.stringify({...draft, answer: 'Bun', rules})};
+    Object.defineProperty(globalThis, 'window', {configurable: true, value: {sessionStorage}});
+    try {
+      assert.equal(readPracticeDraft('test', chapterId, owner, 'practice', []).answer, 'Bun');
+    } finally {
+      Reflect.deleteProperty(globalThis, 'window');
+    }
+  }
+  assert.equal(importAnswerKey(owner, expanded, 10), expanded);
+  assert.equal(previousExerciseText(owner, id, 10), false);
+});
+
 test('only an archived translation overrides the current translation in a rules 7 or 8 review', () => {
   const task = {...item, id: 'G.A1.10.control.vorba-cu-sora', translation: 'Новый перевод.'};
   const archive = (wording: typeof before9 & {translation?: string}) => ({

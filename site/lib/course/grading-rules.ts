@@ -5,4 +5,5 @@
 // 6: before selected written phrases accepted omitted Romanian marks.
 // 7: before phrase recall distinguished decimal separators in prices.
 // 8: before written A0 answers accepted omitted commas.
-export const GRADING_RULES = 9;
+// 9: before G.A1.24.practice.04 accepted „după care”.
+export const GRADING_RULES = 10;

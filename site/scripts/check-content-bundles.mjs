@@ -217,6 +217,13 @@ try {
     for (const [id, entry] of Object.entries(part.exercises)) {
       const exercise = chapter.exercises.find(item => item.id === id);
       assert(exercise, id);
+      if (entry.before10 || id === 'G.A1.24.practice.04') {
+        assert.equal(id, 'G.A1.24.practice.04');
+        assert.deepEqual(entry.before10, {kind: 'gap', answers: ['apoi', 'după aceea', 'pe urmă']}, id);
+        assert.deepEqual(serialized(answerKey(exercise)), {
+          ...entry.before10, answers: [...entry.before10.answers, 'după care'],
+        }, id);
+      }
       let compatibleDrafts;
       if (entry.before9) {
         assert.equal(chapter.level, 'A1', id);
@@ -229,7 +236,7 @@ try {
         }
         assert.deepEqual(Object.keys(entry.before9).sort(), fields, id);
         const {context, translation, choices} = exercise;
-        const earlier = serialized({...answerKey(exercise), context, translation, choices, ...entry.before9});
+        const earlier = serialized({...(entry.before10 ?? answerKey(exercise)), context, translation, choices, ...entry.before9});
         const compatible = ['published', 'base', 'before7'].filter(key =>
           isDeepStrictEqual(entry[key] === 'published' ? entry.published : entry[key], earlier));
         if (compatible.length) compatibleDrafts = compatible;
@@ -237,6 +244,7 @@ try {
       gradingIndex[id] = {
         published: answerKey(entry.published), base: answerKey(entry.base), before7: answerKey(entry.before7),
         before9: entry.before9 && true,
+        before10: entry.before10,
         compatibleDrafts,
       };
     }
@@ -261,6 +269,7 @@ try {
     Object.assign(bundled.exercises, part.exercises);
     Object.assign(bundled.productive, part.productive);
   }
+  assert.ok(bundled.exercises['G.A1.24.practice.04']?.before10);
   assert.deepEqual(bundled, editions);
   assert.deepStrictEqual(
     items.get('today.json').chapters.map(({id, examples}) => [id, examples]),

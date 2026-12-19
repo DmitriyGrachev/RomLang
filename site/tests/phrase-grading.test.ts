@@ -52,7 +52,7 @@ test('a compact answer key preserves the explicit flag and leaves older keys unt
 });
 
 test('live, queued and imported attempts use the catalog flag and return the matched spelling', () => {
-  assert.equal(GRADING_RULES, 9);
+  assert.equal(GRADING_RULES, 10);
   for (const mode of ['practice', 'control', 'retention'] as const) {
     const item = phrase(mode);
     for (const source of sources(item)) {
@@ -133,7 +133,7 @@ test('trusted attempts keep their grade and canonical while imports recheck the 
   const chapter = catalog.studyChapters.get('G.A0.02')!;
   const item = chapter.exercises.find(exercise => exercise.id === id)!;
   for (const source of [catalog, serverCatalog()]) {
-    for (const rules of [undefined, 5, 6, 7, 8, GRADING_RULES]) {
+    for (const rules of [undefined, 5, 6, 7, 8, 9, GRADING_RULES]) {
       const event = attempt(item, {
         chapterId: chapter.id, chapterVersion: DEEP_VERSION, answer: 'Buna, Stefan!',
         ...(rules === undefined ? {} : {rules}), status: 'correct', canonical: 'stored', acceptMissingMarks: true,

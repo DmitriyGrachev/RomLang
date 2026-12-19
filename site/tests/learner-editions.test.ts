@@ -52,6 +52,38 @@ function attempt(exerciseId: string, rules: number | undefined, answer: string):
   };
 }
 
+test('A1.24 keeps the three rule-9 answers on import and offline sync until rule 10', () => {
+  const id = chapterId + '.practice.04';
+  const item = chapter.exercises.find(exercise => exercise.id === id)!;
+  const old = ['apoi', 'după aceea', 'pe urmă'];
+  const answer = 'după care';
+  assert.deepEqual(item.answers, [...old, answer]);
+  for (const source of [catalog, serverCatalog()]) {
+    const live = validateEvent(attempt(id, 9, answer), source, emptySnapshot(), false);
+    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [10, 'correct', answer]);
+    for (const rules of [undefined, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+      const expected = rules === undefined ? ['apoi'] : rules === 10 ? item.answers : old;
+      for (const candidate of item.answers) {
+        const raw = attempt(id, rules, candidate);
+        const queued = {...raw, payload: {...raw.payload, courseVersion, chapterVersion: DEEP_VERSION}};
+        for (const context of ['import', 'receipt'] as const) {
+          const saved = validateEvent(queued, source, emptySnapshot(), context);
+          const accepted = expected.includes(candidate);
+          assert.deepEqual([saved.payload.rules, saved.payload.status, saved.payload.canonical],
+            [rules, accepted ? 'correct' : 'incorrect', accepted ? candidate : undefined]);
+          const review = attemptReview(item, reduceEvents([saved], source).study[0], editions);
+          assert.deepEqual(review.exercise.answers, expected);
+          assert.equal(review.note, rules === 10 ? undefined : previousEditionNote);
+          if (rules === 9) assert.deepEqual(review.exercise, {...item, answers: old});
+        }
+      }
+    }
+    const trusted = attempt(id, 9, answer);
+    const [receipt] = reduceEvents([validateEvent(trusted, source, emptySnapshot(), true)], source).study;
+    assert.deepEqual(attemptReview(item, receipt, editions).result, {status: 'correct', canonical: 'stored'});
+  }
+});
+
 for (const {number, old, added} of cases) {
   const id = chapterId + '.practice.' + number;
   const item = chapter.exercises.find(exercise => exercise.id === id)!;
@@ -190,8 +222,9 @@ test('A1 preserves wording, grading and draft compatibility from 57393dc across 
         assert.equal(review.note, changed ? previousEditionNote : undefined, item.id);
         assert.equal(previousExerciseText(current, item.id, rules), changed, item.id);
         assert.equal(previousExercise(current, item.id, rules), false, item.id);
-        assert.equal(importAnswerKey(current, item, rules), item, item.id);
-        assert.equal(importAnswerKey(server, compact, rules), compact, item.id);
+        const priorKey = editions.exercises[item.id]?.before10;
+        assert.deepEqual(importAnswerKey(current, item, rules), priorKey ?? item, item.id);
+        assert.deepEqual(importAnswerKey(server, compact, rules), priorKey ?? compact, item.id);
       }
     }
     const route = {source: raw.id, id: raw.id + '~15', size: 15} as const;
