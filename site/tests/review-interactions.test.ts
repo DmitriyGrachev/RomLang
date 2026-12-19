@@ -7,7 +7,9 @@ import type {Learning} from '../app/components/useLearning';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {deepChapters} from '../lib/course/deep.ts';
+import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {InvalidEventError} from '../lib/course/learning-errors.ts';
 import {eventsByIds} from '../lib/course/learning-io.ts';
@@ -26,12 +28,19 @@ const {default: ReviewPage} = await import('../app/screens/ReviewPage.tsx');
 const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {FeedbackBar} = await import('../app/ds/FeedbackBar.tsx');
 
+function activeControl(exercise: DeepExercise) {
+  return exercise.mode === 'control' && !isRetiredExercise(exercise.id);
+}
+
+function practiceForReview(chapter: DeepChapter) {
+  return chapter.exercises.find(exercise => exercise.mode === 'practice' && !isRetiredExercise(exercise.id)
+    && chapter.exercises.some(control => activeControl(control) && control.objectiveId === exercise.objectiveId));
+}
+
 const requiredChapters = deepChapters.filter(chapter => chapter.level === 'A1');
 const chapter = requiredChapters[0];
-const [retryChapter, loadErrorChapter, ...otherChapters] = requiredChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
-  exercise.mode === 'practice' && chapter.exercises.some(control =>
-    control.mode === 'control' && control.objectiveId === exercise.objectiveId))).slice(0, 8);
-const control = chapter.exercises.find(exercise => exercise.mode === 'control')!;
+const [retryChapter, loadErrorChapter, ...otherChapters] = requiredChapters.slice(1).filter(practiceForReview).slice(0, 8);
+const control = chapter.exercises.find(activeControl)!;
 const first = 'A1.review-1';
 const second = 'A1.review-2';
 const custom = 'custom.review';
@@ -589,7 +598,7 @@ test('Review shows a queue error when the first load with history fails and can 
     if (args[0] === '/content/load-error-chapter' && ++requests === 1) return new Response(null, {status: 503});
     return fetchBundle(...args);
   });
-  const exercise = loadErrorChapter.exercises.find(exercise => exercise.mode === 'control')!;
+  const exercise = loadErrorChapter.exercises.find(activeControl)!;
   record('study', {chapterId: loadErrorChapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]}, -3);
   Object.assign(learning, {snapshot: {...learning.snapshot}, status: 'saved'});
   const failed = await review.settle();
@@ -606,11 +615,12 @@ test('Review shows a queue error when the first load with history fails and can 
 
 test('Review keeps the loaded queue and backs off after a failed deadline refresh', async t => {
   const {learning, navigate, record} = driver(t, true);
-  const exercise = retryChapter.exercises.find(exercise => exercise.mode === 'control')!;
+  const exercise = retryChapter.exercises.find(activeControl)!;
   record('study', {chapterId: retryChapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]});
   const {data} = await loadReviewQueueData(learning.snapshot, Date.now(), learning.accountScope);
   assert.equal(data.dueItems.length, 0);
   assert.ok(Number.isFinite(data.nextDue));
+  assert.equal(data.nextDue, Date.now() + 86_400_000);
   const fetchBundle = globalThis.fetch;
   let requests = 0;
   t.mock.method(globalThis, 'fetch', async (...args: Parameters<typeof fetch>) => {
@@ -1395,8 +1405,7 @@ test('Review loads at most four candidate chapters concurrently', async t => {
   const testCatalog = {...catalog, studyChapters: new Map(otherChapters.map(chapter => [chapter.id, chapter]))};
   const fold = createAccumulator(testCatalog);
   for (const chapter of otherChapters) {
-    const exercise = chapter.exercises.find(exercise => exercise.mode === 'practice' &&
-      chapter.exercises.some(control => control.mode === 'control' && control.objectiveId === exercise.objectiveId))!;
+    const exercise = practiceForReview(chapter)!;
     fold.append(validateEvent({id: chapter.id, at: '2026-12-02T12:00:00Z', type: 'study',
       payload: {chapterId: chapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]},
     }, testCatalog, fold.snapshot));

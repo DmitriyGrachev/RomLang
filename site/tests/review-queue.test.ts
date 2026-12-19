@@ -3,16 +3,18 @@ import test from 'node:test';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import type {ContentIndex, TodayProjection} from '../lib/course/content-client.ts';
 import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
+import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import {practiceItems, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {
-  buildDailyQueue, endingSource, legacySource, maintenanceSteps, objectiveQueueSchedules, objectiveSource, wordSource,
+  buildDailyQueue, endingSource, historicalObjectiveSource, legacySource, maintenanceSteps, objectiveQueueSchedules, objectiveSource, wordSource,
   type ReviewItem, type ReviewKind, type ReviewSource,
 } from '../lib/course/review-queue.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
-import {reviewCandidateChapterIds, reviewPortion, reviewQueueData, reviewTarget, todayReviewSummary} from '../lib/course/view-data/review.ts';
+import {loadProjectedReviewQueue, reviewCandidateChapterIds, reviewPortion, reviewQueueData, reviewTarget, todayReviewSummary} from '../lib/course/view-data/review.ts';
 
 const objectiveId = 'G.A1.01.o1';
 const exercises: DeepExercise[] = ['c1', 'c2', 'r1', 'r2', 'r3', 'r4', 'r5'].map(familyId => ({
@@ -53,12 +55,17 @@ function seed(activeCatalog: Catalog = catalog) {
   return {snapshot, record, attempt, completeShortCycle};
 }
 
-function seedA0() {
-  const chapter = deepChapterMap.get('G.A0.01')!;
+function seedA0(chapterId = 'G.A0.01') {
+  const chapter = deepChapterMap.get(chapterId)!;
   const goal = chapter.objectives[0].id;
-  const exercises = chapter.exercises.filter(item => item.objectiveId === goal);
+  const exercises = chapter.exercises.filter(item => item.objectiveId === goal && !isRetiredExercise(item.id));
   const controls = exercises.filter(item => item.mode === 'control');
-  const [delayed, recovery] = exercises.filter(item => item.mode === 'retention');
+  const retention = exercises.filter(item => item.mode === 'retention');
+  assert.equal(controls.length, 2);
+  assert.equal(retention.length, 2);
+  const delayed = retention.find(item => !item.recovery);
+  const recovery = retention.find(item => item.recovery);
+  assert.ok(delayed && recovery, goal);
   const activeCatalog = {...catalog, studyChapters: deepChapterMap};
   const {snapshot, record} = seed(activeCatalog);
   const attempt = (item: DeepExercise, days: number, answer = item.answers[0]) => {
@@ -523,17 +530,62 @@ function project(chapter: DeepChapter) {
   return {
     id: chapter.id,
     objectives: chapter.objectives.map(({id, label}) => ({id, label})),
-    exercises: chapter.exercises.map(({id, mode, objectiveId, familyId, practiceRevision}) =>
-      ({id, mode, objectiveId, familyId, practiceRevision})),
+    exercises: chapter.exercises.map(({id, mode, objectiveId, familyId, practiceRevision, sinceSchedulePolicy}) =>
+      ({id, mode, objectiveId, familyId, practiceRevision, sinceSchedulePolicy})),
   };
 }
+
+test('D3: прежняя очередь G.A0.01 доступна вручную с новой отсрочкой и не попадает в «Сегодня»', async () => {
+  const {chapter, goal, activeCatalog} = seedA0();
+  const snapshot = reduceEvents([{
+    id: 'v17-control', type: 'study', at: atDay(-1),
+    payload: {
+      chapterId: chapter.id, chapterVersion: DEEP_VERSION, action: 'attempt', skill: 'reading',
+      objectiveId: goal, exerciseId: 'G.A0.01.control.01', familyId: 'G.A0.01.restructure-1',
+      mode: 'control', answer: 'Maria este aici', status: 'correct', novel: true, assisted: false,
+    },
+  }], activeCatalog);
+  const previous = {...chapter, exercises: chapter.exercises.filter(item => (item.sinceSchedulePolicy ?? 1) < 5)};
+  const historical = historicalObjectiveSource.items(snapshot, anchor, {
+    ...catalog, studyChapters: new Map([[chapter.id, previous]]),
+  });
+  assert.deepEqual(historical.map(item => item.exerciseId), ['G.A0.01.retention.01']);
+  const manual = objectiveSource.items(snapshot, anchor, activeCatalog);
+  assert.deepEqual(manual, [{...historical[0], exerciseId: 'G.A0.01.retention.acasa'}]);
+  assert.equal(manual[0].due, atDay(0));
+  assert.equal(manual[0].route, 'G.A0.01~retention~G.A0.01.o1');
+  const draft = readPracticeDraft(null, manual[0].route, chapter, 'retention', snapshot.study, goal, anchor);
+  assert.deepEqual(draft.ids, [manual[0].exerciseId]);
+
+  const required = seedA0('G.A0.09');
+  required.attempt(required.controls[0], -1);
+  const projection: TodayProjection = {
+    wordIds: [], chapterVersion: DEEP_VERSION, academy: [], life: [], sections: [],
+    chapters: [required.chapter, chapter].map((item, order) => ({
+      ...item, ...project(item), order, sectionId: item.strand,
+    })),
+  };
+  const index = {lessonExercises: {}, fragmentOwners: {exerciseBundles: {}}} as ContentIndex;
+  const input = {index, projection, snapshot, now: anchor};
+  const chapters = new Map([[chapter.id, chapter], [required.chapter.id, required.chapter]]);
+  assert.equal(reviewQueueData({...input, chapters, now: anchor - 1}).nextDue, Infinity);
+  assert.deepEqual(reviewQueueData({...input, chapters}).dueItems, []);
+  const loaded = await loadProjectedReviewQueue(input, async id => assert.fail('Загрузка факультатива ' + id));
+  assert.equal(loaded.data.totalDue, 0);
+  assert.equal(loaded.data.objectiveDates.has(goal), false);
+
+  const mixed = {...snapshot, study: [...snapshot.study, ...required.snapshot.study]};
+  const automatic = reviewQueueData({...input, chapters, snapshot: mixed});
+  assert.deepEqual(automatic.dueItems.map(item => item.exerciseId), [required.delayed.id]);
+  assert.equal(automatic.breakdown.objective, 1);
+});
 
 test('Review projection includes actual maintenance and retention-fallback chapters', t => {
   const now = Date.parse(atDay(103));
   t.mock.timers.enable({apis: ['Date'], now});
   const maintenance = seed();
   maintenance.completeShortCycle();
-  const fallback = seedA0();
+  const fallback = seedA0('G.A0.09');
   fallback.attempt(fallback.controls[0], 102);
   fallback.attempt(fallback.controls[1], 102, 'greșit');
   const snapshot = {...emptySnapshot(), study: [...maintenance.snapshot.study, ...fallback.snapshot.study]};
@@ -552,7 +604,7 @@ test('Review projection includes actual maintenance and retention-fallback chapt
 test('Review projection keeps an accepted future-dated failure and can include blocked chapters', t => {
   const now = Date.parse(atDay(3));
   t.mock.timers.enable({apis: ['Date'], now});
-  const {chapter, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  const {chapter, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0('G.A0.09');
   controls.forEach(item => attempt(item, 0));
   attempt(delayed, 3 + 30_000 / dayMs, 'greșit');
   const candidates = () => reviewCandidateChapterIds([project(chapter)], snapshot.study, now);
