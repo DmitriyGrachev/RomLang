@@ -1,6 +1,6 @@
 import type {DeepChapter, DeepExercise} from './deep-types.ts';
 
-type ExerciseText = Pick<DeepExercise, 'kind' | 'prompt' | 'context'>;
+type ExerciseText = Pick<DeepExercise, 'kind' | 'prompt' | 'context' | 'template'>;
 export type ExercisePresentation = {
   instruction: string;
   /** Authored conditions that must remain visible, including restrictions and requested meaning. */
@@ -56,7 +56,10 @@ export function exercisePresentation(item: ExerciseText): ExercisePresentation {
     } else {
       // Some authored recognition tasks put the complete Romanian sentence before the question.
       const firstSentence = condition.match(/^([^\n]+?[.!?])\s+([\s\S]+)$/u);
-      if (firstSentence && isRomanianFrame(firstSentence[1]) && hasCyrillic(firstSentence[2])) {
+      // LessonFlow renders the task last. In phrase lessons a quotation or price
+      // label can continue past the first punctuation mark, before the Russian cue.
+      if (firstSentence && isRomanianFrame(firstSentence[1]) &&
+          (item.template ? /^\p{Script=Cyrillic}/u.test(firstSentence[2]) : hasCyrillic(firstSentence[2]))) {
         task = firstSentence[1];
         condition = firstSentence[2];
       }
