@@ -1,10 +1,11 @@
 import { russianCount } from '../curriculum.ts';
 import { bucharestDay, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
-import { nextStudyReview } from '../deep-progress.ts';
+import { studyActivityKey } from '../daily-event.ts';
+import { chapterProgress, nextStudyReview, retentionAccess } from '../deep-progress.ts';
 import { checkTitle, checkGoal } from '../exercise-visibility.ts';
-import type { StudyEvidence } from '../deep-types.ts';
+import type { DeepChapter, StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
-import { isOptionalChapter } from '../learner-path.ts';
+import { isOptionalChapter, isRetiredExercise } from '../learner-path.ts';
 import { courseContinuation, chapterCheckTarget, completedChapterCount } from '../next-action.ts';
 import type { ReviewKind } from '../review-queue.ts';
 import { chapterLearningState } from '../study-navigation.ts';
@@ -27,15 +28,35 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   weekday: 'long', month: 'long', day: 'numeric', timeZone: DAILY_STUDY_TIME_ZONE,
 });
 const weekdayFormat = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', timeZone: 'UTC' });
+const checkDate = new Intl.DateTimeFormat('ru-RU', {
+  day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: DAILY_STUDY_TIME_ZONE,
+});
+
+type Chapter = TodayContent['projection']['chapters'][number];
+
+function checkAvailability(chapter: Pick<Chapter, 'id' | 'exercises'>, history: StudyEvidence[], route: string, now: number) {
+  const [, mode, goal] = route.split('~');
+  // retentionAccess reads only the scheduling metadata included in today.json.
+  const projected = chapter as DeepChapter;
+  let next = Infinity;
+  for (const item of projected.exercises) {
+    if (item.mode !== mode || (goal && item.objectiveId !== goal) || isRetiredExercise(item.id)) continue;
+    const access = retentionAccess(projected, item, history, now);
+    if (access.available && access.role === 'evidence') return { available: true, next: now };
+    if (access.readyAt !== undefined && access.readyAt > now) next = Math.min(next, access.readyAt);
+  }
+  return { available: false, next };
+}
 
 // Count distinct Romanian responses in the A0 situation lessons, never translation
 // choices, model views or assisted attempts. Use the grade saved with the answer.
-function confirmedPhrases(history: ReadonlyMap<string, StudyEvidence[]>) {
+function confirmedPhrases(chapters: readonly Chapter[], history: ReadonlyMap<string, StudyEvidence[]>) {
   const phrases = new Set<string>();
-  for (const [chapterId, events] of history) {
-    if (!/^G\.A0\.(09|1\d|20)$/.test(chapterId)) continue;
-    for (const event of events) {
-      if (event.action !== 'attempt' || event.status !== 'correct' || event.assisted) continue;
+  for (const chapter of chapters) {
+    const events = history.get(chapter.id);
+    if (!events || !/^G\.A0\.(09|1\d|20)$/.test(chapter.id)) continue;
+    for (const event of chapterProgress(chapter, events).attempts) {
+      if (event.status !== 'correct' || event.assisted) continue;
       const phrase = (event.canonical || event.answer || '').normalize('NFC').toLowerCase();
       if (/\p{Script=Latin}/u.test(phrase) && !/\p{Script=Cyrillic}/u.test(phrase)) {
         phrases.add(phrase.replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' '));
@@ -63,8 +84,8 @@ function extraStep(
   retained: ReadonlySet<string>,
   snapshot: Snapshot,
 ): PlanItem | undefined {
-  const exerciseIds = new Set(chapter.exercises.map(item => item.id));
-  const mistakes = unresolvedMistakes(history, exerciseIds);
+  const exerciseIds = new Set(chapter.exercises.map(item => item.id).filter(id => !isRetiredExercise(id)));
+  const mistakes = unresolvedMistakes(chapterProgress(chapter, history).attempts, exerciseIds);
   const legacy = chapter.legacyLessonIds.map(id => index.lessons.find(item => item.id === id)).find(Boolean);
   if (mistakes >= 3 && legacy) {
     return {
@@ -100,29 +121,55 @@ function extraStep(
   }
 }
 
-function requiredActivity(snapshot: Snapshot, now: Date, daily?: Pick<LearningEnvelope, 'derived' | 'watermark'>) {
-  if (!daily) {
-    return dailyStudyActivity({
-      ...snapshot,
-      study: snapshot.study.filter(item => !isOptionalChapter(item.chapterId)),
-      events: snapshot.events.filter(event => event.type !== 'study' || !isOptionalChapter(String(event.payload.chapterId))),
-    }, now);
+type Daily = Pick<LearningEnvelope, 'derived' | 'watermark'>;
+
+function todayActivity(snapshot: Snapshot, now: Date, daily?: Daily, pending?: ReadonlySet<string>) {
+  const study = pending?.size ? snapshot.study.filter(event => !pending.has(event.id)) : snapshot.study;
+  const events = pending?.size ? snapshot.events.filter(event => !pending.has(event.id)) : snapshot.events;
+  // Compact snapshots keep study receipts, but the daily buckets contain distinct
+  // activity keys, not receipt IDs. A pending repeat must not erase a saved answer.
+  if (daily && pending?.size) {
+    const waiting = new Map<string, Set<string>>();
+    for (const event of snapshot.study) {
+      if (!pending.has(event.id)) continue;
+      const key = studyActivityKey(event);
+      const day = key && bucharestDay(event.at);
+      if (!day) continue;
+      const days = waiting.get(key[1]) ?? new Set<string>();
+      days.add(day);
+      waiting.set(key[1], days);
+    }
+    for (const event of study) {
+      const key = studyActivityKey(event);
+      if (key) waiting.get(key[1])?.delete(bucharestDay(event.at)!);
+    }
+    const days = Object.entries(daily.derived.daily).map(([day, bucket]) => [
+      day, { ...bucket, deep: bucket.deep?.filter(key => !waiting.get(key)?.has(day)) },
+    ]);
+    daily = { ...daily, derived: { ...daily.derived, daily: Object.fromEntries(days) } };
   }
-  const days = Object.entries(daily.derived.daily).map(([day, bucket]) => [
-    day, { ...bucket, deep: bucket.deep?.filter(key => !isOptionalChapter(key.split('|')[0])) },
-  ]);
-  return dailyStudyActivity(snapshot, now, {
-    ...daily, derived: { ...daily.derived, daily: Object.fromEntries(days) },
-  });
+  // D3 preserves every active day, including the prefix in older compact snapshots.
+  // Only the daily assignment excludes optional lessons.
+  const activity = dailyStudyActivity({ ...snapshot, study, events }, now, daily);
+  const date = activity.today.date;
+  const optional = daily
+    ? daily.derived.daily[date]?.deep?.filter(key => isOptionalChapter(key.split('|')[0])).length ?? 0
+    : dailyStudyActivity({
+        study: study.filter(item => isOptionalChapter(item.chapterId)),
+        events: events.filter(event => event.type === 'study' && isOptionalChapter(String(event.payload.chapterId))),
+      }, now).today.deep;
+  const { today } = activity;
+  return { ...activity, today: { ...today, deep: today.deep - optional, total: today.total - optional } };
 }
 
 export function todayViewData({
-  content, snapshot, now, daily,
+  content, snapshot, now, daily, pendingEventIds,
 }: {
   content: TodayContent;
   snapshot: Snapshot;
   now: Date;
-  daily?: Pick<LearningEnvelope, 'derived' | 'watermark'>;
+  daily?: Daily;
+  pendingEventIds?: ReadonlySet<string>;
 }) {
   const { index, review } = content;
   const projection = requiredProjection(content.projection);
@@ -131,7 +178,7 @@ export function todayViewData({
   const savedSession = !optional && content.savedSession;
   const bookmarked = !optional && content.bookmarked;
   const example = optional ? continuation?.chapter.examples[0] : content.example;
-  const { today, week, streak } = requiredActivity(snapshot, now, daily);
+  const { today, week, streak } = todayActivity(snapshot, now, daily, pendingEventIds);
   const weekday = new Date(today.date).getUTCDay();
   const monday = shiftCalendarDay(today.date, -((weekday + 6) % 7))!;
   const weekdays = Array.from({ length: 7 }, (_, offset) => {
@@ -146,7 +193,15 @@ export function todayViewData({
 
   const active = new Set(projection.chapters.map(chapter => chapter.id));
   const history = new Map<string, StudyEvidence[]>();
+  const pending = new Set(pendingEventIds);
+  let pendingStudy = false;
   for (const event of snapshot.study) {
+    // Keep help as a contact even while its receipt is still on the way.
+    if (pendingEventIds?.has(event.id)) {
+      pending.delete(event.id);
+      if (event.action === 'help' || studyActivityKey(event)) pendingStudy = true;
+      if (event.action !== 'help') continue;
+    }
     if (!active.has(event.chapterId) || !(Date.parse(event.at) <= +now)) continue;
     if (event.chapterVersion !== projection.chapterVersion && event.action !== 'help' && event.action !== 'attempt') continue;
     const events = history.get(event.chapterId);
@@ -164,7 +219,10 @@ export function todayViewData({
     if (state.independent) independent++;
     if (state.retained) retained.add(chapter.id);
   }
-  const phrases = confirmedPhrases(history);
+  const phrases = confirmedPhrases(projection.chapters, history);
+  // Word, ending and legacy aggregates have no receipt IDs in a compact snapshot.
+  const activityKnown = pending.size === 0;
+  const awaitingResults = pendingStudy || !activityKnown;
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
   let nextReviewDue = review?.nextDue ?? Infinity;
@@ -184,7 +242,7 @@ export function todayViewData({
     if (due <= now.getTime()) {
       const destination = chapterCheckTarget(chapter.id, events, now, chapter);
       const routes = availableRoutes.get(destination.id);
-      if (review && !routes) return [];
+      if (review ? !routes : !checkAvailability(chapter, events, destination.id, +now).available) return [];
       // A single assigned check opens exactly the draft simulated in the queue.
       // Group only when the chapter series actually covers multiple objectives.
       if (routes?.length === 1) destination.id = routes[0];
@@ -246,6 +304,7 @@ export function todayViewData({
 
   let firstLesson = false;
   let next;
+  let waitingForCheck: string | undefined;
   let extra: PlanItem | undefined;
   if (continuation && (!allRetained || savedSession)) {
     const { chapter, id, page } = continuation;
@@ -262,15 +321,23 @@ export function todayViewData({
     const resume = savedSession || bookmarked || progress.theoryOpened || progress.practiceAnswered > 0;
     const checking = page === 'deep-practice';
     const destination = checking
-      ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, snapshot.study, now, chapter))
+      ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, relevant, now, chapter))
       : savedSession && page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
     const assigned = duePlan.find(item => item.destination.page === destination.page &&
       item.destination.id.split('~', 2).join('~') === destination.id);
-    const inDuePlan = !!assigned;
+    const access = checking && !assigned ? checkAvailability(chapter, relevant, destination.id, +now) : undefined;
+    const blocked = access && !access.available;
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
-    if (!inDuePlan && (checking || !portionDone)) {
+    if (blocked) {
+      const scheduled = Date.parse(nextStudyReview(chapter.id, relevant, chapter, +now) ?? '');
+      const due = scheduled > +now ? Math.min(scheduled, access.next) : access.next;
+      nextReviewDue = Math.min(nextReviewDue, due);
+      waitingForCheck = Number.isFinite(due)
+        ? `${checkTitle(chapter)} будет доступна ${checkDate.format(due)} по Бухаресту.`
+        : `${checkTitle(chapter)} пока недоступна.`;
+    } else if (!assigned && (checking || !portionDone)) {
       plan.push({
         title: checking ? checkTitle(chapter) : `Урок «${title}»`,
         detail: checking ? undefined : `Дневная порция — ${today.total} из ${target} заданий`,
@@ -280,19 +347,24 @@ export function todayViewData({
     extra = extraStep(content, chapter, section, relevant, retained, snapshot);
 
     const goalId = assigned?.destination.id.split('~')[2];
-    next = {
+    if (!blocked) next = {
       context: checking ? chapter.level : `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
       steps, title: checking ? checkTitle(chapter) : title,
       goal: checking ? checkGoal(chapter, goalId) : chapter.objectives[0]?.label ?? chapter.summary,
       example: checking ? undefined : example, action, destination: assigned?.destination ?? destination,
-      progress: chapterProgressShare(progress), optional: portionDone && !checking,
+      progress: checking ? 0 : chapterProgressShare(progress), optional: portionDone && !checking,
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
   }
   if (!next && !portionDone) {
+    const following = waitingForCheck && continuation
+      ? projection.chapters.find(chapter => chapter.order > continuation.chapter.order && !retained.has(chapter.id))
+      : undefined;
     plan.push({
-      title: 'Продолжить тренировку', detail: `Дневная порция — ${today.total} из ${target} заданий`,
-      minutes: Math.ceil((target - today.total) / 2), done: false, destination: {page:'training'},
+      title: following ? 'Следующий урок' : 'Продолжить тренировку',
+      detail: `Дневная порция — ${today.total} из ${target} заданий`,
+      minutes: Math.ceil((target - today.total) / 2), done: false,
+      destination: following ? { page: 'learn', id: following.id } : { page: 'training' },
     });
   }
 
@@ -303,7 +375,9 @@ export function todayViewData({
     date: today.date, dateLabel: dateFormat.format(now), greeting: greetingFor(now), weekdays, streak,
     practiced, independent, phrases, target, tasks: today.total,
     completed: retained.size, chapterTotal: projection.chapters.length,
-    next, extra, plan, firstLesson, done: portionDone && reviewDone && plan.every(item => item.done), allRetained,
+    next: awaitingResults ? undefined : next, extra, plan: awaitingResults ? [] : plan,
+    firstLesson: firstLesson && !awaitingResults, waitingForCheck, awaitingResults, activityKnown,
+    done: !awaitingResults && portionDone && reviewDone && plan.every(item => item.done), allRetained,
     minutes: minutesDone + minutesRemaining,
     minutesDone, minutesRemaining, nextReviewDue,
   };
