@@ -1322,5 +1322,507 @@
     "ru": "попытка",
     "note": "Существительное женского рода: o încercare / două încercări.",
     "source": "A0: curated word/form"
+  },
+  {
+    "word": "revedere",
+    "ru": "повторная встреча",
+    "note": "Существительное женского рода. La revedere! — До свидания! Так прощаются и на «ты», и на «вы».",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.09",
+    "chapterTitle": "Поздоровайся и поблагодари"
+  },
+  {
+    "word": "mersi",
+    "ru": "спасибо!",
+    "note": "Разговорная благодарность. Нейтральный вариант — Mulțumesc!",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.09",
+    "chapterTitle": "Поздоровайся и поблагодари"
+  },
+  {
+    "word": "concert",
+    "ru": "концерт",
+    "note": "Существительное среднего рода. La concert — на концерте или на концерт.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "etajul",
+    "ru": "этаж",
+    "note": "Etaj с определённым артиклем -ul. La etajul doi — на втором этаже.",
+    "source": "A0: curated word/form",
+    "lemma": "etaj"
+  },
+  {
+    "word": "teatrul",
+    "ru": "театр",
+    "note": "Teatru с определённым артиклем -l. Teatrul Central — Центральный театр.",
+    "source": "A0: curated word/form",
+    "lemma": "teatru"
+  },
+  {
+    "word": "central",
+    "ru": "центральный",
+    "note": "Прилагательное в единственном числе. С существительным женского рода — centrală.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "poftiți",
+    "ru": "пожалуйста, возьмите; проходите",
+    "note": "Вежливая форма a pofti. Когда тебе что-то передают, Poftiți! значит «Вот, возьмите!».",
+    "source": "A0: curated word/form",
+    "lemma": "a pofti"
+  },
+  {
+    "word": "nord",
+    "ru": "север",
+    "note": "В названии Gara de Nord — Северный вокзал.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "plăcerea",
+    "ru": "удовольствие",
+    "note": "Plăcere с определённым артиклем. В ответ на благодарность говорят Cu plăcere! без артикля.",
+    "source": "A0: curated word/form",
+    "lemma": "plăcere"
+  },
+  {
+    "word": "scuzați",
+    "ru": "извините",
+    "note": "Форма a scuza при обращении на «вы». Можно сказать и Scuzați-mă!",
+    "source": "A0: curated word/form",
+    "lemma": "a scuza"
+  },
+  {
+    "word": "scuzați-mă",
+    "ru": "извините меня",
+    "note": "Вежливая просьба. Местоимение mă значит «меня» и пишется через дефис после глагола.",
+    "source": "A0: curated word/form",
+    "lemma": "a scuza"
+  },
+  {
+    "word": "știți",
+    "ru": "вы знаете",
+    "note": "Форма a ști для voi или dumneavoastră. Știți unde e gara? — Вы знаете, где вокзал?",
+    "source": "A0: curated word/form",
+    "lemma": "a ști"
+  },
+  {
+    "word": "rusește",
+    "ru": "по-русски",
+    "note": "Наречие. Vorbesc rusește — Я говорю по-русски.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "fidelitate",
+    "ru": "верность; лояльность",
+    "note": "Card de fidelitate — карта постоянного покупателя.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "plătiți",
+    "ru": "вы платите; заплатите",
+    "note": "Форма a plăti. Cum plătiți? — Как вы будете платить?",
+    "source": "A0: curated word/form",
+    "lemma": "a plăti"
+  },
+  {
+    "word": "n-am",
+    "ru": "у меня нет; у нас нет",
+    "note": "Сокращение nu am. N-am card — У меня нет карты. Перед причастием отрицает действие в прошлом.",
+    "source": "A0: curated word/form",
+    "lemma": "a avea"
+  },
+  {
+    "word": "cash",
+    "ru": "наличными",
+    "note": "При оплате Plătesc cash значит то же, что Plătesc în numerar.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "pungi",
+    "ru": "пакеты",
+    "note": "Множественное число слова pungă. O pungă — один пакет, două pungi — два пакета.",
+    "source": "A0: curated word/form",
+    "lemma": "pungă"
+  },
+  {
+    "word": "datorez",
+    "ru": "я должен; я должна",
+    "note": "Форма a datora. Cât vă datorez? — Сколько я вам должен?",
+    "source": "A0: curated word/form",
+    "lemma": "a datora"
+  },
+  {
+    "word": "sucul",
+    "ru": "сок",
+    "note": "Suc с определённым артиклем -ul. Речь о конкретном соке.",
+    "source": "A0: curated word/form",
+    "lemma": "suc"
+  },
+  {
+    "word": "lăsați",
+    "ru": "оставьте; вы оставляете; высадите",
+    "note": "Курьеру говорят Lăsați coletul — Оставьте посылку. Водителя просят Mă lăsați aici? — Высадите меня здесь?",
+    "source": "A0: curated word/form",
+    "lemma": "a lăsa"
+  },
+  {
+    "word": "alo",
+    "ru": "алло",
+    "note": "Так начинают телефонный разговор или проверяют, слышно ли собеседника.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "Ion",
+    "ru": "Ион",
+    "note": "Румынское мужское имя.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "formez",
+    "ru": "я набираю; я формирую",
+    "note": "Форма a forma. Formez numărul — Набираю номер.",
+    "source": "A0: curated word/form",
+    "lemma": "a forma"
+  },
+  {
+    "word": "stau",
+    "ru": "я живу; я нахожусь; я остаюсь",
+    "note": "Eu stau la etajul doi — Я живу на втором этаже. Та же форма у ei и ele.",
+    "source": "A0: curated word/form",
+    "lemma": "a sta"
+  },
+  {
+    "word": "urcați",
+    "ru": "вы поднимаетесь; поднимайтесь",
+    "note": "Форма a urca. У лифта Urcați? значит «Вам вверх?».",
+    "source": "A0: curated word/form",
+    "lemma": "a urca"
+  },
+  {
+    "word": "opriți",
+    "ru": "остановите; вы останавливаете",
+    "note": "Форма a opri. Opriți aici, vă rog — Остановите здесь, пожалуйста.",
+    "source": "A0: curated word/form",
+    "lemma": "a opri"
+  },
+  {
+    "word": "lăsa",
+    "ru": "оставлять; высаживать",
+    "note": "Инфинитив a lăsa. После puteți употребляется без a.",
+    "source": "A0: curated word/form",
+    "lemma": "a lăsa"
+  },
+  {
+    "word": "tramvaiul",
+    "ru": "трамвай",
+    "note": "Tramvai с определённым артиклем -ul.",
+    "source": "A0: curated word/form",
+    "lemma": "tramvai"
+  },
+  {
+    "word": "căutați",
+    "ru": "вы ищете; ищите",
+    "note": "Форма a căuta. Ce căutați? — Что вы ищете?",
+    "source": "A0: curated word/form",
+    "lemma": "a căuta"
+  },
+  {
+    "word": "achita",
+    "ru": "оплатить; рассчитаться",
+    "note": "Инфинитив a achita. Pot achita cu cardul? — Можно оплатить картой?",
+    "source": "A0: curated word/form",
+    "lemma": "a achita"
+  },
+  {
+    "word": "achit",
+    "ru": "я оплачиваю",
+    "note": "Форма a achita. Achit factura — Оплачиваю счёт.",
+    "source": "A0: curated word/form",
+    "lemma": "a achita"
+  },
+  {
+    "word": "terasă",
+    "ru": "терраса; открытая площадка кафе",
+    "note": "Существительное женского рода. Pe terasă — на террасе.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "lămâie",
+    "ru": "лимон",
+    "note": "Существительное женского рода. Ceai cu lămâie — чай с лимоном.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "ceasul",
+    "ru": "часы",
+    "note": "Ceas с определённым артиклем -ul. Cât e ceasul? — Который час?",
+    "source": "A0: curated word/form",
+    "lemma": "ceas"
+  },
+  {
+    "word": "burta",
+    "ru": "живот",
+    "note": "Burtă с определённым артиклем. Mă doare burta — У меня болит живот.",
+    "source": "A0: curated word/form",
+    "lemma": "burtă"
+  },
+  {
+    "word": "răceală",
+    "ru": "простуда",
+    "note": "Существительное женского рода. Am o răceală — У меня простуда.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "ori",
+    "ru": "раз; раза; или",
+    "note": "De câte ori? — Сколько раз? В таком вопросе ori — множественное число слова oară. Как союз ori значит «или».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "simt",
+    "ru": "я чувствую; они чувствуют",
+    "note": "Форма a simți. О самочувствии говорят Mă simt bine — Я хорошо себя чувствую.",
+    "source": "A0: curated word/form",
+    "lemma": "a simți"
+  },
+  {
+    "word": "simțiți",
+    "ru": "вы чувствуете",
+    "note": "Форма a simți. Cum vă simțiți? — Как вы себя чувствуете?",
+    "source": "A0: curated word/form",
+    "lemma": "a simți"
+  },
+  {
+    "word": "prescripție",
+    "ru": "предписание; рецепт",
+    "note": "В аптеке fără prescripție значит «без рецепта».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "farmacia",
+    "ru": "аптека",
+    "note": "Farmacie с определённым артиклем. Речь о конкретной аптеке.",
+    "source": "A0: curated word/form",
+    "lemma": "farmacie"
+  },
+  {
+    "word": "nonstop",
+    "ru": "круглосуточно; без перерыва",
+    "note": "Deschisă nonstop — открыта круглосуточно.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "dintele",
+    "ru": "зуб",
+    "note": "Dinte с определённым артиклем -le. Mă doare dintele — У меня болит зуб.",
+    "source": "A0: curated word/form",
+    "lemma": "dinte"
+  },
+  {
+    "word": "plătește",
+    "ru": "он или она платит; заплати",
+    "note": "Форма a plăti. В вопросе Unde se plătește? сочетание se plătește значит «платят».",
+    "source": "A0: curated word/form",
+    "lemma": "a plăti"
+  },
+  {
+    "word": "indexul",
+    "ru": "показание счётчика; указатель",
+    "note": "Index с определённым артиклем -ul. Indexul la apă — показание счётчика воды.",
+    "source": "A0: curated word/form",
+    "lemma": "index"
+  },
+  {
+    "word": "liftul",
+    "ru": "лифт",
+    "note": "Lift с определённым артиклем -ul. Liftul nu merge — Лифт не работает.",
+    "source": "A0: curated word/form",
+    "lemma": "lift"
+  },
+  {
+    "word": "administratorul",
+    "ru": "управляющий; администратор",
+    "note": "Administrator с определённым артиклем -ul. В разговоре о доме — управляющий домом.",
+    "source": "A0: curated word/form",
+    "lemma": "administrator"
+  },
+  {
+    "word": "avizier",
+    "ru": "доска объявлений",
+    "note": "Существительное среднего рода. Pe avizier — на доске объявлений.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "curent",
+    "ru": "ток; электричество; текущий",
+    "note": "Nu avem curent — У нас нет света. Как прилагательное в anul curent значит «текущий».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "n-avem",
+    "ru": "у нас нет",
+    "note": "Сокращение nu avem. N-avem apă — У нас нет воды.",
+    "source": "A0: curated word/form",
+    "lemma": "a avea"
+  },
+  {
+    "word": "electric",
+    "ru": "электрический",
+    "note": "Прилагательное. Curent electric — электрический ток.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "rece",
+    "ru": "холодный; холодная",
+    "note": "В единственном числе форма одинакова для всех родов. Apă rece — холодная вода.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "aud",
+    "ru": "я слышу; они слышат",
+    "note": "Форма a auzi. Nu vă aud — Я вас не слышу.",
+    "source": "A0: curated word/form",
+    "lemma": "a auzi"
+  },
+  {
+    "word": "auziți",
+    "ru": "вы слышите",
+    "note": "Форма a auzi. Mă auziți? — Вы меня слышите?",
+    "source": "A0: curated word/form",
+    "lemma": "a auzi"
+  },
+  {
+    "word": "WhatsApp",
+    "ru": "WhatsApp (мессенджер)",
+    "note": "Pe WhatsApp — через WhatsApp или в WhatsApp.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "să-mi",
+    "ru": "мне (при глаголе с să)",
+    "note": "Сокращение să îmi. В Puteți să-mi scrieți? — «Можете мне написать?» — să связывает глаголы, а mi значит «мне».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "scrieți-mi",
+    "ru": "напишите мне",
+    "note": "Просьба на «вы». После scrieți местоимение mi («мне») присоединяется через дефис.",
+    "source": "A0: curated word/form",
+    "lemma": "a scrie"
+  },
+  {
+    "word": "trimiteți-mi",
+    "ru": "пришлите мне; отправьте мне",
+    "note": "Просьба на «вы». После trimiteți местоимение mi («мне») пишется через дефис.",
+    "source": "A0: curated word/form",
+    "lemma": "a trimite"
+  },
+  {
+    "word": "semnal",
+    "ru": "сигнал; связь",
+    "note": "О телефоне Nu am semnal значит «У меня нет связи».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "poza",
+    "ru": "фотография",
+    "note": "Poză с определённым артиклем. Am primit poza — Я получил фотографию.",
+    "source": "A0: curated word/form",
+    "lemma": "poză"
+  },
+  {
+    "word": "absolut",
+    "ru": "совсем; абсолютно",
+    "note": "Усиливает отрицание в сочетании absolut deloc — совсем не, нисколько.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "contact",
+    "ru": "контакт; связь",
+    "note": "Număr de contact — контактный номер телефона.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "Ștefania",
+    "ru": "Штефания",
+    "note": "Румынское женское имя.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "Țăndărei",
+    "ru": "Цэндэрей",
+    "note": "Название города в Румынии.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "Sibiu",
+    "ru": "Сибиу",
+    "note": "Название города в Румынии.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "teatru",
+    "ru": "театр",
+    "note": "Существительное среднего рода. Un teatru — один театр, două teatre — два театра.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "pofti",
+    "ru": "приглашать; желать",
+    "note": "Инфинитив a pofti. Вежливое Poftiți! может быть приглашением войти или предложением что-то взять.",
+    "source": "A0: curated word/form",
+    "lemma": "a pofti"
+  },
+  {
+    "word": "scuza",
+    "ru": "извинять; оправдывать; оправдание",
+    "note": "A scuza — извинять. В сочетании scuza lui это существительное scuză с артиклем — его оправдание.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "datora",
+    "ru": "быть должным; быть обязанным",
+    "note": "Инфинитив a datora. О долге говорят datorez — я должен или должна.",
+    "source": "A0: curated word/form",
+    "lemma": "a datora"
+  },
+  {
+    "word": "forma",
+    "ru": "форма; образовывать; набирать номер",
+    "note": "Существительное formă с артиклем означает «форма». Глагол a forma в разговоре о телефоне значит «набирать номер».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "opri",
+    "ru": "останавливать; прекращать",
+    "note": "Инфинитив a opri. В просьбе к водителю используй Opriți! — Остановите!",
+    "source": "A0: curated word/form",
+    "lemma": "a opri"
+  },
+  {
+    "word": "burtă",
+    "ru": "живот",
+    "note": "Существительное женского рода. Durere de burtă — боль в животе.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "simți",
+    "ru": "чувствовать; ты чувствуешь",
+    "note": "Инфинитив a simți совпадает с формой для tu. Cum te simți? — Как ты себя чувствуешь?",
+    "source": "A0: curated word/form",
+    "lemma": "a simți"
+  },
+  {
+    "word": "index",
+    "ru": "показание счётчика; указатель",
+    "note": "В разговоре о расходе воды или электричества речь идёт о цифрах на счётчике.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "poză",
+    "ru": "фотография; поза",
+    "note": "Существительное женского рода. Fac o poză — Я делаю снимок.",
+    "source": "A0: curated word/form"
   }
 ]
