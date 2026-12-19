@@ -5,6 +5,7 @@ import {after, before, test, type TestContext} from 'node:test';
 import {isValidElement, type ReactElement, type ReactNode} from 'react';
 import type {Learning} from '../app/components/useLearning';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
+import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
@@ -25,8 +26,9 @@ const {default: ReviewPage} = await import('../app/screens/ReviewPage.tsx');
 const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {FeedbackBar} = await import('../app/ds/FeedbackBar.tsx');
 
-const chapter = deepChapters[0];
-const [retryChapter, loadErrorChapter, ...otherChapters] = deepChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
+const requiredChapters = deepChapters.filter(chapter => chapter.level === 'A1');
+const chapter = requiredChapters[0];
+const [retryChapter, loadErrorChapter, ...otherChapters] = requiredChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
   exercise.mode === 'practice' && chapter.exercises.some(control =>
     control.mode === 'control' && control.objectiveId === exercise.objectiveId))).slice(0, 8);
 const control = chapter.exercises.find(exercise => exercise.mode === 'control')!;
@@ -36,21 +38,26 @@ const custom = 'custom.review';
 const endings = [...endingCardMap.values()].slice(0, 6);
 const recall = {wordId: second, prompt: 'вокзал', answers: ['gară'], note: ''};
 const words = [{id: first, word: 'carte', ru: 'книга'}, {id: second, word: 'gară', ru: 'вокзал'}];
+const phrase = {id: 'phrase.A0.09.01', ro: 'Bună ziua!', ru: 'Добрый день!'};
+const phraseRecall = {wordId: phrase.id, prompt: phrase.ru, answers: [phrase.ro], note: ''};
+const phraseChapter = {id: 'G.A0.09', objectives: [], phraseIds: [phrase.id],
+  exercises: [{id: 'G.A0.09.practice.01', mode: 'practice'}]};
 const catalog: Catalog = {
-  wordIds: new Set([first, second]), wordRecall: new Map([[second, recall]]),
+  wordIds: new Set([first, second, phrase.id]), wordRecall: new Map([[second, recall], [phrase.id, phraseRecall]]),
   studyChapters: new Map([chapter, retryChapter, loadErrorChapter].map(chapter => [chapter.id, chapter])), lessonIds: new Set(),
   missions: new Map(), lessonExercises: new Map(), exercises: new Map(),
 };
 
-const paths = {'today.json': 'today', 'dict/A1.json': 'dictionary', [`deep/${chapter.id}.json`]: 'chapter',
+const paths = {'phrases/A0.json': 'phrases', 'today.json': 'today', 'dict/A1.json': 'dictionary', [`deep/${chapter.id}.json`]: 'chapter',
   [`deep/${retryChapter.id}.json`]: 'retry-chapter', [`deep/${loadErrorChapter.id}.json`]: 'load-error-chapter',
   ...Object.fromEntries(otherChapters.map(chapter => [`deep/${chapter.id}.json`, chapter.id]))};
 const bundles: Record<string, unknown> = {
   index: {
     lessonExercises: {}, bundlePaths: paths,
-    fragmentOwners: {exerciseBundles: {}, words: {[first]: 'A1', [second]: 'A1', 'B2.other': 'B2'}},
+    fragmentOwners: {exerciseBundles: {}, words: {[phrase.id]: 'A0', [first]: 'A1', [second]: 'A1', 'B2.other': 'B2'}},
   },
-  today: {chapters: [chapter, retryChapter, loadErrorChapter, ...otherChapters], wordIds: [first, second, 'B2.other']},
+  today: {chapters: [chapter, retryChapter, loadErrorChapter, ...otherChapters, phraseChapter], wordIds: [first, second, 'B2.other', phrase.id]},
+  phrases: {words: [phrase], recall: [phraseRecall]},
   dictionary: {words, recall: [recall]},
   chapter: {chapter},
   'retry-chapter': {chapter: retryChapter},
@@ -248,6 +255,59 @@ async function openReview(props: Parameters<typeof ReviewPage>[0], onFocus?: (no
   };
   await settle();
   return {render, settle, close: () => { renderer.unmount(); screen.unmount(); }};
+}
+
+function unlockPhrase(learning: Learning) {
+  learning.snapshot.study.push({
+    id: 'practice', at: new Date(Date.now() - 86_400_000).toISOString(),
+    chapterVersion: DEEP_VERSION, chapterId: phraseChapter.id,
+    exerciseId: phraseChapter.exercises[0].id, mode: 'practice', action: 'attempt',
+    skill: 'listening', assisted: false,
+  });
+}
+
+test('Фраза: фиксируем перевод до раскрытия, сохраняем самооценку и проверяем обратный ввод после возврата', async t => {
+  const {learning, navigate, calls, check} = driver(t);
+  unlockPhrase(learning);
+  const props = {learning, navigate};
+  const first = await openReview(props);
+  const tree = first.render();
+  assert.ok(!nodes(tree).some(node => [phrase.ro, phrase.ru].includes(String(node.props.children))));
+  const field = find(tree, node => node.type === 'input' && node.props.lang === 'ru');
+  (field.props.onChange as (event: {currentTarget: {value: string}}) => void)({currentTarget: {value: 'Здравствуйте'}});
+  (find(first.render(), node => node.type === 'form').props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
+  const revealed = await first.settle();
+  assert.ok(nodes(revealed).some(node => node.props.children === phrase.ru));
+  assert.ok(!nodes(revealed).some(node => node.type === 'input'));
+  const remember = find(revealed, node => node.props['aria-keyshortcuts'] === '2');
+  (remember.props.onClick as () => void)();
+  (remember.props.onClick as () => void)();
+  await first.settle();
+  assert.equal(learning.snapshot.wordReviews[phrase.id + ':recognition'].streak, 1);
+  first.close();
+  const second = await openReview(props);
+  check(second.render(), phrase.ro, second.render);
+  await second.settle();
+  assert.equal(learning.snapshot.wordReviews[phrase.id + ':recall'].streak, 0);
+  assert.deepEqual(calls.map(c => c.type), ['wordExposure', 'wordReview', 'wordReview', 'wordExposure']);
+  assert.equal(calls[3].payload.mode, 'recognition');
+  assert.equal(learning.snapshot.wordAttempts[phrase.id].length, 2);
+  second.close();
+});
+
+for (const label of ['Показать перевод', 'Без звука · показать текст']) {
+  test('Фраза с помощью не растит серию · ' + label, async t => {
+    const {learning, navigate} = driver(t);
+    unlockPhrase(learning);
+    const page = await openReview({learning, navigate});
+    press(page.render(), label);
+    if (label !== 'Показать перевод') press(await page.settle(), 'Показать перевод');
+    const remember = find(await page.settle(), node => node.props['aria-keyshortcuts'] === '2');
+    (remember.props.onClick as () => void)();
+    await page.settle();
+    assert.equal(learning.snapshot.wordReviews[phrase.id + ':recognition'].streak, 0);
+    page.close();
+  });
 }
 
 test('Review recognition resumes a revealed translation unrevealed and records one self-assessment', async t => {

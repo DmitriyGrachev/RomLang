@@ -1,3 +1,4 @@
+import {phraseSchedules} from './phrase-schedules.ts';
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
 import {familiarWait, maintenanceDue} from './retention-schedule.ts';
@@ -66,7 +67,10 @@ function cardReason(state: WordReviewState): ReviewItem['reason'] {
 export const wordSource: ReviewSource = {
   kind: 'word',
   items(snapshot, now, catalog) {
-    return Object.entries(snapshot.wordReviews).flatMap(([key, state]) => {
+    const phrases = phraseSchedules(snapshot, catalog).flatMap(({id, key, mode, state, due}) =>
+      dueItem('word', id, due, now, mode === 'recall' ? 20 : 10, state ? cardReason(state) : 'due', key));
+    return phrases.concat(Object.entries(snapshot.wordReviews).flatMap(([key, state]) => {
+      if (key.startsWith('phrase.A0.')) return [];
       const separator = key.lastIndexOf(':');
       const id = key.slice(0, separator);
       const mode = key.slice(separator + 1);
@@ -74,7 +78,7 @@ export const wordSource: ReviewSource = {
       const custom = snapshot.customCards[id];
       if (custom ? custom.deleted : !catalog.wordIds.has(id)) return [];
       return dueItem('word', id, state.due, now, mode === 'recall' ? 20 : 10, cardReason(state), key);
-    });
+    }));
   },
 };
 

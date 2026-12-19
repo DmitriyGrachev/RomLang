@@ -4,6 +4,8 @@ import {mkdtempSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {brotliCompressSync} from 'node:zlib';
+import {phraseMap, phraseRecall} from '../lib/course/phrase-catalog.ts';
+import {phraseCards} from './build-phrase-cards.mjs';
 import {academyUnits} from '../lib/course/academy.ts';
 import {catalog, lifeUnits, modules, wordMap} from '../lib/course/data.ts';
 import editions from '../content/deep/editions.json' with {type: 'json'};
@@ -127,6 +129,13 @@ function verifyMembership(items, exerciseBundles) {
           }
         }
       }
+    } else if (group === 'phrases') {
+      assertId('A0');
+      assert.deepEqual(bundle.recall, [...phraseRecall.values()]);
+      if (catalog.studyChapters.has('G.A0.09')) {
+        assert.deepEqual(phraseCards([...catalog.studyChapters.values()], [...phraseMap.values()]), bundle.words);
+      }
+      for (const word of bundle.words) record('word', word.id, word, path);
     } else if (group === 'dict') {
       for (const word of bundle.words) {
         assertId(word.moduleId.split('.')[0]);
@@ -161,7 +170,7 @@ function verifyMembership(items, exerciseBundles) {
   expected('exercise', [...catalog.studyChapters.values()].flatMap(chapter =>
     chapter.exercises.map(item => [item.id, item])));
   expected('paper', catalog.examPapers);
-  expected('word', [...catalog.wordIds].map(id => [id, wordMap.get(id)]));
+  expected('word', [...catalog.wordIds].map(id => [id, wordMap.get(id) ?? phraseMap.get(id)]));
   expected('ending', endingCards.map(card => [card.id, card]));
   assert.equal(seen.size, 0, `Unexpected content IDs: ${[...seen.keys()].slice(0, 10).join(', ')}`);
 }

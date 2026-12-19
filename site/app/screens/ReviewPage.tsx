@@ -1,7 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
-import {loadDictionary} from '../../lib/course/content-client.ts';
+import {loadDictionary, loadPhrases} from '../../lib/course/content-client.ts';
 import {russianCount} from '../../lib/course/curriculum.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
@@ -362,7 +362,11 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   }));
   const outcomes = keys.flatMap(key => byKey.get(key) ?? []);
   const feedback = key && !checking ? byKey.get(key) : undefined;
-  const revealed = [...portion.feedback, ...pending].some(write => write.key === key && write.event.type === 'wordExposure');
+  const exposures = [...portion.feedback, ...pending].filter(write => write.key === key && write.event.type === 'wordExposure');
+  const translation = exposures.find(write => write.event.payload.mode === 'recall');
+  const revealed = Boolean(translation);
+  const textHelp = exposures.some(write => write.event.payload.mode === 'recognition');
+  const [independentTranslation, setIndependentTranslation] = useState<string>();
   const target = key ? reviewTarget(key) : undefined;
   const seen = new Set([...previousKeys, ...keys]);
   const remaining = data.dueItems.filter(item => !seen.has(item.key)).length;
@@ -382,6 +386,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const remember = useRef<HTMLButtonElement>(null);
   const forget = useRef<HTMLButtonElement>(null);
   const recognition = target?.kind === 'word' && target.mode === 'recognition';
+  const phrase = target?.kind === 'word' && index.fragmentOwners.words[target.refId] === 'A0';
   const word = target?.kind === 'word'
     ? custom ? (!custom.deleted ? {ro: custom.ro, ru: custom.ru, recall: {prompt: custom.ru, answers: [custom.ro]}} : undefined)
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
@@ -400,26 +405,35 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
 
   useEffect(() => {
     const levels = new Set<Level>();
+    let needsPhrases = false;
     for (const key of keys) {
       const target = reviewTarget(key);
       if (target?.kind !== 'word') continue;
       const level = index.fragmentOwners.words[target.refId];
-      if (level) levels.add(level);
+      if (level === 'A0') needsPhrases = true;
+      else if (level) levels.add(level);
     }
     let active = true;
-    void Promise.all([...levels].map(loadDictionary)).then(shards => {
+    void Promise.all([
+      Promise.all([...levels].map(loadDictionary)),
+      needsPhrases ? loadPhrases() : undefined,
+    ]).then(([shards, phrases]) => {
       if (!active) return;
       const words = new Map<string, WordDisplay>();
       for (const shard of shards) {
         const recall = new Map(shard.recall.map(item => [item.wordId, item]));
         for (const entry of shard.words) words.set(entry.id, {ro: entry.word, ru: entry.ru, recall: recall.get(entry.id)});
       }
+      if (phrases) {
+        const recall = new Map(phrases.recall.map(item => [item.wordId, item]));
+        for (const entry of phrases.words) words.set(entry.id, {...entry, recall: recall.get(entry.id)});
+      }
       setWordLoad({keys, contents: words});
     }, () => {
       if (active) setWordLoad({keys, contents: new Error('Не удалось загрузить слова.')});
     });
     return () => { active = false; };
-  }, [keys, index.fragmentOwners.words, dictionaryAttempt]);
+  }, [keys, index, dictionaryAttempt]);
 
   const waitingForWord = target?.kind === 'word' && !custom && !dictionary;
   useEffect(() => {
@@ -451,7 +465,27 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     if (!key) return;
     const events = storageKey ? writes : writes.map(event =>
       gradeGuestReview(event, learning.snapshot, word?.recall?.answers));
-    save(portion, events);
+    return save(portion, events);
+  }
+
+  function changeAnswer(value: string) {
+    setUnsavedDraft(save({...portion, draft: value}) ? undefined : {key, text: value});
+  }
+
+  function showPhrase(action: 'compare' | 'text' | 'skip') {
+    if (target?.kind !== 'word' || revealed || checking || feedback) return;
+    if (action === 'compare' && !answer.trim()) return;
+    const wordId = target.refId;
+    const writes: LearningEvent[] = [];
+    if (action !== 'compare' && !textHelp) writes.push(newLearningEvent('wordExposure', {wordId, mode: 'recognition'}));
+    if (action === 'text') {
+      write(writes);
+      return;
+    }
+    const exposure = newLearningEvent('wordExposure', {wordId, mode: 'recall'});
+    // Only the answer locked before this particular reveal may count independently.
+    const independent = action === 'compare' && !textHelp && !hasReviewHelp(outbox, portion, target, Date.now());
+    if (write([...writes, exposure])) setIndependentTranslation(independent ? exposure.id : undefined);
   }
 
   function openTranslation() {
@@ -474,10 +508,13 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     try {
       if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
       const event = prepareReviewAnswer(target, typed, hasRecall ? response.recalled : undefined,
-        reveal || revealed || hasReviewHelp(outbox, portion, target, now),
+        phrase && hasRecall ? !independentTranslation || independentTranslation !== translation?.event.id
+          : reveal || revealed || hasReviewHelp(outbox, portion, target, now),
         learning.snapshot, now);
       const writes = [event];
-      if (target.kind === 'word' && !hasRecall) {
+      if (phrase && target.kind === 'word' && !hasRecall) {
+        writes.push(newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recognition'}, event.at));
+      } else if (target.kind === 'word' && !hasRecall) {
         // A replay of this answer must grade it before the solution it displays.
         writes.push(newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}, new Date(now + 1).toISOString()));
       }
@@ -583,8 +620,27 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     </>;
   } else if (recognition && word) {
     card = <>
-      <h2 className="rl-review-prompt"><RomanianText>{word.ro}</RomanianText> <SayButton text={word.ro} /></h2>
-      {revealed || feedback ? <p>{word.ru}</p> : <Button data-autofocus="" onClick={openTranslation}>Показать перевод</Button>}
+      <h2 className="rl-review-prompt">
+        {phrase && !textHelp && !revealed && !feedback ? 'Послушай фразу' : <RomanianText>{word.ro}</RomanianText>}
+        {' '}<SayButton key={key} text={word.ro} />
+      </h2>
+      {phrase && !revealed && !feedback && <form className="rl-review-answer" onSubmit={event => {
+        event.preventDefault();
+        showPhrase('compare');
+      }}>
+        <label>Что это значит по-русски?
+          <input className="rl-ds-input" data-autofocus="" lang="ru" autoComplete="off" maxLength={200}
+            value={answer} onChange={event => changeAnswer(event.currentTarget.value)} />
+        </label>
+        <div className="rl-review-actions">
+          <Button type="submit" variant="primary" disabled={!answer.trim()}>Сравнить перевод</Button>
+          {!textHelp && <Button onClick={() => showPhrase('text')}>Без звука · показать текст</Button>}
+          <Button onClick={() => showPhrase('skip')}>Показать перевод</Button>
+        </div>
+        {textHelp && <p>Тренировка с текстом · без зачёта на слух</p>}
+      </form>}
+      {phrase && answer && (revealed || feedback) && <p>Твой перевод · {answer}</p>}
+      {revealed || feedback ? <p>{word.ru}</p> : !phrase && <Button data-autofocus="" onClick={openTranslation}>Показать перевод</Button>}
       {revealed && !feedback && <div className="rl-review-actions">
         <Button ref={forget} data-autofocus="" onClick={() => submit({recalled: false}, Date.now())} aria-keyshortcuts="1">Не помню <kbd>1</kbd></Button>
         <Button ref={remember} variant="primary" onClick={() => submit({recalled: true}, Date.now())} aria-keyshortcuts="2">Помню <kbd>2</kbd></Button>
@@ -600,9 +656,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
       }} onKeyDown={event => {
         if (event.key === 'Enter' && !isLessonShortcut(event.nativeEvent)) event.preventDefault();
       }}>
-        <TypedAnswer value={answer} onChange={value => {
-          setUnsavedDraft(save({...portion, draft: value}) ? undefined : {key, text: value});
-        }} />
+        <TypedAnswer value={answer} onChange={changeAnswer} />
         <div className="rl-review-actions">
           <Button type="submit" variant="primary" disabled={!answer.trim()}>Проверить</Button>
           <Button onClick={() => submit({reveal: true}, Date.now())}>Показать ответ</Button>

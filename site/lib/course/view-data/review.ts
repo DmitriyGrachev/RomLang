@@ -1,5 +1,6 @@
 import {loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../content-client.ts';
 import type {DeepChapter, StudyEvidence} from '../deep-types.ts';
+import {phraseSchedules} from '../phrase-schedules.ts';
 import {endingCardMap} from '../ending-practice.ts';
 import {newLearningEvent} from '../learning-event.ts';
 import {createAccumulator, validateEvent, type GradingCatalog} from '../record-engine.ts';
@@ -33,6 +34,11 @@ export function todayReviewSummary(index: ContentIndex, snapshot: Snapshot, now:
 
 type ChapterProjection = Pick<TodayProjection['chapters'][number], 'id' | 'objectives' | 'exercises'>;
 
+// Replace with the shared learner-path predicate when the route branch lands.
+function isOptionalChapter(id: string) {
+  return /^G\.A0\.0[1-8]$/.test(id);
+}
+
 function projectedSchedules(chapters: readonly ChapterProjection[], study: readonly StudyEvidence[], now: number) {
   return objectiveQueueSchedules(new Map(chapters.map(chapter => [chapter.id, chapter])), study, now);
 }
@@ -59,7 +65,10 @@ type ReviewDataInput = {
 };
 
 export function reviewQueueData({projection, index, chapters, snapshot, now, accountScope}: ReviewDataInput) {
-  const catalog = {wordIds: new Set(projection.wordIds), studyChapters: chapters, legacy: legacyReviewCatalog(index)};
+  const catalog = {
+    wordIds: new Set(projection.wordIds), phraseChapters: projection.chapters,
+    studyChapters: new Map([...chapters].filter(([id]) => !isOptionalChapter(id))), legacy: legacyReviewCatalog(index),
+  };
   const dueItems = [wordSource, endingSource, objectiveSource, legacySource].flatMap(source =>
     source.items(snapshot, now, catalog, accountScope),
   );
@@ -73,7 +82,9 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
     const time = Date.parse(due);
     if (time > now) nextDue = Math.min(nextDue, time);
   }
+  for (const {due} of phraseSchedules(snapshot, catalog)) consider(due);
   for (const [key, state] of Object.entries(snapshot.wordReviews)) {
+    if (key.startsWith('phrase.A0.')) continue;
     const target = reviewTarget(`word:${key}`);
     if (target?.kind !== 'word') continue;
     const custom = snapshot.customCards[target.refId];
@@ -82,7 +93,7 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
   for (const [id, state] of Object.entries(snapshot.endingReviews)) {
     if (endingCardMap.has(id)) consider(state.due);
   }
-  for (const {goals} of projectedSchedules(projection.chapters, snapshot.study, now)) {
+  for (const {goals} of projectedSchedules(projection.chapters.filter(c => !isOptionalChapter(c.id)), snapshot.study, now)) {
     for (const {id, checks, lastCheck} of goals) {
       if (lastCheck) objectiveDates.set(id, lastCheck);
       for (const {due, availableAt} of checks) consider(availableAt ?? due);
@@ -106,7 +117,7 @@ export async function loadProjectedReviewQueue(
   readChapter: typeof loadChapter,
 ) {
   const {projection, index, snapshot, now} = input;
-  const ids = reviewCandidateChapterIds(projection.chapters, snapshot.study, now);
+  const ids = reviewCandidateChapterIds(projection.chapters.filter(c => !isOptionalChapter(c.id)), snapshot.study, now);
   const chapters = new Map<string, DeepChapter>();
   for (let start = 0; start < ids.length; start += 4) {
     const bundles = await Promise.all(ids.slice(start, start + 4).map(readChapter));
@@ -203,7 +214,7 @@ export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCh
     const portion = saved.v === 3 && validReviewPortion(saved.portion, prepared, now)
       ? restoreReviewPortion(saved.portion, [...prepared.values()]) : null;
     const endingShownAt = recentReviewHelp(saved.v === 3 ? saved.outbox?.endingShownAt : undefined, now);
-    return {v: 3, outbox: {prepared: [...prepared.values()], shownAt: recentReviewHelp(shownAt, now), endingShownAt}, portion};
+    return {v: 3, outbox: {prepared: [...prepared.values()], shownAt: recentReviewHelp(shownAt, now), endingShownAt}, portion: portion?.keys.length ? portion : null};
   } catch {
     return newReviewCheckpoint();
   }
@@ -246,11 +257,16 @@ export function restoreReviewPortion(portion: ReviewPortion, prepared: readonly 
     const write = outbox.get(id);
     if (write) answered.add(write.key);
   }
-  let index = portion.index;
-  while (index < portion.keys.length && answered.has(portion.keys[index])) index++;
-  const restored = {...portion, feedback: answers, pendingIds, index};
+  const required = (key: string) => {
+    const target = reviewTarget(key);
+    return target?.kind !== 'objective' || !isOptionalChapter(target.refId.split('.').slice(0, 3).join('.'));
+  };
+  const keys = portion.keys.filter(required);
+  let index = portion.keys.slice(0, portion.index).filter(required).length;
+  while (index < keys.length && answered.has(keys[index])) index++;
+  const restored = {...portion, keys, feedback: answers, pendingIds, index};
   // A draft belongs to the item it was typed for.
-  if (index !== portion.index) delete restored.draft;
+  if (keys[index] !== portion.keys[portion.index]) delete restored.draft;
   return restored;
 }
 
@@ -265,6 +281,7 @@ function validReviewWrite(write: ReviewWrite) {
     && typeof answer === 'string' && answer.length <= 200 && typeof assisted === 'boolean';
   if (target?.kind !== 'word' || event.payload.wordId !== target.refId) return false;
   return event.type === 'wordExposure' ? event.payload.mode === 'recall'
+    || (target.refId.startsWith('phrase.A0.') && event.payload.mode === 'recognition')
     : event.type === 'wordReview' && event.payload.mode === target.mode && typeof assisted === 'boolean'
       && (target.mode === 'recognition' ? typeof recalled === 'boolean' : typeof answer === 'string' && answer.length <= 200);
 }

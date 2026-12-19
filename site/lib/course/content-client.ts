@@ -56,6 +56,7 @@ type Bundle = {
   life: LifeUnit;
   exam: ExamBundle | LegacyExamBundle;
   dict: DictionaryBundle;
+  phrases: {words: {id: string; ro: string; ru: string}[]; recall: WordRecallItem[]};
   endings: EndingCard[];
   search: SearchBundles[keyof SearchBundles];
 };
@@ -92,6 +93,7 @@ export type TodayProjection = Omit<PathProjection, 'chapters'> & {
     examples: Pick<DeepChapter['examples'][number], 'ro' | 'ru'>[];
     objectives: Pick<DeepChapter['objectives'][number], 'id' | 'label'>[];
     exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision' | 'sinceSchedulePolicy'>[];
+    phraseIds?: string[];
     lifeId?: string;
     academyId?: string;
   })[];
@@ -119,7 +121,7 @@ export type ContentIndex = {
   exerciseOwner: IdMap<string>;
   fragmentOwners: {
     exerciseBundles: IdMap<Owner<'lesson' | 'academy' | 'life' | 'exam'>>;
-    words: IdMap<Level>;
+    words: IdMap<Level | 'A0'>;
     endings: IdMap<EndingGroup>;
     missions: IdMap<string>;
     writing: IdMap<Owner<'academy' | 'exam'>>;
@@ -266,6 +268,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     loadAcademy: (id: string) => load('academy', id),
     loadLife: (id: string) => load('life', id),
     loadExam,
+    loadPhrases: () => load('phrases', 'A0'),
     loadDictionary: (level: Level) => load('dict', level),
     loadEndings: (group: EndingGroup) => load('endings', group),
     loadSearch: <K extends keyof SearchBundles>(shard: K) => load('search', shard) as Promise<SearchBundles[K]>,
@@ -274,5 +277,5 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
 export const {
   loadIndex, revalidateIndex, onContentUpdated, currentContentHash, loadFragment, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
-  loadDictionary, loadEndings, loadSearch,
+  loadDictionary, loadPhrases, loadEndings, loadSearch,
 } = createContentClient();
