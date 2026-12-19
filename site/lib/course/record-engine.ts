@@ -6,7 +6,7 @@ import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
 import {followsExpiredTimer, MAX_CLOCK_SKEW} from './learning-event.ts';
 import {GRADING_RULES} from './grading-rules.ts';
-import {scheduleWordPractice,wordReviewKey} from './word-memory.ts';
+import {hasPhraseHelp,recordPhraseExposure,scheduleWordPractice,wordReviewKey} from './word-memory.ts';
 import {validateStudyPayload,type StudyValidationChapter} from './study-validation.ts';
 import {validateExamPayload,applyExamEvent} from './exam-engine.ts';
 import type {ExamPaper,ExamProfile} from './exam-types.ts';
@@ -164,7 +164,9 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
   const wordId=knownWord(p.wordId,c,s);
   if(p.mode!=='recognition'&&p.mode!=='recall')throw new Error('Некорректный режим тренировки слова');
   const mode=p.mode;
-  const assisted=p.assisted===true||hasRecentWordExposure(wordId,mode,s.wordExposures,Date.parse(e.at));
+  const assisted=p.assisted===true||(wordId.startsWith('phrase.A0.')
+   ? !replay && hasPhraseHelp(s,wordId,mode,Date.parse(e.at),e.id)
+   : hasRecentWordExposure(wordId,mode,s.wordExposures,Date.parse(e.at)));
   if(mode==='recognition'){
    if(typeof p.recalled!=='boolean')throw new Error('Укажите, вспомнил ли слово');
    q={wordId,mode,recalled:p.recalled,answer:'',assisted,source:'self',result:{correct:p.recalled,spelling:false,canonical:''}};
@@ -246,7 +248,15 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
  }
  case 'attempt':{const id=String(p.exerciseId);const item=c.exercises.get(id);if(!item)break;const result=(p.result&&typeof p.result==='object'?p.result:grade(String(p.answer),item)) as ReturnType<typeof grade>;const attempts=s.attempts[id]??[];attempts.push({exerciseId:id,answer:String(p.answer),correct:result.correct,spelling:result.spelling,assisted:p.assisted===true,at:e.at,tag:String(p.tag||item.tag),skill:String(p.skill||item.skill)});s.attempts[id]=attempts;s.drafts[id]=String(p.answer);if(result.correct&&!xpItems.has(id)){s.xp+=5;xpItems.add(id)}const prior=s.reviews[id];s.reviews[id]=scheduleReview(prior?.streak??0,result.correct,e.at);break;}
  case 'checkpointExposure':s.checkpointExposures[String(p.exerciseId)]=e.at;break;
- case 'wordExposure':{const key=wordReviewKey(String(p.wordId),p.mode as WordReviewMode);s.wordExposures[key]=Math.max(s.wordExposures[key]??0,Date.parse(e.at));break;}
+ case 'wordExposure':{
+  const wordId=String(p.wordId);
+  if(wordId.startsWith('phrase.A0.'))recordPhraseExposure(s,wordId,e);
+  else {
+   const key=wordReviewKey(wordId,p.mode as WordReviewMode);
+   s.wordExposures[key]=Math.max(s.wordExposures[key]??0,Date.parse(e.at));
+  }
+  break;
+ }
  case 'assist':s.assistance[String(p.key)]=true;break;
  case 'draft':s.drafts[String(p.key)]=String(p.text);break;
  case 'cursor':s.cursors[String(p.lessonId)]=Number(p.index);break;

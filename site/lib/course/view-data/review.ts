@@ -12,7 +12,8 @@ import {
 } from '../review-queue.ts';
 import type {Grade, LearningEvent, Snapshot} from '../types.ts';
 import {reviewPortionMaxItems} from '../round-checkpoint.ts';
-import {hasRecentWordExposure, wordIsAssisted} from '../word-ui.ts';
+import {copyPhraseMemory, hasPhraseHelp, isPhraseAudio, phraseAnswerId, phraseSolutionId} from '../word-memory.ts';
+import {recentWordHelp, wordIsAssisted} from '../word-ui.ts';
 export const reviewBudgetMinutes = 15;
 
 /** The earlier-course exercises that can come back for review, and which of them are bank-only. */
@@ -313,7 +314,8 @@ export function recentReviewHelp(shownAt: ReviewOutbox['shownAt'] | undefined, n
 function markReviewHelp(shownAt: ReviewOutbox['shownAt'], event: LearningEvent) {
   const id = event.payload.wordId;
   if (event.type === 'wordExposure' && typeof id === 'string') {
-    shownAt[id] = Math.max(shownAt[id] ?? -Infinity, Date.parse(event.at));
+    const key = isPhraseAudio(event) ? id + ':recall' : id;
+    shownAt[key] = Math.max(shownAt[key] ?? -Infinity, Date.parse(event.at));
   }
 }
 
@@ -325,7 +327,7 @@ export function withReviewWrites(
   const writes = events.map(event => ({key, event}));
   for (const event of events) {
     markReviewHelp(shownAt, event);
-    if (event.type === 'wordExposure') shownWordIds.add(String(event.payload.wordId));
+    if (event.type === 'wordExposure' && !isPhraseAudio(event)) shownWordIds.add(String(event.payload.wordId));
   }
   return {
     outbox: {...outbox, shownAt, prepared: guest ? outbox.prepared : [...outbox.prepared, ...writes]},
@@ -352,13 +354,27 @@ export function withReviewHelpShown(outbox: ReviewOutbox, key: string, now: numb
 export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, target: ReviewAnswerTarget, now: number) {
   const {kind, refId} = target;
   if (kind === 'ending') return now - (outbox.endingShownAt[refId] ?? -Infinity) < helpAge;
+  if (refId.startsWith('phrase.A0.')) return now - (outbox.shownAt[refId] ?? -Infinity) < helpAge
+    || (target.mode === 'recall' && now - (outbox.shownAt[refId + ':recall'] ?? -Infinity) < helpAge);
   return portion.shownWordIds.includes(refId) || now - (outbox.shownAt[refId] ?? -Infinity) < helpAge;
 }
 
 type WordTarget = Extract<ReviewAnswerTarget, {kind: 'word'}>;
 
-function priorWordHelp({refId, mode}: WordTarget, snapshot: Snapshot, now: number) {
+function priorWordHelp({refId, mode}: WordTarget, snapshot: Snapshot, now: number, answerId?: string) {
+  if (refId.startsWith('phrase.A0.')) return hasPhraseHelp(snapshot, refId, mode, now, answerId)
+    || recentWordHelp(snapshot.wordAttempts[refId] ?? [], mode, now);
   return wordIsAssisted(refId, mode, new Map(), [], snapshot.wordAttempts[refId] ?? [], now, snapshot.wordExposures);
+}
+
+export function phraseAudioExposure(wordId: string) {
+  const event = newLearningEvent('wordExposure', {wordId, mode: 'recall'});
+  return {...event, id: 'audio.' + event.id};
+}
+
+export function phraseSolutionExposure(answer: LearningEvent) {
+  return {type: 'wordExposure' as const, id: phraseSolutionId(answer.id), at: answer.at,
+    payload: {wordId: answer.payload.wordId, mode: 'recognition'}};
 }
 
 export function preparePhraseReveal(
@@ -367,18 +383,12 @@ export function preparePhraseReveal(
 ) {
   if (action === 'compare' && !heard && !textShown) return;
   const wordId = target.refId;
-  // Capture help before the new exposures replace the last timestamps in the snapshot.
   const independent = action === 'compare' && heard && !textShown
-    && !hasReviewHelp(outbox, portion, target, now) && !priorWordHelp(target, snapshot, now)
-    // Earlier comparisons recorded only the reverse direction.
-    && !hasRecentWordExposure(wordId, 'recall', snapshot.wordExposures, now);
-  // The self-assessment belongs to the answer locked at comparison, before either solution was shown.
-  const at = new Date(now + Number(independent)).toISOString();
-  const writes = textShown ? [] : [newLearningEvent('wordExposure', {wordId, mode: 'recognition'}, at)];
-  if (action === 'text') return {writes};
-  const translation = newLearningEvent('wordExposure', {wordId, mode: 'recall'}, at);
-  writes.push(translation);
-  return {writes, locked: independent ? {id: translation.id, at: now} : undefined};
+    && !hasReviewHelp(outbox, portion, target, now) && !priorWordHelp(target, snapshot, now);
+  const exposure = newLearningEvent('wordExposure', {wordId, mode: 'recognition'}, new Date(now).toISOString());
+  return {writes: [exposure], translation: action === 'text' ? undefined : {
+    id: exposure.id, lockedAt: independent ? now : undefined,
+  }};
 }
 
 /** Receipts never touch `updatedAt`: the resume window follows learner activity only. */
@@ -411,7 +421,7 @@ export function settleReviewCheckpoint(
 
 export function prepareReviewAnswer(
   target: ReviewAnswerTarget,
-  answer: string, recalled: boolean | undefined, helped: boolean, snapshot: Snapshot, now: number,
+  answer: string, recalled: boolean | undefined, helped: boolean, snapshot: Snapshot, now: number, revealId?: string,
 ) {
   const at = new Date(now).toISOString();
   if (target.kind === 'ending') {
@@ -421,10 +431,12 @@ export function prepareReviewAnswer(
     }, at);
   }
   const {refId: wordId, mode} = target;
-  const assisted = helped || priorWordHelp(target, snapshot, now);
-  return newLearningEvent('wordReview', {
+  const answerId = revealId && phraseAnswerId(revealId);
+  const assisted = helped || priorWordHelp(target, snapshot, now, answerId);
+  const event = newLearningEvent('wordReview', {
     wordId, mode, assisted, ...(recalled === undefined ? {answer} : {recalled}),
   }, at);
+  return answerId ? {...event, id: answerId} : event;
 }
 
 const guestReviewCatalog: GradingCatalog = {
@@ -444,7 +456,7 @@ export function gradeGuestReview(event: LearningEvent, snapshot: Snapshot, answe
 export function guestReviewSnapshot(snapshot: Snapshot, events: LearningEvent[]) {
   if (!events.length) return snapshot;
   return createAccumulator(guestReviewCatalog, events, {xpItems: [], snapshot: {
-    ...snapshot, events: [...snapshot.events],
+    ...snapshot, ...copyPhraseMemory(snapshot), events: [...snapshot.events],
     endingReviews: {...snapshot.endingReviews}, wordReviews: {...snapshot.wordReviews},
     wordExposures: {...snapshot.wordExposures},
     wordAttempts: Object.fromEntries(Object.entries(snapshot.wordAttempts).map(([id, attempts]) => [id, [...attempts]])),

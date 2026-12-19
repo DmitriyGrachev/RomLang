@@ -328,10 +328,70 @@ test('Фраза: фиксируем перевод до раскрытия, с�
   await second.settle();
   assert.equal(learning.snapshot.wordReviews[phrase.id + ':recall'].streak, 0);
   assert.deepEqual(calls.map(c => c.type), ['wordExposure', 'wordExposure', 'wordReview', 'wordReview', 'wordExposure']);
-  assert.deepEqual(calls.slice(0, 2).map(c => c.payload.mode), ['recognition', 'recall']);
+  assert.deepEqual(calls.slice(0, 2).map(c => c.payload.mode), ['recall', 'recognition']);
   assert.equal(calls[4].payload.mode, 'recognition');
   assert.equal(learning.snapshot.wordAttempts[phrase.id].length, 2);
   second.close();
+});
+
+for (const help of ['текст', 'звук']) {
+  test('Черновик RU → RO после помощи в другой вкладке · ' + help, async t => {
+    const {learning, navigate, storage, record, check} = driver(t);
+    unlockPhrase(learning);
+    record('wordReview', {wordId: phrase.id, mode: 'recall', answer: phrase.ro}, -1);
+    record('wordReview', {wordId: phrase.id, mode: 'recognition', recalled: true}, -1 + 1 / 1440);
+    const props = {learning, navigate};
+    const first = await openReview(props);
+    const field = find(first.render(), node => node.type === TypedAnswer);
+    (field.props.onChange as (value: string) => void)('B');
+    const tab = new Map(storage);
+    first.close();
+    storage.clear();
+    t.mock.timers.tick(120_000);
+    const second = await openReview(props);
+    const tree = second.render();
+    if (help === 'текст') press(tree, 'Без звука · показать текст');
+    else playback(tree).onComplete();
+    const before = await second.settle();
+    assert.ok(!nodes(before).some(node => node.props.children === phrase.ru));
+    find(before, node => node.type === 'input' && node.props.lang === 'ru');
+    assert.equal(learning.snapshot.wordExposures[phrase.id + ':recall'], Date.now());
+    second.close();
+    storage.clear();
+    for (const [key, value] of tab) storage.set(key, value);
+    t.mock.timers.tick(60_000);
+    const restored = await openReview(props);
+    assert.equal(find(restored.render(), node => node.type === TypedAnswer).props.value, 'B');
+    check(restored.render(), phrase.ro, restored.render);
+    await restored.settle();
+    assert.equal(learning.snapshot.wordAttempts[phrase.id].at(-1)?.assisted, true);
+    assert.equal(learning.snapshot.wordReviews[phrase.id + ':recall'].streak, 0);
+    restored.close();
+  });
+}
+
+test('Дослушивание сохраняет ввод, а через ровно сутки самостоятельное узнавание увеличивает серию', async t => {
+  const {learning, navigate, record} = driver(t);
+  unlockPhrase(learning);
+  for (const day of [-3, -1.5]) record('wordReview', {wordId: phrase.id, mode: 'recall', answer: phrase.ro}, day);
+  for (const streak of [1, 2]) {
+    const page = await openReview({learning, navigate});
+    const audio = playback(page.render());
+    assert.equal(translate(page), true);
+    audio.onComplete();
+    const input = find(page.render(), node => node.type === 'input');
+    assert.equal(input.props.value, 'Здравствуйте');
+    assert.equal(translate(page), false);
+    const comparison = await page.settle();
+    find(comparison, node => node.props.children === phrase.ru);
+    t.mock.timers.tick(1000);
+    rememberPhrase(comparison);
+    await page.settle();
+    const state = learning.snapshot.wordReviews[phrase.id + ':recognition'];
+    assert.equal(state.streak, streak);
+    page.close();
+    t.mock.timers.tick(86_400_000 - 1000);
+  }
 });
 
 test('Без завершённого звука, при отказе и отмене доступна только тренировка с помощью', async t => {
@@ -433,7 +493,7 @@ test('Отложенное подтверждение раскрытия сох�
   playback(page.render()).onComplete();
   assert.equal(translate(page), false);
   await page.settle();
-  assert.equal(writes.length, 0);
+  assert.equal(writes.length, 2);
   t.mock.timers.tick(1);
   const waiting = await page.settle();
   assert.equal(writes.length, 2);

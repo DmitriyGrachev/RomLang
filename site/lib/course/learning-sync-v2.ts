@@ -43,6 +43,18 @@ export async function postEventsV2(
       previous = key;
       accumulator.append(event);
     }
+    // Two tabs can merge their pending writes in delivery order. A reveal listed
+    // after an answer can still precede its lock time. Never revisit stored grades.
+    const revealed = new Set<string>();
+    for (let i = fresh.length - 1; i >= 0; i--) {
+      const row = fresh[i];
+      const {type, payload} = row.event;
+      if (typeof payload.wordId !== 'string' || !payload.wordId.startsWith('phrase.A0.')) continue;
+      if (type === 'wordExposure') revealed.add(payload.wordId);
+      if (type === 'wordReview' && !payload.assisted && revealed.has(payload.wordId)) {
+        row.event = validateIncomingEvent(row.event, catalog, accumulator.snapshot, 'receipt');
+      }
+    }
     return {revision, fresh, needsRebuild};
   });
 
