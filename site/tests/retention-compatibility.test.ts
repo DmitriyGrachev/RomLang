@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as base from './fixtures/retention-9fd259e.ts';
+import {archivedChapters, beforeRetirement} from './fixtures/practice-selection.mjs';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
 import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import * as progress from '../lib/course/deep-progress.ts';
@@ -15,8 +16,6 @@ const current = {
   ...progress, ...navigation, ...queue,
   objectiveReviewSchedules: (chapter: DeepChapter, history: StudyEvidence[]) =>
     progress.objectiveReviewSchedules(chapter, history, undefined, true),
-  retentionReadyAt: (chapterId: string, id: string, history: StudyEvidence[]) =>
-    progress.retentionReadyAt(deepChapterMap.get(chapterId)!, id, history, undefined, true),
   retentionSeries: (chapter: DeepChapter, history: StudyEvidence[], now: number) =>
     progress.retentionSeries(chapter, history, now, true),
   nextStudyReview: (id: string, history: StudyEvidence[], chapter: DeepChapter) =>
@@ -36,33 +35,38 @@ type Entry = [day: number, item: DeepExercise, kind?: 'wrong' | 'help' | 'assist
 
 function journal(chapter: DeepChapter, entries: Entry[]) {
   const study: StudyEvidence[] = [];
+  const bank = new Map([[chapter.id, chapter]]);
   for (const [day, item, kind, answer] of entries) {
     const at = new Date(jan(day)).toISOString();
     const action = kind === 'help' ? {action: 'help', targetId: item.id} : {
       action: 'attempt', exerciseId: item.id, assisted: kind === 'assisted',
       answer: answer ?? (kind === 'wrong' ? 'eroare' : item.answers[0]),
     };
-    const payload = base.validateStudyPayload({chapterId: chapter.id, ...action}, deepChapterMap, study, at, () => undefined);
+    const payload = base.validateStudyPayload({chapterId: chapter.id, ...action}, bank, study, at, () => undefined);
     assert.ok(!('schedulePolicy' in payload));
     study.push({...payload, at, id: 'legacy.' + study.length} as StudyEvidence);
   }
   return study;
 }
 
+function priorBank(chapter: DeepChapter): DeepChapter {
+  return {...chapter, exercises: chapter.exercises.filter(item => (item.sinceSchedulePolicy ?? 1) < 5)};
+}
+
 function compare(chapter: DeepChapter, entries: Entry[], day: number) {
-  if (chapter.exercises.some(item => item.sinceSchedulePolicy === 5)) {
-    chapter = {...chapter, exercises: chapter.exercises.filter(item => item.sinceSchedulePolicy !== 5)};
-  }
+  chapter = priorBank(chapter);
   const study = journal(chapter, entries);
   const now = jan(day);
-  const studyChapters = chapter === deepChapterMap.get(chapter.id) ? deepChapterMap : new Map([[chapter.id, chapter]]);
+  const studyChapters = new Map([[chapter.id, chapter]]);
   const catalog = {wordIds: new Set<string>(), studyChapters};
   const snapshot = {...emptySnapshot(), study};
   function result(engine: typeof current | typeof base) {
     return {
       goals: engine.objectiveProgress(chapter, study),
       schedules: engine.objectiveReviewSchedules(chapter, study),
-      admission: chapter.objectives.map(o => engine.retentionReadyAt(chapter.id, o.id, study)),
+      admission: chapter.objectives.map(o => engine === base
+        ? base.retentionReadyAt(chapter.id, o.id, study)
+        : progress.retentionReadyAt(chapter, o.id, study, undefined, true)),
       series: engine.retentionSeries(chapter, study, now).map(item => item.id),
       due: engine.nextStudyReview(chapter.id, study, chapter),
       mode: engine.studyReviewMode(chapter.id, study, now, chapter),
@@ -88,8 +92,9 @@ test('P3-5: two help-only exposures never qualified for a historical reassessmen
   const entries: Entry[] = [[1, item('control.01')], [2, item('retention.01'), 'help'], [2, item('o1.recovery'), 'help']];
   assert.deepEqual(compare(chapter, entries, 45).items, []);
   const study = journal(chapter, entries);
-  assert.equal(progress.retentionAccess(chapter, item('retention.01'), study, jan(45)).role,
-    isRetiredExercise(item('retention.01').id) ? 'training' : 'evidence');
+  assert.equal(beforeRetirement.retentionAccess(priorBank(chapter), item('retention.01'), study, jan(45)).role, 'evidence');
+  assert.equal(progress.retentionAccess(chapter, item('retention.01'), study, jan(45)).role, 'training');
+  assert.equal(progress.retentionAccess(chapter, item('retention.acasa'), study, jan(45)).role, 'evidence');
 });
 
 test('P3-7: historical status follows the old clock, live access admits a spaced family without changing credit', () => {
@@ -106,13 +111,23 @@ test('P3-7: historical status follows the old clock, live access admits a spaced
   assert.deepEqual(historical.items, []);
   const study = journal(chapter, entries);
   assert.deepEqual(progress.objectiveProgress(chapter, study), historical.goals);
-  assert.equal(navigation.chapterDisplayStatus(chapter, study), 'pending-delayed-check');
-  assert.equal(navigation.chapterCheckTarget(chapter.id, study, jan(25), chapter).id, chapter.id + '~retention');
+  const prior = priorBank(chapter);
+  assert.equal(beforeRetirement.chapterDisplayStatus(prior, study), 'pending-delayed-check');
+  assert.equal(beforeRetirement.chapterCheckTarget(prior.id, study, jan(25), prior).id, prior.id + '~retention');
+  assert.equal(beforeRetirement.nextStudyReview(prior.id, study, prior, jan(25)), new Date(jan(23)).toISOString());
+  assert.equal(beforeRetirement.retentionSeries(prior, study, jan(25))[0].id, item('retention.01').id);
+
+  // Both old controls were familiar. Policy 5 has an unseen control, so
+  // the failed control can be retried immediately without moving the date.
+  assert.equal(navigation.chapterDisplayStatus(chapter, study), 'studying');
+  assert.equal(navigation.chapterCheckTarget(chapter.id, study, jan(25), chapter).id, chapter.id + '~control');
+  const retry = progress.controlSeries(chapter, study, jan(25)).find(e => e.objectiveId === item('control.02').objectiveId);
+  assert.equal(retry?.id, item('control.mesaj-dan').id);
   assert.equal(progress.nextStudyReview(chapter.id, study, chapter, jan(25)), new Date(jan(23)).toISOString());
   const next = progress.retentionSeries(chapter, study, jan(25))[0];
   assert.ok(next && !isRetiredExercise(next.id));
   assert.equal(next.objectiveId, item('retention.01').objectiveId);
-  if (!isRetiredExercise(item('retention.01').id)) assert.equal(next.id, item('retention.01').id);
+  assert.equal(next.id, item('retention.acasa').id);
 });
 
 test('P1-1: policy 1 retains the original admission after a later control failure', () => {
@@ -147,11 +162,12 @@ test('P1-1: policy 1 retains the original admission after a later control failur
   compare(chapter, checks, 90);
 });
 
-test('policy 1 matches 9fd259e for thirteen histories per objective and a full pass per chapter', () => {
+for (const archived of [false, true]) test('policy 1 matches 9fd259e for thirteen histories per objective and a full pass per chapter on ' +
+  (archived ? 'the original rules-4 bank' : 'the expanded bank before policy 5'), () => {
   let total = 0, pairs = 0;
-  for (const current of deepChapters) {
-    if (current.sinceSchedulePolicy === 5) continue;
-    const chapter = {...current, exercises: current.exercises.filter(item => item.sinceSchedulePolicy !== 5)};
+  const chapters: DeepChapter[] = archived ? [...archivedChapters(4).values()]
+    : deepChapters.filter(c => (c.sinceSchedulePolicy ?? 1) < 5).map(priorBank);
+  for (const chapter of chapters) {
     const full: Entry[] = [];
     for (const {id} of chapter.objectives) {
       const tasks = chapter.exercises.filter(item => item.objectiveId === id);
@@ -186,8 +202,8 @@ test('policy 1 matches 9fd259e for thirteen histories per objective and a full p
     assert.equal(compare(chapter, full, 10).completed, 1);
     total++;
   }
-  assert.equal(pairs, 166);
-  assert.equal(total, 5760);
+  assert.equal(pairs, archived ? 191 : 166);
+  assert.equal(total, archived ? 4800 : 5760);
 });
 
 test('P3-F: historical candidates do not grant admission on empty and help-only journals', () => {
