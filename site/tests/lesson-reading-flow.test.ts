@@ -5,6 +5,7 @@ import {isValidElement, type ReactElement, type ReactNode} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 import {deepChapters} from '../lib/course/deep.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import {emptySnapshot} from '../lib/course/records.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
@@ -22,8 +23,11 @@ function nodes(value: ReactNode): Node[] {
 
 test('reading a rule keeps the gap draft, records help before opening and closes only the article', () => {
   const source = deepChapters.find(entry => entry.id === 'G.A0.03')!;
+  const gap = source.exercises.find(item => item.id === 'G.A0.03.practice.01')!;
+  assert.ok(isRetiredExercise(gap.id));
+  const exercise = {...gap, id: 'test.' + gap.id};
   const chapter = {...source, sections: [{...source.sections[0], body: ['Короткое правило.']}],
-    forms: [], examples: [], exercises: source.exercises.slice(0, 1)};
+    forms: [], examples: [], exercises: [gap, exercise]};
   const events: LearningEvent['payload'][] = [];
   let offline = true;
   const learning = {
@@ -50,15 +54,20 @@ test('reading a rule keeps the gap draft, records help before opening and closes
   (control(TypedAnswer)!.props.onChange as (value: string) => void)('a');
   read();
   assert.equal(control(LessonReading), undefined);
+  assert.equal(events.some(event => event.action === 'help'), false);
+  assert.equal(control(TypedAnswer)?.props.value, 'a');
   offline = false;
   read();
   assert.equal(events.at(-1)?.action, 'help');
+  assert.equal(events.at(-1)?.targetId, exercise.id);
   const dialog = control(LessonReading)!;
   assert.equal(dialog.props.returnLabel, 'Вернуться к заданию');
   (dialog.props.onClose as () => void)();
   assert.equal(control(LessonReading), undefined);
   assert.equal(control(TypedAnswer)?.props.value, 'a');
   render().props.feedback.onAction();
+  assert.equal(events.at(-1)?.exerciseId, exercise.id);
+  assert.equal(events.at(-1)?.answer, 'a');
   assert.equal(events.at(-1)?.assisted, true);
   screen.unmount();
 });
@@ -66,11 +75,13 @@ test('reading a rule keeps the gap draft, records help before opening and closes
 test('the phrase summary waits for sync and offers the exact spoken model without a scored attempt', async () => {
   const {default: AudioRecorder} = await import('../app/components/AudioRecorder.tsx');
   const {SayButton} = await import('../app/ds/SayButton.tsx');
-  const source = deepChapters[0];
-  const model = 'Bună ziua!';
-  const chapter = {...source, profile: 'phrase', speaking: {...source.speaking, model},
+  const source = deepChapters.find(entry => entry.id === 'G.A0.09')!;
+  assert.equal(source.profile, 'phrase');
+  const model = source.speaking.model;
+  assert.equal(model, 'Mulțumesc!');
+  const chapter = {...source,
     sections: [{...source.sections[0], body: ['Пример.']}], forms: [],
-    examples: [{ro: model, ru: 'Добрый день!', why: 'Приветствие.'}],
+    examples: [{ro: 'Bună ziua!', ru: 'Добрый день!', why: 'Приветствие.'}],
     exercises: source.exercises.filter(item => item.mode !== 'practice')};
   const learning = {
     accountScope: null, status: 'saving', snapshot: emptySnapshot(), conflicts: [], hasPending: true,
