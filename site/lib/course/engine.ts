@@ -11,8 +11,18 @@ function typography(text: string) {
     .replace(/[’‘]/gu, "'").replace(/[‐‑]/gu, '-').replace(/\s+/gu, ' ').trim();
 }
 
+const punctuation = /[.,!?;:"„”«»…]+/gu;
+
 export function normalize(text: string) {
-  return typography(text).toLocaleLowerCase('ro').replace(/[.,!?;:"„”«»…]/gu, '').trim();
+  return typography(text).toLocaleLowerCase('ro').replace(punctuation, '').trim();
+}
+
+function normalizePhrase(text: string) {
+  const value = typography(text).toLocaleLowerCase('ro');
+  // В «1,2 lei» запятая меняет сумму, в «12 lei.» точка завершает фразу.
+  return value.replace(punctuation, (marks, index) =>
+    /[.,]/u.test(marks) && /\d/u.test(value[index - 1]) && /\d/u.test(value[index + marks.length])
+      ? marks : '').trim();
 }
 
 export function fold(text: string) {
@@ -28,10 +38,11 @@ export function omitsRomanianMarks(entered: string, expected: string) {
     letter === enteredLetters[i] || (/[ăâîșț]/iu.test(letter) && letter.normalize('NFD')[0] === enteredLetters[i]));
 }
 
-export function grade(answer: string, item: {answers: string[]; choices?: readonly unknown[]; strictSpelling?: boolean}): Grade {
+export function grade(answer: string, item: {answers: string[]; wordId?: string; choices?: readonly unknown[]; strictSpelling?: boolean}): Grade {
   function compare(value: string) {
     if (item.choices?.length) return typography(value);
     if (item.strictSpelling) return typography(value).toLocaleLowerCase('ro');
+    if (item.wordId?.startsWith('phrase.A0.')) return normalizePhrase(value);
     return normalize(value);
   }
   const entered = compare(answer);

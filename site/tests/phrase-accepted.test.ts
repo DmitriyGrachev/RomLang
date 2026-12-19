@@ -4,8 +4,8 @@ import {catalog, wordRecallMap} from '../lib/course/data.ts';
 import {fold, grade, normalize} from '../lib/course/engine.ts';
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {phraseMap, phraseRecall} from '../lib/course/phrase-catalog.ts';
-import {emptySnapshot, validateEvent} from '../lib/course/record-engine.ts';
-import type {LearningEvent} from '../lib/course/types.ts';
+import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/record-engine.ts';
+import type {Grade, LearningEvent} from '../lib/course/types.ts';
 import {gradeGuestReview} from '../lib/course/view-data/review.ts';
 import {gradingCatalog} from '../scripts/build-content-bundles.mjs';
 
@@ -34,6 +34,7 @@ test('RU → RO принимает варианты уроков с тем же 
     '14.07': [
       'Stau la etajul cinci.', 'Locuiesc la etajul 5.', 'Eu stau la etajul 5.',
       'Eu locuiesc la cinci.', 'Eu stau la cinci.', 'Locuiesc la al cincilea etaj.',
+      'Locuiesc la 5.', 'Eu locuiesc la 5.', 'Stau la 5.', 'Eu stau la 5.',
     ],
     '14.09': ['Bine, mulțumesc. Dar dumneavoastră?'],
     '15.02': ['Unde este metroul?'],
@@ -70,7 +71,7 @@ test('Сохраняются обращение, род, отрицание, ч�
     '13.01': ['Am o comandă pentru tine.', 'Am un colet pentru dumneavoastră.'],
     '13.04': ['Apartamentul 10.', 'Apartamentul 2, etajul 10.', 'Apartamentul 10, etajul 5.'],
     '14.02': ['Cum te cheamă?', 'Cum te numiți?'],
-    '14.07': ['La cinci.', 'La etajul 5.', 'Eu stau la doi.', 'Locuiesc la apartamentul 5.'],
+    '14.07': ['La cinci.', 'La 5.', 'La etajul 5.', 'Eu stau la doi.', 'Eu stau la 2.', 'Locuiesc la apartamentul 5.'],
     '14.09': ['Bine, mulțumesc.', 'Bine, mulțumesc. Dar tu?'],
     '16.03': ['O apă cu gaz, vă rog.'],
     '16.09': ['Pot plăti în numerar?', 'Pot să plăti cu cardul?', 'Plătesc cu cardul.'],
@@ -89,6 +90,39 @@ test('Сохраняются обращение, род, отрицание, ч�
       assert.deepEqual(grade(answer, item), {correct: false, spelling: false, canonical: item.answers[0]}, id + ' ' + answer);
     }
   }
+});
+
+function recall(wordId: string, answer: string): LearningEvent {
+  return {
+    id: 'check.' + wordId, type: 'wordReview', at: '2026-12-19T10:00:00Z',
+    payload: {wordId, mode: 'recall', answer},
+  };
+}
+
+test('Десятичные разделители учитываются только в карточках phrase.A0', () => {
+  const item = card('12.08');
+  for (const answer of ['12 lei.', '12 lei!', 'Doisprezece lei.']) {
+    assert.ok(grade(answer, item).correct, answer);
+  }
+  for (const answer of ['1,2 lei', '1.2 lei']) {
+    assert.equal(grade(answer, item).correct, false);
+    assert.ok(grade(answer, {answers: ['12 lei.']}).correct);
+    assert.ok(grade(answer, {wordId: 'word.12', answers: ['12 lei.']}).correct);
+  }
+});
+
+test('Воспроизведение сохраняет прежнюю оценку, импорт заново проверяет сумму', () => {
+  const {wordId} = card('12.08');
+  const event = recall(wordId, '1,2 lei');
+  const result = {correct: true, spelling: false, canonical: '12 lei.'};
+  const stored = {...event, payload: {...event.payload, result, rules: 7}};
+  const replay = validateEvent(stored, catalog, emptySnapshot(), true);
+  assert.deepEqual(replay.payload.result, result);
+  assert.equal(replay.payload.rules, 7);
+  assert.equal(reduceEvents([replay], catalog).wordAttempts[wordId][0].correct, true);
+  assert.equal(reduceEvents([event], catalog).wordAttempts[wordId][0].correct, false);
+  const imported = validateEvent(stored, catalog, emptySnapshot(), 'import');
+  assert.deepEqual(imported.payload.result, {correct: false, spelling: false, canonical: card('12.08').answers[0]});
 });
 
 test('Образец остаётся первым, все варианты доступны в словаре, серверной проекции и гостевом повторении', () => {
@@ -110,10 +144,7 @@ test('Образец остаётся первым, все варианты до
     assert.deepEqual(catalog.wordRecall.get(wordId), item);
     assert.deepEqual(wordRecall.get(wordId), {answers: item.answers}, wordId);
     for (const answer of item.answers) {
-      const event: LearningEvent = {
-        id: 'check.' + wordId, type: 'wordReview', at: '2026-12-19T10:00:00Z',
-        payload: {wordId, mode: 'recall', answer},
-      };
+      const event = recall(wordId, answer);
       const checked = validateEvent(event, server, snapshot);
       assert.equal(checked.payload.rules, GRADING_RULES);
       assert.deepEqual(checked.payload.result, {correct: true, spelling: false, canonical: answer}, wordId);
@@ -121,7 +152,40 @@ test('Образец остаётся первым, все варианты до
       // Без знаков română и româna совпадают. Приоритет у первого подходящего ключа.
       const plain = fold(answer);
       const canonical: string | undefined = item.answers.find(key => fold(key) === plain);
-      assert.deepEqual(grade(plain, item), {correct: true, spelling: plain !== normalize(answer), canonical}, wordId);
+      assert.ok(canonical, wordId);
+      const expected: Grade = {correct: true, spelling: plain !== normalize(answer), canonical};
+      assert.deepEqual(grade(plain, item), expected, wordId);
+      const plainEvent = recall(wordId, plain);
+      const checkedPlain = validateEvent(plainEvent, server, snapshot);
+      assert.deepEqual(checkedPlain.payload.result, expected, wordId);
+      assert.deepEqual(gradeGuestReview(plainEvent, snapshot, item.answers), checkedPlain);
+    }
+  }
+});
+
+function* decimalInputs(key: string) {
+  for (const text of new Set([key, fold(key)])) {
+    for (const match of text.matchAll(/\d(?=\d)/gu)) {
+      const at = match.index + 1;
+      yield text.slice(0, at) + ',' + text.slice(at);
+      yield text.slice(0, at) + '.' + text.slice(at);
+    }
+  }
+}
+
+test('Гость и сервер отклоняют дробное число вместо целого с диакритикой и без неё', () => {
+  const snapshot = emptySnapshot();
+  for (const [wordId, item] of phraseRecall) {
+    const server = {...catalog, wordRecall: new Map([[wordId, {answers: item.answers}]])};
+    const expected = {correct: false, spelling: false, canonical: item.answers[0]};
+    for (const key of item.answers) {
+      for (const answer of decimalInputs(key)) {
+        const event = recall(wordId, answer);
+        const checked = validateEvent(event, server, snapshot);
+        assert.deepEqual(grade(answer, item), expected, answer);
+        assert.deepEqual(checked.payload.result, expected, answer);
+        assert.deepEqual(gradeGuestReview(event, snapshot, item.answers), checked, answer);
+      }
     }
   }
 });
