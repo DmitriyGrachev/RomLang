@@ -1,4 +1,3 @@
-import {GRADING_RULES} from './grading-rules.ts';
 import {omitsRomanianMarks} from './engine.ts';
 import type {DeepExercise,StudyEvidence} from './deep-types.ts';
 
@@ -42,7 +41,8 @@ function commaVariant(value: string, expected: string, item: DeepAnswerKey) {
 }
 
 export function commaFeedback(answer: string, item: DeepAnswerKey, receipt?: Pick<StudyEvidence, 'status' | 'canonical' | 'rules' | 'exerciseId'>) {
- if (receipt?.rules !== GRADING_RULES || receipt.exerciseId !== item.id || !receipt.canonical
+ // Imported attempts keep their edition stamp. Show a note for the saved accepted pair only.
+ if (!receipt || receipt.exerciseId !== item.id || !receipt.canonical
      || (receipt.status !== 'correct' && receipt.status !== 'spelling')) return;
  const match = commaVariant(normalizeForAnswerKey(answer, item), normalizeForAnswerKey(receipt.canonical, item), item);
  if (!match) return;

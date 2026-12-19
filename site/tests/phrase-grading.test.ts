@@ -201,7 +201,8 @@ test('missing commas get feedback on new A0 attempts while stored grades survive
     assert.equal(receipt.status, 'correct');
     assert.equal(receipt.canonical, 'La revedere, Dan!');
     assert.equal(commaFeedback(answer, item, receipt), 'Пропущена запятая.');
-    assert.equal(commaFeedback(answer, item, {...receipt, rules: 8}), undefined);
+    const [rechecked] = reduceEvents([imported], source).study;
+    assert.equal(commaFeedback(answer, item, rechecked), 'Пропущена запятая.');
     assert.equal(commaFeedback(receipt.canonical, item, receipt), undefined);
   }
 });

@@ -161,11 +161,11 @@ test('T1 определяет язык вариантов по кириллиц�
   assert.equal(audioChoiceLanguage({...choice, choicesInRomanian: false}), 'ru');
 });
 
-test('письменная проверка A0 показывает замечание только при новой оценке запятой', () => {
+test('письменная проверка A0 показывает замечание только при зачёте ответа без запятой', () => {
   const item = deepChapterMap.get('G.A0.09')!.exercises.find(e => e.id === 'G.A0.09.practice.10')!;
   const receipt = {exerciseId: item.id, status: 'correct' as const, answer: 'La revedere Dan!', canonical: 'La revedere, Dan!'};
   assert.equal(savedMarksNote(item, {...receipt, rules: 9})!.props.children, 'Пропущена запятая.');
-  assert.equal(savedMarksNote(item, {...receipt, rules: 8}), null);
+  assert.equal(savedMarksNote(item, {...receipt, status: 'incorrect', rules: 8}), null);
 });
 
 test('замечание о диакритике следует сохранённой паре при изменённом ключе', () => {

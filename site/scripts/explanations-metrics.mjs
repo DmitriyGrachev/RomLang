@@ -15,6 +15,7 @@ export const METRICS = {
   templatedExplanationCount: { direction: 'down', tol: 0, label: 'число шаблонных разборов (абсолютное)' },
   templatedHintShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных подсказок' },
   templatedHintCount: { direction: 'down', tol: 0, label: 'число шаблонных подсказок (абсолютное)' },
+  meanExplanationWords: { direction: 'up', tol: 1, label: 'среднее слов в разборе' },
   uncoveredExercises: { direction: 'down', tol: 0, label: 'упражнений с формой вне теории' },
 };
 
@@ -31,6 +32,7 @@ export const FLOORS = {
   distinctContrastWhy: 2,
   templatedExplanationShare: 0.3,
   templatedHintShare: 0.3,
+  meanExplanationWords: 6,
 };
 const phraseFloors = {
   ...FLOORS,
@@ -41,9 +43,12 @@ const phraseFloors = {
 export const UNCOVERED_FLOOR_SHARE = 0.05;
 export const UNCOVERED_FLOOR_MIN = 1;
 
+const appliesToChapter = (id, metric) => metric !== 'meanExplanationWords' || !id.startsWith('G.A1.');
+
 export function floorViolations(id, m) {
   const out = [];
   for (const [metric, floor] of Object.entries(m.profile === 'phrase' ? phraseFloors : FLOORS)) {
+    if (!appliesToChapter(id, metric)) continue;
     const ok = METRICS[metric].direction === 'up' ? m[metric] >= floor : m[metric] <= floor;
     if (!ok) out.push({ id, metric, value: m[metric], floor });
   }
@@ -277,7 +282,7 @@ export function compareToBaseline(current, baseline) {
       continue;
     }
     for (const [metric, spec] of Object.entries(METRICS)) {
-      if (base[metric] === undefined) continue;
+      if (base[metric] === undefined || !appliesToChapter(id, metric)) continue;
       const delta = spec.direction === 'up' ? base[metric] - m[metric] : m[metric] - base[metric];
       if (delta > spec.tol + 1e-9) worse.push({ id, metric, from: base[metric], to: m[metric] });
       else if (delta < -1e-9) better.push({ id, metric, from: base[metric], to: m[metric] });

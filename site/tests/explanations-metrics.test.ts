@@ -157,6 +157,19 @@ test('ratchet: tolerance absorbs tiny regressions only', () => {
   assert.equal(big.worse.length, 1);
 });
 
+test('only A1 can shorten explanations beyond the tolerance or below the new chapter floor', () => {
+  const metric = (entry: { metric: string }) => entry.metric;
+  for (const level of ['A0', 'A1', 'A2', 'B1', 'B2']) {
+    const id = `G.${level}.99`;
+    const shorter = { [id]: { ...good, meanExplanationWords: 5 } };
+    const baseline = { [id]: good };
+    const expected = level === 'A1' ? [] : ['meanExplanationWords'];
+    assert.deepEqual(compareToBaseline(shorter, baseline).worse.map(metric), expected, id);
+    assert.deepEqual(compareToBaseline(shorter, {}).floors.map(metric), expected, id);
+    assert.equal(compareToBaseline({ [id]: { ...good, meanExplanationWords: 19 } }, baseline).worse.length, 0, id);
+  }
+});
+
 test('floors apply to chapters without a baseline entry', () => {
   const ok = compareToBaseline({ 'G.B2.99': { ...good } }, {});
   assert.equal(ok.floors.length, 0);

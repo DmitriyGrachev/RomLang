@@ -33,7 +33,6 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
   const [voiceURI, setVoiceURI] = useState("");
   const [rate, setRate] = useState(1);
   const [playing, setPlaying] = useState(false);
-  const [source, setSource] = useState("");
   const [failure, setFailure] = useState<{message: string; index: number}>();
   const stop = useRef<() => void>(undefined);
   const access = useRef({disabled, canPlay, onPlay});
@@ -60,7 +59,6 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
 
   useLayoutEffect(() => () => {
     stop.current?.();
-    setSource("");
     setFailure(undefined);
   }, [text]);
 
@@ -68,7 +66,6 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
     if (disabled || playing) return;
     started.current = false;
     setFailure(undefined);
-    setSource("");
     setPlaying(true);
     stop.current = playCourseAudio({
       cues: cues ?? [{ text }],
@@ -80,7 +77,6 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
         return access.current.onPlay?.();
       },
       onComplete,
-      onSource: setSource,
       onStop: () => setPlaying(false),
       onFallback: (message, index) => setFailure({message, index}),
     });
@@ -110,7 +106,6 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
       {!voices.length ? <option value="">В браузере нет румынского голоса</option>
         : voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
     </select></label>
-    <p className="fine-print" role="status">{source || "Сначала проверим запись курса. Если её нет, используем голос браузера."}</p>
     {failure && <p role="alert" className="error-text">{failure.message}</p>}
   </div>
 }

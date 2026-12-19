@@ -22,7 +22,7 @@
 //                                     post-answer explanation equals another's once every «…» fragment and every
 //                                     accepted answer is masked; tol 0.02 / 0 (the count stops dilution by new exercises)
 //   templatedHintShare / ...Count     same for hints
-//   meanExplanationWords              (info) mean words of exercise explanations; shorter is fine, see explanationIssues
+//   meanExplanationWords              mean words of exercise explanations; tol 1 (informational only for A1)
 //   uncoveredExercises                exercises whose first correct answer has a token absent from this and earlier
 //                                     chapters' theory (sections, forms, examples, contrasts, pitfalls, vocabulary);
 //                                     tokens from the exercise prompt/context are not required; tol 0.
@@ -33,7 +33,7 @@
 // «Ловушки» ~30 words, 81% templated explanations/hints, 94-100% of `why` copying the forms note):
 //   «Границы» >= 80 words, «Ловушки» >= 80 words, repeated why <= 20%, why copying a table note <= 20%,
 //   >= 5 different example why, >= 2 different contrast why, templated explanations <= 30%, templated hints <= 30%,
-//   uncovered exercises <= 5% of the chapter's exercises (at least 1 allowed).
+//   mean explanation >= 6 words except in A1, uncovered exercises <= 5% of the chapter's exercises (at least 1 allowed).
 // Phrase lessons omit limits/interference and need one contrast. Each explanation is checked individually.
 // (Floors apply only to chapters absent from the baseline, so today's thin chapters are not blocked.)
 //
