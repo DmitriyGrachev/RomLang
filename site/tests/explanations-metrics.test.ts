@@ -36,9 +36,10 @@ test('в разборе фразы причинный союз сам по се�
   const check = (explanation: string) => explanationIssues(
     exercise('G.A0.12.control.03', 'Zece lei.', explanation), true,
   );
-  for (const link of ['ведь', 'потому что', 'так как', 'поэтому']) {
+  for (const link of ['ведь', 'потому что', 'так как', 'поэтому', 'а значит,', 'значит,']) {
     assert.deepEqual(check(`Это ответ на вопрос, ${link} он правильный`), ['specific'], link);
   }
+  assert.deepEqual(check('Cobor значит «я спускаюсь» или «я выхожу».'), []);
   assert.deepEqual(check('Zece lei пишется без de, ведь десять меньше двадцати.'), []);
   assert.deepEqual(check('Предлог не нужен, ведь название валюты идёт сразу после числа.'), []);
 });

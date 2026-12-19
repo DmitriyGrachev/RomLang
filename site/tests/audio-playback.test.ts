@@ -281,7 +281,7 @@ test("ответы A0 на экране, в описи и в голосе бра
     ["G.A0.05.practice.cer", "cer"],
     ["G.A0.05.retention.ghete", "ghete"],
     ["G.A0.09.practice.02", "Bună ziua!"],
-    ["G.A0.20.retention.01", "Nu vă aud deloc."],
+    ["G.A0.20.retention.01", "Acum nu vă aud deloc."],
   ];
   for (const [i, [id, expected]] of cases.entries()) {
     const chapter = deepChapterMap.get(id.split(".").slice(0, 3).join("."))!;

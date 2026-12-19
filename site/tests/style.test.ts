@@ -83,8 +83,11 @@ test('вежливая реплика допустима, прямое обра�
 })
 
 test('пустой разбор с «ведь» попадает в нарушения стиля', () => {
-  const issues = phraseIssues({ answers: ['Zece lei.'], explanation: 'Это ответ на вопрос, ведь он правильный' })
-  assert.deepEqual(issues, ['c|e|explanation|specific'])
+  for (const link of ['ведь', 'а значит,']) {
+    const issues = phraseIssues({ answers: ['Zece lei.'], explanation: 'Это ответ на вопрос, ' + link + ' он правильный' })
+    assert.deepEqual(issues, ['c|e|explanation|specific'])
+  }
+  assert.deepEqual(phraseIssues({ answers: ['Cobor aici.'], explanation: 'Cobor значит «я спускаюсь» или «я выхожу».' }), [])
 })
 
 test('разделитель «·» отделяет действие от ситуации только вне цитаты', () => {

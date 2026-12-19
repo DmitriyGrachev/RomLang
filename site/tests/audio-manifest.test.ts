@@ -151,7 +151,7 @@ test("опись собрана только из учебных полей, с�
   for (const name of ["examples", "vocabulary", "contrasts", "listening", "answers", "prompt", "lemma",
     "cardForms", "cardSenses", "phrases", "transfer", "theory"]) assert.ok(fields.has(name), name);
   for (const [id, word] of [["G.A0.05.practice.cer", "cer"], ["G.A0.05.retention.ghete", "ghete"],
-    ["G.A0.09.practice.02", "Bună ziua!"], ["G.A0.20.retention.01", "Nu vă aud deloc."]]) {
+    ["G.A0.09.practice.02", "Bună ziua!"], ["G.A0.20.retention.01", "Acum nu vă aud deloc."]]) {
     assert.equal(sources.get(id + ":answers.0"), word);
   }
   for (const [id, mission] of Object.entries(missions)) {

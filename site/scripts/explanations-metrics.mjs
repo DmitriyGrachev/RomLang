@@ -148,12 +148,14 @@ export function explanationIssues(e, phrase) {
   const answer = answers.some(key => key.length && normalized.includes(' ' + key.join(' ') + ' '))
   // In phrase lessons a connective alone gives no evidence for the answer.
   const legacyReason = !phrase && /потому что|поэтому|так как|ведь/iu.test(text)
-  const reason = /означает|значит|указывает|показывает|обозначает|называем|просишь|отвечаешь|благодаришь|предлагаешь|уточняешь|вежлив|звучит|слышно/iu
+  // «Значит» can introduce a translation or just a conclusion («а значит, …»).
+  const meaning = /означает|значит/iu.test(text) && (!phrase || /\p{Script=Latin}/u.test(text))
+  const reason = /указывает|показывает|обозначает|называем|просишь|отвечаешь|благодаришь|предлагаешь|уточняешь|вежлив|звучит|слышно/iu
   // A speaker's name in the prompt or audio says nothing about the chosen answer.
   const forms = answers.flat().filter(t => /^[a-z][-a-z’']+$/u.test(t) && !['de', 'la', 'si', 'cu', 'in', 'pe'].includes(t))
   const form = explanation.some(t => forms.includes(t))
   const order = /(?:ид[её]т|стоит|ставим|пишем|говорим|следует)\s+(?:сразу\s+)?(?:перед|после)\s+\p{L}+/iu
-  if (!answer && !form && !legacyReason && !reason.test(text) && !order.test(text)) issues.push('specific')
+  if (!answer && !form && !legacyReason && !meaning && !reason.test(text) && !order.test(text)) issues.push('specific')
   return issues
 }
 
