@@ -35,6 +35,11 @@
   margin-top: 26px;
 }
 .rl-check-card { display: grid; justify-items: start; gap: 14px; padding: 26px; }
+.rl-check-card > *, .rl-check-footer > *, .rl-check details {
+  min-width: 0;
+  max-width: 100%;
+}
+.rl-check details { color: var(--rl-ds-ink); }
 .rl-check-card h1 { margin: 0; font: 600 clamp(21px, 4vw, 30px)/1.25 var(--rl-ds-display); }
 .rl-check-bubble {
   margin: 38px 0 8px;

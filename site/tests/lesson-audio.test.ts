@@ -7,6 +7,8 @@ import {mount} from './fixtures/lesson-hook-harness.mjs';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
+import {savePracticeDraft} from '../lib/course/practice-draft.ts';
+import {routeLessonIds} from '../lib/course/speaking-route.ts';
 import {retentionAccess} from '../lib/course/deep-progress.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
 import {ActiveStudySession} from '../lib/course/active-study-session.ts';
@@ -17,7 +19,8 @@ import type {LearningEvent} from '../lib/course/types.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
 const hooks = new URL('./fixtures/lesson-hook-harness.mjs', import.meta.url).href;
-const catalog = `export const loadIndex = async () => ({deep: ['G.A0.09','G.A0.20','G.A0.01','G.A1.01']
+const catalogIds = ['G.A0.09', 'G.A0.20', 'G.A0.01', 'G.A1.01'];
+const catalog = `export const loadIndex = async () => ({deep: ${JSON.stringify(catalogIds)}
   .map((id,i)=>({id, title:id, order:i+1}))});
   export const loadToday = async () => ({chapters: (await loadIndex()).deep
     .map(c=>({...c, objectives: [], exercises: []}))});`;
@@ -27,7 +30,7 @@ const loader = `
       return next('${hooks}', context);
     if (name.endsWith('/content-client.ts') && context.parentURL?.endsWith('/screens/LessonFlow.tsx')) {
       const client = new URL(name,context.parentURL);
-      return next('data:text/javascript,' + encodeURIComponent("export * from '" + client + "'; ${catalog.replaceAll('\n', ' ')}"), context);
+      return next('data:text/javascript,' + encodeURIComponent("export * from '" + client + "'; " + ${JSON.stringify(catalog)}), context);
     }
     return next(name, context);
   }`;
@@ -87,7 +90,10 @@ function typeAnswer(tree: ReactNode, value: string) {
 }
 function player(render: () => ReactNode) {
   const screen = mount();
-  const view = () => screen.render(LessonAudio, find(render(), n => n.type === LessonAudio));
+  const view = () => {
+    const wrapper = screen.render(LessonAudio, find(render(), n => n.type === LessonAudio));
+    return screen.render(wrapper.type, wrapper.props);
+  };
   const controls = () => find(view(), n => n.type === SayButton);
   return {
     fail() { (controls().onFallback as (message: string) => void)('Нет голоса'); },
@@ -176,33 +182,92 @@ test('замечание о диакритике следует сохранён
   assert.equal(savedMarksNote(dictation, {...pair, status: 'incorrect'}), null);
 });
 
-test('контроль T6 ждёт очередь при каждом раскрытии, не показывает текст при отказе и допускает повтор', async () => {
+function assistedDraft(learning: Learning, mode: 'control' | 'retention', wordHelp = false) {
+  const route = chapterId + '~' + mode;
+  savePracticeDraft(learning.accountScope, route, {
+    version: DEEP_VERSION, mode, ids: mode === 'control' ? [dictation.id, written.id] : [delayed.id],
+    index: 0, answer: plain, help: !wordHelp, wordHelp, receipt: '',
+  });
+  return route;
+}
+
+function assertLocked(tree: ReactNode) {
+  assert.ok(!nodes(tree).some(n => n.type === LessonAudio || n.type === 'form'
+    || n.props.value === plain || n.props.children === text));
+}
+
+test('контроль T6 ждёт очередь при каждом открытии черновика и требует звук даже с помощью', async () => {
   const {learning, sent, open, publish} = fixture();
-  const {render} = open(chapterId + '~control');
-  const audio = player(render);
-  typeAnswer(render(), plain);
-  submit(render());
-  assert.equal(sent.length, 0);
+  const route = assistedDraft(learning, 'control');
+  const firstScreen = open(route);
+  const {render} = firstScreen;
   let resolve!: (ok: boolean) => void;
   learning.whenQueued = () => new Promise(ok => { resolve = ok; });
-  const first = audio.reveal();
-  assert.equal(audio.visible(), false);
+  const first = click(render(), 'Продолжить с помощью');
+  assertLocked(render());
+  assert.equal(find(render(), n => n.props.children === 'Продолжить с помощью').disabled, true);
   resolve(false);
   await first;
-  assert.equal(audio.visible(), false);
+  assertLocked(render());
   find(render(), n => n.props.role === 'alert');
   learning.whenQueued = async () => true;
-  await click(render(), 'Показать подсказку');
-  await audio.reveal();
-  assert.ok(audio.visible());
+  await click(render(), 'Продолжить с помощью');
+  assert.equal(find(render(), n => n.type === 'textarea').value, plain);
+  firstScreen.unmount();
+  const resumed = open(route);
+  assertLocked(resumed.render());
+  await click(resumed.render(), 'Продолжить с помощью');
+  const audio = player(resumed.render);
+  assert.equal(find(resumed.render(), n => n.type === LessonAudio).onHelp, undefined);
+  assert.ok(!audio.visible());
   assert.deepEqual(sent.map(e => e.payload.action), ['help','help','help']);
-  submit(render());
+  submit(resumed.render());
   assert.equal(sent.length, 3);
   audio.play();
-  submit(render());
+  submit(resumed.render());
   assert.equal(sent.at(-1)?.payload.assisted, true);
+  assert.equal(sent.at(-1)?.payload.answer, plain);
+  assert.ok(!nodes(resumed.render()).some(n => n.type === LessonAudio || n.props.children === text));
   publish();
-  find(render(), n => String(n.props.children).includes('пропущена диакритика'));
+  assert.ok(audio.visible());
+  find(resumed.render(), n => String(n.props.children).includes('пропущена диакритика'));
+});
+
+test('контроль T6 не раскрывает ответ и не даёт перейти дальше до подтверждения отправки', async () => {
+  const {learning, sent, open, publish} = fixture();
+  const screen = open(chapterId + '~control');
+  const audio = player(screen.render);
+  typeAnswer(screen.render(), plain);
+  const before = screen.render();
+  assert.equal(find(before, n => n.type === LessonAudio).onHelp, undefined);
+  assert.equal(find(before, n => n.props.type === 'submit').disabled, true);
+  submit(before);
+  assert.equal(sent.length, 0);
+  audio.play();
+  const ready = screen.render();
+  submit(ready);
+  submit(ready);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].payload.assisted, false);
+  publish();
+  const retry = test.mock.fn(async () => {});
+  learning.retry = retry;
+  learning.status = 'error';
+  learning.hasPending = true;
+  learning.pendingEventIds = new Set([sent[0].id]);
+  const pending = screen.render();
+  assert.ok(!nodes(pending).some(n => n.type === LessonAudio || n.props.onDefer));
+  assert.ok(!nodes(pending).some(n => n.props['data-grade'] || n.props.children === 'Дальше'
+    || n.props.children === text || n.props.children === dictation.explanation));
+  await click(pending, 'Повторить отправку');
+  assert.equal(retry.mock.callCount(), 1);
+  assert.equal(sent.length, 1);
+  assert.ok(!nodes(screen.render()).some(n => n.type === LessonAudio || n.props.children === text));
+  learning.pendingEventIds = new Set(['other']);
+  assert.ok(audio.visible());
+  click(screen.render(), 'Дальше');
+  assert.equal(find(screen.render(), n => n.type === 'textarea').value, '');
+  assert.equal(sent.length, 1);
 });
 
 test('контроль переносит диктант в конец без контакта, сохраняет ввод и предлагает возврат', () => {
@@ -216,17 +281,16 @@ test('контроль переносит диктант в конец без к
   screen.render();
   screen.unmount();
   screen = open(chapterId + '~control');
-  find(screen.render(), n => n.props.text === written.prompt);
+  find(screen.render(), n => n.type === 'h1' && Array.isArray(n.props.children) && n.props.children[0] === written.prompt);
   typeAnswer(screen.render(), 'Bună!');
   submit(screen.render());
   publish();
-  const next = find(screen.render(), n => Array.isArray(n.props.children) && n.props.children[0] === 'Следующее задание');
-  (next.onClick as () => void)();
+  click(screen.render(), 'Дальше');
   assert.equal(find(screen.render(), n => n.type === 'textarea').value, plain);
   const again = player(screen.render);
   again.fail();
   again.defer();
-  click(screen.render(), 'Вернуться к отложенным заданиям');
+  click(screen.render(), 'Попробовать снова');
   submit(screen.render());
   assert.equal(sent.length, 1);
   player(screen.render).play();
@@ -235,22 +299,22 @@ test('контроль переносит диктант в конец без к
   assert.equal(sent[1].payload.assisted, false);
 });
 
-test('после подсказки или текста на другом устройстве контроль остаётся тренировкой', async () => {
-  for (const transcript of [true, false]) {
+test('после подсказки или перевода на другом устройстве контроль остаётся тренировкой', async () => {
+  for (const wordHelp of [true, false]) {
     const first = fixture();
-    const route = chapterId + '~control';
+    const route = assistedDraft(first.learning, 'control', wordHelp);
     const screen = first.open(route);
-    if (transcript) await player(screen.render).reveal();
-    else await click(screen.render(), 'Показать подсказку');
+    await click(screen.render(), 'Продолжить с помощью');
+    assert.equal(first.sent[0].payload.targetId, dictation.id);
     first.publish();
     screen.unmount();
     const other = fixture(first.learning.snapshot.study);
     const second = other.open(route);
-    find(second.render(), n => n.props.text === written.prompt);
+    find(second.render(), n => n.type === 'h1' && Array.isArray(n.props.children) && n.props.children[0] === written.prompt);
     typeAnswer(second.render(), 'Bună!');
     submit(second.render());
     other.publish();
-    click(second.render(), 'Следующее задание');
+    click(second.render(), 'Дальше');
     const audio = player(second.render);
     assert.ok(!audio.visible());
     audio.play();
@@ -319,18 +383,19 @@ test('короткий подход T1 сохраняет выбор без по
   assert.equal(sent[0].payload.assisted, false);
 });
 
-test('оптимистичная помощь не скрывает повтор раскрытия текста в отсрочке при отказе записи', async () => {
+test('оптимистичная помощь в отсрочке не открывает черновик при отказе записи и допускает повтор', async () => {
   const prior: StudyEvidence = {...oldHistory()[1], status: 'correct', assisted: false, novel: true};
-  const {learning, open, publish} = fixture([prior]);
-  const screen = open(chapterId + '~retention');
-  const audio = player(screen.render);
+  const {learning, open, publish, sent} = fixture([prior]);
+  const screen = open(assistedDraft(learning, 'retention'));
   learning.whenQueued = async () => {publish(); return false;};
-  await audio.reveal();
-  assert.ok(!audio.visible());
+  await click(screen.render(), 'Продолжить с помощью');
+  assertLocked(screen.render());
   find(screen.render(), n => n.props.role === 'alert');
   learning.whenQueued = async () => true;
-  await audio.reveal();
-  assert.ok(audio.visible());
+  await click(screen.render(), 'Продолжить с помощью');
+  assert.equal(find(screen.render(), n => n.type === 'textarea').value, plain);
+  assert.deepEqual(sent.map(e => e.payload.targetId), [delayed.id, delayed.id]);
+  assert.ok(!player(screen.render).visible());
 });
 
 test('разбор ошибки 22 дня спустя требует новой помощи, в том числе после подсказки и перезагрузки', async () => {
@@ -472,7 +537,7 @@ test('отложенный повтор требует нового прослу
   assert.equal(summary().deferred, 0);
 });
 
-test('итог G.A0.20 предлагает обязательный урок и сохраняет отдельную ссылку на звуки', async () => {
+test('итог G.A0.20 ведёт к разговору перед обязательным уроком и сохраняет отдельную ссылку на звуки', async () => {
   const {lesson, navigate} = fixture();
   const data = {...chapter, profile: 'phrase' as const, id: 'G.A0.20', soundChapterId: 'G.A0.01', exercises: []};
   const screen = lesson(data);
@@ -480,10 +545,10 @@ test('итог G.A0.20 предлагает обязательный урок и
   screen.render();
   await nextTurn();
   const summary = screen.render();
-  assert.equal(summary.props.feedback.actionLabel, 'Следующий урок');
+  assert.equal(summary.props.feedback.actionLabel, 'Разговор · 2 мин');
   summary.props.feedback.onAction();
   click(summary, 'Подробнее о звуках');
-  assert.deepEqual(navigate.mock.calls.map(call => call.arguments), [['learn','G.A1.01'], ['learn','G.A0.01']]);
+  assert.deepEqual(navigate.mock.calls.map(call => call.arguments), [['talk','G.A0.20'], ['learn','G.A0.01']]);
 });
 
 test('снятая позиция, пропущенная замена и повтор не входят в счётчик или итог, переход минует факультатив', async t => {
@@ -527,7 +592,9 @@ test('снятая позиция, пропущенная замена и пов
   click(screen.render(), 'Убрать из урока');
   await nextTurn();
   screen.render().props.feedback.onAction();
-  assert.deepEqual(navigate.mock.calls.at(-1)?.arguments, ['learn', 'G.A1.01']);
+  assert.deepEqual(navigate.mock.calls.at(-1)?.arguments, ['talk', data.id]);
+  const order = routeLessonIds(catalogIds);
+  assert.equal(order[order.indexOf(data.id) + 1], 'G.A1.01');
 });
 
 test('последняя выведенная позиция с черновиком не блокирует выход из факультатива при повторном входе', async () => {

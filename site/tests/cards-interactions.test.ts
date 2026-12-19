@@ -112,7 +112,7 @@ test('switching from new words to saved written recall resumes that round after 
   assert.equal(id, 'saved');
 
   const setup = await screen.ready();
-  for (const label of ['Уровень', 'Тема / модуль']) {
+  for (const label of ['Уровень', 'Тема']) {
     const node = elements(setup).find(element => element.type === 'label' &&
       Children.toArray(element.props.children)[0] === label);
     assert(node?.props.htmlFor);

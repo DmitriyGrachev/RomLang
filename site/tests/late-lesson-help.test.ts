@@ -49,9 +49,9 @@ test('поздняя доставка помощи меняет открытый
   };
   const summary = () => renderToStaticMarkup(screen.render(LessonRun, {bundle, learning, onClose() {}}).props.children);
   const saved = {...target};
-  assert.match(summary(), /Верно с первого раза без помощи<\/dt><dd>10 из 10</);
+  assert.match(summary(), /<b>10 из 10<\/b> верно с первого раза без помощи<\/span>/);
   learning.snapshot = {...learning.snapshot, study: [...learning.snapshot.study, help]};
-  assert.match(summary(), /Верно с первого раза без помощи<\/dt><dd>9 из 10</);
+  assert.match(summary(), /<b>9 из 10<\/b> верно с первого раза без помощи<\/span>/);
   assert.deepEqual(target, saved);
 });
 

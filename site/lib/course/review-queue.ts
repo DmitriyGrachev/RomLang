@@ -1,4 +1,6 @@
 import {lessonWordSchedules, phraseSchedules} from './phrase-schedules.ts';
+import {wordAliases} from './lesson-words.ts';
+import {wordIsAssisted} from './word-ui.ts';
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
 import {isRetiredExercise} from './learner-path.ts';
@@ -64,6 +66,12 @@ function dueItem(
 
 function cardReason(state: WordReviewState): ReviewItem['reason'] {
   return state.lastIndependentCheck?.correct === false ? 'failed-recently' : 'due';
+}
+
+// An older tap or a failed attempt may have been stored on a synonym ID.
+export function relatedWordHelp(snapshot: Snapshot, id: string, mode: 'recognition' | 'recall', now: number) {
+  return wordAliases(id).some(other => other !== id && wordIsAssisted(other, mode, new Map(), [],
+    snapshot.wordAttempts[other] ?? [], now, snapshot.wordExposures));
 }
 
 export function reviewWordIds(items: readonly ReviewItem[]): string[] {

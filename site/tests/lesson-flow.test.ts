@@ -131,6 +131,20 @@ test('authored practice translations and visible words preserve their language a
   assert.match(prompt, /^Дополните <span[^>]*lang="ro"[^>]*>Sunt la gară\.<\/span>$/);
 });
 
+test('перевод скрывает ответы, варианты выбора и лишние слова в пояснениях', () => {
+  const support = visibleLanguageSupport(['Sunt la gară.'], chapter.id);
+  assert.ok(support.words.length);
+  const words = support.words.map(word => ({
+    ...word, entry: {...word.entry, ru: 'просыпаюсь · mă trezesc, sunt, De obicei'},
+  }));
+  const html = renderToStaticMarkup(createElement(LessonLanguageHelp, {
+    help: {...support, words, translation: 'Вариант de obicei'},
+    exercise: {kind: 'gap', answers: ['mă trezesc']}, options: ['de obicei', 'sunt'],
+  }));
+  assert.match(html, /просыпаюсь · … …, …, … …/u);
+  assert.doesNotMatch(html, /trezesc|obicei/iu);
+});
+
 test('listening hides the dictation and offers two labelled speeds until the answer', async () => {
   const {LessonAudio} = await import('../app/screens/lesson-audio.tsx');
   const item = {...chapter.exercises[0], audio: 'Puteți repeta?'};
@@ -138,6 +152,7 @@ test('listening hides the dictation and offers two labelled speeds until the ans
   const prompt = render(false);
   assert.match(prompt, /Послушать в обычном темпе/);
   assert.match(prompt, /Послушать медленно/);
+  assert.match(prompt, /class="rl-lesson-shortcut">Ctrl \+ Пробел/);
   assert.doesNotMatch(prompt, /Puteți repeta/);
   assert.match(render(true), /lang="ro">Puteți repeta\?/);
 });

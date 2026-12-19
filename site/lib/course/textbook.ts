@@ -44,7 +44,7 @@ export function buildTextbookIndex(chapters:DeepChapter[]):TextbookIndexEntry[]{
  return chapters.map(chapter=>{
   const raw:Omit<SearchField,'normalized'>[]=[
    {label:'Название главы',value:chapter.title,weight:12},
-   {label:'Цель главы',value:chapter.summary,weight:7},
+   {label:'О чём урок',value:chapter.summary,weight:7},
    {label:'Направление',value:textbookStrand(chapter.strand),weight:5},
    ...chapter.sections.map(section=>({label:section.title,value:section.body.join(' '),key:section.key,weight:4})),
    ...(chapter.vocabulary??[]).map(word=>({label:'Слова главы',value:[word.ro,word.ru,word.note].filter(Boolean).join(' — '),key:'vocabulary',weight:3})),

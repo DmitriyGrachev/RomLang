@@ -165,14 +165,25 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
   receiptId: null as string | null,
  });
  const [attempt, setAttempt] = useState(() => freshAttempt('main'));
+ type Draft = Pick<typeof attempt, 'answers' | 'played' | 'details' | 'transcript'>;
+ const [otherDraft, setOtherDraft] = useState<Draft | null>(null);
  const restart = (scenario: 'main' | 'transfer') => setAttempt(a => freshAttempt(scenario, a.generation + 1));
  if (attempt.id !== id) {
+  setOtherDraft(null);
   restart('main');
   return null;
  }
  if (!chapter) return <MissingChapter navigate={navigate}/>;
  const {scenario, answers, notes, played, details, transcript, error, results, receiptId} = attempt;
  const main = scenario === 'main';
+ function switchRecording() {
+  // Сохраняем только незавершённую попытку вместе с отметкой о помощи.
+  setOtherDraft(results ? null : {answers, played, details, transcript});
+  setAttempt({
+   ...freshAttempt(main ? 'transfer' : 'main', attempt.generation + 1),
+   ...otherDraft,
+  });
+ }
  const questions = main ? chapter.listening.questions : chapter.listening.transferQuestions;
  const script = main ? chapter.listening.script : chapter.listening.transferScript;
  const lecture = main ? chapter.listening.lecture : undefined;
@@ -216,8 +227,8 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
   <StudioHeader chapter={chapter} navigate={navigate} title={staged && !results ? 'На слух' : 'На слух · '+chapter.title}
     step={staged && !results ? firstPass ? 1 : 2 : undefined} total={2}/>
   <div className="rl-studio-tabs">
-   <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && restart('main')}>Первый контекст</button>
-   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && restart('transfer')}>Новый контекст</button>
+   <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && switchRecording()}>Первый контекст</button>
+   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && switchRecording()}>Новый контекст</button>
   </div>
   {main && (!staged || results) && <p className="rl-studio-lead">{chapter.listening.title}</p>}
   {lecture && <>

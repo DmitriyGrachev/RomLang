@@ -60,9 +60,9 @@ test('A1.24 keeps the three rule-9 answers on import and offline sync until rule
   assert.deepEqual(item.answers, [...old, answer]);
   for (const source of [catalog, serverCatalog()]) {
     const live = validateEvent(attempt(id, 9, answer), source, emptySnapshot(), false);
-    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [10, 'correct', answer]);
-    for (const rules of [undefined, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
-      const expected = rules === undefined ? ['apoi'] : rules === 10 ? item.answers : old;
+    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [11, 'correct', answer]);
+    for (const rules of [undefined, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+      const expected = rules === undefined ? ['apoi'] : rules >= 10 ? item.answers : old;
       for (const candidate of item.answers) {
         const raw = attempt(id, rules, candidate);
         const queued = {...raw, payload: {...raw.payload, courseVersion, chapterVersion: DEEP_VERSION}};
@@ -73,7 +73,7 @@ test('A1.24 keeps the three rule-9 answers on import and offline sync until rule
             [rules, accepted ? 'correct' : 'incorrect', accepted ? candidate : undefined]);
           const review = attemptReview(item, reduceEvents([saved], source).study[0], editions);
           assert.deepEqual(review.exercise.answers, expected);
-          assert.equal(review.note, rules === 10 ? undefined : previousEditionNote);
+          assert.equal(review.note, rules !== undefined && rules >= 10 ? undefined : previousEditionNote);
           if (rules === 9) assert.deepEqual(review.exercise, {...item, answers: old});
         }
       }

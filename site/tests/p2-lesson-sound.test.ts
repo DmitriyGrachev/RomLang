@@ -124,7 +124,8 @@ test('П2 — автозапуск один раз, запрет без ошиб
   const {screen, spoken, win} = setup(t);
   const onPlayback = t.mock.fn();
   const render = (enabled = true) => {
-    const tree = screen.render(LessonAudio, {item: {id: 'ex', audio: text}, answered: false, enabled, onPlayback});
+    const player = screen.render(LessonAudio, {item: {id: 'ex', audio: text}, answered: false, enabled, onPlayback});
+    const tree = screen.render(player.type, player.props);
     tree.props.ref.current = {closest: () => null, parentElement: {contains: () => true}};
     screen.commit();
     return tree;
@@ -185,6 +186,28 @@ test('П2 — отмена ожидания, ошибка без румынск�
   await wait(0);
   assert.deepEqual(spoken.map(u => u.text), ['Bună!', text]);
   assert.equal(screen.render(useLessonSound).message, '');
+});
+
+test('П2 — переход отменяет разбор до загрузки голоса и во время речи', async t => {
+  const {screen, synth, spoken, voices} = setup(t);
+  const step = (id: string) => {
+    const sound = screen.render(useLessonSound, id);
+    screen.commit();
+    return sound;
+  };
+  voices.splice(1);
+  step('a').feedback(true, text);
+  const next = step('b');
+  voices.push(alina);
+  synth.dispatchEvent(new Event('voiceschanged'));
+  await wait(0);
+  assert.equal(spoken.length, 0);
+  next.feedback(true, text);
+  await wait(0);
+  assert.equal(spoken.length, 1);
+  const before = synth.cancel.mock.callCount();
+  step('c');
+  assert.ok(synth.cancel.mock.callCount() > before);
 });
 
 test('П2 — пропускает ввод, удержание клавиши и уже обработанные события', () => {

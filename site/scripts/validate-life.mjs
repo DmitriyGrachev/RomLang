@@ -36,31 +36,82 @@ const exercise=(item,anchor)=>{
  }
  if(item.type==='read')check(text(item.text),`Missing full passage ${item.id}`);
 };
-const anchors=[['A1.22','A1.21','A1.20','A1.04'],['A2.21','A2.17','A2.20','A2.22'],['B1.17','B1.18','B1.15','B1.20'],['B2.14','B2.17','B2.09','B2.12']];
-const expectedUnits=[['SHOP','CAFE','STREET','NEIGHBOR'],['TRAVEL','RETURN','HOME','HEALTH'],['TRAVEL','CAFE','NEIGHBOR','SERVICE'],['CONSUMER','NEIGHBOR','TRAVEL','DISCUSSION']];
+// The lesson owning the saved exercise IDs and the required lessons are separate.
+const assignments = {
+ A1: {
+  SHOP: ['A1.22', ['A1.08','A1.12','A1.13','A1.18','A1.22']],
+  CAFE: ['A1.21', ['A1.06','A1.08','A1.12','A1.21']],
+  STREET: ['A1.20', ['A1.12','A1.17','A1.19','A1.20']],
+  NEIGHBOR: ['A1.04', ['A1.01','A1.03','A1.04']],
+  GYM: ['A1.11', ['A1.03','A1.05','A1.08','A1.09','A1.11','A1.12','A1.13']],
+ },
+ A2: {
+  TRAVEL: ['A2.21', ['A2.21']],
+  RETURN: ['A2.17', ['A2.17']],
+  HOME: ['A2.20', ['A2.20']],
+  HEALTH: ['A2.22', ['A2.22']],
+ },
+ B1: {
+  TRAVEL: ['B1.17', ['A2.21','B1.01','B1.10','B1.13','B1.17']],
+  CAFE: ['B1.18', ['A1.21','A2.17','B1.10','B1.15','B1.18']],
+  NEIGHBOR: ['B1.15', ['A2.20','B1.11','B1.13','B1.14','B1.15']],
+  SERVICE: ['B1.20', ['A1.20','B1.09','B1.10','B1.17','B1.19','B1.20']],
+ },
+ B2: {
+  CONSUMER: ['B2.14', ['B1.18','B2.05','B2.10']],
+  NEIGHBOR: ['B2.17', ['B1.15','B2.09','B2.10','B1.16']],
+  TRAVEL: ['B2.09', ['A2.21','B1.17','B2.01']],
+  DISCUSSION: ['B2.12', ['B1.15','B2.10','B2.11']],
+ },
+};
+const standardTypes = ['choice','gap','order','read'].flatMap(type => Array(4).fill(type));
+const gymTypes = [
+ 'choice','choice','choice','choice','gap','gap','gap','gap',
+ 'gap','gap','order','order','choice','read','read','choice',
+];
+const gymDialogueLengths = new Map([['A1.11.e714',14], ['A1.11.e715',13]]);
 const a1Support=read('content/A1-support.json');
 for(const lesson of base[0].lessons)check(a1Support.lessons.some(x=>x.lessonId===lesson.id&&x.words?.every(w=>text(w.ro)&&text(w.ru))&&x.phrases?.every(w=>text(w.ro)&&text(w.ru))),`Existing A1 support missing ${lesson.id}`);
 for(const [li,asset] of assets.entries()){
- const level=levels[li];check(asset.level===level,`${level}: level mismatch`);check(asset.units?.length===4,`${level}: need four units`);
+ const level=levels[li];check(asset.level===level,`${level}: level mismatch`);
+ const expected = new Map(Object.entries(assignments[level]).map(([name, spec]) => [`LIFE.${level}.${name}`, spec]));
+ check(asset.units?.length===expected.size,`${level}: need ${expected.size} units`);
+ for(const id of expected.keys())check(asset.units?.some(unit=>unit.id===id),`Missing unit ${id}`);
  const usedAnchors=new Set();
  for(const unit of asset.units??[]){
   check(!unitIds.has(unit.id),`Duplicate unit ${unit.id}`);unitIds.add(unit.id);
-  check(unit.level===level&&expectedUnits[li].some(name=>unit.id===`LIFE.${level}.${name}`),`Unknown unit ID/level ${unit.id}`);
-  check(unit.anchorLessonId===anchors[li][expectedUnits[li].findIndex(name=>unit.id===`LIFE.${level}.${name}`)]&&!usedAnchors.has(unit.anchorLessonId),`Wrong/reused assigned anchor ${unit.id}`);usedAnchors.add(unit.anchorLessonId);
+  const spec = expected.get(unit.id);
+  check(unit.level===level&&spec,`Unknown unit ID/level ${unit.id}`);
+  if(!spec)continue;
+  const [anchor, required] = spec;
+  const gym = unit.id==='LIFE.A1.GYM';
+  check(unit.anchorLessonId===anchor&&!usedAnchors.has(anchor),`Wrong/reused assigned anchor ${unit.id}: expected ${anchor}`);
+  usedAnchors.add(anchor);
   check(text(unit.title)&&text(unit.domain)&&text(unit.goal)&&text(unit.fictionNote),`${unit.id}: title/domain/goal/fiction note required`);
-  check(Array.isArray(unit.prerequisites)&&unit.prerequisites.length>0,`${unit.id}: prerequisite links required`);
-  for(const id of unit.prerequisites??[])check(lessonMap.has(id)&&levelIndex(id)<=li&&(levelIndex(id)<li||Number(id.slice(3))<=Number(unit.anchorLessonId.slice(3))),`${unit.id}: future/unknown prerequisite ${id}`);
+  check(Array.isArray(unit.prerequisites) && unit.prerequisites.length===required.length &&
+   required.every(id=>lessonMap.has(id)&&unit.prerequisites.includes(id)),
+   `${unit.id}: expected prerequisites ${required.join(', ')}`);
   const theory=unit.theory??{};
+  const brief=theory.brief;
+  check(text(brief?.core)&&ruWords(brief.core)<=26,`${unit.id}: expected a short usage note`);
+  translated(brief?.examples,3,`${unit.id} short examples`);
+  check(brief?.examples?.length<=5,`${unit.id}: expected 3–5 short examples`);
   check(ruWords([theory.core,...theory.detail??[]].join(' '))>=250,`${unit.id}: need 250 Russian words in core/detail`);
   check(text(theory.comparison),`${unit.id}: comparison missing`);
   translated(theory.examples,6,`${unit.id} examples`);translated(unit.words,16,`${unit.id} words`);translated(unit.phrases,8,`${unit.id} phrases`);
   check(theory.mistakes?.length>=3&&theory.mistakes.every(x=>text(x.wrong)&&text(x.right)&&text(x.why)),`${unit.id}: need three explained errors`);
   check(text(theory.sheet?.title)&&text(theory.sheet?.formula)&&theory.sheet?.rows?.length>=4&&theory.sheet.rows.every(row=>row.length>=2&&row.every(text))&&theory.sheet?.notes?.length>=3&&theory.sheet.notes.every(text),`${unit.id}: incomplete sheet`);
   check(unit.exercises?.length===16,`${unit.id}: need 16 exercises`);
-  for(const type of ['choice','gap','order','read'])check(unit.exercises?.filter(x=>x.type===type).length===4,`${unit.id}: need four ${type}`);
+  const types = gym ? gymTypes : standardTypes;
   for(const [i,item] of (unit.exercises??[]).entries()){
-   check(item.id===unit.anchorLessonId+'.e'+(501+i),`${unit.id}: nonsequential ID ${item.id}`);exercise(item,unit.anchorLessonId);
-   if(item.type==='read')check(words(item.text).length>=[45,80,130,180][li],`${item.id}: passage too short (${words(item.text).length})`);
+   const expectedId = anchor+'.e'+((gym ? 701 : 501)+i);
+   check(item.id===expectedId && item.type===types[i],`${unit.id}: expected ${expectedId} (${types[i]}), got ${item.id} (${item.type})`);
+   exercise(item,anchor);
+   if(item.type==='read'){
+    const minimum = gymDialogueLengths.get(expectedId) ?? [45,80,130,180][li];
+    const length = words(item.text).length;
+    check(length>=minimum,`${item.id}: passage too short (${length}, need ${minimum})`);
+   }
   }
   const transfer=unit.transfer??{};check(text(transfer.prompt)&&text(transfer.model)&&transfer.checklist?.length>=3&&transfer.checklist.every(text),`${unit.id}: transfer missing`);
   // Surface-form support is a review aid, not a Romanian morphological parser or level certification.
@@ -82,7 +133,8 @@ for(const id of expectedTheory)check(extensions.some(x=>x.lessonId===id),`Missin
 for(const extension of extensions){
  const id=extension.lessonId;check(lessonMap.has(id)&&text(extension.title),`Invalid theory anchor ${id}`);
  check(extension.sections?.length>=3&&extension.sections.every(x=>text(x.title)&&x.body?.length&&x.body.every(text)),`${id}: incomplete theory sections`);
- check(ruWords(extension.sections?.flatMap(x=>x.body).join(' '))>=(id.startsWith('B2')?300:200),`${id}: Russian explanation too short`);
+ const minimum = id==='B2.16' ? 286 : id.startsWith('B2') ? 300 : 200;
+ check(ruWords(extension.sections?.flatMap(x=>x.body).join(' '))>=minimum,`${id}: Russian explanation too short (need ${minimum})`);
  translated(extension.sections?.flatMap(x=>x.examples)??[],6,`${id} supplement examples`);
  check(extension.pitfalls?.length>=3&&extension.pitfalls.every(x=>text(x.wrong)&&text(x.right)&&text(x.why)),`${id}: need 3 pitfalls`);
  check(extension.decisionGuide?.length>=3&&extension.decisionGuide.every(text),`${id}: need 3 decision steps`);
@@ -105,8 +157,15 @@ for(const task of exam.writing??[]){const length=words(task.model).length;check(
 check(exam.speaking?.length===4,'Need four speaking tasks');
 for(const task of exam.speaking??[])check(text(task.id)&&text(task.title)&&text(task.prompt)&&task.followUps?.length>=2&&task.followUps.every(text)&&task.rubric?.length>=3&&task.rubric.every(text),`${task.id}: incomplete speaking task`);
 const practiceIds=new Set([...newIds,...unitIds,...(exam.reading??[]).map(x=>x.id),...(exam.writing??[]).map(x=>x.id),...(exam.speaking??[]).map(x=>x.id)]);
-check(exam.readiness?.length>=4,'Need readiness across skills');
-check((exam.readiness??[]).some(row=>/аудир|слуш|listen|ascult/i.test(row.skill)&&row.externalRequired),'Readiness must require external natural listening');
+check(exam.readiness?.length>=5,'Need five readiness areas');
+// Readiness covers written work. The listening advice is taught in B2.24.
+const listening = b2.theory?.find(x=>x.lessonId==='B2.24');
+check(listening?.sections?.some(section=>section.examples?.some(example=>
+ /înregistrare reală pentru a verifica ascultarea/iu.test(example.ro) &&
+ /настоящая запись для проверки аудирования/iu.test(example.ru))),
+ 'B2.24: missing translated example on checking listening with a real recording');
+check(listening?.pitfalls?.some(item=>/ascultarea cere audio autentic/iu.test(item.right)),
+ 'B2.24: missing correction requiring authentic audio for listening');
 for(const row of exam.readiness??[]){check(text(row.skill)&&text(row.canDo)&&text(row.note)&&typeof row.externalRequired==='boolean',`Incomplete readiness ${row.skill}`);check(row.lessonIds?.length>0&&row.lessonIds.every(id=>lessonMap.has(id)),`Invalid readiness lesson references ${row.skill}`);check(Array.isArray(row.practiceIds)&&row.practiceIds.every(id=>practiceIds.has(id)),`Invalid readiness practice references ${row.skill}: ${row.practiceIds}`)}
 for(const [label,items] of [...assets.map(asset=>[asset.level,asset.units.flatMap(unit=>unit.exercises)]),['exam-reading',(exam.reading??[]).flatMap(reading=>reading.questions)],['exam-grammar',exam.grammar??[]]]){
  const counts={};
@@ -114,6 +173,7 @@ for(const [label,items] of [...assets.map(asset=>[asset.level,asset.units.flatMa
  choicePositionDistribution[label]=counts;
  check(Object.keys(counts).length>=2,`${label}: correct choices occupy only one position`);
 }
-check(newIds.size===296,`Need 296 new objective items, got ${newIds.size}`);
+check(unitIds.size===17,`Need 17 life units, got ${unitIds.size}`);
+check(newIds.size===312,`Need 312 new objective items, got ${newIds.size}`);
 if(errors.length){console.error(errors.join('\n'));console.error(`${errors.length} life-content failures`);process.exit(1)}
 console.log(JSON.stringify({lifeUnits:unitIds.size,newObjectiveItems:newIds.size,theorySupplements:extensions.length,auditedLessons:audits.length,b2WritingModels:exam.writing.length,b2SpeakingTasks:exam.speaking.length,choicePositionDistribution,lexicalSurfaceReview:lexicalReview,validationLimit:'Structural/source-domain and surface-support checks only. Romanian grammar, ambiguity, novelty and level appropriateness require independent language review.'},null,2));

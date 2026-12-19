@@ -554,7 +554,8 @@
     "id": "LX.A1.7110",
     "lemma": "rufă",
     "stress": "rúfă",
-    "ru": "бельё (одна вещь)",
+    "cardPluralStress": "rúfe",
+    "ru": "бельё",
     "pos": "noun",
     "level": "A1",
     "theme": "home",
@@ -567,7 +568,7 @@
       "ro": "Am multe rufe de spălat.",
       "ru": "Мне надо постирать много белья."
     },
-    "note": "Чаще говорят rufe. Например, rufe curate — чистое бельё.",
+    "note": "Одна вещь — o rufă. Чаще говорят rufe, например rufe curate — чистое бельё.",
     "chapterIds": [
       "G.A1.11"
     ]

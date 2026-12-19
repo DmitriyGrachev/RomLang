@@ -84,6 +84,9 @@ function walk(value, scope, source) {
 
 function visit(dir) {
   for (const name of fs.readdirSync(dir).sort()) {
+    // Practice phrases and dialogue turns are complete tasks, not dictionary
+    // definitions. Keep them with their own translations and attribution.
+    if (dir === content && ['dialogues', 'topics.json', 'extra-practice.json'].includes(name)) continue;
     const file=path.join(dir,name);
     if (fs.statSync(file).isDirectory()) {if(name!=='visuals' && name!=='exams')visit(file);continue;}
     if (!name.endsWith('.json') || file===target || name==='romanian-glossary.json') continue;
@@ -92,6 +95,19 @@ function visit(dir) {
   }
 }
 visit(content);
+// Prefer existing translations for common words. Fill missing forms from the
+// additional dictionary batches without borrowing a sentence translation.
+for (const batch of ['A1-05', 'A2-07', 'B1-09']) {
+  const source = 'content/lexicon/' + batch + '.json';
+  for (const entry of JSON.parse(fs.readFileSync(source, 'utf8'))) {
+    const forms = [entry.lemma, entry.noun?.plural, entry.noun?.definite,
+      entry.adj?.f, entry.adj?.mpl, entry.adj?.fpl, entry.verb?.eu, entry.verb?.el, entry.verb?.participle];
+    for (const form of forms) {
+      if (!form || !single.test(form) || words.has(normalize(form) + '|')) continue;
+      add(form, entry.ru, entry.note, undefined, source, cardWord(entry), form === entry.lemma ? undefined : 'lemma');
+    }
+  }
+}
 const flatten = map => [...map.values()].map(({word,meanings,notes,scope,source,lemma,meaningKind})=>({word,ru:meanings.join(' / '),note:notes.slice(0,3).join(' '),...(scope?{scope}:{}),source,...(lemma?{lemma}:{}),...(meaningKind?{meaningKind}:{})}));
 const output={words:flatten(words),phrases:flatten(phrases)};
 const serialized=JSON.stringify(output,null,2)+'\n';

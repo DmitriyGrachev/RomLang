@@ -1,6 +1,7 @@
 import { fastLessonIds, routeLessonIds } from '../speaking-route.ts';
 import { dialogueCompleted } from '../dialogues.ts';
 import { topicAfter, topicDone } from '../topics.ts';
+import { chapterPracticeProgress } from '../practice-progress.ts';
 import { DEEP_VERSION } from '../deep-grading.ts';
 import { loadIndex, loadRoute, loadToday, type ContentIndex, type RouteProjection, type TodayProjection, type loadSearch } from '../content-client.ts';
 import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus, completedChapterCount } from '../next-action.ts';
@@ -404,21 +405,28 @@ export function pathLesson(
   chapter: Pick<PathChapter, 'id' | 'exercises'>, snapshot: Snapshot,
   completed: ReadonlyMap<string, number>, members: Readonly<Record<string, readonly string[]>>, now: number,
 ) {
-  const ids = new Set(members[chapter.id] ?? chapter.exercises.filter(x => x.mode === 'practice').map(x => x.id));
-  const answered = new Set<string>();
-  for (const event of snapshot.study) {
-    if (event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION &&
-        event.action === 'attempt' && event.mode === 'practice' && event.studyIntent !== 'review' &&
-        event.intent !== 'training' && event.exerciseId && ids.has(event.exerciseId) && Date.parse(event.at) <= now) {
-      answered.add(event.exerciseId);
-    }
-  }
+  const history = snapshot.study.filter(event => event.chapterId === chapter.id &&
+    event.studyIntent !== 'review' && event.intent !== 'training' && Date.parse(event.at) <= now);
   const topic = topicAfter(chapter.id);
+  let total: number;
+  let answered: number;
+  let done: boolean;
+  if (isOptionalChapter(chapter.id)) {
+    const progress = chapterPracticeProgress(chapter, history, DEEP_VERSION);
+    total = progress.practiceTotal;
+    answered = progress.practiceAnswered;
+    done = progress.practiceComplete;
+  } else {
+    const ids = new Set(members[chapter.id] ?? chapter.exercises.filter(x => x.mode === 'practice').map(x => x.id));
+    total = ids.size;
+    answered = new Set(history.filter(event => event.chapterVersion === DEEP_VERSION &&
+      event.action === 'attempt' && event.mode === 'practice' && event.exerciseId && ids.has(event.exerciseId))
+      .map(event => event.exerciseId)).size;
+    done = (completed.get(chapter.id) ?? Infinity) <= now;
+  }
   return {
-    done: isOptionalChapter(chapter.id) ? ids.size > 0 && answered.size === ids.size
-      : (completed.get(chapter.id) ?? Infinity) <= now,
-    total: ids.size, answered: answered.size,
-    minutes: Math.max(3, Math.ceil(ids.size * .6)),
+    done, total, answered,
+    minutes: Math.max(3, Math.ceil(total * .6)),
     check: chapter.exercises.filter(x => x.mode === 'control').length,
     talked: dialogueCompleted(snapshot, chapter.id),
     topicDone: !!topic && topicDone(snapshot, topic),
@@ -434,6 +442,12 @@ export function pathGroups<T extends {id: string}>(items: readonly T[], route: '
     later: ordered.filter(later),
     sounds: items.filter(item => isOptionalChapter(item.id)),
   };
+}
+
+export function lessonLabel(ids: readonly string[], id: string) {
+  const level = id.split('.')[1];
+  const index = ids.filter(item => item.split('.')[1] === level).indexOf(id);
+  return index < 0 ? 'Урок' : 'Урок ' + (index + 1);
 }
 
 export function taskCount(total: number) {

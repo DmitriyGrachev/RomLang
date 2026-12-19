@@ -35,3 +35,30 @@ export function rememberReading(storage:ReadingStore|null,scope:string|null,plac
 export function readingStorage():ReadingStore|null {
  try {return typeof window==='undefined'?null:window.sessionStorage} catch {return null}
 }
+
+const skipKey = (scope: string | null) => 'romlang-today-skipped:' + (scope ?? 'guest');
+
+export function planSkips(scope: string | null, local: ReadingStore | null, session = readingStorage()) {
+  const skipped = new Set<string>();
+  for (const storage of [local, session]) {
+    try {
+      for (const id of storage?.getItem(skipKey(scope))?.split(',') ?? []) {
+        if (chapterPattern.test(id) || /^T\.[A-Z0-9_]+$/.test(id)) skipped.add(id);
+      }
+    } catch { /* The other store may still work. */ }
+  }
+  return skipped;
+}
+
+export function skipPlanStep(scope: string | null, id: string, local: ReadingStore | null, session = readingStorage()) {
+  const skipped = planSkips(scope, local, session);
+  skipped.add(id);
+  for (const storage of [local, session]) {
+    if (!storage) continue;
+    try {
+      storage.setItem(skipKey(scope), [...skipped].join(','));
+      break;
+    } catch { /* Fall back to the current tab. */ }
+  }
+  return skipped;
+}

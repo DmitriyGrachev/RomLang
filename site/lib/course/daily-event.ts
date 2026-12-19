@@ -25,7 +25,7 @@ export function shiftCalendarDay(day: string, offset: number): string | undefine
   if (Number.isFinite(date.valueOf())) return date.toISOString().split('T')[0];
 }
 
-type ActivityKind = 'deep' | 'legacy' | 'words' | 'endings';
+type ActivityKind = 'deep' | 'legacy' | 'words' | 'endings' | 'dialogues';
 export type ActivityKey = [kind: ActivityKind, key: string];
 const identifier = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined;
 
@@ -46,9 +46,20 @@ export function wordActivityKey(wordId: unknown, mode: unknown): ActivityKey | u
   if (word && (mode === 'recognition' || mode === 'recall')) return ['words', word + '|' + mode];
 }
 
+export function dialogueActivityKey(payload: {dialogueId?: unknown; step?: unknown}) {
+  const {dialogueId, step} = payload;
+  if (typeof dialogueId === 'string' && dialogueId.trim() && typeof step === 'number'
+    && Number.isInteger(step) && step >= 1 && step <= 4) return dialogueId + '|' + step;
+}
+
 export function dailyEventKey(event: LearningEvent): ActivityKey | undefined {
   const {payload} = event;
   switch (event.type) {
+    case 'dialogue': {
+      const key = dialogueActivityKey(payload);
+      if (key) return ['dialogues', key];
+      break;
+    }
     case 'study': return studyActivityKey(payload);
     case 'wordReview': return wordActivityKey(payload.wordId, payload.mode);
     case 'attempt': {

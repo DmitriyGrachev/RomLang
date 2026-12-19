@@ -3,6 +3,7 @@ import {
   newCustomCardId, validateCardDraft, type CardCatalogEntry, type CardDraft,
 } from './context-cards.ts';
 import { normalizeRomanianWord, type createGlossaryMatcher } from './glossary-match.ts';
+import { preferredWord, lessonWordGroup } from './lesson-words.ts';
 import { lessonAnswerMask } from './lesson-word-help.ts';
 import type { LearningEvent, Snapshot } from './types.ts';
 
@@ -42,17 +43,24 @@ export function tapSegments(
 
 type PersonalWords = Pick<Snapshot, 'customCards' | 'savedWords'>;
 
-export function tapCardId(draft: CardDraft, words: readonly CardCatalogEntry[], profile: PersonalWords) {
+function meanings(text: string) {
+  return text.toLowerCase().split(/\s*(?:;|\/|,)\s*/u)
+    .map(part => part.replace(/\s*\([^()]*\)/gu, '').trim()).filter(Boolean);
+}
+
+type TapEntry = CardCatalogEntry & {lexiconId?: string};
+
+export function tapCardId(draft: CardDraft, words: readonly TapEntry[], profile: PersonalWords) {
   const spelling = normalizeRomanianWord(draft.ro);
   const candidates = words.filter(word => normalizeRomanianWord(word.word) === spelling);
-  // The index sometimes joins several dictionary meanings with " / ".
-  const alternatives = draft.ru.split(' / ');
-  const matches = candidates.filter(word => alternatives.includes(word.ru));
+  const alternatives = new Set(meanings(draft.ru));
   const exact = candidates.filter(word => word.ru === draft.ru);
-  const pool = exact.length ? exact : matches;
-  const saved = new Set(profile.savedWords);
-  return pool.find(word => saved.has(word.id))?.id ?? pool[0]?.id
-    ?? findMatchingCard(draft, candidates, profile.customCards)?.id;
+  const related = candidates.filter(word => meanings(word.ru).some(part => alternatives.has(part)));
+  const pool = exact.length ? exact : related.length ? related : candidates;
+  const match = pool.find(word => profile.savedWords.includes(word.id)) ?? pool[0];
+  if (!match) return findMatchingCard(draft, [], profile.customCards)?.id;
+  const linked = match.lexiconId ? words.filter(word => word.lexiconId === match.lexiconId) : [match];
+  return preferredWord(lessonWordGroup(match.id, linked.map(word => word.id)), profile);
 }
 
 type Send = (type: LearningEvent['type'], payload: LearningEvent['payload']) => void;

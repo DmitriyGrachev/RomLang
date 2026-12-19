@@ -6,6 +6,7 @@ import type { Learning } from '../components/useLearning';
 import { WordTap } from '../ds/WordTap';
 import { useLessonSound } from './lesson-audio';
 import { playCourseAudio, stopCourseAudio } from '../../lib/course/audio-playback';
+import { dialogueVoice, hidePartnerText } from '../../lib/course/talk-resources';
 import { useRomanianVoice } from '../../lib/course/lesson-sound';
 import {
   dialogueTurns, missingLine, resumeStep, talkPrompt, type Dialogue, type TalkStep,
@@ -171,7 +172,7 @@ function Turn({ dialogue: d, learning, step, index, previous, next, retry }: Tur
   const busy = mic.phase === 'recording' || mic.phase === 'asking';
   const review = mic.phase === 'review';
   const line = d.lines[index];
-  const role = (i: number) => Number(d.lines[i].who === d.you);
+  const role = (i: number) => dialogueVoice(d.lines[i].who, d.you);
   const end = step === 1 ? d.lines.length : index + 1;
   const play = (i: number, slow = false) => {
     mic.player.current?.pause();
@@ -196,7 +197,7 @@ function Turn({ dialogue: d, learning, step, index, previous, next, retry }: Tur
       else if (previous + 1 < index) {
         playCourseAudio({
           cues: d.lines.slice(previous + 1, index).map(l => ({ text: l.ro })),
-          browserOnly: true, role: 0, rate: 0.9, automatic: true,
+          browserOnly: true, role: role(previous + 1), rate: 0.9, automatic: true,
           onFallback: message => setFailure(message),
         });
       }
@@ -206,6 +207,7 @@ function Turn({ dialogue: d, learning, step, index, previous, next, retry }: Tur
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const audioOnly = hidePartnerText(step, shown, review, voice && !failure && !sound.message);
   const words = (ro: string) => <span lang="ro"><WordTap text={ro} learning={learning} chapterId={d.chapterId}/></span>;
   return <>
     <div className="rl-talk-chat">
@@ -213,19 +215,18 @@ function Turn({ dialogue: d, learning, step, index, previous, next, retry }: Tur
         const i = end - visible.length + n;
         const active = step !== 1 && i === index;
         const hidden = step >= 3 && active && !shown && !review;
-        const audioOnly = step === 4 && !hidden && !active && !shown;
-        return <div key={i} className="rl-talk-msg" data-me={!!role(i)} data-active={active}>
+        return <div key={i} className="rl-talk-msg" data-me={item.who === d.you} data-active={active}>
           {!hidden && <button className="rl-talk-say" disabled={busy} aria-label={`Послушать · ${item.who}`}
             onClick={() => play(i)}><Play size={14} fill="currentColor"/></button>}
           <div className="rl-talk-text">
             {hidden ? step === 3 ? <b>{item.cue || item.ru}</b> : 'Твоя очередь.'
-              : audioOnly ? <small>{item.who} · только звук</small>
+              : !active && audioOnly ? <small>{item.who} · только звук</small>
               : <>{words(item.ro)}{step < 4 && <small>{item.ru}</small>}</>}
           </div>
         </div>;
       })}
     </div>
-    {(!voice || failure || sound.message) && <p role="status">{failure || sound.message || (step === 4 ? 'Нет звука? Нажми «Показать ответ».' : 'Если голос недоступен, читай реплики вслух.')}</p>}
+    {(!voice || failure || sound.message) && <p role="status">{failure || sound.message || 'Если голос недоступен, читай реплики вслух.'}</p>}
     {step === 1 ? <>
       <div className="rl-talk-actions">
         <button className="rl-talk-primary" onClick={() => {
@@ -313,9 +314,10 @@ export function DialogueTrainer({ dialogue: d, learning, level, close, after }: 
     heading.current?.focus();
   }
 
-  function record(ok: boolean) {
+  function record(ok: boolean, selected = step) {
+    if (learning.accountScope === null && learning.status === 'signin') return true;
     try {
-      learning.send('dialogue', { dialogueId: d.id, chapterId: d.chapterId, step, ok });
+      learning.send('dialogue', { dialogueId: d.id, chapterId: d.chapterId, step: selected, ok });
       setError('');
       return true;
     } catch {
@@ -337,7 +339,7 @@ export function DialogueTrainer({ dialogue: d, learning, level, close, after }: 
   useEffect(() => {
     if (!done || !closing.length || !sound.enabled) return;
     return playCourseAudio({
-      cues: closing.map(l => ({ text: l.ro })), role: 0, rate: 0.9, browserOnly: true,
+      cues: closing.map(l => ({ text: l.ro })), role: dialogueVoice(d.partner.name, d.you), rate: 0.9, browserOnly: true,
       automatic: true, onFallback: () => {},
     });
   }, [done, d, step, sound.enabled]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -349,16 +351,20 @@ export function DialogueTrainer({ dialogue: d, learning, level, close, after }: 
       <button aria-pressed={sound.enabled} onClick={sound.toggle}>Звук {sound.enabled ? 'вкл.' : 'выкл.'}</button>
     </div>
     <h1 ref={heading} tabIndex={-1}>Ты — {d.you}</h1>
+    {learning.accountScope === null && learning.status === 'signin' &&
+      <p className="rl-talk-sub">Без входа шаги разговора не сохранятся.</p>}
     <p>{d.scene}</p>
     <p className="rl-talk-sub">{hints[step - 1]}</p>
     <div ref={tabs} className="rl-talk-tabs" role="group" aria-label="Шаги разговора">
-      {steps.map(n => <button key={n} aria-pressed={step === n} onClick={() => select(n)}>
+      {steps.map(n => <button key={n} aria-pressed={step === n} onClick={() => {
+        if (n !== step && record(false, n)) select(n);
+      }}>
         {n}. {labels[n - 1]}</button>)}
     </div>
     {error && <p role="alert">{error}</p>}
     {done ? <div className="rl-talk-panel">
       {closing.map((l, i) => <div key={i} className="rl-talk-row">
-        <button className="rl-talk-say" aria-label="Послушать ответ" onClick={() => sound.play(l.ro, false, 0)}><Play size={14}/></button>
+        <button className="rl-talk-say" aria-label="Послушать ответ" onClick={() => sound.play(l.ro, false, dialogueVoice(l.who, d.you))}><Play size={14}/></button>
         {step === 4 ? <details><summary>Показать ответ</summary><WordTap text={l.ro} chapterId={d.chapterId} learning={learning}/></details>
           : <WordTap text={l.ro} chapterId={d.chapterId} learning={learning}/>}
       </div>)}

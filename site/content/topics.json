@@ -1,1 +1,1716 @@
-[]
+[
+  {
+    "id": "T.FAMILY",
+    "title": "Семья",
+    "after": "G.A1.02",
+    "words": [
+      "A1.d019",
+      "A1.d020",
+      "A1.d021",
+      "A1.d022",
+      "LX.A1.0127",
+      "ACA.A2.02.w5",
+      "LX.A0.0083",
+      "LX.A0.0076",
+      "LX.A0.0081",
+      "LX.A0.0082",
+      "A1.d029",
+      "ACA.A1.02.w6",
+      "ACA.A1.02.w5"
+    ],
+    "dialogue": "D.T.FAMILY.1",
+    "cards": {
+      "A1.d019": {
+        "ro": "o mamă",
+        "ru": "мама",
+        "example": {
+          "ro": "Mama e aici.",
+          "ru": "Мама здесь."
+        }
+      },
+      "A1.d020": {
+        "ro": "un tată",
+        "ru": "папа",
+        "example": {
+          "ro": "Tata e acasă.",
+          "ru": "Папа дома."
+        }
+      },
+      "A1.d021": {
+        "ro": "un frate",
+        "ru": "брат",
+        "example": {
+          "ro": "Am un frate.",
+          "ru": "У меня есть брат."
+        }
+      },
+      "A1.d022": {
+        "ro": "o soră",
+        "ru": "сестра",
+        "example": {
+          "ro": "Ai o soră?",
+          "ru": "У тебя есть сестра?"
+        }
+      },
+      "LX.A1.0127": {
+        "ro": "un bunic",
+        "ru": "дедушка",
+        "example": {
+          "ro": "Bunicul meu locuiește la sat.",
+          "ru": "Мой дедушка живёт в деревне."
+        }
+      },
+      "ACA.A2.02.w5": {
+        "ro": "o bunică",
+        "ru": "бабушка",
+        "example": {
+          "ro": "Bunica vine azi.",
+          "ru": "Бабушка сегодня придёт."
+        }
+      },
+      "LX.A0.0083": {
+        "ro": "un unchi",
+        "ru": "дядя",
+        "example": {
+          "ro": "Unchiul meu are doi copii.",
+          "ru": "У моего дяди двое детей."
+        }
+      },
+      "LX.A0.0076": {
+        "ro": "o mătușă",
+        "ru": "тётя",
+        "example": {
+          "ro": "Am o mătușă în București.",
+          "ru": "У меня есть тётя в Бухаресте."
+        }
+      },
+      "LX.A0.0081": {
+        "ro": "un soț",
+        "ru": "муж",
+        "example": {
+          "ro": "El e soțul meu.",
+          "ru": "Это мой муж."
+        }
+      },
+      "LX.A0.0082": {
+        "ro": "o soție",
+        "ru": "жена",
+        "example": {
+          "ro": "Soția mea lucrează aici.",
+          "ru": "Моя жена работает здесь."
+        }
+      },
+      "A1.d029": {
+        "ro": "un copil",
+        "ru": "ребёнок",
+        "example": {
+          "ro": "Avem un copil.",
+          "ru": "У нас один ребёнок."
+        }
+      },
+      "ACA.A1.02.w6": {
+        "ro": "un fiu",
+        "ru": "сын",
+        "example": {
+          "ro": "Fiul meu are opt ani.",
+          "ru": "Моему сыну восемь лет."
+        }
+      },
+      "ACA.A1.02.w5": {
+        "ro": "o fiică",
+        "ru": "дочь",
+        "example": {
+          "ro": "Câți ani are fiica ta?",
+          "ru": "Сколько лет твоей дочке?"
+        }
+      }
+    }
+  },
+  {
+    "id": "T.HOME",
+    "title": "Дом и мебель",
+    "after": "G.A1.05",
+    "words": [
+      "A1.d074",
+      "A1.d079",
+      "A1.d2020",
+      "LX.A2.0338",
+      "A1.d028",
+      "A1.d024",
+      "A1.d025",
+      "ACA.A1.05.w9",
+      "ACA.A1.05.w8",
+      "ACA.A2.05.w3",
+      "LX.A1.0229",
+      "ACA.A2.05.w2",
+      "A1.d110",
+      "A1.d109",
+      "LX.A1.0234",
+      "ACA.A1.04.w7",
+      "LX.A1.7006",
+      "LX.A1.7007"
+    ],
+    "dialogue": "D.T.HOME.1",
+    "cards": {
+      "A1.d074": {
+        "ro": "o bucătărie",
+        "ru": "кухня",
+        "example": {
+          "ro": "Avem o bucătărie mică.",
+          "ru": "У нас маленькая кухня."
+        }
+      },
+      "A1.d079": {
+        "ro": "o baie",
+        "ru": "ванная комната",
+        "example": {
+          "ro": "Avem o singură baie.",
+          "ru": "У нас только одна ванная."
+        }
+      },
+      "A1.d2020": {
+        "ro": "un dormitor",
+        "ru": "спальня",
+        "example": {
+          "ro": "În dormitor e liniște.",
+          "ru": "В спальне тихо."
+        }
+      },
+      "LX.A2.0338": {
+        "ro": "o sufragerie",
+        "ru": "гостиная",
+        "example": {
+          "ro": "Bem ceaiul în sufragerie.",
+          "ru": "Мы пьём чай в гостиной."
+        }
+      },
+      "A1.d028": {
+        "ro": "un pat",
+        "ru": "кровать",
+        "example": {
+          "ro": "Pisica doarme pe pat.",
+          "ru": "Кошка спит на кровати."
+        }
+      },
+      "A1.d024": {
+        "ro": "o masă",
+        "ru": "стол",
+        "example": {
+          "ro": "Căutăm o masă rotundă.",
+          "ru": "Мы ищем круглый стол."
+        }
+      },
+      "A1.d025": {
+        "ro": "un scaun",
+        "ru": "стул",
+        "example": {
+          "ro": "Mai aduci un scaun?",
+          "ru": "Принесёшь ещё один стул?"
+        }
+      },
+      "ACA.A1.05.w9": {
+        "ro": "un dulap",
+        "ru": "шкаф",
+        "example": {
+          "ro": "Farfuriile sunt în dulap.",
+          "ru": "Тарелки в шкафу."
+        }
+      },
+      "ACA.A1.05.w8": {
+        "ro": "o canapea",
+        "ru": "диван",
+        "example": {
+          "ro": "Stăm pe canapea.",
+          "ru": "Мы сидим на диване."
+        }
+      },
+      "ACA.A2.05.w3": {
+        "ro": "un frigider",
+        "ru": "холодильник",
+        "example": {
+          "ro": "Mai avem lapte în frigider?",
+          "ru": "У нас ещё есть молоко в холодильнике?"
+        }
+      },
+      "LX.A1.0229": {
+        "ro": "un aragaz",
+        "ru": "газовая плита",
+        "example": {
+          "ro": "Supa e pe aragaz.",
+          "ru": "Суп на газовой плите."
+        }
+      },
+      "ACA.A2.05.w2": {
+        "ro": "o chiuvetă",
+        "ru": "раковина",
+        "example": {
+          "ro": "Lasă cănile în chiuvetă.",
+          "ru": "Оставь кружки в раковине."
+        }
+      },
+      "A1.d110": {
+        "ro": "o fereastră",
+        "ru": "окно",
+        "example": {
+          "ro": "Deschid fereastra.",
+          "ru": "Я открываю окно."
+        }
+      },
+      "A1.d109": {
+        "ro": "o ușă",
+        "ru": "дверь",
+        "example": {
+          "ro": "Cine bate la ușă?",
+          "ru": "Кто стучит в дверь?"
+        }
+      },
+      "LX.A1.0234": {
+        "ro": "un covor",
+        "ru": "ковёр",
+        "example": {
+          "ro": "Vreau un covor pentru dormitor.",
+          "ru": "Хочу ковёр для спальни."
+        }
+      },
+      "ACA.A1.04.w7": {
+        "ro": "o lampă",
+        "ru": "лампа",
+        "example": {
+          "ro": "Pun o lampă lângă pat.",
+          "ru": "Я ставлю лампу у кровати."
+        }
+      },
+      "LX.A1.7006": {
+        "ro": "un șifonier",
+        "ru": "шкаф для одежды",
+        "example": {
+          "ro": "Cămășile sunt în șifonier.",
+          "ru": "Рубашки в шкафу для одежды."
+        }
+      },
+      "LX.A1.7007": {
+        "ro": "confortabil",
+        "ru": "удобный",
+        "example": {
+          "ro": "Patul ăsta e confortabil.",
+          "ru": "Эта кровать удобная."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.COLORS",
+    "title": "Цвета",
+    "after": "G.A1.06",
+    "words": [
+      "A1.d034",
+      "LX.A1.0275",
+      "A1.d035",
+      "A1.d106",
+      "LX.A1.0282",
+      "LX.A2.0391",
+      "LX.A1.0274",
+      "LX.A1.0269",
+      "LX.A0.0197",
+      "LX.A0.0196",
+      "LX.A1.7104",
+      "LX.A2.7206"
+    ],
+    "dialogue": "D.T.COLORS.1",
+    "cards": {
+      "A1.d034": {
+        "ro": "un tricou alb, o rochie albă",
+        "ru": "белая футболка, белое платье",
+        "example": {
+          "ro": "Port un tricou alb.",
+          "ru": "На мне белая футболка."
+        }
+      },
+      "LX.A1.0275": {
+        "ro": "un tricou negru, o rochie neagră",
+        "ru": "чёрная футболка, чёрное платье",
+        "example": {
+          "ro": "Caut o rochie neagră.",
+          "ru": "Я ищу чёрное платье."
+        }
+      },
+      "A1.d035": {
+        "ro": "un tricou roșu, o rochie roșie",
+        "ru": "красная футболка, красное платье",
+        "example": {
+          "ro": "Ai un tricou roșu?",
+          "ru": "У тебя есть красная футболка?"
+        }
+      },
+      "A1.d106": {
+        "ro": "un tricou albastru, o rochie albastră",
+        "ru": "синяя футболка, синее платье",
+        "example": {
+          "ro": "Îmi place rochia albastră.",
+          "ru": "Мне нравится синее платье."
+        }
+      },
+      "LX.A1.0282": {
+        "ro": "un tricou verde, o rochie verde",
+        "ru": "зелёная футболка, зелёное платье",
+        "example": {
+          "ro": "Azi port o rochie verde.",
+          "ru": "Сегодня на мне зелёное платье."
+        }
+      },
+      "LX.A2.0391": {
+        "ro": "un tricou galben, o rochie galbenă",
+        "ru": "жёлтая футболка, жёлтое платье",
+        "example": {
+          "ro": "Vreau tricoul galben.",
+          "ru": "Хочу жёлтую футболку."
+        }
+      },
+      "LX.A1.0274": {
+        "ro": "un tricou maro, o rochie maro",
+        "ru": "коричневая футболка, коричневое платье",
+        "example": {
+          "ro": "Cât costă rochia maro?",
+          "ru": "Сколько стоит коричневое платье?"
+        }
+      },
+      "LX.A1.0269": {
+        "ro": "un tricou gri, o rochie gri",
+        "ru": "серая футболка, серое платье",
+        "example": {
+          "ro": "Mai ai tricoul gri?",
+          "ru": "У тебя ещё есть серая футболка?"
+        }
+      },
+      "LX.A0.0197": {
+        "ro": "un tricou roz, o rochie roz",
+        "ru": "розовая футболка, розовое платье",
+        "example": {
+          "ro": "Aleg rochia roz.",
+          "ru": "Я выбираю розовое платье."
+        }
+      },
+      "LX.A0.0196": {
+        "ro": "un tricou portocaliu, o rochie portocalie",
+        "ru": "оранжевая футболка, оранжевое платье",
+        "example": {
+          "ro": "Uite un tricou portocaliu!",
+          "ru": "Смотри, оранжевая футболка!"
+        }
+      },
+      "LX.A1.7104": {
+        "ro": "un inel auriu, o brățară aurie",
+        "ru": "золотистое кольцо, золотистый браслет",
+        "example": {
+          "ro": "Port o brățară aurie.",
+          "ru": "На мне золотистый браслет."
+        }
+      },
+      "LX.A2.7206": {
+        "ro": "o dungă",
+        "ru": "полоска",
+        "example": {
+          "ro": "Tricoul are o dungă albă.",
+          "ru": "На футболке белая полоска."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.JOBS",
+    "title": "Профессии",
+    "after": "G.A1.10",
+    "words": [
+      "A1.d006",
+      "A1.d2080",
+      "LX.A1.0320",
+      "LX.A2.0455",
+      "LX.A1.0357",
+      "LX.A0.0295",
+      "LX.A0.0294",
+      "LX.A1.0327",
+      "LX.A2.0639",
+      "A1.d005",
+      "LX.A1.7100",
+      "LX.A1.7101"
+    ],
+    "dialogue": "D.T.JOBS.1",
+    "cards": {
+      "A1.d006": {
+        "ro": "un profesor",
+        "ru": "преподаватель",
+        "example": {
+          "ro": "Tata e profesor de română.",
+          "ru": "Папа — преподаватель румынского."
+        }
+      },
+      "A1.d2080": {
+        "ro": "un medic",
+        "ru": "врач",
+        "example": {
+          "ro": "Caut un medic de familie.",
+          "ru": "Я ищу семейного врача."
+        }
+      },
+      "LX.A1.0320": {
+        "ro": "un inginer",
+        "ru": "инженер",
+        "example": {
+          "ro": "Fratele meu e inginer.",
+          "ru": "Мой брат — инженер."
+        }
+      },
+      "LX.A2.0455": {
+        "ro": "un șofer",
+        "ru": "водитель",
+        "example": {
+          "ro": "Unchiul meu e șofer de autobuz.",
+          "ru": "Мой дядя — водитель автобуса."
+        }
+      },
+      "LX.A1.0357": {
+        "ro": "un vânzător",
+        "ru": "продавец",
+        "example": {
+          "ro": "Întreb un vânzător cât costă.",
+          "ru": "Я спрошу у продавца, сколько это стоит."
+        }
+      },
+      "LX.A0.0295": {
+        "ro": "un chelner",
+        "ru": "официант",
+        "example": {
+          "ro": "Lucrez ca chelner la o terasă.",
+          "ru": "Я работаю официантом в летнем кафе."
+        }
+      },
+      "LX.A0.0294": {
+        "ro": "un bucătar",
+        "ru": "повар",
+        "example": {
+          "ro": "Căutăm un bucătar pentru restaurant.",
+          "ru": "Мы ищем повара в ресторан."
+        }
+      },
+      "LX.A1.0327": {
+        "ro": "un polițist",
+        "ru": "полицейский",
+        "example": {
+          "ro": "Întrebăm un polițist unde e gara.",
+          "ru": "Спросим у полицейского, где вокзал."
+        }
+      },
+      "LX.A2.0639": {
+        "ro": "un contabil",
+        "ru": "бухгалтер",
+        "example": {
+          "ro": "Firma caută un contabil.",
+          "ru": "Фирма ищет бухгалтера."
+        }
+      },
+      "A1.d005": {
+        "ro": "un programator",
+        "ru": "программист",
+        "example": {
+          "ro": "Sunt programator și lucrez de acasă.",
+          "ru": "Я программист и работаю из дома."
+        }
+      },
+      "LX.A1.7100": {
+        "ro": "o educatoare",
+        "ru": "воспитательница",
+        "example": {
+          "ro": "Mama e educatoare la grădiniță.",
+          "ru": "Мама работает воспитательницей в детском саду."
+        }
+      },
+      "LX.A1.7101": {
+        "ro": "un economist",
+        "ru": "экономист",
+        "example": {
+          "ro": "Sunt economist la o bancă.",
+          "ru": "Я работаю экономистом в банке."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.CHORES",
+    "title": "Быт и уборка",
+    "after": "G.A1.11",
+    "words": [
+      "A1.d2027",
+      "A1.d2028",
+      "LX.B1.0413",
+      "A1.d2110",
+      "ACA.A2.05.w10",
+      "LX.A1.0058",
+      "A1.d2032",
+      "LX.A1.0240",
+      "A1.d2026",
+      "LX.A1.7110",
+      "LX.A1.7010",
+      "LX.A1.7011"
+    ],
+    "dialogue": "D.T.CHORES.1",
+    "cards": {
+      "A1.d2027": {
+        "ro": "a spăla",
+        "ru": "мыть",
+        "example": {
+          "ro": "Eu spăl vasele.",
+          "ru": "Я мою посуду."
+        }
+      },
+      "A1.d2028": {
+        "ro": "a găti",
+        "ru": "готовить еду",
+        "example": {
+          "ro": "Încep să gătesc la șase.",
+          "ru": "Я начинаю готовить в шесть."
+        }
+      },
+      "LX.B1.0413": {
+        "ro": "a curăța",
+        "ru": "чистить",
+        "example": {
+          "ro": "Eu curăț cartofii.",
+          "ru": "Я чищу картошку."
+        }
+      },
+      "A1.d2110": {
+        "ro": "a cumpăra",
+        "ru": "покупать",
+        "example": {
+          "ro": "Cumpăr pâine în drum spre casă.",
+          "ru": "Я покупаю хлеб по дороге домой."
+        }
+      },
+      "ACA.A2.05.w10": {
+        "ro": "a repara",
+        "ru": "чинить",
+        "example": {
+          "ro": "Cine repară frigiderul?",
+          "ru": "Кто починит холодильник?"
+        }
+      },
+      "LX.A1.0058": {
+        "ro": "a dormi",
+        "ru": "спать",
+        "example": {
+          "ro": "Dorm opt ore pe noapte.",
+          "ru": "Я сплю по восемь часов за ночь."
+        }
+      },
+      "A1.d2032": {
+        "ro": "a se trezi",
+        "ru": "просыпаться",
+        "example": {
+          "ro": "Mă trezesc la șapte.",
+          "ru": "Я просыпаюсь в семь."
+        }
+      },
+      "LX.A1.0240": {
+        "ro": "un duș",
+        "ru": "душ",
+        "example": {
+          "ro": "Fac un duș înainte de culcare.",
+          "ru": "Я принимаю душ перед сном."
+        }
+      },
+      "A1.d2026": {
+        "ro": "gunoi",
+        "ru": "мусор",
+        "example": {
+          "ro": "Duci gunoiul, te rog?",
+          "ru": "Вынесешь мусор, пожалуйста?"
+        }
+      },
+      "LX.A1.7110": {
+        "ro": "rufe",
+        "ru": "бельё",
+        "example": {
+          "ro": "Am multe rufe de spălat.",
+          "ru": "Мне нужно постирать много белья."
+        }
+      },
+      "LX.A1.7010": {
+        "ro": "a usca",
+        "ru": "сушить",
+        "example": {
+          "ro": "Usuc rufele pe balcon.",
+          "ru": "Я сушу бельё на балконе."
+        }
+      },
+      "LX.A1.7011": {
+        "ro": "murdar",
+        "ru": "грязный",
+        "example": {
+          "ro": "Prosopul ăsta e murdar.",
+          "ru": "Это полотенце грязное."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.FOOD",
+    "title": "Продукты",
+    "after": "G.A1.15",
+    "words": [
+      "A1.d091",
+      "A1.d097",
+      "LX.A1.0162",
+      "ACA.A1.09.w8",
+      "LX.A0.0098",
+      "LX.A0.0111",
+      "LX.A0.0108",
+      "A2.d2037",
+      "ACA.A1.08.w5",
+      "A2.d2043",
+      "ACA.A2.07.w4",
+      "ACA.A1.08.w4",
+      "LX.A0.0096",
+      "LX.A1.0172",
+      "A1.d098",
+      "LX.A0.0097",
+      "LX.A1.0170",
+      "ACA.A1.07.w4",
+      "A2.d2039",
+      "A1.d2051",
+      "LX.A0.0112",
+      "LX.A1.7013",
+      "LX.A1.7014"
+    ],
+    "dialogue": "D.T.FOOD.1",
+    "cards": {
+      "A1.d091": {
+        "ro": "pâine",
+        "ru": "хлеб",
+        "example": {
+          "ro": "Mai vrei pâine?",
+          "ru": "Хочешь ещё хлеба?"
+        }
+      },
+      "A1.d097": {
+        "ro": "lapte",
+        "ru": "молоко",
+        "example": {
+          "ro": "Beau cafea cu lapte.",
+          "ru": "Я пью кофе с молоком."
+        }
+      },
+      "LX.A1.0162": {
+        "ro": "ouă",
+        "ru": "яйца",
+        "example": {
+          "ro": "Îmi trebuie două ouă.",
+          "ru": "Мне нужны два яйца."
+        }
+      },
+      "ACA.A1.09.w8": {
+        "ro": "brânză",
+        "ru": "сыр",
+        "example": {
+          "ro": "Fac o salată cu brânză.",
+          "ru": "Я готовлю салат с сыром."
+        }
+      },
+      "LX.A0.0098": {
+        "ro": "carne",
+        "ru": "мясо",
+        "example": {
+          "ro": "Ai ceva fără carne?",
+          "ru": "У тебя есть что-нибудь без мяса?"
+        }
+      },
+      "LX.A0.0111": {
+        "ro": "pui",
+        "ru": "курятина",
+        "example": {
+          "ro": "Vreau o supă de pui.",
+          "ru": "Хочу куриный суп."
+        }
+      },
+      "LX.A0.0108": {
+        "ro": "pește",
+        "ru": "рыба",
+        "example": {
+          "ro": "Azi mâncăm pește la cuptor.",
+          "ru": "Сегодня мы едим запечённую рыбу."
+        }
+      },
+      "A2.d2037": {
+        "ro": "roșii",
+        "ru": "помидоры",
+        "example": {
+          "ro": "Pun două roșii în salată.",
+          "ru": "Кладу в салат два помидора."
+        }
+      },
+      "ACA.A1.08.w5": {
+        "ro": "cartofi",
+        "ru": "картофель",
+        "example": {
+          "ro": "Avem cartofi pentru supă?",
+          "ru": "У нас есть картошка для супа?"
+        }
+      },
+      "A2.d2043": {
+        "ro": "ceapă",
+        "ru": "лук",
+        "example": {
+          "ro": "Vreau salata fără ceapă.",
+          "ru": "Мне салат без лука."
+        }
+      },
+      "ACA.A2.07.w4": {
+        "ro": "morcovi",
+        "ru": "морковь",
+        "example": {
+          "ro": "Pun doi morcovi în supă.",
+          "ru": "Я кладу в суп две морковки."
+        }
+      },
+      "ACA.A1.08.w4": {
+        "ro": "castraveți",
+        "ru": "огурцы",
+        "example": {
+          "ro": "Cumpăr castraveți de la piață.",
+          "ru": "Я покупаю огурцы на рынке."
+        }
+      },
+      "LX.A0.0096": {
+        "ro": "ardei",
+        "ru": "перец (овощ)",
+        "example": {
+          "ro": "Tai un ardei pentru salată.",
+          "ru": "Я режу перец для салата."
+        }
+      },
+      "LX.A1.0172": {
+        "ro": "usturoi",
+        "ru": "чеснок",
+        "example": {
+          "ro": "Îți place sosul de usturoi?",
+          "ru": "Тебе нравится чесночный соус?"
+        }
+      },
+      "A1.d098": {
+        "ro": "mere",
+        "ru": "яблоки",
+        "example": {
+          "ro": "Luăm mere pentru plăcintă?",
+          "ru": "Возьмём яблоки для пирога?"
+        }
+      },
+      "LX.A0.0097": {
+        "ro": "banane",
+        "ru": "бананы",
+        "example": {
+          "ro": "Mai avem banane?",
+          "ru": "У нас ещё есть бананы?"
+        }
+      },
+      "LX.A1.0170": {
+        "ro": "struguri",
+        "ru": "виноград",
+        "example": {
+          "ro": "Vrei struguri albi sau negri?",
+          "ru": "Хочешь белый или чёрный виноград?"
+        }
+      },
+      "ACA.A1.07.w4": {
+        "ro": "orez",
+        "ru": "рис",
+        "example": {
+          "ro": "Fierb orez pentru cină.",
+          "ru": "Я варю рис на ужин."
+        }
+      },
+      "A2.d2039": {
+        "ro": "ulei",
+        "ru": "растительное масло",
+        "example": {
+          "ro": "Pun puțin ulei în tigaie.",
+          "ru": "Я наливаю немного растительного масла на сковороду."
+        }
+      },
+      "A1.d2051": {
+        "ro": "zahăr",
+        "ru": "сахар",
+        "example": {
+          "ro": "Bei ceaiul cu zahăr?",
+          "ru": "Ты пьёшь чай с сахаром?"
+        }
+      },
+      "LX.A0.0112": {
+        "ro": "sare",
+        "ru": "соль",
+        "example": {
+          "ro": "Mai trebuie puțină sare.",
+          "ru": "Нужно ещё немного соли."
+        }
+      },
+      "LX.A1.7013": {
+        "ro": "mămăligă",
+        "ru": "мамалыга",
+        "example": {
+          "ro": "Fac mămăligă cu brânză.",
+          "ru": "Я готовлю мамалыгу с сыром."
+        }
+      },
+      "LX.A1.7014": {
+        "ro": "o cireașă",
+        "ru": "черешня",
+        "example": {
+          "ro": "Mai vrei o cireașă?",
+          "ru": "Хочешь ещё одну черешенку?"
+        }
+      }
+    }
+  },
+  {
+    "id": "T.WEATHER",
+    "title": "Погода и времена года",
+    "after": "G.A1.16",
+    "words": [
+      "A1.d057",
+      "A1.d055",
+      "LX.B2.0545",
+      "A1.d056",
+      "A1.d058",
+      "A1.d059",
+      "LX.A0.0192",
+      "LX.A2.0390",
+      "LX.A2.0607",
+      "LX.A2.0593",
+      "LX.A0.0288",
+      "LX.A0.0285",
+      "LX.A2.7420",
+      "LX.A2.7418"
+    ],
+    "dialogue": "D.T.WEATHER.1",
+    "cards": {
+      "A1.d057": {
+        "ro": "soare",
+        "ru": "солнце",
+        "example": {
+          "ro": "Azi e soare.",
+          "ru": "Сегодня солнечно."
+        }
+      },
+      "A1.d055": {
+        "ro": "ploaie",
+        "ru": "дождь",
+        "example": {
+          "ro": "Miroase a ploaie.",
+          "ru": "Пахнет дождём."
+        }
+      },
+      "LX.B2.0545": {
+        "ro": "zăpadă",
+        "ru": "снег",
+        "example": {
+          "ro": "La munte e multă zăpadă.",
+          "ru": "В горах много снега."
+        }
+      },
+      "A1.d056": {
+        "ro": "vânt",
+        "ru": "ветер",
+        "example": {
+          "ro": "Afară bate vântul.",
+          "ru": "На улице дует ветер."
+        }
+      },
+      "A1.d058": {
+        "ro": "cald",
+        "ru": "тепло",
+        "example": {
+          "ro": "E cald și seara.",
+          "ru": "Вечером тоже тепло."
+        }
+      },
+      "A1.d059": {
+        "ro": "frig",
+        "ru": "холодно",
+        "example": {
+          "ro": "E frig afară?",
+          "ru": "На улице холодно?"
+        }
+      },
+      "LX.A0.0192": {
+        "ro": "un nor",
+        "ru": "облако",
+        "example": {
+          "ro": "Nu văd niciun nor.",
+          "ru": "Не вижу ни одного облака."
+        }
+      },
+      "LX.A2.0390": {
+        "ro": "o furtună",
+        "ru": "буря",
+        "example": {
+          "ro": "Vine o furtună.",
+          "ru": "Надвигается буря."
+        }
+      },
+      "LX.A2.0607": {
+        "ro": "vară",
+        "ru": "лето",
+        "example": {
+          "ro": "La noi e deja vară.",
+          "ru": "У нас уже лето."
+        }
+      },
+      "LX.A2.0593": {
+        "ro": "iarnă",
+        "ru": "зима",
+        "example": {
+          "ro": "Acum e iarnă.",
+          "ru": "Сейчас зима."
+        }
+      },
+      "LX.A0.0288": {
+        "ro": "toamnă",
+        "ru": "осень",
+        "example": {
+          "ro": "E o toamnă caldă.",
+          "ru": "Стоит тёплая осень."
+        }
+      },
+      "LX.A0.0285": {
+        "ro": "primăvară",
+        "ru": "весна",
+        "example": {
+          "ro": "În sfârșit e primăvară!",
+          "ru": "Наконец-то весна!"
+        }
+      },
+      "LX.A2.7420": {
+        "ro": "superb",
+        "ru": "великолепный",
+        "example": {
+          "ro": "Azi e o vreme superbă.",
+          "ru": "Сегодня великолепная погода."
+        }
+      },
+      "LX.A2.7418": {
+        "ro": "în depărtare",
+        "ru": "вдалеке",
+        "example": {
+          "ro": "În depărtare se văd nori negri.",
+          "ru": "Вдалеке видны чёрные тучи."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.CITY",
+    "title": "Город и транспорт",
+    "after": "G.A1.17",
+    "words": [
+      "A1.d090",
+      "A1.d076",
+      "ACA.A1.11.w5",
+      "ACA.A1.12.w3",
+      "ACA.A1.11.w2",
+      "A1.d077",
+      "A1.d2062",
+      "LX.A1.0083",
+      "A1.d2075",
+      "LX.A1.0070",
+      "ACA.B1.07.w11",
+      "LX.A1.7111",
+      "A1.d082",
+      "LX.A1.7105",
+      "LX.A1.7106"
+    ],
+    "dialogue": "D.T.CITY.1",
+    "cards": {
+      "A1.d090": {
+        "ro": "un autobuz",
+        "ru": "автобус",
+        "example": {
+          "ro": "Aștept un autobuz spre centru.",
+          "ru": "Я жду автобус до центра."
+        }
+      },
+      "A1.d076": {
+        "ro": "metroul",
+        "ru": "метро",
+        "example": {
+          "ro": "Merg la serviciu cu metroul.",
+          "ru": "Я езжу на работу на метро."
+        }
+      },
+      "ACA.A1.11.w5": {
+        "ro": "un tramvai",
+        "ru": "трамвай",
+        "example": {
+          "ro": "Uite, vine un tramvai!",
+          "ru": "Смотри, едет трамвай!"
+        }
+      },
+      "ACA.A1.12.w3": {
+        "ro": "un tren",
+        "ru": "поезд",
+        "example": {
+          "ro": "Mai e un tren la șase.",
+          "ru": "В шесть есть ещё один поезд."
+        }
+      },
+      "ACA.A1.11.w2": {
+        "ro": "o gară",
+        "ru": "вокзал",
+        "example": {
+          "ro": "Cum ajung la gară?",
+          "ru": "Как мне добраться до вокзала?"
+        }
+      },
+      "A1.d077": {
+        "ro": "o stație",
+        "ru": "остановка",
+        "example": {
+          "ro": "Cobor la prima stație.",
+          "ru": "Я выйду на первой остановке."
+        }
+      },
+      "A1.d2062": {
+        "ro": "un bilet",
+        "ru": "билет",
+        "example": {
+          "ro": "Un bilet până la Brașov, vă rog.",
+          "ru": "Один билет до Брашова, пожалуйста."
+        }
+      },
+      "LX.A1.0083": {
+        "ro": "o piață",
+        "ru": "рынок",
+        "example": {
+          "ro": "Cumpăr legume de la piață.",
+          "ru": "Я покупаю овощи на рынке."
+        }
+      },
+      "A1.d2075": {
+        "ro": "o farmacie",
+        "ru": "аптека",
+        "example": {
+          "ro": "E vreo farmacie pe aici?",
+          "ru": "Здесь поблизости есть аптека?"
+        }
+      },
+      "LX.A1.0070": {
+        "ro": "un spital",
+        "ru": "больница",
+        "example": {
+          "ro": "Mama lucrează la spital.",
+          "ru": "Мама работает в больнице."
+        }
+      },
+      "ACA.B1.07.w11": {
+        "ro": "o bancă",
+        "ru": "скамейка",
+        "example": {
+          "ro": "Stăm pe o bancă în parc.",
+          "ru": "Мы сидим на скамейке в парке."
+        }
+      },
+      "LX.A1.7111": {
+        "ro": "poșta",
+        "ru": "почта",
+        "example": {
+          "ro": "Am un colet la poștă.",
+          "ru": "На почте меня ждёт посылка."
+        }
+      },
+      "A1.d082": {
+        "ro": "un parc",
+        "ru": "парк",
+        "example": {
+          "ro": "Trecem prin parc?",
+          "ru": "Пройдём через парк?"
+        }
+      },
+      "LX.A1.7105": {
+        "ro": "un mall",
+        "ru": "торговый центр",
+        "example": {
+          "ro": "Ne vedem la mall.",
+          "ru": "Увидимся в торговом центре."
+        }
+      },
+      "LX.A1.7106": {
+        "ro": "o policlinică",
+        "ru": "поликлиника",
+        "example": {
+          "ro": "Am programare la policlinică.",
+          "ru": "Я записан на приём в поликлинику."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.HOBBIES",
+    "title": "Досуг",
+    "after": "G.A1.22",
+    "words": [
+      "ACA.A1.15.w2",
+      "LX.A0.0168",
+      "ACA.A1.15.w1",
+      "A1.d2101",
+      "A1.d023",
+      "LX.A0.0170",
+      "LX.A2.0349",
+      "LX.A0.0167",
+      "LX.A0.0161",
+      "LX.A2.0367",
+      "LX.A1.7107",
+      "LX.A1.7108"
+    ],
+    "dialogue": "D.T.HOBBIES.1",
+    "cards": {
+      "ACA.A1.15.w2": {
+        "ro": "sport",
+        "ru": "спорт",
+        "example": {
+          "ro": "Fac sport de două ori pe săptămână.",
+          "ru": "Я занимаюсь спортом два раза в неделю."
+        }
+      },
+      "LX.A0.0168": {
+        "ro": "fotbal",
+        "ru": "футбол",
+        "example": {
+          "ro": "Jucăm fotbal după școală.",
+          "ru": "Мы играем в футбол после школы."
+        }
+      },
+      "ACA.A1.15.w1": {
+        "ro": "muzică",
+        "ru": "музыка",
+        "example": {
+          "ro": "Ce muzică asculți?",
+          "ru": "Какую музыку ты слушаешь?"
+        }
+      },
+      "A1.d2101": {
+        "ro": "un film",
+        "ru": "фильм",
+        "example": {
+          "ro": "Hai să vedem un film!",
+          "ru": "Давай посмотрим фильм!"
+        }
+      },
+      "A1.d023": {
+        "ro": "o carte",
+        "ru": "книга",
+        "example": {
+          "ro": "Citesc o carte în tren.",
+          "ru": "Я читаю книгу в поезде."
+        }
+      },
+      "LX.A0.0170": {
+        "ro": "a înota",
+        "ru": "плавать",
+        "example": {
+          "ro": "Îmi place să înot în mare.",
+          "ru": "Я люблю плавать в море."
+        }
+      },
+      "LX.A2.0349": {
+        "ro": "a alerga",
+        "ru": "бегать",
+        "example": {
+          "ro": "Alerg în parc dimineața.",
+          "ru": "По утрам я бегаю в парке."
+        }
+      },
+      "LX.A0.0167": {
+        "ro": "a dansa",
+        "ru": "танцевать",
+        "example": {
+          "ro": "Vrei să dansăm?",
+          "ru": "Хочешь потанцевать?"
+        }
+      },
+      "LX.A0.0161": {
+        "ro": "o sală de sport",
+        "ru": "спортзал",
+        "example": {
+          "ro": "Avem o sală de sport la școală.",
+          "ru": "У нас в школе есть спортзал."
+        }
+      },
+      "LX.A2.0367": {
+        "ro": "a juca",
+        "ru": "играть",
+        "example": {
+          "ro": "Joc tenis cu sora mea.",
+          "ru": "Я играю с сестрой в теннис."
+        }
+      },
+      "LX.A1.7107": {
+        "ro": "distracție",
+        "ru": "веселье",
+        "example": {
+          "ro": "Distracție plăcută!",
+          "ru": "Хорошо повеселись!"
+        }
+      },
+      "LX.A1.7108": {
+        "ro": "un camping",
+        "ru": "кемпинг",
+        "example": {
+          "ro": "Dormim în cort la camping.",
+          "ru": "Мы ночуем в палатке в кемпинге."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.BODY",
+    "title": "Тело",
+    "after": "G.A1.23",
+    "words": [
+      "A1.d2077",
+      "A1.d2084",
+      "LX.A0.0028",
+      "LX.A0.0026",
+      "LX.A0.0037",
+      "A1.d2078",
+      "ACA.A1.13.w4",
+      "A1.d2083",
+      "A1.d2082",
+      "LX.A0.0019",
+      "LX.A0.0024",
+      "ACA.A1.13.w6",
+      "LX.A1.7000",
+      "LX.A1.7002"
+    ],
+    "dialogue": "D.T.BODY.1",
+    "cards": {
+      "A1.d2077": {
+        "ro": "capul",
+        "ru": "голова",
+        "example": {
+          "ro": "Mă doare capul.",
+          "ru": "У меня болит голова."
+        }
+      },
+      "A1.d2084": {
+        "ro": "un ochi",
+        "ru": "глаз",
+        "example": {
+          "ro": "Am ceva în ochi.",
+          "ru": "У меня что-то в глазу."
+        }
+      },
+      "LX.A0.0028": {
+        "ro": "nasul",
+        "ru": "нос",
+        "example": {
+          "ro": "Am nasul înfundat.",
+          "ru": "У меня заложен нос."
+        }
+      },
+      "LX.A0.0026": {
+        "ro": "gura",
+        "ru": "рот",
+        "example": {
+          "ro": "Deschide gura, te rog.",
+          "ru": "Открой рот, пожалуйста."
+        }
+      },
+      "LX.A0.0037": {
+        "ro": "o ureche",
+        "ru": "ухо",
+        "example": {
+          "ro": "Mă doare o ureche.",
+          "ru": "У меня болит ухо."
+        }
+      },
+      "A1.d2078": {
+        "ro": "gâtul",
+        "ru": "горло",
+        "example": {
+          "ro": "Mă doare gâtul când înghit.",
+          "ru": "У меня болит горло, когда я глотаю."
+        }
+      },
+      "ACA.A1.13.w4": {
+        "ro": "o mână",
+        "ru": "рука",
+        "example": {
+          "ro": "Ce ai în mână?",
+          "ru": "Что у тебя в руке?"
+        }
+      },
+      "A1.d2083": {
+        "ro": "un picior",
+        "ru": "нога",
+        "example": {
+          "ro": "Pot să stau într-un picior.",
+          "ru": "Я могу стоять на одной ноге."
+        }
+      },
+      "A1.d2082": {
+        "ro": "spatele",
+        "ru": "спина",
+        "example": {
+          "ro": "Mă doare spatele după muncă.",
+          "ru": "После работы у меня болит спина."
+        }
+      },
+      "LX.A0.0019": {
+        "ro": "burta",
+        "ru": "живот",
+        "example": {
+          "ro": "Te mai doare burta?",
+          "ru": "У тебя ещё болит живот?"
+        }
+      },
+      "LX.A0.0024": {
+        "ro": "un genunchi",
+        "ru": "колено",
+        "example": {
+          "ro": "Mă doare un genunchi când alerg.",
+          "ru": "Когда я бегаю, у меня болит колено."
+        }
+      },
+      "ACA.A1.13.w6": {
+        "ro": "un dinte",
+        "ru": "зуб",
+        "example": {
+          "ro": "Am un dinte rupt.",
+          "ru": "У меня сломан зуб."
+        }
+      },
+      "LX.A1.7000": {
+        "ro": "sănătos",
+        "ru": "здоровый",
+        "example": {
+          "ro": "Acum sunt sănătos.",
+          "ru": "Теперь я здоров."
+        }
+      },
+      "LX.A1.7002": {
+        "ro": "gripă",
+        "ru": "грипп",
+        "example": {
+          "ro": "Am gripă și stau acasă.",
+          "ru": "У меня грипп, и я сижу дома."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.CLOTHES",
+    "title": "Одежда и обувь",
+    "after": "G.A2.02",
+    "words": [
+      "A1.d2013",
+      "A1.d093",
+      "A1.d105",
+      "A1.d104",
+      "ACA.A1.10.w3",
+      "A1.d2011",
+      "A1.d2012",
+      "ACA.A1.10.w6",
+      "LX.A2.7218",
+      "LX.A0.0245",
+      "LX.A0.0235",
+      "LX.A0.0241",
+      "LX.A2.7200",
+      "LX.A2.7202",
+      "LX.A2.7203"
+    ],
+    "dialogue": "D.T.CLOTHES.1",
+    "cards": {
+      "A1.d2013": {
+        "ro": "o cămașă",
+        "ru": "рубашка",
+        "example": {
+          "ro": "Port o cămașă albă la serviciu.",
+          "ru": "На работу я ношу белую рубашку."
+        }
+      },
+      "A1.d093": {
+        "ro": "un tricou",
+        "ru": "футболка",
+        "example": {
+          "ro": "Caut un tricou albastru.",
+          "ru": "Я ищу синюю футболку."
+        }
+      },
+      "A1.d105": {
+        "ro": "pantaloni",
+        "ru": "брюки",
+        "example": {
+          "ro": "Aveți pantaloni mai lungi?",
+          "ru": "У вас есть брюки подлиннее?"
+        }
+      },
+      "A1.d104": {
+        "ro": "o fustă",
+        "ru": "юбка",
+        "example": {
+          "ro": "Pot să probez fusta asta?",
+          "ru": "Можно примерить эту юбку?"
+        }
+      },
+      "ACA.A1.10.w3": {
+        "ro": "o rochie",
+        "ru": "платье",
+        "example": {
+          "ro": "Îmi trebuie o rochie pentru nuntă.",
+          "ru": "Мне нужно платье на свадьбу."
+        }
+      },
+      "A1.d2011": {
+        "ro": "o geacă",
+        "ru": "куртка",
+        "example": {
+          "ro": "Ia o geacă, e frig!",
+          "ru": "Возьми куртку, холодно!"
+        }
+      },
+      "A1.d2012": {
+        "ro": "un palton",
+        "ru": "пальто",
+        "example": {
+          "ro": "Iarna port un palton gros.",
+          "ru": "Зимой я ношу тёплое пальто."
+        }
+      },
+      "ACA.A1.10.w6": {
+        "ro": "pantofi",
+        "ru": "туфли",
+        "example": {
+          "ro": "Cât costă acești pantofi?",
+          "ru": "Сколько стоят эти туфли?"
+        }
+      },
+      "LX.A2.7218": {
+        "ro": "adidași",
+        "ru": "кроссовки",
+        "example": {
+          "ro": "Am nevoie de adidași pentru alergat.",
+          "ru": "Мне нужны кроссовки для бега."
+        }
+      },
+      "LX.A0.0245": {
+        "ro": "șosete",
+        "ru": "носки",
+        "example": {
+          "ro": "Mai iau două perechi de șosete.",
+          "ru": "Возьму ещё две пары носков."
+        }
+      },
+      "LX.A0.0235": {
+        "ro": "o căciulă",
+        "ru": "тёплая шапка",
+        "example": {
+          "ro": "Pune-ți căciula înainte să ieși.",
+          "ru": "Надень шапку перед выходом."
+        }
+      },
+      "LX.A0.0241": {
+        "ro": "mănuși",
+        "ru": "перчатки",
+        "example": {
+          "ro": "Unde sunt mănușile mele?",
+          "ru": "Где мои перчатки?"
+        }
+      },
+      "LX.A2.7200": {
+        "ro": "blugi",
+        "ru": "джинсы",
+        "example": {
+          "ro": "Ai și blugi negri?",
+          "ru": "А чёрные джинсы у тебя есть?"
+        }
+      },
+      "LX.A2.7202": {
+        "ro": "bumbac",
+        "ru": "хлопок",
+        "example": {
+          "ro": "Tricoul e din bumbac.",
+          "ru": "Футболка из хлопка."
+        }
+      },
+      "LX.A2.7203": {
+        "ro": "strâmt",
+        "ru": "тесный",
+        "example": {
+          "ro": "Paltonul e prea strâmt.",
+          "ru": "Пальто слишком тесное."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.ANIMALS",
+    "title": "Животные",
+    "after": "G.A2.26",
+    "words": [
+      "LX.A0.0181",
+      "LX.A0.0194",
+      "LX.A2.7219",
+      "LX.A0.0179",
+      "LX.A0.0203",
+      "LX.A2.7210",
+      "LX.A2.7211",
+      "LX.A2.7213"
+    ],
+    "dialogue": "D.T.ANIMALS.1",
+    "cards": {
+      "LX.A0.0181": {
+        "ro": "un câine",
+        "ru": "собака",
+        "example": {
+          "ro": "Aveți un câine?",
+          "ru": "У вас есть собака?"
+        }
+      },
+      "LX.A0.0194": {
+        "ro": "o pisică",
+        "ru": "кошка",
+        "example": {
+          "ro": "Pisica doarme pe canapea.",
+          "ru": "Кошка спит на диване."
+        }
+      },
+      "LX.A2.7219": {
+        "ro": "o pasăre",
+        "ru": "птица",
+        "example": {
+          "ro": "La fereastră cântă o pasăre.",
+          "ru": "За окном поёт птица."
+        }
+      },
+      "LX.A0.0179": {
+        "ro": "un cal",
+        "ru": "лошадь",
+        "example": {
+          "ro": "Văd un cal alb.",
+          "ru": "Я вижу белую лошадь."
+        }
+      },
+      "LX.A0.0203": {
+        "ro": "o vacă",
+        "ru": "корова",
+        "example": {
+          "ro": "Bunicii au o vacă.",
+          "ru": "У бабушки и дедушки есть корова."
+        }
+      },
+      "LX.A2.7210": {
+        "ro": "o găină",
+        "ru": "курица",
+        "example": {
+          "ro": "O găină a intrat în casă.",
+          "ru": "В дом зашла курица."
+        }
+      },
+      "LX.A2.7211": {
+        "ro": "o rață",
+        "ru": "утка",
+        "example": {
+          "ro": "Uite o rață pe lac!",
+          "ru": "Смотри, на озере утка!"
+        }
+      },
+      "LX.A2.7213": {
+        "ro": "un fluture",
+        "ru": "бабочка",
+        "example": {
+          "ro": "Un fluture stă pe o floare.",
+          "ru": "На цветке сидит бабочка."
+        }
+      }
+    }
+  },
+  {
+    "id": "T.HOLIDAYS",
+    "title": "Праздники",
+    "after": "G.A2.31",
+    "words": [
+      "LX.A1.0114",
+      "LX.A1.0121",
+      "A1.d2008",
+      "A2.d058",
+      "LX.A2.7220",
+      "A2.d2004",
+      "LX.A2.7216",
+      "LX.A2.7217"
+    ],
+    "dialogue": "D.T.HOLIDAYS.1",
+    "cards": {
+      "LX.A1.0114": {
+        "ro": "Crăciun",
+        "ru": "Рождество",
+        "example": {
+          "ro": "De Crăciun mergem la bunici.",
+          "ru": "На Рождество мы едем к бабушке и дедушке."
+        }
+      },
+      "LX.A1.0121": {
+        "ro": "Paște",
+        "ru": "Пасха",
+        "example": {
+          "ro": "De Paște vopsim ouă.",
+          "ru": "На Пасху мы красим яйца."
+        }
+      },
+      "A1.d2008": {
+        "ro": "zi de naștere",
+        "ru": "день рождения",
+        "example": {
+          "ro": "E ziua ta de naștere? La mulți ani!",
+          "ru": "У тебя сегодня день рождения? Поздравляю!"
+        }
+      },
+      "A2.d058": {
+        "ro": "un cadou",
+        "ru": "подарок",
+        "example": {
+          "ro": "Am un cadou pentru tine.",
+          "ru": "У меня для тебя подарок."
+        }
+      },
+      "LX.A2.7220": {
+        "ro": "o petrecere",
+        "ru": "вечеринка",
+        "example": {
+          "ro": "Facem o petrecere sâmbătă.",
+          "ru": "В субботу мы устраиваем вечеринку."
+        }
+      },
+      "A2.d2004": {
+        "ro": "o nuntă",
+        "ru": "свадьба",
+        "example": {
+          "ro": "Mergem la o nuntă în iunie.",
+          "ru": "В июне мы идём на свадьбу."
+        }
+      },
+      "LX.A2.7216": {
+        "ro": "o tradiție",
+        "ru": "традиция",
+        "example": {
+          "ro": "E o tradiție în familia noastră.",
+          "ru": "Это традиция в нашей семье."
+        }
+      },
+      "LX.A2.7217": {
+        "ro": "sarmale",
+        "ru": "голубцы",
+        "example": {
+          "ro": "De sărbători facem sarmale.",
+          "ru": "На праздники мы готовим голубцы."
+        }
+      }
+    }
+  }
+]

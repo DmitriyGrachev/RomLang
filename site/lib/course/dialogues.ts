@@ -14,8 +14,8 @@ export type Dialogue = {
 export type TalkStep = 1 | 2 | 3 | 4;
 
 export async function loadDialogues(): Promise<Dialogue[]> {
-  const {dialogues} = await import('./dialogue-content.ts');
-  return dialogues as Dialogue[];
+  const {loadDialogueCatalog} = await import('./content-client.ts');
+  return loadDialogueCatalog();
 }
 
 export function dialogueStep(snapshot: Snapshot, dialogueId: string): number {
@@ -24,7 +24,8 @@ export function dialogueStep(snapshot: Snapshot, dialogueId: string): number {
 
 export function dialogueCompleted(snapshot: Snapshot, chapterId: string): boolean {
   return Object.values(snapshot.dialogues ?? {}).some(item =>
-    item.chapterId === chapterId && item.step === 4 && item.ok);
+    item.chapterId === chapterId && ((item.step === 4 && item.ok === true)
+      || (typeof item.completedAt === "string" && Number.isFinite(Date.parse(item.completedAt)))));
 }
 
 export function resumeStep(snapshot: Snapshot, id: string): TalkStep {

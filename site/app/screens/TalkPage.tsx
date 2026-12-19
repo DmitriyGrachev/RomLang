@@ -5,9 +5,10 @@ import type { Learning } from '../components/useLearning';
 import type { Navigate } from '../components/CourseApp';
 import { ChatTask, DialogueTrainer } from './DialogueTrainer';
 import { chooseDialogue, dialogueStep, loadDialogues, type Dialogue } from '../../lib/course/dialogues';
-import { talkResources } from '../../lib/course/talk-resources';
+import { loadIndex } from '../../lib/course/content-client';
+import { listeningLevels, resourcesForLevel } from '../../lib/course/talk-resources';
 import { lessonCompletions } from '../../lib/course/lesson-words';
-import { routeLessonIds } from '../../lib/course/speaking-route';
+import { speakingPath } from '../../lib/course/speaking-route';
 import { topicDone, topics } from '../../lib/course/topics';
 import './talk.css';
 
@@ -17,9 +18,9 @@ function OutsideCourse() {
   return <details className="rl-talk-panel">
     <summary>Послушать вне курса</summary>
     <p>Выбери одно задание на 15 минут. Числа показывают, сколько минут уделить каждому шагу.</p>
-    {['A1', 'A2', 'B1', 'B2'].map(level => <details key={level}>
+    {listeningLevels.map(level => <details key={level}>
       <summary>{level}</summary>
-      {talkResources.filter(row => row[2].startsWith(level)).map(([title, url, access, goal, task]) =>
+      {resourcesForLevel(level).map(([title, url, access, goal, task]) =>
         <article key={url}>
           <a href={url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{title} ↗</a>
           <p className="rl-talk-sub">{access}</p>
@@ -58,18 +59,18 @@ function Conversation({ id, learning, navigate, list, order }: Props & { list: D
     </div>}/>;
 }
 
-function Catalogue({ id, learning, navigate, list }: Props & { list: Dialogue[] }) {
+function Catalogue({ id, learning, navigate, list, chapters }: Props & { list: Dialogue[]; chapters: string[] }) {
   const { snapshot } = learning;
   const completed = useMemo(() => lessonCompletions(snapshot), [snapshot]);
-  const order = useMemo(() => routeLessonIds(
-    [...new Set(list.map(d => d.chapterId).filter(key => key.startsWith('G.')))].sort(),
-    snapshot.preferences.route,
-  ), [list, snapshot.preferences.route]);
+  const order = useMemo(() => speakingPath(chapters, snapshot.preferences).required,
+    [chapters, snapshot.preferences]);
   if (id) return <Conversation key={id} id={id} list={list} learning={learning} navigate={navigate} order={order}/>;
   const available = list.filter(d => completed.has(d.chapterId) || dialogueStep(snapshot, d.id)
     || topics.some(t => t.id === d.chapterId && topicDone(snapshot, t)))
     .sort((a, b) => (completed.get(b.chapterId) ?? 0) - (completed.get(a.chapterId) ?? 0));
-  const next = chooseDialogue(snapshot, available) ?? list.find(d => d.chapterId === order[0]) ?? list[0];
+  const withDialogue = new Set(list.map(d => d.chapterId));
+  const firstChapter = order.find(key => withDialogue.has(key));
+  const next = chooseDialogue(snapshot, available) ?? list.find(d => d.chapterId === firstChapter) ?? list[0];
   const label = (d: Dialogue) => {
     const saved = snapshot.dialogues?.[d.id];
     if (!saved) return 'Начать';
@@ -98,20 +99,24 @@ function Catalogue({ id, learning, navigate, list }: Props & { list: Dialogue[] 
 }
 
 export function TalkPage(props: Props) {
-  const [list, setList] = useState<Dialogue[]>();
+  const [catalog, setCatalog] = useState<{ list: Dialogue[]; chapters: string[] }>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
-    loadDialogues().then(items => {
-      if (active) setList(items.filter(d => d.lines.some(l => l.who === d.you)));
+    Promise.all([loadDialogues(), loadIndex()]).then(([items, index]) => {
+      if (active) setCatalog({
+        list: items.filter(d => d.lines.some(l => l.who === d.you)),
+        chapters: index.deep.map(entry => entry.id),
+      });
     }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [attempt]);
-  if (!list && !failed) return <p role="status">Загружаем разговоры…</p>;
-  if (!list) return <section className="rl-talk">
+  if (!props.learning.hasSnapshot && props.learning.status === 'loading') return <p role="status">Загружаем прогресс…</p>;
+  if (!catalog && !failed) return <p role="status">Загружаем разговоры…</p>;
+  if (!catalog) return <section className="rl-talk">
     <p role="alert">Не удалось загрузить разговоры.</p>
     <button className="rl-talk-primary" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Попробовать ещё раз</button>
   </section>;
-  return <Catalogue key={props.learning.accountScope} {...props} list={list}/>;
+  return <Catalogue key={props.learning.accountScope} {...props} {...catalog}/>;
 }

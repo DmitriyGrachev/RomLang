@@ -122,6 +122,10 @@ export function checkStress(entry, error) {
 }
 
 function validateUsage(entry, error) {
+  if (entry.cardPluralStress !== undefined && (!nonEmpty(entry.cardPluralStress) || entry.pos !== 'noun'
+    || stripAcute(entry.cardPluralStress) !== entry.noun?.plural || acuteCount(entry.cardPluralStress) !== 1)) {
+    error('cardPluralStress must mark the stress of the noun plural');
+  }
   if (!nonEmpty(entry.example?.ro) || !nonEmpty(entry.example?.ru)) error('missing example.ro / example.ru');
   else {
     if (!latin.test(entry.example.ro) || cyrillic.test(entry.example.ro)) error('example.ro must be Romanian (Latin script only)');

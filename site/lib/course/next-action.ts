@@ -1,4 +1,5 @@
 import {isOptionalChapter, isRetiredExercise} from './learner-path.ts';
+import members from './lesson-members.json' with {type: 'json'};
 import {speakingPath} from './speaking-route.ts';
 import type {Snapshot} from './types.ts';
 import {replayIntent} from './activity.ts';
@@ -113,19 +114,65 @@ type SpeakingPlanOptions = {
   topicAfter?: (chapterId: string) => string | undefined;
 };
 
+/** Legacy views use catalog order, as in studyContinuation, before applying route order. */
+export function speakingResumeId(
+  snapshot: Snapshot, ids: readonly string[], {now, completed, resumeId}: SpeakingPlanOptions,
+) {
+  const order = new Map(ids.map((id, i) => [id, i]));
+  if (resumeId && order.has(resumeId) && !isOptionalChapter(resumeId)) return resumeId;
+  let legacy = -1;
+  let active: StudyEvidence | undefined;
+  let latest = -Infinity;
+  for (const item of snapshot.study) {
+    const index = order.get(item.chapterId);
+    const time = Date.parse(item.at);
+    if (index === undefined || isOptionalChapter(item.chapterId) || !(time <= now)
+      || item.chapterVersion !== DEEP_VERSION || item.studyIntent === 'review' || item.intent === 'training') continue;
+    if (item.action === 'view' && !item.viewIntent) legacy = Math.max(legacy, index);
+    if (item.action !== 'read' && !(item.action === 'view' && item.viewIntent === 'study')
+      && !(item.action === 'attempt' && item.mode === 'practice')) continue;
+    if (time > latest || (time === latest && active && item.id.localeCompare(active.id) > 0)) {
+      latest = time;
+      active = item;
+    }
+  }
+  if (!active) {
+    const id = ids[legacy];
+    return id && (completed.get(id) ?? Infinity) > now ? id : undefined;
+  }
+  const id = active.chapterId;
+  const finished = completed.get(id);
+  if (finished === undefined || finished > now) return id;
+  // Completion dates the first series. Do not treat its final answer as a restart.
+  if (latest <= finished) return;
+  if (Object.values(snapshot.dialogues ?? {}).some(d => d.chapterId === id &&
+    Date.parse(d.at) > latest && Date.parse(d.at) <= now)) return;
+  const replay = snapshot.study.filter(e => e.chapterId === id && e.chapterVersion === DEEP_VERSION &&
+    e.studyIntent !== 'review' && e.intent !== 'training' && Date.parse(e.at) > finished && Date.parse(e.at) <= now);
+  const start = replay.reduce((at, e) => e.action === 'view' && e.viewIntent === 'study'
+    ? Math.max(at, Date.parse(e.at)) : at, finished);
+  const answers = new Set(replay.filter(e => e.action === 'attempt' && e.mode === 'practice' &&
+    Date.parse(e.at) >= start).map(e => e.exerciseId));
+  const index: Readonly<Record<string, readonly string[]>> = members;
+  const practice = index[id]?.filter(key => !isRetiredExercise(key));
+  if (!practice?.length || practice.some(key => !answers.has(key))) return id;
+}
+
 /** One primary action. Optional topics and checks never block the next lesson. */
 export function speakingRoutePlan(snapshot: Snapshot, ids: readonly string[], options: SpeakingPlanOptions) {
   const {required} = speakingPath(ids, snapshot.preferences);
-  const {now, completed, review, resumeId} = options;
+  const {now, completed, review} = options;
   const done = (id: string) => completed.has(id) && completed.get(id)! <= now;
   const talks = new Map<string, {at: number; chapter: string; done: boolean}>();
   function recordTalk(at: string, payload: Record<string, unknown>) {
     const time = Date.parse(at);
     const {dialogueId, chapterId, step, ok} = payload;
     if (typeof dialogueId !== 'string' || typeof chapterId !== 'string' || !(time <= now)) return;
-    if ((talks.get(dialogueId)?.at ?? -Infinity) <= time) {
-      talks.set(dialogueId, {at: time, chapter: chapterId, done: step === 4 && ok === true});
-    }
+    const previous = talks.get(dialogueId);
+    const completedAt = typeof payload.completedAt === 'string' ? Date.parse(payload.completedAt) : NaN;
+    const finished = step === 4 && ok === true || completedAt <= now;
+    talks.set(dialogueId, {at: Math.max(previous?.at ?? -Infinity, time), chapter: chapterId,
+      done: finished || Boolean(previous?.done)});
   }
   for (const event of snapshot.events ?? []) if (event.type === 'dialogue') recordTalk(event.at, event.payload);
   for (const dialogue of Object.values(snapshot.dialogues ?? {})) recordTalk(dialogue.at, dialogue);
@@ -136,34 +183,17 @@ export function speakingRoutePlan(snapshot: Snapshot, ids: readonly string[], op
     steps.push({page: 'review', minutes: review.minutes, done: !!review.done});
   }
 
-  // An explicit draft wins. Otherwise resume a deliberate visit or practice answer.
-  const available = new Set(required);
-  let latest = -Infinity;
-  let active: string | undefined;
-  for (const item of snapshot.study) {
-    if (!available.has(item.chapterId) || item.chapterVersion !== DEEP_VERSION
-      || item.studyIntent === 'review' || item.intent === 'training') continue;
-    if (item.action !== 'read' && !(item.action === 'view' && item.viewIntent === 'study')
-      && !(item.action === 'attempt' && item.mode === 'practice')) continue;
-    const time = Date.parse(item.at);
-    if (time <= now && time >= latest) {
-      latest = time;
-      active = item.chapterId;
-    }
-  }
+  const draft = speakingResumeId(snapshot, ids, options);
   const next = required.find(id => !done(id));
-  const draft = resumeId && available.has(resumeId) && !done(resumeId) ? resumeId : undefined;
   const previous = required.filter(done).sort((a, b) => completed.get(b)! - completed.get(a)!)[0];
-  const anchor = active && !done(active) ? active : previous;
-  const pendingTalk = anchor && done(anchor) && hasTalk(anchor) && !spoken.has(anchor) && !options.skipped?.has(anchor);
-  const chapterId = draft ?? (active && !done(active) ? active : pendingTalk ? anchor : next);
-  const topic = !draft && previous && previous === anchor && !pendingTalk
-    ? options.topicAfter?.(previous) : undefined;
+  const pendingTalk = previous && hasTalk(previous) && !spoken.has(previous) && !options.skipped?.has(previous);
+  const chapterId = draft ?? (pendingTalk ? previous : next);
+  const topic = !draft && previous && !pendingTalk ? options.topicAfter?.(previous) : undefined;
   if (topic && !options.skipped?.has(topic)) {
     steps.push({page: 'topic', id: topic, minutes: 8, done: false});
     steps.push({page: 'talk', id: topic, minutes: 2, done: spoken.has(topic)});
   } else if (chapterId) {
-    steps.push({page: 'learn', id: chapterId, minutes: 6, done: done(chapterId)});
+    steps.push({page: 'learn', id: chapterId, minutes: 6, done: !draft && done(chapterId)});
     if (hasTalk(chapterId)) {
       steps.push({page: 'talk', id: chapterId, minutes: 2, done: spoken.has(chapterId)});
     }

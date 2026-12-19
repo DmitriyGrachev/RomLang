@@ -5,10 +5,17 @@ import {mkdtempSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {brotliCompressSync} from 'node:zlib';
+import topicIndex from '../lib/course/topic-index.json' with {type: 'json'};
 import {phraseMap, phraseRecall} from '../lib/course/phrase-catalog.ts';
 import {phraseCards} from './build-phrase-cards.mjs';
 import {academyUnits} from '../lib/course/academy.ts';
 import {catalog, lifeUnits, modules, wordMap} from '../lib/course/data.ts';
+import d0 from '../content/dialogues/A0.json' with {type: 'json'};
+import d1 from '../content/dialogues/A1.json' with {type: 'json'};
+import d2 from '../content/dialogues/A2.json' with {type: 'json'};
+import dt from '../content/dialogues/topics.json' with {type: 'json'};
+import extraPractice from '../content/extra-practice.json' with {type: 'json'};
+import topics from '../content/topics.json' with {type: 'json'};
 import editions from '../content/deep/editions.json' with {type: 'json'};
 import {isOptionalChapter, pathOrder, pathPrerequisites} from '../lib/course/learner-path.ts';
 import {deepSources} from '../lib/course/deep.ts';
@@ -209,6 +216,14 @@ try {
     'Module lexical coverage differs from the curriculum',
   );
   const items = verifyHash(files);
+  assert.deepStrictEqual(items.get('dialogues/all.json'), [...d0, ...d1, ...d2, ...dt]);
+  assert.deepStrictEqual(items.get('extra-practice/all.json'), extraPractice);
+  assert.deepStrictEqual(topicIndex, topics.map(({id, title, after, dialogue, words}) =>
+    ({id, title, after, dialogue, words})), 'Update topic-index.json');
+  for (const {id, cards} of topics) {
+    assert.ok(cards, id);
+    assert.deepStrictEqual(items.get('topics/' + id + '.json'), cards, id);
+  }
   verifyMembership(items, index.fragmentOwners.exerciseBundles);
   verifyPath(items, index);
   const bundled = {exercises: {}, productive: {}, listening: {}};

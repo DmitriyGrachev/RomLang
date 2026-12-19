@@ -51,8 +51,8 @@ function Theory({ unit, navigate, lessonTitle }: Pick<Props, 'unit' | 'navigate'
   return (
     <>
       <h2>Как это сказать</h2>
-      <p className="rl-life-note">{text(theory.core)}</p>
-      {samples(theory.examples)}
+      <p className="rl-life-note">{text((theory.brief ?? theory).core)}</p>
+      {samples((theory.brief ?? theory).examples)}
       {unit.dialogues?.map(dialogue => (
         <details key={dialogue.title}>
           <summary>{dialogue.title}</summary>
@@ -71,6 +71,7 @@ function Theory({ unit, navigate, lessonTitle }: Pick<Props, 'unit' | 'navigate'
       </details>
       <details>
         <summary>Полное объяснение</summary>
+        {theory.brief && <><p>{text(theory.core)}</p>{samples(theory.examples)}</>}
         {theory.detail.map((part, i) => <p key={i}>{text(part)}</p>)}
         {theory.comparison && <p>{text(theory.comparison)}</p>}
         {theory.mistakes.length > 0 && <h3>Частые ошибки</h3>}
@@ -142,6 +143,7 @@ export function LifeLesson({ unit, learning, navigate, lessonTitle }: Props) {
       saveStored(key, value);
     }
     setRound(next);
+    document.querySelector('.rl-shell-content')?.scrollTo({ top: 0, behavior: 'instant' });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 

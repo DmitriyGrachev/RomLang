@@ -163,6 +163,8 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
 
     <div className="rl-reference-heading">
       <h2>Справочник</h2>
+      <a className="rl-ds-button" {...referenceLink(navigate, 'diagnostic')}>Узнать свой уровень</a>
+      <a className="rl-ds-button" {...referenceLink(navigate, 'training')}>Тренировка</a>
       <a className="rl-ds-button" {...referenceLink(navigate, 'grammar-tables')}>
         Таблицы грамматики
       </a>

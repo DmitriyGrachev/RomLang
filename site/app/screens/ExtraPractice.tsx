@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, RotateCcw, X } from "lucide-react";
+import { loadExtraPractice } from "../../lib/course/content-client.ts";
 import type { Navigate } from "../components/CourseApp";
 import type { Learning } from "../components/useLearning";
 import { Button } from "../ds/Button.tsx";
@@ -24,22 +25,15 @@ type Phrase = {
 type Props = { learning: Learning; navigate: Navigate; id?: string };
 type Catalog = Record<string, Phrase[]>;
 
-function webLink(value: unknown) {
-  if (typeof value !== "string") return false;
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password;
-  } catch {
-    return false;
-  }
-}
-
 function usable(row: unknown): row is Phrase {
   if (!row || typeof row !== "object") return false;
   const p = row as Partial<Phrase>;
-  return [p.ro, p.ru, p.roAuthor, p.license].every(s => typeof s === "string" && s.trim()) &&
+  return [p.ro, p.ru, p.roAuthor].every(s => typeof s === "string" && s.trim()) &&
     typeof p.roId === "number" && Number.isSafeInteger(p.roId) && p.roId > 0 &&
-    webLink(p.roUrl) && webLink(p.licenseUrl) && p.translationSource === "RomLang";
+    p.roUrl === `https://tatoeba.org/en/sentences/show/${p.roId}` &&
+    p.license === "CC BY 2.0 FR" &&
+    p.licenseUrl === "https://creativecommons.org/licenses/by/2.0/fr/" &&
+    p.translationSource === "RomLang";
 }
 
 function readCatalog(data: unknown) {
@@ -58,8 +52,8 @@ export function ExtraPractice({ navigate, id }: Props) {
   const [catalog, setCatalog] = useState<Catalog | null>();
   useEffect(() => {
     let active = true;
-    import("../../content/extra-practice.json")
-      .then(module => { if (active) setCatalog(readCatalog(module.default)); })
+    loadExtraPractice()
+      .then(data => { if (active) setCatalog(readCatalog(data)); })
       .catch(() => { if (active) setCatalog(null); });
     return () => { active = false; };
   }, []);

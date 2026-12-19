@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {studyDays} from '../app/shell/study-days.ts';
+import {dailyStudyActivity} from '../lib/course/daily-study.ts';
+import {dialogueCompleted, resumeStep} from '../lib/course/dialogues.ts';
+import {envelopeFromEvents, resumeEnvelope} from '../lib/course/learning-state.ts';
+import {activeMinutes} from '../lib/course/speaking-route.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
@@ -75,7 +80,7 @@ test('receipt and import reject malformed self-assessments and extra data', asyn
   for (const patch of [
     {chapterId: 'G.A0.10'}, {dialogueId: '__proto__'}, {chapterId: 'T.UNKNOWN', dialogueId: 'D.T.UNKNOWN.1'},
     {dialogueId: [talk.dialogueId]}, {ok: 'false'}, {ok: 1}, {ok: undefined}, {step: 0}, {step: 5},
-    {step: 2.5}, {step: '1'}, {step: null}, {step: [1]}, {recording: 'audio'}, {grade: true},
+    {step: 2.5}, {step: '1'}, {step: null}, {step: [1]}, {recording: 'audio'}, {grade: true}, {completedAt: at},
   ]) {
     const bad = dialogue('bad', patch);
     assert.throws(() => check(bad));
@@ -88,12 +93,13 @@ test('late arrivals, retries and ties preserve the latest step per dialogue with
   const latest = check({...dialogue('latest', {step: 1, ok: false}), at: later});
   const other = check(dialogue('other', {dialogueId: 'D.A0.09.1', step: 3}));
   const snapshot = reduceEvents([latest, check(dialogue('older')), other, latest], catalog);
-  const {events, dialogues, ...rest} = snapshot;
+  const {events, dialogues, dialogueActivity, ...rest} = snapshot;
   assert.deepEqual(dialogues, {
-    [talk.dialogueId]: {...talk, step: 1, ok: false, at: later},
+    [talk.dialogueId]: {...talk, step: 1, ok: false, at: later, completedAt: at},
     'D.A0.09.1': {...talk, dialogueId: 'D.A0.09.1', step: 3, at},
   });
   assert.equal(events.length, 3);
+  assert.equal(Object.keys(dialogueActivity ?? {}).length, 2);
   assert.deepEqual({...rest, events: []}, emptySnapshot());
   assert.equal(reduceEvents([dialogue('first'), dialogue('second', {step: 2})], catalog).dialogues?.[talk.dialogueId].step, 2);
 });
@@ -146,5 +152,78 @@ test('v1 recovery, v2 queue, paged export and duplicate import preserve the jour
   assert.deepEqual((await target.exportProgress()).events, exported.events);
   const {preferences, dialogues} = target.getState().snapshot;
   assert.deepEqual(preferences, {...old.payload, courseVersion, dailyMinutes: 20, route: 'full'});
-  assert.deepEqual(dialogues?.[talk.dialogueId], {...talk, at: later, step: 2, ok: false});
+  assert.deepEqual(dialogues?.[talk.dialogueId], {...talk, at: later, completedAt: at, step: 2, ok: false});
+});
+
+function ordered(event: LearningEvent) {
+  return {event, key: {at: event.at, createdAt: event.at, id: event.id}};
+}
+
+test('completion survives a replay, a late success and an old compact snapshot', () => {
+  const repeat = {...dialogue('again', {step: 1}), at: later};
+  for (const events of [[dialogue('done'), repeat], [repeat, dialogue('done')]]) {
+    const snapshot = reduceEvents(events, catalog);
+    assert.equal(dialogueCompleted(snapshot, talk.chapterId), true);
+    assert.equal(resumeStep(snapshot, talk.dialogueId), 2);
+    assert.equal(snapshot.dialogues?.[talk.dialogueId].completedAt, at);
+  }
+  const legacy = envelopeFromEvents(catalog, [ordered(dialogue('done'))]);
+  delete legacy.state.dialogues![talk.dialogueId].completedAt;
+  delete legacy.state.dialogueActivity;
+  legacy.derived.daily = {};
+  const fold = resumeEnvelope(catalog, legacy);
+  assert.equal(dialogueCompleted(fold.snapshot(), talk.chapterId), true);
+  fold.append(repeat, ordered(repeat).key);
+  assert.equal(dialogueCompleted(fold.snapshot(), talk.chapterId), true);
+  assert.equal(studyDays(fold.snapshot(), later.slice(0, 10), fold.envelope()).count, 2);
+  assert.equal(dialogueCompleted(reduceEvents([dialogue('failed', {ok: false})], catalog), talk.chapterId), false);
+});
+
+test('V2 counts distinct steps per Bucharest day and every timed attempt across resume', () => {
+  const start = Date.parse('2025-01-01T21:59:00Z');
+  const events = [0, 1, 2, 3, 4, 7].map((minute, i) => ({
+    ...dialogue(String(i), {step: Math.min(i + 1, 4), ok: i !== 4}),
+    at: new Date(start + minute * 60000).toISOString(),
+  }));
+  const full = reduceEvents(events, catalog);
+  const envelope = envelopeFromEvents(catalog, events.map(ordered));
+  const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, events.slice(0, 2).map(ordered)));
+  for (const event of events.slice(2)) assert.equal(resumed.append(event, ordered(event).key), 'applied');
+  assert.deepEqual(resumed.envelope(), envelope);
+  const compact = resumed.snapshot();
+  assert.equal(envelope.derived.daily['2025-01-02'].dialogues.length, 3);
+  assert.equal(studyDays(compact, '2025-01-02', envelope).count, 2);
+  for (const minute of [1, 3, 4, 7]) {
+    const now = new Date(start + minute * 60000);
+    const expected = dailyStudyActivity(full, now);
+    assert.equal(expected.streak, 2);
+    assert.equal(expected.today.dialogues, Math.min(minute, 3));
+    assert.deepEqual(dailyStudyActivity(compact, now, envelope), expected);
+    assert.deepEqual(dailyStudyActivity(compact, now), expected);
+    assert.equal(activeMinutes(compact, +now), Math.min(minute - 1, 3));
+    assert.equal(activeMinutes(full, +now), activeMinutes(compact, +now));
+  }
+});
+
+test('expired dialogue days retain dates without timestamps even across gaps', () => {
+  const events = [1, 3, 14].map(day => ({
+    ...dialogue(String(day)), at: new Date(Date.UTC(2025, 0, day)).toISOString(),
+  }));
+  const fold = resumeEnvelope(catalog, envelopeFromEvents(catalog, events.slice(0, 2).map(ordered)));
+  fold.append(events[2], ordered(events[2]).key);
+  assert.deepEqual(fold.envelope(), envelopeFromEvents(catalog, events.map(ordered)));
+  assert.deepEqual(fold.snapshot().dialogueActivity?.['2025-01-01'], {});
+  assert.equal(studyDays(fold.snapshot(), '2025-01-14', fold.envelope()).count, 3);
+});
+
+test('a saved dialogue just before the V2 window does not shorten a long streak', () => {
+  const events = Array.from({length: 12}, (_, i) => ({
+    ...dialogue(String(i), i === 3 ? {dialogueId: 'D.A0.09.1'} : {}),
+    at: new Date(Date.UTC(2025, 0, i + 1)).toISOString(),
+  }));
+  const env = envelopeFromEvents(catalog, events.map(ordered));
+  const now = new Date(events.at(-1)!.at);
+  const compact = resumeEnvelope(catalog, env).snapshot();
+  assert.equal(dailyStudyActivity(compact, now, env).streak, 12);
+  assert.equal(studyDays(compact, '2025-01-12', env).count, 12);
 });

@@ -33,7 +33,10 @@ const gap = /_{3,}|\.{3}|…/gu;
 
 function phrases(item) {
   if (!['gap', 'transform'].includes(item.kind)) return [];
-  const prompt = item.prompt.split(/перевод\s*:/iu)[0].replace(/\([^()]*\)/gu, ' ');
+  // Some chapters keep the Romanian sentence in context. A colon after the
+  // gap may introduce a list of pronoun hints instead of spoken words.
+  const source = item.prompt.match(gap) ? item.prompt : item.context ?? '';
+  const prompt = source.replace(/(___|…|\.{3})([^:]*):\s*(?:mie|ție|lui|ei|nouă|vouă|lor)\s*,.*/iu, '$1$2').split(/перевод\s*:/iu)[0].replace(/\([^()]*\)/gu, ' ');
   if (prompt.match(gap)?.length !== 1) return [];
   // The frame may be quoted, follow a Russian instruction on the same line,
   // or precede more instructions. Drop hints in parentheses and the translation.

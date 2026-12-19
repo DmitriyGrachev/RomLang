@@ -10,7 +10,7 @@ import { checkTitle, checkGoal } from '../exercise-visibility.ts';
 import type { DeepChapter, StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
 import { isOptionalChapter, isRetiredExercise } from '../learner-path.ts';
-import { courseContinuation, chapterCheckTarget, completedChapterCount } from '../next-action.ts';
+import { speakingResumeId, courseContinuation, chapterCheckTarget, completedChapterCount } from '../next-action.ts';
 import type { ReviewKind } from '../review-queue.ts';
 import { chapterLearningState } from '../study-navigation.ts';
 import type { Snapshot } from '../types.ts';
@@ -18,6 +18,7 @@ import { hasWritingDraft } from '../writing.ts';
 import { reviewPortion } from './review.ts';
 import { chapterProgressShare, greetingFor } from './today-visuals.ts';
 import { requiredProjection, type TodayContent } from './today-content.ts';
+import { lessonLabel, pathCaption } from './path.ts';
 
 type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy' | 'training'; id?: string };
 type PlanItem = {
@@ -127,6 +128,10 @@ function extraStep(
 
 type Daily = Pick<LearningEnvelope, 'derived' | 'watermark'>;
 
+export function hasBackupProgress(snapshot: Snapshot, watermark?: Daily['watermark']) {
+  return snapshot.events.length > 0 || watermark != null;
+}
+
 function todayActivity(snapshot: Snapshot, now: Date, daily?: Daily, pending?: ReadonlySet<string>) {
   const study = pending?.size ? snapshot.study.filter(event => !pending.has(event.id)) : snapshot.study;
   const events = pending?.size ? snapshot.events.filter(event => !pending.has(event.id)) : snapshot.events;
@@ -167,8 +172,10 @@ function todayActivity(snapshot: Snapshot, now: Date, daily?: Daily, pending?: R
 }
 
 export function todayViewData({
-  content, snapshot, now, daily, pendingEventIds, skipped,
+  content, snapshot, now, daily, pendingEventIds: queued, skipped, accountScope, status,
 }: {
+  accountScope?: string | null;
+  status?: import('../sync.ts').SyncState['status'];
   skipped?: ReadonlySet<string>;
   content: TodayContent;
   snapshot: Snapshot;
@@ -176,6 +183,8 @@ export function todayViewData({
   daily?: Daily;
   pendingEventIds?: ReadonlySet<string>;
 }) {
+  // A guest's local events stay queued. An expired account still needs confirmation.
+  const pendingEventIds = accountScope === null && status === 'signin' ? undefined : queued;
   const { index, review } = content;
   const projection = requiredProjection(content.projection);
   const optional = content.continuation && isOptionalChapter(content.continuation.chapter.id);
@@ -430,20 +439,19 @@ export function speakingPlan(
   const last = recent[0];
   const saved = continuation && byId.has(continuation.chapter.id) ? continuation : undefined;
   const session = content.savedSession && saved?.page === 'session' ? saved : undefined;
-  const latest = snapshot.study.filter(e => byId.has(e.chapterId) && Date.parse(e.at) <= +now &&
-    e.chapterVersion === content.projection.chapterVersion && e.studyIntent !== 'review' && e.intent !== 'training' &&
-    (e.action === 'read' || (e.action === 'attempt' && e.mode === 'practice')))
-    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
-  const resume = content.bookmarked && saved && !finished(saved.chapter.id) ? saved.chapter.id
-    : latest && !finished(latest.chapterId) ? latest.chapterId : undefined;
+  const resume = speakingResumeId(snapshot, [...byId.keys()], {
+    now: +now, completed, resumeId: content.bookmarked && saved && !finished(saved.chapter.id) ? saved.chapter.id : undefined,
+  });
   const nextId = session?.chapter.id ?? resume ?? ids.find(id => !finished(id));
   const pendingTalk = last && /^G\.A[012]\./.test(last) && !dialogueCompleted(snapshot, last)
     && !resume && !session && !skipped.has(last);
-  const topic = !pendingTalk && !resume && !session && last && !skipped.has(last) ? findTopic(last) : undefined;
-  const offered = topic && !skipped.has(topic.id) && !topicDone(snapshot, topic) ? topic : undefined;
-  const topicTalk = topic && !skipped.has(topic.id) && !offered && !dialogueCompleted(snapshot, topic.id)
-    ? topic : undefined;
-  const chapterId = pendingTalk || topicTalk ? last : nextId;
+  const topic = !resume && !session && last ? findTopic(last) : undefined;
+  const availableTopic = topic && !skipped.has(topic.id) ? topic : undefined;
+  const wordsDone = availableTopic && topicDone(snapshot, availableTopic);
+  const upcoming = availableTopic && (!wordsDone || !dialogueCompleted(snapshot, availableTopic.id))
+    ? availableTopic : undefined;
+  const currentTopic = pendingTalk ? undefined : upcoming;
+  const chapterId = pendingTalk || upcoming ? last : nextId;
   const chapter = chapterId ? byId.get(chapterId) : undefined;
   const steps: SpeakingStep[] = [];
   const items = review?.items ?? [];
@@ -464,24 +472,30 @@ export function speakingPlan(
     });
   }
   if (chapter) {
-    const title = index.deep.find(d => d.id === chapter.id)?.title ?? 'Урок румынского';
-    const currentTopic = offered ?? topicTalk;
     const lesson = currentTopic?.id ?? chapter.id;
-    const practice = chapter.exercises.filter(e => e.mode === 'practice' && !isRetiredExercise(e.id));
-    const answered = new Set(snapshot.study.filter(e => e.chapterId === chapter.id && e.action === 'attempt'
-      && e.mode === 'practice' && e.intent !== 'training' && e.studyIntent !== 'review'
-      && e.chapterVersion === content.projection.chapterVersion && Date.parse(e.at) <= +now).map(e => e.exerciseId));
-    const left = practice.filter(e => !answered.has(e.id)).length;
-    steps.push(currentTopic ? {
-      page: 'topic', id: lesson, title: currentTopic.title, label: 'Тема на каждый день',
-      description: 'Выучи слова, собери фразы и скажи их вслух.', action: 'Начать тему',
-      minutes: Math.min(10, Math.max(3, currentTopic.words.length)), done: !!topicTalk,
-    } : {
-      page: session ? 'session' : 'learn', id: session?.id ?? lesson, title,
-      label: 'Урок ' + (ids.indexOf(lesson) + 1), description: chapter.summary,
-      minutes: Math.max(1, Math.ceil(left / 2) + (resume || session ? 0 : 1)),
-      done: !!pendingTalk, action: resume || session ? 'Продолжить урок' : 'Начать урок',
-    });
+    if (currentTopic) {
+      steps.push({
+        page: 'topic', id: lesson, title: currentTopic.title, label: 'Тема на каждый день',
+        description: 'Выучи слова, собери фразы и скажи их вслух.', action: 'Начать тему',
+        minutes: Math.min(10, Math.max(3, currentTopic.words.length)), done: !!wordsDone,
+      });
+    } else {
+      const { title, hint } = pathCaption({
+        id: chapter.id, level: chapter.level, preview: chapter.examples?.[0]?.ro,
+        title: index.deep.find(d => d.id === chapter.id)?.title ?? 'Урок румынского',
+      });
+      const practice = chapter.exercises.filter(e => e.mode === 'practice' && !isRetiredExercise(e.id));
+      const answered = new Set(snapshot.study.filter(e => e.chapterId === chapter.id && e.action === 'attempt'
+        && e.mode === 'practice' && e.intent !== 'training' && e.studyIntent !== 'review'
+        && e.chapterVersion === content.projection.chapterVersion && Date.parse(e.at) <= +now).map(e => e.exerciseId));
+      const left = practice.filter(e => !answered.has(e.id)).length;
+      steps.push({
+        page: session ? 'session' : 'learn', id: session?.id ?? lesson, title,
+        label: lessonLabel(ids, lesson), description: hint,
+        minutes: Math.max(1, Math.ceil(left / 2) + (resume || session ? 0 : 1)),
+        done: !!pendingTalk, action: resume || session ? 'Продолжить урок' : 'Начать урок',
+      });
+    }
     const direct = !!currentTopic || /^G\.A[012]\./.test(lesson);
     const started = Object.values(snapshot.dialogues ?? {}).some(d => d.chapterId === lesson);
     steps.push({
@@ -499,8 +513,9 @@ export function speakingPlan(
   const practiceIds = [...new Set([...recent, ...(chapter ? [chapter.id] : [])])];
   const examples = practiceIds.flatMap(id => byId.get(id)?.examples ?? []);
   return {
-    steps, route, nextId, skipId: offered?.id ?? topicTalk?.id ?? (pendingTalk ? last : undefined),
+    steps, route, nextId, skipId: pendingTalk ? last : currentTopic?.id,
+    showTopicAfterSkip: !!pendingTalk && !!upcoming,
     minutes: dailyMinuteTarget(snapshot.preferences), elapsed: activeMinutes(snapshot, +now),
-    examples, wordIds: [...new Set([...wordIds, ...recent.slice(0, 3).flatMap(lessonWordIds)])], vocabularyId: practiceIds[0],
+    examples, wordIds: [...new Set([...wordIds, ...recent.slice(0, 3).flatMap(lessonWordIds)])], vocabularyId: practiceIds.at(0),
   };
 }

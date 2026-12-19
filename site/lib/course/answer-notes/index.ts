@@ -2,7 +2,8 @@ import type {DeepChapter, DeepExercise, StudyEvidence} from '../deep-types.ts';
 import {DEEP_VERSION, normalizeForAnswerKey} from '../deep-grading.ts';
 import {GRADING_RULES} from '../grading-rules.ts';
 import {omitsRomanianMarks} from '../engine.ts';
-import {answerSentence, punctuationFeedback} from '../exercise-feedback.ts';
+import {answerSentence, otherAnswerVariants, punctuationFeedback} from '../exercise-feedback.ts';
+import {importAnswerKey} from '../editions.ts';
 import type {AnswerNote, NoteKind} from './types.ts';
 import {choiceA0} from './choiceA0.ts';
 import {choiceA1} from './choiceA1.ts';
@@ -97,11 +98,22 @@ function unchangedEdit(item: DeepExercise, entered: string): Detail | undefined 
     message: 'В ответе сохранился исходный фрагмент «' + wrong + '». Здесь его можно заменить на «' + replacement + '».'};
 }
 
+export function attemptAlternatives(
+  chapter: Pick<DeepChapter, 'id' | 'editionIndex'>,
+  item: DeepExercise,
+  canonical: string,
+  receipt?: StudyEvidence,
+): string[] {
+  if (receipt?.action !== 'attempt' || receipt.chapterId !== chapter.id || receipt.exerciseId !== item.id) return [];
+  const key = importAnswerKey(chapter, item, receipt.rules);
+  return key ? otherAnswerVariants({...item, kind: key.kind, answers: key.answers}, canonical) : [];
+}
+
 /** Optional presentation of a confirmed attempt. Never grade it again or alter its receipt. */
 export function answerNote(chapter: Chapter, item: DeepExercise, receipt?: StudyEvidence): Detail | undefined {
   if (receipt?.action !== 'attempt' || receipt.chapterId !== chapter.id || receipt.exerciseId !== item.id
     || receipt.chapterVersion !== DEEP_VERSION
-    || (receipt.rules !== 5 && receipt.rules !== 6 && receipt.rules !== 7 && receipt.rules !== 8 && receipt.rules !== 9 && receipt.rules !== GRADING_RULES)
+    || (receipt.rules !== 5 && receipt.rules !== 6 && receipt.rules !== 7 && receipt.rules !== 8 && receipt.rules !== 9 && receipt.rules !== 10 && receipt.rules !== GRADING_RULES)
     || (receipt.status !== 'incorrect' && receipt.status !== 'spelling')
     || item.kind === 'explain' || !item.answers.length || !receipt.answer) return;
 

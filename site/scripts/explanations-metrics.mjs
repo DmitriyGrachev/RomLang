@@ -43,6 +43,8 @@ const phraseFloors = {
 export const UNCOVERED_FLOOR_SHARE = 0.05;
 export const UNCOVERED_FLOOR_MIN = 1;
 
+// Only these A2 chapters use the shorter practice feedback checked by validate-brief.
+export const shortA2 = new Set(["G.A2.02","G.A2.03","G.A2.08","G.A2.13","G.A2.14","G.A2.26","G.A2.27","G.A2.31","G.A2.33","G.A2.35"]);
 const appliesToChapter = (id, metric) => metric !== 'meanExplanationWords' || !id.startsWith('G.A1.');
 
 export function floorViolations(id, m) {
@@ -283,6 +285,10 @@ export function compareToBaseline(current, baseline) {
     }
     for (const [metric, spec] of Object.entries(METRICS)) {
       if (base[metric] === undefined || !appliesToChapter(id, metric)) continue;
+      if (metric === 'meanExplanationWords' && shortA2.has(id)) {
+        if (m[metric] < FLOORS[metric]) worse.push({id, metric, from: FLOORS[metric], to: m[metric]});
+        continue;
+      }
       const delta = spec.direction === 'up' ? base[metric] - m[metric] : m[metric] - base[metric];
       if (delta > spec.tol + 1e-9) worse.push({ id, metric, from: base[metric], to: m[metric] });
       else if (delta < -1e-9) better.push({ id, metric, from: base[metric], to: m[metric] });

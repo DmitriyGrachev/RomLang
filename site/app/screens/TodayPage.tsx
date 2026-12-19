@@ -8,9 +8,9 @@ import { backupReminderDue, browserLocalStorage, readLastBackup } from '../../li
 import { russianCount } from '../../lib/course/curriculum.ts';
 import { isLessonShortcut } from '../../lib/course/ds-keyboard.ts';
 import { DAILY_MINUTES } from '../../lib/course/daily-study.ts';
-import { readingStorage } from '../../lib/course/reading-place.ts';
+import { planSkips, readingStorage, skipPlanStep } from '../../lib/course/reading-place.ts';
 import { subscribeTodayContent, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
-import { minutesLabel, todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
+import { hasBackupProgress, minutesLabel, todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
 import type { VocabularyWord } from '../../lib/course/view-data/today-visuals.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
@@ -84,10 +84,10 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
           </li>)}
         </ol>
         <div className="rl-day-foot">
-          {skipId && nextId && <button className="rl-day-link" onClick={() => {
+          {skipId && <button className="rl-day-link" onClick={() => {
             skip?.(skipId);
-            navigate('learn', nextId);
-          }}>Сразу к уроку</button>}
+            if (!plan.showTopicAfterSkip && nextId) navigate('learn', nextId);
+          }}>{plan.showTopicAfterSkip ? 'Пропустить разговор' : nextId ? 'Сразу к уроку' : 'Пропустить'}</button>}
           {source && (plan.examples.length > 0 || plan.vocabularyId || plan.wordIds.length > 0 || source.snapshot.savedWords.length > 0) && <button className="rl-day-link" onClick={() => setQuick(source)}>Есть только 3 минуты</button>}
           <button className="rl-day-link" onClick={() => navigate('course')}>Выбрать другой урок</button>
         </div>
@@ -186,24 +186,22 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
 
   const loaded = ready && result?.snapshot === snapshot && result.scope === accountScope
     && result.retry === retry ? result.data : undefined;
-  const skipKey = 'romlang-today-skipped:' + (accountScope ?? 'guest');
+  const [localSkip, setLocalSkip] = useState<{ scope: typeof accountScope; ids: Set<string> }>();
   const data = useMemo(() => {
     if (!loaded || !('content' in loaded)) return;
-    let skipped = new Set<string>();
-    try {
-      skipped = new Set(readingStorage()?.getItem(skipKey)?.split(','));
-    } catch { /* Storage is optional. */ }
+    const skipped = planSkips(accountScope, browserLocalStorage());
+    if (localSkip?.scope === accountScope) localSkip.ids.forEach(id => skipped.add(id));
     return todayViewData({
-      skipped,
+      skipped, accountScope, status,
       content: loaded.content, snapshot, now, pendingEventIds,
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
-  }, [loaded, snapshot, now, derived, watermark, pendingEventIds, skipKey]);
+  }, [loaded, snapshot, now, derived, watermark, pendingEventIds, accountScope, status, localSkip]);
   const [lastBackup, setLastBackup] = useState<number | null | undefined>(undefined);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the per-browser backup date after hydration so the server render matches.
   useEffect(() => setLastBackup(readLastBackup(browserLocalStorage(), accountScope)), [accountScope]);
   const backupReminder = backupReminderDue({
-    accountScope, hasProgress: snapshot.events.length > 0, last: lastBackup ?? null, now: now.getTime(),
+    accountScope, hasProgress: hasBackupProgress(snapshot, watermark), last: lastBackup ?? null, now: now.getTime(),
   }) && lastBackup !== undefined;
   const nextReviewDue = data?.nextReviewDue ?? Infinity;
   useEffect(() => scheduleTodayReview(nextReviewDue, () => {
@@ -216,12 +214,9 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
       source={{ plan: data.speaking, index: loaded.content.index, snapshot }}
       save={({ minutes, route }) => learning.send('preference', { ...snapshot.preferences, dailyMinutes: minutes, route })}
       skip={id => {
-        try {
-          const storage = readingStorage();
-          const skipped = new Set(storage?.getItem(skipKey)?.split(','));
-          skipped.add(id);
-          storage?.setItem(skipKey, [...skipped].join(','));
-        } catch { /* The lesson still opens when storage is disabled. */ }
+        const ids = skipPlanStep(accountScope, id, browserLocalStorage());
+        if (localSkip?.scope === accountScope) localSkip.ids.forEach(item => ids.add(item));
+        setLocalSkip({ scope: accountScope, ids });
       }} />;
   }
 

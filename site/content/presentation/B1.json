@@ -1,1 +1,2605 @@
-{}
+{
+  "G.B1.01.practice.o1.1": {
+    "as": "listen",
+    "say": "Lucram când a sosit curierul.",
+    "options": [
+      "Lucrai",
+      "Lucram",
+      "Lucrau"
+    ]
+  },
+  "G.B1.01.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Дети спали, когда зазвонил телефон». Исправь только dormea.",
+    "tokens": [
+      "Copiii",
+      "dormeau",
+      "când",
+      "a",
+      "sunat",
+      "telefonul."
+    ],
+    "extra": [
+      "dormea",
+      "dormeam"
+    ]
+  },
+  "G.B1.01.practice.o2.1": {
+    "as": "choice",
+    "options": [
+      "ai lucrat",
+      "a lucrat",
+      "am lucrat"
+    ]
+  },
+  "G.B1.01.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Тем летом я ежедневно ходил в библиотеку». Покажи лето как завершённый период. Замени только am merge.",
+    "tokens": [
+      "În",
+      "acea",
+      "vară",
+      "am",
+      "mers",
+      "zilnic",
+      "la",
+      "bibliotecă."
+    ],
+    "extra": [
+      "merge"
+    ]
+  },
+  "G.B1.01.practice.o3.1": {
+    "as": "listen",
+    "say": "Pe atunci mergeam mereu pe jos.",
+    "options": [
+      "mergeam",
+      "mergea",
+      "mergeau"
+    ]
+  },
+  "G.B1.01.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Обычно я пил чай по утрам». Исправь только bea.",
+    "tokens": [
+      "De",
+      "obicei",
+      "beam",
+      "ceai",
+      "dimineața."
+    ],
+    "extra": [
+      "bea",
+      "beai"
+    ]
+  },
+  "G.B1.02.practice.a228": {
+    "as": "tiles",
+    "ask": "«По мере того как я всё больше ходил пешком, я всё реже ездил на машине». Собери только начало — три слова для «по мере того как» и a merge в imperfect.",
+    "tokens": [
+      "Pe",
+      "măsură",
+      "ce",
+      "mergeam"
+    ],
+    "extra": [
+      "mergea",
+      "mergeau"
+    ]
+  },
+  "G.B1.02.practice.o1.1": {
+    "as": "listen",
+    "say": "În timp ce găteam, Ana citea.",
+    "options": [
+      "După ce",
+      "În timp ce",
+      "Înainte să"
+    ]
+  },
+  "G.B1.02.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я проверил адрес, прежде чем уйти». Замени только după ce.",
+    "tokens": [
+      "Am",
+      "verificat",
+      "adresa",
+      "înainte",
+      "să",
+      "plec."
+    ],
+    "extra": [
+      "după",
+      "ce"
+    ]
+  },
+  "G.B1.02.practice.o2.1": {
+    "as": "listen",
+    "say": "Am plecat înainte să vină curierul.",
+    "options": [
+      "vine",
+      "venea",
+      "vină"
+    ]
+  },
+  "G.B1.02.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я купил билеты, прежде чем мы уехали». Исправь только последнее слово.",
+    "tokens": [
+      "Am",
+      "cumpărat",
+      "biletele",
+      "înainte",
+      "să",
+      "plecăm."
+    ],
+    "extra": [
+      "plec.",
+      "plecați."
+    ]
+  },
+  "G.B1.02.practice.o3.1": {
+    "as": "choice",
+    "options": [
+      "Între timp",
+      "După aceea",
+      "Mai târziu"
+    ]
+  },
+  "G.B1.02.practice.o3.3": {
+    "as": "tiles",
+    "ask": "«Я долго искал. В конце концов нашёл ключ». Собери обе фразы по порядку. Замени только выделенную часть тремя словами.",
+    "tokens": [
+      "Am",
+      "căutat",
+      "mult.",
+      "Până",
+      "la",
+      "urmă,",
+      "am",
+      "găsit",
+      "cheia."
+    ],
+    "extra": []
+  },
+  "G.B1.03.practice.o1.1": {
+    "as": "listen",
+    "say": "Îi scriu unei colege noi.",
+    "options": [
+      "colege",
+      "colegă",
+      "colegei"
+    ]
+  },
+  "G.B1.03.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это расписание частной школы». Исправь только școală.",
+    "tokens": [
+      "Este",
+      "programul",
+      "unei",
+      "școli",
+      "private."
+    ],
+    "extra": [
+      "școală",
+      "școlii"
+    ]
+  },
+  "G.B1.03.practice.o2.1": {
+    "as": "listen",
+    "say": "I-am răspuns profesoarei.",
+    "options": [
+      "profesoara",
+      "profesoarele",
+      "profesoarei"
+    ]
+  },
+  "G.B1.03.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я объяснил коллегам». Исправь только последнее слово.",
+    "tokens": [
+      "Le-am",
+      "explicat",
+      "colegilor."
+    ],
+    "extra": [
+      "colegii.",
+      "colegi."
+    ]
+  },
+  "G.B1.03.practice.o3.1": {
+    "as": "choice",
+    "options": [
+      "pe Andrei",
+      "lui Andrei",
+      "cu Andrei"
+    ]
+  },
+  "G.B1.03.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это проект Марии». Измени только форму имени.",
+    "tokens": [
+      "Este",
+      "proiectul",
+      "Mariei."
+    ],
+    "extra": [
+      "Maria.",
+      "Marie."
+    ]
+  },
+  "G.B1.04.practice.o1.1": {
+    "as": "listen",
+    "say": "Este un prieten al meu.",
+    "options": [
+      "ai",
+      "a",
+      "al"
+    ]
+  },
+  "G.B1.04.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это двое наших соседей». Исправь только ale.",
+    "tokens": [
+      "Sunt",
+      "doi",
+      "vecini",
+      "ai",
+      "noștri."
+    ],
+    "extra": [
+      "ale",
+      "al"
+    ]
+  },
+  "G.B1.04.practice.o2.1": {
+    "as": "listen",
+    "say": "Dintre camere, o aleg pe cea liniștită.",
+    "options": [
+      "cea",
+      "cele",
+      "cel"
+    ]
+  },
+  "G.B1.04.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Из билетов я хочу дешёвые». Исправь только cei.",
+    "tokens": [
+      "Dintre",
+      "bilete,",
+      "le",
+      "vreau",
+      "pe",
+      "cele",
+      "ieftine."
+    ],
+    "extra": [
+      "cei",
+      "cea"
+    ]
+  },
+  "G.B1.04.practice.o3.1": {
+    "as": "choice",
+    "options": [
+      "cea",
+      "a",
+      "al"
+    ]
+  },
+  "G.B1.04.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Эти туфли мои». Исправь только ale.",
+    "tokens": [
+      "Acești",
+      "pantofi",
+      "sunt",
+      "ai",
+      "mei."
+    ],
+    "extra": [
+      "ale",
+      "al"
+    ]
+  },
+  "G.B1.05.practice.o1.1": {
+    "as": "listen",
+    "say": "Colegii care lucrează aici sunt noi.",
+    "options": [
+      "pe care",
+      "care",
+      "cărora"
+    ]
+  },
+  "G.B1.05.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Письма, которые я получаю, понятны». Замени только o.",
+    "tokens": [
+      "Scrisorile",
+      "pe",
+      "care",
+      "le",
+      "primesc",
+      "sunt",
+      "clare."
+    ],
+    "extra": [
+      "o",
+      "îi"
+    ]
+  },
+  "G.B1.05.practice.o2.1": {
+    "as": "listen",
+    "say": "Persoana cu care vorbesc este colega mea.",
+    "options": [
+      "cu care",
+      "despre care",
+      "pe care"
+    ]
+  },
+  "G.B1.05.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Курс, в котором я участвую, начинается в понедельник». Исправь только de care.",
+    "tokens": [
+      "Cursul",
+      "la",
+      "care",
+      "particip",
+      "începe",
+      "luni."
+    ],
+    "extra": [
+      "de",
+      "pe"
+    ]
+  },
+  "G.B1.05.practice.o3.1": {
+    "as": "choice",
+    "options": [
+      "când",
+      "pe care",
+      "unde"
+    ]
+  },
+  "G.B1.05.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Коллега, которому я пишу, в отъезде». Исправь только căreia.",
+    "tokens": [
+      "Colegul",
+      "căruia",
+      "îi",
+      "scriu",
+      "este",
+      "plecat."
+    ],
+    "extra": [
+      "căreia",
+      "cărora"
+    ]
+  },
+  "G.B1.06.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я уважаю Андрея».",
+    "say": "Îl respect pe Andrei.",
+    "options": [
+      "Îi",
+      "Îl",
+      "O"
+    ]
+  },
+  "G.B1.06.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я приглашаю Мару». Поставь пропущенное слово в начало.",
+    "extra": [
+      "Îl"
+    ],
+    "tokens": [
+      "O",
+      "invit",
+      "pe",
+      "Mara."
+    ]
+  },
+  "G.B1.06.practice.o2.1": {
+    "ask": "Выбери пропущенные слова. «Он зовёт меня, а не тебя».",
+    "as": "choice",
+    "options": [
+      "pe tine",
+      "pe el",
+      "pe mine"
+    ]
+  },
+  "G.B1.06.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я приглашаю именно его». Начни с Îl и замени только lui.",
+    "extra": [
+      "lui"
+    ],
+    "tokens": [
+      "Îl",
+      "invit",
+      "pe",
+      "el."
+    ]
+  },
+  "G.B1.06.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Книгу я прочитаю завтра».",
+    "say": "Cartea o citesc mâine.",
+    "options": [
+      "o",
+      "le",
+      "îl"
+    ]
+  },
+  "G.B1.06.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Документы я отправлю вечером». Замени только выделенное слово.",
+    "extra": [
+      "îl",
+      "o"
+    ],
+    "tokens": [
+      "Documentele",
+      "le",
+      "trimit",
+      "seara."
+    ]
+  },
+  "G.B1.07.practice.a052": {
+    "ask": "Дан пишет в дневнике о самом себе. Выбери одно слово после despre. Dan scrie despre ___.",
+    "as": "choice",
+    "options": [
+      "sieși",
+      "sine",
+      "lui"
+    ]
+  },
+  "G.B1.07.practice.a053": {
+    "ask": "Мара даёт совет самой себе. Выбери одно слово, которое это подчёркивает. Mara își dă ___ un sfat.",
+    "as": "choice",
+    "options": [
+      "sine",
+      "lui",
+      "sieși"
+    ]
+  },
+  "G.B1.07.practice.a294": {
+    "as": "listen",
+    "ask": "«Vlad își verifică biletul». А как сказать «Влад проверил бы свой билет»? Послушай и выбери пропущенную часть. Vlad ___ biletul dacă ar avea timp.",
+    "say": "Vlad și-ar verifica biletul dacă ar avea timp.",
+    "options": [
+      "și-ar verifica",
+      "și-a verificat",
+      "mi-aș verifica"
+    ]
+  },
+  "G.B1.07.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Ана пишет Дану».",
+    "say": "Ana îi scrie lui Dan.",
+    "options": [
+      "le",
+      "îmi",
+      "îi"
+    ]
+  },
+  "G.B1.07.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Начни с Noi. Собери фразу «Мы предлагаем соседям помощь» в заданном порядке.",
+    "extra": [
+      "îi"
+    ],
+    "tokens": [
+      "Noi",
+      "le",
+      "oferim",
+      "vecinilor",
+      "ajutor."
+    ]
+  },
+  "G.B1.07.practice.o2.1": {
+    "ask": "Выбери пропущенное слово. «Ана покупает себе книгу».",
+    "as": "choice",
+    "options": [
+      "își",
+      "îi",
+      "le"
+    ]
+  },
+  "G.B1.07.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Раду готовит себе ужин». Замени только выделенное слово.",
+    "extra": [
+      "îi"
+    ],
+    "tokens": [
+      "Radu",
+      "își",
+      "pregătește",
+      "cina."
+    ]
+  },
+  "G.B1.07.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Она моет себе руки».",
+    "say": "Ea își spală mâinile.",
+    "options": [
+      "se",
+      "își",
+      "ne"
+    ]
+  },
+  "G.B1.07.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я ищу свои ключи». Замени только выделенное слово.",
+    "extra": [
+      "mă"
+    ],
+    "tokens": [
+      "Eu",
+      "îmi",
+      "caut",
+      "cheile."
+    ]
+  },
+  "G.B1.08.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай ответ и выбери пропущенное слово. «Отчёт? Я читаю его сейчас».",
+    "say": "Îl citesc acum.",
+    "options": [
+      "O",
+      "Le",
+      "Îl"
+    ]
+  },
+  "G.B1.08.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери вопрос и ответ «Отчёт? Я прочитал его вчера». Сохрани порядок слов и знаки.",
+    "extra": [
+      "Le-am"
+    ],
+    "tokens": [
+      "Raportul?",
+      "L-am",
+      "citit",
+      "ieri."
+    ]
+  },
+  "G.B1.08.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай ответ и выбери пропущенную часть. «Отчёт? Я хочу его прочитать».",
+    "say": "Vreau să-l citesc.",
+    "options": [
+      "să-l",
+      "să le",
+      "să o"
+    ]
+  },
+  "G.B1.08.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери обе реплики «Документы? Мне нужно их проверить». Исправь только выделенную часть.",
+    "extra": [
+      "lor"
+    ],
+    "tokens": [
+      "Actele?",
+      "Trebuie",
+      "să",
+      "le",
+      "verific."
+    ]
+  },
+  "G.B1.08.practice.o3.1": {
+    "ask": "Выбери просьбу по смыслу. «Отчёт? Прочитай его!»",
+    "as": "choice",
+    "options": [
+      "Citește-o",
+      "Citește-l",
+      "Citește-le"
+    ]
+  },
+  "G.B1.08.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери обе реплики «Билет? Не потеряй его!» Исправь только выделенную часть.",
+    "extra": [
+      "N-o"
+    ],
+    "tokens": [
+      "Biletul?",
+      "Nu-l",
+      "pierde!"
+    ]
+  },
+  "G.B1.09.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я выбрал бы поезд».",
+    "say": "Eu aș alege trenul.",
+    "options": [
+      "ai",
+      "aș",
+      "ar"
+    ]
+  },
+  "G.B1.09.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Начни с Tu. Собери фразу «Ты поехал бы с нами» в заданном порядке.",
+    "extra": [
+      "ar"
+    ],
+    "tokens": [
+      "Tu",
+      "ai",
+      "merge",
+      "cu",
+      "noi."
+    ]
+  },
+  "G.B1.09.practice.o2.1": {
+    "ask": "Выбери пропущенное слово. «Я согласился бы».",
+    "as": "choice",
+    "options": [
+      "fi",
+      "sunt",
+      "fost"
+    ]
+  },
+  "G.B1.09.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Нам следовало бы уйти». Замени только выделенное слово.",
+    "extra": [
+      "plecat."
+    ],
+    "tokens": [
+      "Ar",
+      "trebui",
+      "să",
+      "plecăm."
+    ]
+  },
+  "G.B1.09.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Я хотел бы подтверждение».",
+    "say": "Aș dori o confirmare.",
+    "options": [
+      "Ai dori",
+      "Ar dori",
+      "Aș dori"
+    ]
+  },
+  "G.B1.09.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Вы могли бы говорить медленнее?» Замени только два выделенных слова.",
+    "extra": [
+      "poată"
+    ],
+    "tokens": [
+      "Ați",
+      "putea",
+      "vorbi",
+      "mai",
+      "rar?"
+    ]
+  },
+  "G.B1.10.practice.a206-transfer": {
+    "as": "tiles",
+    "ask": "Собери сообщение для группы. Замени только Dacă сочетанием из трёх слов с caz. Dacă întârzii, vă trimit un mesaj.",
+    "extra": [],
+    "tokens": [
+      "În",
+      "caz",
+      "că",
+      "întârzii,",
+      "vă",
+      "trimit",
+      "un",
+      "mesaj."
+    ]
+  },
+  "G.B1.10.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Если завтра будет время, я приду». После dacă нужно настоящее время.",
+    "say": "Dacă am timp mâine, vin.",
+    "options": [
+      "aveam",
+      "am",
+      "aș avea"
+    ]
+  },
+  "G.B1.10.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Начни с Dacă. Собери фразу «Если пойдёт дождь, мы останемся дома». После Dacă используй настоящее время.",
+    "extra": [
+      "plouăm,"
+    ],
+    "tokens": [
+      "Dacă",
+      "plouă,",
+      "rămânem",
+      "acasă."
+    ]
+  },
+  "G.B1.10.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Если бы у меня было время, я пришёл бы».",
+    "say": "Dacă aș avea timp, aș veni.",
+    "options": [
+      "ai avea",
+      "aș avea",
+      "ar avea"
+    ]
+  },
+  "G.B1.10.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Если бы это было дешевле, я купил бы это». Исправь только выделенную часть.",
+    "extra": [
+      "fie"
+    ],
+    "tokens": [
+      "Dacă",
+      "ar",
+      "fi",
+      "mai",
+      "ieftin,",
+      "l-aș",
+      "cumpăra."
+    ]
+  },
+  "G.B1.10.practice.o3.1": {
+    "ask": "Выбери пропущенное слово. «Не знаю, ходит ли поезд».",
+    "as": "choice",
+    "options": [
+      "dacă",
+      "că",
+      "când"
+    ]
+  },
+  "G.B1.10.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Если не пойдёт дождь, мы выйдем». Замени только выделенное слово.",
+    "extra": [
+      "plouăm,"
+    ],
+    "tokens": [
+      "Dacă",
+      "nu",
+      "plouă,",
+      "ieșim."
+    ]
+  },
+  "G.B1.11.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Документ проверен».",
+    "say": "Documentul este verificat.",
+    "options": [
+      "verificată",
+      "verificat",
+      "verificate"
+    ]
+  },
+  "G.B1.11.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Мальчики приглашены». Исправь только последнее слово.",
+    "extra": [
+      "invitat.",
+      "invitate."
+    ],
+    "tokens": [
+      "Băieții",
+      "sunt",
+      "invitați."
+    ]
+  },
+  "G.B1.11.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Заявка была отправлена вчера».",
+    "say": "Cererea a fost trimisă ieri.",
+    "options": [
+      "a fost",
+      "au fost",
+      "va fi"
+    ]
+  },
+  "G.B1.11.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Документы хранятся здесь». Замени только выделенное слово.",
+    "extra": [
+      "este",
+      "e"
+    ],
+    "tokens": [
+      "Documentele",
+      "sunt",
+      "păstrate",
+      "aici."
+    ]
+  },
+  "G.B1.11.practice.o3.1": {
+    "ask": "Выбери пропущенное слово. «Заявка проверяется секретарём».",
+    "as": "choice",
+    "options": [
+      "la",
+      "pe",
+      "de"
+    ]
+  },
+  "G.B1.11.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Дверь открывается охранником». Замени только выделенное слово.",
+    "extra": [
+      "la",
+      "pe"
+    ],
+    "tokens": [
+      "Ușa",
+      "este",
+      "deschisă",
+      "de",
+      "paznic."
+    ]
+  },
+  "G.B1.12.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Здесь продают билеты».",
+    "say": "Aici se vând bilete.",
+    "options": [
+      "vinde",
+      "vindem",
+      "vând"
+    ]
+  },
+  "G.B1.12.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Заявки принимаются до пятницы». Замени только выделенное слово.",
+    "extra": [
+      "primește",
+      "primim"
+    ],
+    "tokens": [
+      "Se",
+      "primesc",
+      "cereri",
+      "până",
+      "vineri."
+    ]
+  },
+  "G.B1.12.practice.o2.1": {
+    "ask": "Выбери пропущенное слово. «Здесь много работают».",
+    "as": "choice",
+    "options": [
+      "lucrăm",
+      "lucrează",
+      "lucrezi"
+    ]
+  },
+  "G.B1.12.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Здесь можно войти». Замени только выделенное слово.",
+    "extra": [
+      "putem",
+      "puteți"
+    ],
+    "tokens": [
+      "Se",
+      "poate",
+      "intra",
+      "pe",
+      "aici."
+    ]
+  },
+  "G.B1.12.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Ребёнок моется сам».",
+    "say": "Copilul se spală singur.",
+    "options": [
+      "se spală",
+      "te speli",
+      "mă spăl"
+    ]
+  },
+  "G.B1.12.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ана и Дан встречаются в парке». Исправь только выделенную часть.",
+    "extra": [
+      "întâlnește",
+      "întâlnim"
+    ],
+    "tokens": [
+      "Ana",
+      "și",
+      "Dan",
+      "se",
+      "întâlnesc",
+      "în",
+      "parc."
+    ]
+  },
+  "G.B1.13.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Мне нужно прочитать две статьи».",
+    "say": "Am de citit două articole.",
+    "options": [
+      "citit",
+      "citi",
+      "citite"
+    ]
+  },
+  "G.B1.13.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Нам нужно составить план». Замени только выделенное слово.",
+    "extra": [
+      "face",
+      "făcută"
+    ],
+    "tokens": [
+      "Avem",
+      "de",
+      "făcut",
+      "un",
+      "plan."
+    ]
+  },
+  "G.B1.13.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Это документы для проверки. Они ещё не готовы».",
+    "say": "Acestea sunt documentele de verificat. Încă nu sunt gata.",
+    "options": [
+      "de verificat",
+      "de verificate",
+      "de verifica"
+    ]
+  },
+  "G.B1.13.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «У нас есть комната, которую нужно убрать». Замени только выделенное слово.",
+    "extra": [
+      "curățată."
+    ],
+    "tokens": [
+      "Avem",
+      "o",
+      "cameră",
+      "de",
+      "curățat."
+    ]
+  },
+  "G.B1.13.practice.o3.1": {
+    "ask": "Выбери пропущенные слова. «У нас есть стиральная машина».",
+    "as": "choice",
+    "options": [
+      "de spăla",
+      "de spălat",
+      "spălată"
+    ]
+  },
+  "G.B1.13.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это книга для чтения в отпуске». Исправь только выделенную часть.",
+    "extra": [
+      "citește",
+      "citi"
+    ],
+    "tokens": [
+      "Aceasta",
+      "este",
+      "o",
+      "carte",
+      "de",
+      "citit",
+      "în",
+      "vacanță."
+    ]
+  },
+  "G.B1.14.practice.a046": {
+    "as": "tiles",
+    "ask": "«În timp ce se spală pe mâini, Ana cântă». Ана моет руки и поёт. Собери только часть до запятой. Используй gerunziu и укажи, что она моет.",
+    "extra": [
+      "Spălând",
+      "Spălându-te"
+    ],
+    "tokens": [
+      "Spălându-se",
+      "pe",
+      "mâini"
+    ]
+  },
+  "G.B1.14.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Идя домой, я увидел Ану».",
+    "say": "Mergând spre casă, am văzut-o pe Ana.",
+    "options": [
+      "Mergeam",
+      "Mergând",
+      "Merg"
+    ]
+  },
+  "G.B1.14.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Будучи уставшим, я остался дома». Замени только первое слово.",
+    "extra": [
+      "Fiim",
+      "Fost"
+    ],
+    "tokens": [
+      "Fiind",
+      "obosit,",
+      "am",
+      "rămas",
+      "acasă."
+    ]
+  },
+  "G.B1.14.practice.o2.1": {
+    "as": "tiles",
+    "ask": "«Citind ghidul, am descoperit traseul». Собери только часть до запятой со словами în timp ce и глаголом в imperfect. Используй форму «мы» без noi.",
+    "extra": [
+      "citeai",
+      "citea"
+    ],
+    "tokens": [
+      "În",
+      "timp",
+      "ce",
+      "citeam",
+      "ghidul"
+    ]
+  },
+  "G.B1.14.practice.o2.3": {
+    "as": "tiles",
+    "ask": "«Pregătind bagajul, ușa s-a închis». Багаж собирал ты. Собери только часть до запятой с în timp ce и глаголом a pregăti в imperfect, без tu.",
+    "extra": [
+      "pregătea",
+      "pregăteam"
+    ],
+    "tokens": [
+      "În",
+      "timp",
+      "ce",
+      "pregăteai",
+      "bagajul"
+    ]
+  },
+  "G.B1.14.practice.o3.1": {
+    "as": "listen",
+    "say": "Fiind obosit, am plecat. Am plecat pentru că eram obosit.",
+    "options": [
+      "chiar dacă",
+      "după ce",
+      "pentru că"
+    ],
+    "ask": "Послушай и выбери пропущенные слова во второй фразе. «Будучи уставшим, я ушёл. Я ушёл, потому что устал»."
+  },
+  "G.B1.15.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Не знаю, открыт ли офис».",
+    "say": "Nu știu dacă biroul este deschis.",
+    "options": [
+      "cui",
+      "dacă",
+      "cine"
+    ]
+  },
+  "G.B1.15.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Спрашиваю, когда начинается занятие». Замени только выделенное слово.",
+    "extra": [
+      "unde",
+      "cui"
+    ],
+    "tokens": [
+      "Întreb",
+      "când",
+      "începe",
+      "cursul."
+    ]
+  },
+  "G.B1.15.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Не знаю, кто позвонил».",
+    "say": "Nu știu cine a sunat.",
+    "options": [
+      "cine",
+      "cărui",
+      "cui"
+    ]
+  },
+  "G.B1.15.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Не знаю, кому пишет Ана». Замени только выделенное слово.",
+    "extra": [
+      "cine",
+      "cărui"
+    ],
+    "tokens": [
+      "Nu",
+      "știu",
+      "cui",
+      "îi",
+      "scrie",
+      "Ana."
+    ]
+  },
+  "G.B1.15.practice.o3.1": {
+    "as": "tiles",
+    "ask": "Собери только три пропущенных слова. «Не знаю, во сколько отправляется поезд».",
+    "extra": [
+      "cât",
+      "câte"
+    ],
+    "tokens": [
+      "la",
+      "ce",
+      "oră"
+    ]
+  },
+  "G.B1.15.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Не знаю, сколько копий нужно принести». Речь о документах. Замени только выделенное слово.",
+    "extra": [
+      "câți",
+      "cât"
+    ],
+    "tokens": [
+      "Nu",
+      "știu",
+      "câte",
+      "copii",
+      "trebuie",
+      "să",
+      "aduc."
+    ]
+  },
+  "G.B1.16.practice.a261": {
+    "as": "choice",
+    "ask": "Выбери пару форм a fi по порядку. По словам Дана, магазин открыт и сейчас (настоящее время). По словам Аны, тогда он был открыт, но уже закрылся (imperfect).",
+    "options": [
+      "era/este",
+      "este/era",
+      "este/este"
+    ]
+  },
+  "G.B1.16.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Приду», — говорит Ана. Ана говорит, что придёт.",
+    "say": "Ana spune: „Vin.” Ana spune că vine.",
+    "options": [
+      "vin",
+      "vii",
+      "vine"
+    ]
+  },
+  "G.B1.16.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери обе фразы. «Уезжаем», — говорят они. Они говорят, что уезжают. Исправь только глагол в пересказе.",
+    "tokens": [
+      "Ei",
+      "spun:",
+      "„Plecăm.”",
+      "Ei",
+      "spun",
+      "că",
+      "pleacă."
+    ],
+    "extra": [
+      "plecați."
+    ]
+  },
+  "G.B1.16.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Он сказал, что занят».",
+    "say": "A spus că este ocupat.",
+    "options": [
+      "să",
+      "că",
+      "dacă"
+    ]
+  },
+  "G.B1.16.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Он попросил меня подождать». Сохрани слова и знаки из примера.",
+    "tokens": [
+      "M-a",
+      "rugat",
+      "să",
+      "aștept."
+    ],
+    "extra": [
+      "că"
+    ]
+  },
+  "G.B1.16.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Он спросил, открыт ли офис». Замени только выделенное слово.",
+    "tokens": [
+      "A",
+      "întrebat",
+      "dacă",
+      "biroul",
+      "este",
+      "deschis."
+    ],
+    "extra": [
+      "că"
+    ]
+  },
+  "G.B1.16.practice.o3.1": {
+    "as": "tiles",
+    "ask": "Luni a spus „Vin mâine”. «Приду завтра», — сказал он в понедельник. В среду пересказываем его слова. Собери только пропуск со значением «на следующий день».",
+    "tokens": [
+      "a",
+      "doua",
+      "zi"
+    ],
+    "extra": [
+      "doilea"
+    ]
+  },
+  "G.B1.17.practice.a192": {
+    "as": "tiles",
+    "ask": "Ответь другу. Nu ies ___ (a avea, я · mult de lucru). Собери только пропуск. Замени fiindcă одним словом из урока со значением причины. Сохрани порядок и используй настоящее время без «я».",
+    "tokens": [
+      "deoarece",
+      "am",
+      "mult",
+      "de",
+      "lucru"
+    ],
+    "extra": [
+      "are"
+    ]
+  },
+  "G.B1.17.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слова для пропуска. «Я опоздал, потому что автобус не пришёл».",
+    "say": "Am întârziat pentru că autobuzul nu a venit.",
+    "options": [
+      "pentru că",
+      "ca să",
+      "așa că"
+    ]
+  },
+  "G.B1.17.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Заявка неполная, потому что нет подписи». Замени только выделенные слова.",
+    "tokens": [
+      "Cererea",
+      "nu",
+      "este",
+      "completă,",
+      "deoarece",
+      "lipsește",
+      "semnătura."
+    ],
+    "extra": [
+      "deci"
+    ]
+  },
+  "G.B1.17.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери форму слова «дождь» для фразы «Я опоздал из-за дождя».",
+    "options": [
+      "ploaia",
+      "ploii",
+      "ploaie"
+    ]
+  },
+  "G.B1.17.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я пропустил поезд из-за опоздания». Исправь только последнее слово.",
+    "tokens": [
+      "Am",
+      "pierdut",
+      "trenul",
+      "din",
+      "cauza",
+      "întârzierii."
+    ],
+    "extra": [
+      "întârzierea."
+    ]
+  },
+  "G.B1.17.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слова для пропуска. «Было холодно, поэтому я вошёл».",
+    "say": "Era frig, așa că am intrat.",
+    "options": [
+      "pentru că",
+      "chiar dacă",
+      "așa că"
+    ]
+  },
+  "G.B1.17.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «У меня не было наличных, поэтому я заплатил картой». Замени только выделенные слова.",
+    "tokens": [
+      "Nu",
+      "aveam",
+      "numerar,",
+      "așa",
+      "că",
+      "am",
+      "plătit",
+      "cu",
+      "cardul."
+    ],
+    "extra": []
+  },
+  "G.B1.18.practice.a202": {
+    "as": "tiles",
+    "ask": "Am schimbat lămpile ___. Зачем поменяли лампы? Замени ca să reducem consumul оборотом с în, scop и reducerea consumului. Собери только пропуск.",
+    "tokens": [
+      "în",
+      "scopul",
+      "reducerii",
+      "consumului"
+    ],
+    "extra": [
+      "reducerea"
+    ]
+  },
+  "G.B1.18.practice.a210": {
+    "as": "tiles",
+    "ask": "Era întuneric, ___ (я · a aprinde · lumina). Собери продолжение. Начни с разговорного «так что» из двух слов. Сохрани порядок и используй perfect compus без «я».",
+    "tokens": [
+      "așa",
+      "că",
+      "am",
+      "aprins",
+      "lumina"
+    ],
+    "extra": [
+      "ai"
+    ]
+  },
+  "G.B1.18.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я пришёл, чтобы спросить».",
+    "say": "Am venit ca să întreb.",
+    "options": [
+      "întrebi",
+      "întreb",
+      "întreabă"
+    ]
+  },
+  "G.B1.18.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я отправил карту, чтобы он легко добрался». Исправь только выделенный глагол.",
+    "tokens": [
+      "Am",
+      "trimis",
+      "harta",
+      "ca",
+      "să",
+      "ajungă",
+      "ușor."
+    ],
+    "extra": [
+      "ajunge"
+    ]
+  },
+  "G.B1.18.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я читаю, чтобы понять правило».",
+    "say": "Citesc pentru a înțelege regula.",
+    "options": [
+      "înțelege",
+      "înțeleg",
+      "înțelegi"
+    ]
+  },
+  "G.B1.18.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я пишу, чтобы подтвердить получение». Исправь только выделенный глагол.",
+    "tokens": [
+      "Scriu",
+      "pentru",
+      "a",
+      "confirma",
+      "primirea."
+    ],
+    "extra": [
+      "confirmăm"
+    ]
+  },
+  "G.B1.18.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слова для пропуска. «Было поздно, поэтому я ушёл».",
+    "options": [
+      "ca să",
+      "pentru că",
+      "așa că"
+    ]
+  },
+  "G.B1.18.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я проверил, поэтому теперь знаю». Замени только выделенные слова.",
+    "tokens": [
+      "Am",
+      "verificat,",
+      "așa",
+      "că",
+      "acum",
+      "știu."
+    ],
+    "extra": []
+  },
+  "G.B1.19.practice.a221": {
+    "as": "tiles",
+    "ask": "În ciuda ___, copiii au rămas în parc. Хотя дул ветер, дети остались в парке. Разверни În ciuda vântului с помощью fapt и bătea vântul в этом порядке. Собери только пропуск.",
+    "tokens": [
+      "faptului",
+      "că",
+      "bătea",
+      "vântul"
+    ],
+    "extra": [
+      "faptul"
+    ]
+  },
+  "G.B1.19.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Хотя он дорогой, я его покупаю. Я знаю цену».",
+    "say": "Deși este scump, îl cumpăr; știu prețul.",
+    "options": [
+      "Dacă",
+      "Fiindcă",
+      "Deși"
+    ]
+  },
+  "G.B1.19.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Хотя я устал, я продолжил». Замени только выделенные слова.",
+    "tokens": [
+      "Deși",
+      "eram",
+      "obosit,",
+      "am",
+      "continuat."
+    ],
+    "extra": [
+      "Fiindcă"
+    ]
+  },
+  "G.B1.19.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Было холодно. И всё же я вышел».",
+    "say": "Era frig. Totuși, am ieșit.",
+    "options": [
+      "Totuși",
+      "Așadar",
+      "Deci"
+    ]
+  },
+  "G.B1.19.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери обе фразы «Я позвонил. Всё же ответа не получил». Замени только выделенные слова.",
+    "tokens": [
+      "Am",
+      "sunat.",
+      "Totuși,",
+      "nu",
+      "am",
+      "primit",
+      "un",
+      "răspuns."
+    ],
+    "extra": [
+      "Așadar,"
+    ]
+  },
+  "G.B1.19.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери форму слова «дождь» для фразы «Несмотря на дождь, мы уехали».",
+    "options": [
+      "ploaie",
+      "ploaia",
+      "ploii"
+    ]
+  },
+  "G.B1.19.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Хотя шёл дождь, мы уехали». Замени только выделенные слова.",
+    "tokens": [
+      "Deși",
+      "ploua,",
+      "am",
+      "plecat."
+    ],
+    "extra": [
+      "Fiindcă"
+    ]
+  },
+  "G.B1.20.practice.a241": {
+    "as": "tiles",
+    "ask": "Собери два оборота «кроме» через запятую вместо косой черты. На репетиции не было только Ины (три слова перед Ina). На концерт пришли и мать, и отец (два слова перед mama в форме «кого?»).",
+    "tokens": [
+      "în",
+      "afară",
+      "de",
+      "Ina,",
+      "În",
+      "afara",
+      "mamei"
+    ],
+    "extra": []
+  },
+  "G.B1.20.practice.a244": {
+    "as": "tiles",
+    "ask": "Клиент то просит счёт, то отказывается от него. Собери оба пропуска с «то… то…» из урока. Сохрани порядок cere factura и renunță la ea. Раздели части запятой вместо косой черты.",
+    "tokens": [
+      "ba",
+      "cere",
+      "factura,",
+      "ba",
+      "renunță",
+      "la",
+      "ea"
+    ],
+    "extra": []
+  },
+  "G.B1.20.practice.o1.1": {
+    "as": "tiles",
+    "ask": "Собери только начало фразы «Во-первых, стоимость ниже».",
+    "tokens": [
+      "În",
+      "primul",
+      "rând"
+    ],
+    "extra": [
+      "prima"
+    ]
+  },
+  "G.B1.20.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Следовательно, мы выбираем этот маршрут». Замени только выделенные слова. Сохрани нужную запятую.",
+    "tokens": [
+      "Prin",
+      "urmare,",
+      "alegem",
+      "acest",
+      "traseu."
+    ],
+    "extra": []
+  },
+  "G.B1.20.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я выбрал курс. Он начинается в понедельник».",
+    "say": "Am ales un curs. Acesta începe luni.",
+    "options": [
+      "Aceasta",
+      "Acesta",
+      "Aceștia"
+    ]
+  },
+  "G.B1.20.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери обе фразы «Пришли двое коллег. Они принесли материалы». Исправь только выделенное слово.",
+    "tokens": [
+      "Au",
+      "venit",
+      "doi",
+      "colegi.",
+      "Aceștia",
+      "au",
+      "adus",
+      "materialele."
+    ],
+    "extra": [
+      "Acestea"
+    ]
+  },
+  "G.B1.20.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слова для пропуска. «Курс полезен. Кроме того, он проходит недалеко».",
+    "say": "Cursul este util. De asemenea, este aproape.",
+    "options": [
+      "De aceea",
+      "În schimb",
+      "De asemenea"
+    ]
+  },
+  "G.B1.20.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери обе фразы «У меня не было времени. Поэтому я перенёс визит». Замени только выделенные слова. Сохрани нужную запятую.",
+    "tokens": [
+      "Nu",
+      "aveam",
+      "timp.",
+      "De",
+      "aceea,",
+      "am",
+      "amânat",
+      "vizita."
+    ],
+    "extra": []
+  },
+  "G.B1.21.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я думаю, этот вариант полезен».",
+    "say": "Cred că această variantă este utilă.",
+    "options": [
+      "să",
+      "că",
+      "de"
+    ]
+  },
+  "G.B1.21.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я согласен с предложением». Замени только выделенное слово.",
+    "tokens": [
+      "Sunt",
+      "de",
+      "acord",
+      "cu",
+      "propunerea."
+    ],
+    "extra": [
+      "despre"
+    ]
+  },
+  "G.B1.21.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Мы могли бы проверить расписание».",
+    "say": "Am putea verifica programul.",
+    "options": [
+      "verificăm",
+      "verificat",
+      "verifica"
+    ]
+  },
+  "G.B1.21.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Рекомендую тебе спросить на стойке регистрации». Исправь только выделенный глагол.",
+    "tokens": [
+      "Îți",
+      "recomand",
+      "să",
+      "întrebi",
+      "la",
+      "recepție."
+    ],
+    "extra": [
+      "întreabă"
+    ]
+  },
+  "G.B1.21.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Я понимаю преимущество, но стоимость высока».",
+    "options": [
+      "dar",
+      "deci",
+      "fiindcă"
+    ]
+  },
+  "G.B1.21.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Хотя это близко, оно недоступно». Замени только выделенные слова.",
+    "tokens": [
+      "Deși",
+      "este",
+      "aproape,",
+      "nu",
+      "este",
+      "accesibil."
+    ],
+    "extra": []
+  },
+  "G.B1.22.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Прошу тебя прийти в пять».",
+    "say": "Te rog să vii la cinci.",
+    "options": [
+      "Îți",
+      "Tu",
+      "Te"
+    ]
+  },
+  "G.B1.22.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Ты можешь подтвердить время?» Исправь только первое слово.",
+    "tokens": [
+      "Poți",
+      "să",
+      "confirmi",
+      "ora?"
+    ],
+    "extra": [
+      "Puteți"
+    ]
+  },
+  "G.B1.22.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слова для пропуска. «Вы могли бы проверить документ?»",
+    "say": "Ați putea verifica documentul?",
+    "options": [
+      "Ai putea",
+      "Ați putea",
+      "Aș putea"
+    ]
+  },
+  "G.B1.22.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери вежливую просьбу «Я хотел бы изменить дату». Исправь только выделенные слова.",
+    "tokens": [
+      "Aș",
+      "dori",
+      "să",
+      "modific",
+      "data."
+    ],
+    "extra": [
+      "Ați"
+    ]
+  },
+  "G.B1.22.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Я пишу вам по поводу бронирования».",
+    "options": [
+      "cu",
+      "la",
+      "de"
+    ]
+  },
+  "G.B1.22.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери подпись «С уважением, Андрей Попеску». Исправь только выделенное слово.",
+    "tokens": [
+      "Cu",
+      "stimă,",
+      "Andrei",
+      "Popescu."
+    ],
+    "extra": [
+      "stimei,"
+    ]
+  },
+  "G.B1.23.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери существительное от a verifica. «Проверка документов занимает десять минут».",
+    "say": "Verificarea documentelor durează zece minute.",
+    "options": [
+      "Verificarea",
+      "Verifică",
+      "Verificată"
+    ]
+  },
+  "G.B1.23.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «После заполнения бланка поставьте подпись». Замени только выделенное слово.",
+    "tokens": [
+      "După",
+      "completarea",
+      "formularului,",
+      "semnați."
+    ],
+    "extra": [
+      "completez"
+    ]
+  },
+  "G.B1.23.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Он организатор встречи».",
+    "options": [
+      "organizarea",
+      "organizatorul",
+      "organizatoarea"
+    ]
+  },
+  "G.B1.23.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «План хорошо организован». Исправь только последнее слово.",
+    "tokens": [
+      "Planul",
+      "este",
+      "bine",
+      "organizat."
+    ],
+    "extra": [
+      "organizată."
+    ]
+  },
+  "G.B1.23.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я получил полезную информацию».",
+    "say": "Am primit o informație utilă.",
+    "options": [
+      "informații",
+      "informativă",
+      "informație"
+    ]
+  },
+  "G.B1.23.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это информационный текст». Исправь только последнее слово.",
+    "tokens": [
+      "Acesta",
+      "este",
+      "un",
+      "text",
+      "informativ."
+    ],
+    "extra": [
+      "informativă."
+    ]
+  },
+  "G.B1.24.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Нам нужно принять решение».",
+    "say": "Trebuie să luăm o decizie.",
+    "options": [
+      "facem",
+      "dăm",
+      "luăm"
+    ]
+  },
+  "G.B1.24.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Завтра я подаю заявление». Исправь только выделенный глагол.",
+    "tokens": [
+      "Mâine",
+      "depun",
+      "o",
+      "cerere."
+    ],
+    "extra": [
+      "depune"
+    ]
+  },
+  "G.B1.24.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Я забочусь о детях».",
+    "options": [
+      "de",
+      "la",
+      "cu"
+    ]
+  },
+  "G.B1.24.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Мы участвуем во встрече». Замени только выделенное слово.",
+    "tokens": [
+      "Luăm",
+      "parte",
+      "la",
+      "întâlnire."
+    ],
+    "extra": [
+      "de"
+    ]
+  },
+  "G.B1.24.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слова для пропуска. «Я участвую в практическом семинаре».",
+    "say": "Eu iau parte la atelier.",
+    "options": [
+      "fac parte",
+      "iau parte",
+      "iei parte"
+    ]
+  },
+  "G.B1.24.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я отвечаю за расписание». Замени только выделенное слово.",
+    "tokens": [
+      "Sunt",
+      "responsabil",
+      "de",
+      "program."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.B1.25.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я не расслышал последнюю цифру».",
+    "say": "Nu am auzit ultima cifră.",
+    "options": [
+      "auzeam",
+      "auzit",
+      "aud"
+    ]
+  },
+  "G.B1.25.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Можете повторить время?» Исправь только выделенное слово.",
+    "tokens": [
+      "Puteți",
+      "să",
+      "repetați",
+      "ora?"
+    ],
+    "extra": [
+      "repetă"
+    ]
+  },
+  "G.B1.25.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Вы сказали пятнадцать или пятьдесят?»",
+    "say": "Ați spus cincisprezece sau cincizeci?",
+    "options": [
+      "sau",
+      "și",
+      "dar"
+    ]
+  },
+  "G.B1.25.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Значит, я прихожу в десять, верно?» Исправь только последнее слово.",
+    "tokens": [
+      "Deci",
+      "vin",
+      "la",
+      "zece,",
+      "corect?"
+    ],
+    "extra": [
+      "corectă?"
+    ]
+  },
+  "G.B1.25.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Я имею в виду четверг, а не вторник».",
+    "options": [
+      "spus",
+      "spui",
+      "spun"
+    ]
+  },
+  "G.B1.25.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «На самом деле встреча в шесть, а не в пять». Замени только выделенные слова.",
+    "tokens": [
+      "De",
+      "fapt,",
+      "întâlnirea",
+      "este",
+      "la",
+      "șase,",
+      "nu",
+      "la",
+      "cinci."
+    ],
+    "extra": []
+  },
+  "G.B1.26.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Это предмет, которым открываешь дверь».",
+    "say": "Este un obiect cu care deschizi ușa.",
+    "options": [
+      "pe care",
+      "cu care",
+      "la care"
+    ]
+  },
+  "G.B1.26.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это человек, который переводит тексты». Сохрани слова, их порядок и точку.",
+    "tokens": [
+      "Este",
+      "o",
+      "persoană",
+      "care",
+      "traduce",
+      "texte."
+    ],
+    "extra": [
+      "unde"
+    ]
+  },
+  "G.B1.26.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Это используется, чтобы измерять время».",
+    "say": "Se folosește pentru a măsura timpul.",
+    "options": [
+      "măsurăm",
+      "măsoară",
+      "măsura"
+    ]
+  },
+  "G.B1.26.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это служит для открывания двери». Замени только выделенное слово.",
+    "tokens": [
+      "Servește",
+      "la",
+      "deschiderea",
+      "ușii."
+    ],
+    "extra": [
+      "de"
+    ]
+  },
+  "G.B1.26.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери пропущенные слова. «Ана говорит, что не может прийти».",
+    "options": [
+      "spune că",
+      "spune să",
+      "spun că"
+    ]
+  },
+  "G.B1.26.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Она говорит, что, вероятно, опоздает». Замени только выделенное слово.",
+    "tokens": [
+      "Ea",
+      "spune",
+      "că",
+      "probabil",
+      "va",
+      "întârzia."
+    ],
+    "extra": [
+      "confirmat"
+    ]
+  },
+  "G.B1.27.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Согласно объявлению, курс начинается в понедельник».",
+    "say": "Potrivit anunțului, cursul începe luni.",
+    "options": [
+      "anunțul",
+      "anunțului",
+      "anunțurile"
+    ]
+  },
+  "G.B1.27.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Автор говорит, что предложение ограничено». Исправь только выделенную часть.",
+    "tokens": [
+      "Autorul",
+      "spune",
+      "că",
+      "oferta",
+      "este",
+      "limitată."
+    ],
+    "extra": [
+      "să"
+    ]
+  },
+  "G.B1.27.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я прочитал только две главы». Сохрани слова, их порядок и точку.",
+    "tokens": [
+      "Am",
+      "citit",
+      "doar",
+      "două",
+      "capitole."
+    ],
+    "extra": [
+      "decât"
+    ]
+  },
+  "G.B1.27.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Вероятно, расписание изменится». Замени только первое слово, сохрани запятую.",
+    "tokens": [
+      "Probabil,",
+      "programul",
+      "se",
+      "va",
+      "schimba."
+    ],
+    "extra": [
+      "Sigur,"
+    ]
+  },
+  "G.B1.27.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Не уточняется, есть ли скидка».",
+    "say": "Nu se precizează dacă există reducere.",
+    "options": [
+      "se precizau",
+      "să precizeze",
+      "se precizează"
+    ]
+  },
+  "G.B1.27.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Неясно, включает ли предложение транспорт». Замени только выделенное слово.",
+    "tokens": [
+      "Nu",
+      "este",
+      "clar",
+      "dacă",
+      "oferta",
+      "include",
+      "transportul."
+    ],
+    "extra": [
+      "că"
+    ]
+  },
+  "G.B1.28.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. «Я работал над отчётом, когда пришёл ответ». Работа уже шла.",
+    "say": "Lucram la raport când a venit răspunsul.",
+    "options": [
+      "Lucrez",
+      "Lucram",
+      "Lucrase"
+    ]
+  },
+  "G.B1.28.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «В то время в команде было три участника». Замени только выделенное слово.",
+    "tokens": [
+      "Pe",
+      "atunci",
+      "echipa",
+      "avea",
+      "trei",
+      "membri."
+    ],
+    "extra": [
+      "avem",
+      "aveau"
+    ]
+  },
+  "G.B1.28.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я проверил, чтобы мы избежали ошибок».",
+    "say": "Am verificat ca să evităm greșelile.",
+    "options": [
+      "evităm",
+      "evitați",
+      "evită"
+    ]
+  },
+  "G.B1.28.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Мы могли бы изменить порядок этапов». Замени только выделенное слово.",
+    "tokens": [
+      "Am",
+      "putea",
+      "schimba",
+      "ordinea",
+      "etapelor."
+    ],
+    "extra": [
+      "schimbăm"
+    ]
+  },
+  "G.B1.28.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери пропущенное слово. «Не знаю, окончателен ли результат».",
+    "options": [
+      "să",
+      "ca",
+      "dacă"
+    ]
+  },
+  "G.B1.29.practice.01": {
+    "as": "choice",
+    "ask": "Сегодня вы едете на том же поезде, что и вчера. Выбери одно слово со значением «тот же».",
+    "options": [
+      "aceeași",
+      "același",
+      "aceiași"
+    ]
+  },
+  "G.B1.29.practice.02": {
+    "as": "listen",
+    "ask": "Две сестры живут на одной и той же улице. Послушай и выбери слово со значением «той же».",
+    "say": "Surorile locuiesc pe aceeași stradă.",
+    "options": [
+      "aceleași",
+      "același",
+      "aceeași"
+    ]
+  },
+  "G.B1.29.practice.03": {
+    "as": "listen",
+    "ask": "В семье два сына. Послушай и выбери одно слово со значением «другой из двух», не повторяя «сын».",
+    "say": "Un fiu lucrează la Iași. Celălalt lucrează la Brașov.",
+    "options": [
+      "Celălalt",
+      "Ceilalți",
+      "Cealaltă"
+    ]
+  },
+  "G.B1.29.practice.05": {
+    "as": "choice",
+    "ask": "Вход открыт всем без исключения. Выбери одно слово со значением «кто угодно».",
+    "options": [
+      "orice",
+      "oricui",
+      "oricine"
+    ]
+  },
+  "G.B1.29.practice.07": {
+    "as": "listen",
+    "ask": "Друг не ограничивает выбор подарка. Послушай и выбери одно слово со значением «что угодно».",
+    "say": "Poți să-mi aduci orice.",
+    "options": [
+      "oricui",
+      "orice",
+      "oricine"
+    ]
+  },
+  "G.B1.29.practice.09": {
+    "as": "choice",
+    "ask": "Ты выполнил задание полностью. Выбери два слова со значением «всё, что».",
+    "options": [
+      "tot ce",
+      "cei care",
+      "cel care"
+    ]
+  },
+  "G.B1.29.practice.11": {
+    "as": "choice",
+    "ask": "Речь только о девушках из команды. Выбери два слова со значением «те, которые». Используй краткую форму «те» и care.",
+    "options": [
+      "Cei care",
+      "Cele care",
+      "Cea care"
+    ]
+  },
+  "G.B1.30.practice.01": {
+    "as": "tiles",
+    "ask": "Два ученика бегут, трое детей играют. Расставь четыре формы слов elev и copil по порядку пропусков в подписях к фото.",
+    "tokens": [
+      "elevi",
+      "copii",
+      "elevii",
+      "copiii"
+    ]
+  },
+  "G.B1.30.practice.05": {
+    "as": "tiles",
+    "ask": "Собери три формы a fi по порядку пропусков в напоминании Виктору. Начни с заглавной буквы.",
+    "tokens": [
+      "Fii",
+      "fi",
+      "fii"
+    ]
+  },
+  "G.B1.30.practice.08": {
+    "as": "tiles",
+    "ask": "Собери предложение с точкой. Перенеси день недели в конец, сразу после названия языка. Проверь заглавные и строчные буквы.",
+    "tokens": [
+      "Traducem",
+      "din",
+      "franceză",
+      "luni."
+    ]
+  },
+  "G.B1.30.practice.09": {
+    "as": "tiles",
+    "ask": "Собери две фразы для чата о задержке поезда. Сначала сообщение, потом вопрос другу. Сохрани порядок слов, проверь заглавные буквы и знаки.",
+    "tokens": [
+      "Trenul",
+      "întârzie.",
+      "Mă",
+      "aștepți?"
+    ]
+  },
+  "G.B1.30.practice.10": {
+    "as": "tiles",
+    "ask": "Собери две фразы с точками. Сначала подведи итог, затем приведи пример. Сохрани порядок слов и отдели вводные слова запятыми.",
+    "tokens": [
+      "În",
+      "concluzie,",
+      "avem",
+      "timp.",
+      "De",
+      "exemplu,",
+      "putem",
+      "vizita",
+      "parcul."
+    ]
+  },
+  "G.B1.31.practice.f14": {
+    "as": "listen",
+    "ask": "В музее очередь. Предложи, что сделать вместе. Выбери форму «я предлагаю» в настоящем времени. Не называй себя и адресата.",
+    "say": "Propun să revenim după prânz.",
+    "options": [
+      "Propui",
+      "Propun",
+      "Propunem"
+    ]
+  },
+  "G.B1.31.practice.f16": {
+    "as": "tiles",
+    "ask": "Ты согласен только с датой. Место ещё обсуждается. Собери начало фразы «я согласен с…» через слово «согласие», без «я».",
+    "tokens": [
+      "Sunt",
+      "de",
+      "acord",
+      "cu"
+    ],
+    "extra": [
+      "Ești"
+    ]
+  },
+  "G.B1.31.practice.f18": {
+    "as": "tiles",
+    "ask": "Это твоё мнение. Собери из трёх слов выражение «по моему мнению».",
+    "tokens": [
+      "După",
+      "părerea",
+      "mea"
+    ],
+    "extra": [
+      "meu"
+    ]
+  },
+  "G.B1.31.practice.f21": {
+    "as": "choice",
+    "ask": "Ирина говорит о себе. Выбери «твёрдо намерена» с прилагательным из таблицы, без «я».",
+    "options": [
+      "Sunt hotărâtă",
+      "Sunt hotărât",
+      "Suntem hotărâte"
+    ]
+  },
+  "G.B1.31.practice.f72": {
+    "as": "listen",
+    "ask": "Узнай о занятии. Выбери «меня интересует» в настоящем времени, без усиления.",
+    "say": "Mă interesează cursul de dans. Cât costă?",
+    "options": [
+      "Îmi interesează",
+      "Mă interesez",
+      "Mă interesează"
+    ]
+  },
+  "G.B1.31.practice.wish": {
+    "as": "choice",
+    "ask": "Это пока мечта. Выбери, как сказать «мне хотелось бы» с глаголом «хотеть». Сохрани смысл «бы» и опусти «я».",
+    "options": [
+      "Ai vrea",
+      "Aș vrea",
+      "Am vrea"
+    ]
+  },
+  "G.B1.32.practice.f12": {
+    "as": "choice",
+    "ask": "Соседка сообщила о смерти брата. Закончи записку от жильцов одним словом со значением «соболезнования».",
+    "options": [
+      "felicitări",
+      "mulțumiri",
+      "condoleanțe"
+    ]
+  },
+  "G.B1.32.practice.f29": {
+    "as": "choice",
+    "ask": "Ты радуешься скорой встрече с котёнком. Выбери два слова со значением «жду не дождусь» в настоящем времени.",
+    "options": [
+      "Abia aștepți",
+      "Abia aștept",
+      "Abia așteptăm"
+    ]
+  },
+  "G.B1.32.practice.f33": {
+    "as": "listen",
+    "ask": "У друга отменили рейс. Послушай и выбери два слова, чтобы закончить выражение «мне жаль».",
+    "say": "Îmi pare rău că ți-au anulat zborul.",
+    "options": [
+      "pare rău",
+      "par rău",
+      "pari rău"
+    ]
+  },
+  "G.B1.32.practice.f71": {
+    "as": "listen",
+    "ask": "После карусели ребёнка тошнит. Послушай и выбери одно существительное, чтобы передать его ощущение от первого лица.",
+    "say": "Mi-e greață după atâtea ture.",
+    "options": [
+      "frică",
+      "rușine",
+      "greață"
+    ]
+  },
+  "G.B1.32.practice.f73": {
+    "as": "choice",
+    "ask": "Ты говоришь с сестрой о новой соседке. Чтобы мягко сказать, что она тебе не нравится, выбери форму прилагательного «симпатична».",
+    "options": [
+      "simpatică",
+      "simpatic",
+      "simpatice"
+    ]
+  },
+  "G.B1.32.practice.r03": {
+    "as": "choice",
+    "ask": "На рисунке маленькая девочка. Выбери уменьшительное слово из словаря урока в нужной форме для подписи.",
+    "options": [
+      "fete",
+      "fetiță",
+      "fetițe"
+    ]
+  },
+  "G.B1.33.practice.f38": {
+    "as": "choice",
+    "ask": "Сегодня среда. Встреча через два дня, а друг думает, что завтра. Поправь его, выбрав день недели.",
+    "options": [
+      "joi",
+      "sâmbătă",
+      "vineri"
+    ]
+  },
+  "G.B1.33.practice.f51": {
+    "as": "tiles",
+    "ask": "Благодаря стрелкам новичок сразу понял схему. Собери выражение из таблицы, которое даёт схеме положительную оценку.",
+    "tokens": [
+      "ușor",
+      "de",
+      "înțeles"
+    ]
+  },
+  "G.B1.33.practice.f52": {
+    "as": "listen",
+    "ask": "Ты объяснил, где сдавать рисунок. Попроси повторить именно место. Выбери одно вопросительное слово.",
+    "say": "Lași desenul la intrare. Spune-mi, unde lași desenul?",
+    "options": [
+      "unde",
+      "când",
+      "cum"
+    ]
+  },
+  "G.B1.33.practice.f62": {
+    "as": "listen",
+    "ask": "Ты предложил ехать поездом. Коллега говорит, что вокзал закрыт. Предложи городской автобус одним словом с артиклем в единственном числе.",
+    "say": "Gara e închisă. — Atunci mergem cu autobuzul.",
+    "options": [
+      "autobuz",
+      "autobuzul",
+      "autobuzele"
+    ]
+  },
+  "G.B1.33.practice.pair": {
+    "as": "choice",
+    "ask": "Свяжи две фразы. Выбери одно слово со значением «обе».",
+    "options": [
+      "ambii",
+      "amândoi",
+      "ambele"
+    ]
+  },
+  "G.B1.33.practice.replace": {
+    "as": "tiles",
+    "ask": "На афише мало места. Предложи рисунок вместо фотографии. Собери выражение из таблицы для такой замены.",
+    "tokens": [
+      "în",
+      "loc",
+      "de"
+    ],
+    "extra": [
+      "din"
+    ]
+  },
+  "G.B1.34.practice.f27": {
+    "as": "listen",
+    "ask": "Скажи без упрёка, что звук немного мешает. Послушай и выбери два слова из словаря со значением «мне мешает».",
+    "say": "Mă deranjează sunetul telefonului în timpul lecției.",
+    "options": [
+      "mă deranjează",
+      "îmi deranjează",
+      "mă deranjez"
+    ]
+  },
+  "G.B1.34.practice.f75": {
+    "as": "tiles",
+    "ask": "Коллега пока не сдержал обещание. Собери «больше не доверяю» из четырёх слов с существительным из урока, без «я».",
+    "tokens": [
+      "nu",
+      "mai",
+      "am",
+      "încredere"
+    ],
+    "extra": [
+      "ai"
+    ]
+  },
+  "G.B1.34.practice.f77": {
+    "as": "listen",
+    "ask": "Тебе осталась только ночная смена. Послушай и выбери два слова после отрицания, чтобы сказать «нет выбора» по образцу урока.",
+    "say": "Nu am de ales. Cui îi dau cheia dimineață?",
+    "options": [
+      "de alegere",
+      "de alege",
+      "de ales"
+    ]
+  },
+  "G.B1.34.practice.floor": {
+    "as": "tiles",
+    "ask": "Ты хочешь вступить в спор о цене. Собери «можно вмешаться» из трёх слов по образцу урока, без «я».",
+    "tokens": [
+      "pot",
+      "să",
+      "intervin"
+    ],
+    "extra": [
+      "poți"
+    ]
+  },
+  "G.B1.34.practice.plan": {
+    "as": "choice",
+    "ask": "У команды два разных срока. Выбери день отправки отчёта после изменения плана.",
+    "options": [
+      "joi",
+      "miercuri",
+      "luni"
+    ]
+  },
+  "G.B1.34.practice.t21": {
+    "as": "choice",
+    "ask": "Ира предлагает поменяться обязанностями. Выбери для ответа новый день проверки списка.",
+    "options": [
+      "marți",
+      "luni",
+      "miercuri"
+    ]
+  },
+  "G.B1.34.practice.t22": {
+    "as": "tiles",
+    "ask": "В редакции считают, что всё написал коллега. Возрази им. Собери «я написал». Начни с «я».",
+    "tokens": [
+      "eu",
+      "am",
+      "scris"
+    ],
+    "extra": [
+      "ai"
+    ]
+  },
+  "G.B1.35.practice.c10": {
+    "as": "choice",
+    "ask": "Когда школьники забирают значки? Выбери одно слово по-румынски — день недели.",
+    "options": [
+      "miercuri",
+      "joi",
+      "vineri"
+    ]
+  },
+  "G.B1.35.practice.f34": {
+    "as": "tiles",
+    "ask": "После числа добавь своё мнение. Собери выражение «по моему мнению» из словаря.",
+    "tokens": [
+      "după",
+      "părerea",
+      "mea"
+    ],
+    "extra": [
+      "meu"
+    ]
+  },
+  "G.B1.35.practice.quote": {
+    "as": "listen",
+    "ask": "По словам библиотекаря, книги вернули. Послушай и выбери нужную форму слова bibliotecara после предлога.",
+    "say": "Potrivit bibliotecarei, cărțile au fost restituite.",
+    "options": [
+      "bibliotecara",
+      "bibliotecară",
+      "bibliotecarei"
+    ]
+  },
+  "G.B1.35.practice.river": {
+    "as": "choice",
+    "ask": "В какой день сделали последний замер? Выбери день недели по-румынски.",
+    "options": [
+      "luni",
+      "duminică",
+      "sâmbătă"
+    ]
+  },
+  "G.B1.35.practice.value": {
+    "as": "listen",
+    "ask": "Дай карте положительную оценку. Послушай и выбери нужную форму прилагательного «полезный» из урока.",
+    "say": "Harta arată toate stațiile. Mi se pare utilă.",
+    "options": [
+      "utilă",
+      "utile",
+      "util"
+    ]
+  },
+  "G.B1.35.practice.voice": {
+    "as": "choice",
+    "ask": "Кто сообщил о пропаже ключа? Выбери название профессии по-румынски с определённым артиклем.",
+    "options": [
+      "directorul",
+      "portarul",
+      "portarului"
+    ]
+  }
+}

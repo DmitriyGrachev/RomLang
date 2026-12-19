@@ -29,11 +29,11 @@ test('direct links keep topic, dialogue, chapter and legacy check identifiers', 
 test('star uses separate Bucharest dates, including compact dialogue history without counting duplicates', () => {
   const snapshot = { study: [], events: [], attempts: {}, wordAttempts: {} };
   assert.deepEqual(studyDays(snapshot, '2026-12-20'), {count: 0, minimum: false});
-  const item = (at: string, step = 1) => ({dialogueId: 'D.A0.09.1', at, step});
+  const item = (at: string) => ({dialogueId: 'D.A0.09.1', chapterId: 'G.A0.09', at, step: 1 as const, ok: true});
   const dialogues = {
     a: item('2026-12-16T21:59:00Z'), b: item('2026-12-16T22:00:00Z'),
     c: item('2026-12-17T10:00:00Z'), d: item('2026-12-20T08:00:00Z'),
-    e: item('2026-12-21T10:00:00Z'), f: item('invalid'), g: item('2026-12-19T10:00:00Z', 0),
+    e: item('2026-12-21T10:00:00Z'), f: item('invalid'), g: {...item('2026-12-19T10:00:00Z'), step: 0 as 1},
   };
   assert.equal(studyDays({...snapshot, dialogues}, '2026-12-20').count, 3);
 });

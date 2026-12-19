@@ -2,7 +2,8 @@ import {courseSpeech, lessonExampleSpeech} from './audio-manifest.ts';
 import {exercisePresentation} from './exercise-presentation.ts';
 import {gapWord} from './gap-word.ts';
 import {isOptionalChapter} from './learner-path.ts';
-import {normalizeForAnswerKey} from './deep-grading.ts';
+import {gradeDeepAnswer, normalizeForAnswerKey} from './deep-grading.ts';
+import type {Presentation} from './lesson-steps.ts';
 import {nextStudyReview, retentionAccess} from './deep-progress.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 import {omitsRomanianMarks} from './engine.ts';
@@ -43,11 +44,30 @@ export function lessonDetail(item: DeepExercise, reason: string) {
   return rest || (item.hint && item.hint !== reason ? 'Как проверить себя · ' + item.hint : '');
 }
 
-export function lessonSpeech(item: DeepExercise, canonical: string, say?: string) {
-  if (say) return courseSpeech(say);
-  if (!canonical || /\p{Script=Cyrillic}/u.test(canonical)) return item.audio && courseSpeech(item.audio);
-  const word = gapWord(item.prompt, canonical);
+// A key can accept several phrasings. Demonstrate the one the student can
+// actually select or assemble, without rewriting the graded receipt.
+export function shownLessonAnswer(item: DeepExercise, view?: Presentation, stored?: string) {
+  if (view?.as === 'tiles') return view.tokens.join(' ');
+  const options = view?.options;
+  if (stored && options?.some(option => normalizeForAnswerKey(option, item) === normalizeForAnswerKey(stored, item))) return stored;
+  return options?.find(option => gradeDeepAnswer(option, item).status === 'correct') ?? stored ?? item.answers[0];
+}
+
+function gapFrame(item: DeepExercise) {
   const task = exercisePresentation(item).task;
+  if (task.includes('__')) return task;
+  const prompt = item.prompt.split(/\s+Перевод\s*:/u)[0];
+  if (prompt.match(/_{2,}/gu)?.length !== 1) return '';
+  const quoted = /«([^«»\n]*_{2,}[^«»\n]*)»/u.exec(prompt)?.[1];
+  if (quoted) return /[.?!]$/u.test(quoted) ? quoted : quoted + '.';
+  return prompt.split(/(?:[.!?:]\s+|\n)/u).find(part => part.includes('__')) ?? '';
+}
+
+export function lessonSpeech(item: DeepExercise, canonical: string, say?: string) {
+  if (!canonical || /\p{Script=Cyrillic}/u.test(canonical)) return item.audio && courseSpeech(item.audio);
+  if (say && canonical === item.answers[0]) return courseSpeech(say) ?? lessonExampleSpeech(canonical);
+  const word = gapWord(item.prompt, canonical);
+  const task = item.kind === 'gap' ? gapFrame(item) : '';
   if (item.kind === 'gap' && task.match(/_{2,}/gu)?.length === 1
       && (word || !/\p{L}__|__\p{L}/u.test(task))) {
     const phrase = courseSpeech(task.replace(/_{2,}/u, () => canonical));

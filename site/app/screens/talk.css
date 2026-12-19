@@ -68,6 +68,7 @@
 }
 .rl-talk-panel fieldset, .rl-talk-gpt label { min-width: 0; width: 100%; }
 .rl-talk-panel legend { margin-bottom: 8px; }
+.rl-talk-panel summary { color: inherit; }
 .rl-talk-panel summary, .rl-talk-link { padding: 10px 0; font-weight: 600; text-align: left; }
 .rl-talk-panel article { padding: 14px 0; border-top: 1px solid var(--rl-ds-line); }
 .rl-talk-panel a { text-decoration: underline; color: var(--rl-ds-blue); }

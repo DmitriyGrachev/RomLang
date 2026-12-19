@@ -5,7 +5,7 @@ import { Button } from '../ds/Button';
 import { SkyBackdrop } from '../ds/SkyBackdrop';
 import { russianCount } from '../../lib/course/curriculum.ts';
 import './navigation.css';
-import { navPage, pageHref, shouldExitLesson, type NavPage } from './routing';
+import { navPage, pageHref, readLocation, shouldExitLesson, type NavPage } from './routing';
 
 const items = [
   { page: 'today', label: 'Сегодня', Icon: House },
@@ -35,6 +35,18 @@ export function AppShell({
   const lesson = page === 'learn';
   const shellExit = lesson && !modalLesson;
   const main = useRef<HTMLElement>(null);
+  const restoredPath = useRef<unknown>(null);
+  const themed = page === 'life' || page === 'diagnostic';
+  useEffect(() => {
+    function resetPathPane() {
+      if (readLocation(window.location.search).page !== 'course') return;
+      restoredPath.current = null;
+      // Start at the top even if the old row is no longer available.
+      main.current?.parentElement?.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('popstate', resetPathPane);
+    return () => window.removeEventListener('popstate', resetPathPane);
+  }, []);
   const active = navPage(page);
   const dayLabel = days
     ? (days.minimum && days.count ? '≥' : '') + russianCount(days.count, ['день', 'дня', 'дней'])
@@ -111,6 +123,15 @@ export function AppShell({
         if (page !== 'course' || !pane.contains(target) || getComputedStyle(pane).overflowY !== 'auto') return;
         const bounds = pane.getBoundingClientRect();
         const rect = target.getBoundingClientRect();
+        // PathLevel validates the history entry and focuses its target after layout.
+        // Restore its viewport offset once, within the space between the two bars.
+        const saved = window.history.state?.pathReturn;
+        if (saved && saved !== restoredPath.current && saved.target === target.id && Number.isFinite(saved.offset)) {
+          restoredPath.current = saved;
+          const top = Math.max(bounds.top, Math.min(saved.offset, bounds.bottom - rect.height));
+          pane.scrollBy({top: rect.top - top, behavior: 'instant'});
+          return;
+        }
         if (rect.top < bounds.top || rect.bottom > bounds.bottom) target.scrollIntoView({block: 'nearest'});
       }}>
         <main ref={main} id="main" className="main-content" tabIndex={-1}>
@@ -122,7 +143,9 @@ export function AppShell({
             </div>
           )}
           {/* Screens outside the design system keep their own styles; the solid surface keeps them readable on the sky. */}
-          {modalLesson || ['talk', 'topic', 'extra', 'check', 'deep-practice'].includes(page) ? children : <div className="rl-legacy-surface">{children}</div>}
+          {modalLesson || ['talk', 'topic', 'extra', 'check', 'deep-practice'].includes(page) ? children : (
+            <div className={themed ? 'rl-themed-surface' : 'rl-legacy-surface'}>{children}</div>
+          )}
         </main>
       </div>
     </div>

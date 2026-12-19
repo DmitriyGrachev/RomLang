@@ -13,7 +13,13 @@ const phrase = {
   translationSource: "RomLang",
 };
 const data = {
-  "G.A1.01": [null, { ...phrase, roAuthor: " " }, { ...phrase, licenseUrl: "javascript:void(0)" }],
+  "G.A1.01": [
+    null, { ...phrase, roAuthor: " " }, { ...phrase, licenseUrl: "javascript:void(0)" },
+    { ...phrase, roUrl: "https://tatoeba.org.example/en/sentences/show/10" },
+    { ...phrase, licenseUrl: phrase.licenseUrl + "?redirect=elsewhere" },
+    { ...phrase, roId: 11 }, { ...phrase, translationSource: "unknown" },
+    { ...phrase, license: "unknown" },
+  ],
   "G.A1.03": [phrase, { ...phrase, roId: 11, roUrl: phrase.roUrl.slice(0, -1) + "1",
     ro: "Ți-e dor de mine?", ru: "Ты скучаешь по мне?" }],
 };
@@ -23,8 +29,8 @@ const loader = `
   export function resolve(name, context, next) {
     if (context.parentURL?.endsWith("/screens/ExtraPractice.tsx")) {
       if (name === "react") return next("${new URL("./fixtures/lesson-hook-harness.mjs", import.meta.url).href}", context);
-      if (name === "../../content/extra-practice.json") {
-        return { shortCircuit: true, url: "data:text/javascript," + encodeURIComponent('export default ${JSON.stringify(data)}') };
+      if (name === "../../lib/course/content-client.ts") {
+        return { shortCircuit: true, url: "data:text/javascript," + encodeURIComponent('export async function loadExtraPractice() { return ${JSON.stringify(data)} }') };
       }
     }
     return next(name, context);

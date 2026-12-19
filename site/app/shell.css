@@ -49,6 +49,12 @@ body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-pro
   background: transparent;
 }
 
+/* Keep the same wrapper mounted when a retained trainer opens a reference page. */
+.rl-themed-surface {
+  color: var(--rl-ds-ink);
+  color-scheme: var(--rl-ds-scheme);
+}
+
 /* Screens that are not on the design system keep their own styles on a solid, always light surface. */
 .rl-legacy-surface {
   box-sizing: border-box;

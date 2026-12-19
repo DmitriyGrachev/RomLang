@@ -136,6 +136,9 @@
 
 .rl-lesson-listen > p, .rl-lesson-listen > div:not(:empty) { flex-basis: 100%; }
 .rl-lesson-listen > div:empty { display: none; }
+@media (pointer: coarse), (hover: none), (max-width: 640px) {
+  .rl-lesson-listen .rl-lesson-shortcut { display: none; }
+}
 .rl-lesson-scene .rl-ds-button { max-width: 100%; white-space: normal; }
 .rl-lesson-phrase, .rl-lesson-prompt { min-width: 0; max-width: 100%; }
 .rl-lesson-feedback-detail summary { cursor: pointer; color: var(--rl-ds-ink); }

@@ -3,7 +3,7 @@ import { dialogueActivityKey } from '../../lib/course/speaking-route.ts';
 import type { Snapshot } from '../../lib/course/types.ts';
 import type { LearningEnvelope } from '../../lib/course/learning-state.ts';
 
-type History = Pick<Snapshot, 'study' | 'events' | 'attempts' | 'wordAttempts'> & Partial<Pick<Snapshot, 'dialogues'>>;
+type History = Pick<Snapshot, 'study' | 'events' | 'attempts' | 'wordAttempts'> & Partial<Pick<Snapshot, 'dialogues' | 'dialogueActivity' | 'endingActivity' | 'endingReviews'>>;
 
 // Count each calendar day once, including dates still known only to the compact history.
 export function studyDays(history: History, today: string, projection?: Pick<LearningEnvelope, 'derived' | 'watermark'>) {
@@ -12,10 +12,16 @@ export function studyDays(history: History, today: string, projection?: Pick<Lea
     if (day && day <= today) days.add(day);
   };
   for (const event of history.events) {
-    if (dailyEventKey(event) || (String(event.type) === 'dialogue' && dialogueActivityKey(event.payload))) {
+    if (dailyEventKey(event)) {
       add(bucharestDay(event.at));
     }
   }
+  if (history.endingActivity) {
+    for (const day of Object.keys(history.endingActivity)) add(day);
+  } else {
+    for (const review of Object.values(history.endingReviews ?? {})) add(bucharestDay(review.lastAt));
+  }
+  for (const day of Object.keys(history.dialogueActivity ?? {})) add(day);
   for (const item of Object.values(history.dialogues ?? {})) {
     if (dialogueActivityKey(item)) add(bucharestDay(item.at));
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import {useCallback, useEffect, useEffectEvent, useRef, useState} from 'react';
+import {useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState} from 'react';
 import {playCourseAudio, stopCourseAudio} from '../../lib/course/audio-playback.ts';
 import {isReplayKey, playSignal, soundEnabled, toggleSound, watchSound} from '../../lib/course/lesson-sound.ts';
 import {SayButton} from '../ds/SayButton.tsx';
@@ -15,7 +15,7 @@ function useSoundSetting() {
   return enabled;
 }
 
-export function useLessonSound() {
+export function useLessonSound(stepId?: string) {
   const enabled = useSoundSetting();
   const [message, setMessage] = useState('');
   const cancel = useRef<() => void>(undefined);
@@ -25,13 +25,13 @@ export function useLessonSound() {
     silence.current?.();
     cancel.current = silence.current = undefined;
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.addEventListener('pagehide', release);
     return () => {
       window.removeEventListener('pagehide', release);
       release();
     };
-  }, [release]);
+  }, [release, stepId]);
 
   const stop = useCallback(() => {
     release();
@@ -159,7 +159,7 @@ function LessonAudioPlayer({item, answered, busy, enabled, onHelp, onPlayback, o
       onRequest={() => playing === rate ? cancel.current?.() : play(rate)} />
   );
   return <div ref={root} className="rl-ds rl-lesson-listen">
-    <span>{control(1, 'Послушать в обычном темпе')} Ctrl + Пробел</span>
+    <span>{control(1, 'Послушать в обычном темпе')} <span className="rl-lesson-shortcut">Ctrl + Пробел</span></span>
     <span>{control(0.75, 'Послушать медленно')} Медленнее</span>
     {failure && <p role="status">{failure}</p>}
     {!answered && failure && onDefer && <>

@@ -81,6 +81,10 @@ export default function LifeView({ id, active = true, learning, navigate }: Life
                     : <ArrowRight size={20} aria-hidden />}
                 </button>
               ))}
+              <nav className="rl-life-row" aria-label="Другие занятия">
+                <button className="rl-life-link" onClick={() => navigate('training')}>К тренировке</button>
+                <button className="rl-life-link" onClick={() => navigate('examB2')}>Практика и готовность к B2</button>
+              </nav>
             </>
           )}
         </>

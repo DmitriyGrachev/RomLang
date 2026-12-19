@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {register} from 'node:module';
 import test from 'node:test';
+import {renderToStaticMarkup} from 'react-dom/server';
 import {Children, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
@@ -58,12 +59,16 @@ test('gist precedes details and lecture feedback belongs only to the current att
       assert.equal(visible(text), false, text);
     }
   };
-  const neutral = () => {
+  const neutral = (step: 1 | 2) => {
     assert.equal(visible(lecture.prompt), false);
     assert.equal(visible(listening.title), false);
-    assert.ok(render().some(e => e.props.title === 'Аудирование · B1.27'));
+    const header = render().find(e => e.props.title === 'На слух');
+    assert.ok(header);
+    const html = renderToStaticMarkup(header);
+    assert.ok(html.includes(`B1.27 · Шаг ${step} из 2`));
+    assert.match(html, /<h1>На слух<\/h1>/);
   };
-  neutral();
+  neutral(1);
   notes()!.props.onChange!({target:{value:'private'}});
   inputs()[0].props.onChange!({target:{value:'A'}});
   submit();
@@ -85,7 +90,7 @@ test('gist precedes details and lecture feedback belongs only to the current att
   assert.equal(inputs().length, questions.length);
   assert.equal(inputs()[0].props.value, 'A');
   assert.ok(inputs()[0].props.disabled);
-  neutral();
+  neutral(2);
   assert.equal(events.length, 0);
   hidden();
   inputs().slice(1).forEach(input => input.props.onChange!({target:{value:'B'}}));
@@ -112,7 +117,7 @@ test('gist precedes details and lecture feedback belongs only to the current att
   notes()!.props.onChange!({target:{value:'new notes'}});
   await click('Новый контекст');
   assert.equal(notes(), undefined);
-  neutral();
+  neutral(1);
   assert.equal(inputs().length, 1);
   hidden();
   assert.doesNotMatch(render().find(e => e.type === RomanianAudio)!.props.text!, /^\p{Lu}[\p{L}-]+:/mu);

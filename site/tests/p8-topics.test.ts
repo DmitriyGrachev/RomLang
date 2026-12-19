@@ -1,10 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chatGPTSignInPath} from '../lib/auth-paths.ts';
+import {pageHref, readLocation} from '../app/shell/routing.ts';
 import {
   assembled, matchPair, recognition, topicDone, topicParts, topicPlan, written, type Topic,
 } from '../lib/course/topics.ts';
 import {scheduleWordPractice} from '../lib/course/word-memory.ts';
 import type {Snapshot, WordRecallItem} from '../lib/course/types.ts';
+
+test('P8: гость видит вход до ожидания прогресса и возвращается к своей теме', () => {
+  const screen = readFileSync(new URL('../app/screens/TopicLesson.tsx', import.meta.url), 'utf8');
+  const beforeLoading = screen.split('if (!learning.hasSnapshot)')[0];
+  assert.match(beforeLoading, /learning.status === 'signin'/);
+  assert.match(beforeLoading, /chatGPTSignInPath\('\/' \+ pageHref\('topic', id\)\)/);
+  for (const id of ['T.HOME', undefined]) {
+    const href = chatGPTSignInPath('/' + pageHref('topic', id));
+    const back = new URLSearchParams(href.split('?')[1]).get('return_to');
+    assert.ok(back?.startsWith('/?'));
+    assert.deepEqual(readLocation(back!.slice(1)), {page: 'topic', id});
+  }
+});
 
 function fixture(n: number) {
   const words = Array.from({length: n}, (_, i) => 'w' + i);

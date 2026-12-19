@@ -6,6 +6,7 @@ import { LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, lexiconLookupKey, type LexLev
 import type { Level } from '../../lib/course/types.ts';
 import { dictionaryInCatalogOrder } from '../../lib/course/word-lookup.ts';
 import { learnedWordIds } from '../../lib/course/lesson-words.ts';
+import { lessonWordSchedules } from '../../lib/course/phrase-schedules.ts';
 import { personalFirst } from '../../lib/course/word-tap.ts';
 import { wordReviewKey } from '../../lib/course/word-memory.ts';
 import {
@@ -99,12 +100,18 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
     return topics.filter(topic => topic.id === moduleId || ids.has(topic.id));
   }, [level, moduleId, topics, words]);
   const rows = useMemo(() => collectDictionaryRows(words, customCards), [words, customCards]);
-  const learned = useMemo(() => learnedWordIds(learning.snapshot), [learning.snapshot]);
+  const learned = useMemo(() => learnedWordIds(learning.snapshot, course?.chapters), [learning.snapshot, course]);
   const personal = useMemo(() => new Set([...savedWords, ...learned]), [savedWords, learned]);
-  const included = useMemo(() => filter === 'learned' ? learned : [...personal], [filter, learned, personal]);
+  const included = filter === 'learned' ? learned : savedWords;
+  const automatic = useMemo(() => {
+    const catalog = { wordIds: new Set(course?.wordIds ?? Object.keys(wordOwners ?? {})), phraseChapters: course?.chapters };
+    const { items } = lessonWordSchedules(learning.snapshot, catalog, now, true);
+    return new Map(items.map(item => [item.id, Date.parse(item.due)]));
+  }, [course, wordOwners, learning.snapshot, now]);
   const filtered = useMemo(() => filterDictionaryRows(rows, { savedWords: included, wordReviews }, {
-    query, filter: filter === 'learned' ? 'saved' : filter, moduleId: customOnly ? undefined : moduleId,
-  }, now), [rows, included, wordReviews, query, filter, moduleId, customOnly, now]);
+    query, filter: filter === 'learned' ? 'saved' : filter === 'due' ? 'all' : filter, moduleId: customOnly ? undefined : moduleId,
+  }, now).filter(row => filter !== 'due' || (automatic.get(row.id) ?? dictionaryDeadlines(row.id, wordReviews).earliest) <= now),
+  [automatic, rows, included, wordReviews, query, filter, moduleId, customOnly, now]);
   const { matches, levels, themes } = useMemo(() =>
     dictionaryFacets(filtered, level === 'all' || customOnly ? undefined : level, customOnly ? undefined : theme),
   [filtered, level, theme, customOnly]);
@@ -195,7 +202,8 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
           <thead><tr><th scope="col">Румынский</th><th scope="col">Перевод</th><th scope="col">Повторить</th></tr></thead>
           <tbody>{results.slice(0, limit).map(row => {
             const due = dictionaryDeadlines(row.id, wordReviews);
-            const tooltip = `Узнавание: ${dictionaryDateTime(due.recognition)}\nВспоминание: ${dictionaryDateTime(due.recall)}`;
+            const first = automatic.get(row.id);
+            const tooltip = `Узнавание: ${dictionaryDateTime(first ?? due.recognition)}\nВспоминание: ${dictionaryDateTime(due.recall)}`;
             return <tr key={row.id} onClick={() => setSelectedId(row.id)}>
               <td><div className="rl-dictionary-word">
                 <Button className="rl-dictionary-open" aria-haspopup="dialog"
@@ -203,7 +211,7 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
                 <span onClick={event => event.stopPropagation()}><SayButton text={row.word} label={`Послушать: ${row.word}`} /></span>
               </div></td>
               <td>{row.ru}{personal.has(row.id) && <div><small>{savedWords.includes(row.id) ? 'В моих словах' : 'Из урока'}</small></div>}</td>
-              <td title={tooltip}>{dictionaryDueLabel(due.earliest, now)}</td>
+              <td title={tooltip}>{dictionaryDueLabel(first ?? due.earliest, now)}</td>
             </tr>;
           })}</tbody>
         </table>
@@ -214,15 +222,16 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
     <DrawerPanel open={!!selected} title={selected && <RomanianText>{selected.word}</RomanianText>}
       onClose={() => setSelectedId(undefined)} closeLabel="Закрыть">
       {selected && <WordDetail key={selected.id} word={selected} learning={learning} navigate={navigate}
-        chapterId={course && dictionaryChapter(course, selected.lessonId)}
+        first={automatic.get(selected.id)} chapterId={course && dictionaryChapter(course, selected.lessonId)}
         retryChapter={selected.lessonId && projection?.failed
           ? () => setChapterRevision(current => current + 1) : undefined} />}
     </DrawerPanel>
   </section>;
 }
 
-function WordDetail({ word, learning, navigate, chapterId, retryChapter }: Omit<Props, 'initialId'> & {
+function WordDetail({ word, learning, navigate, first, chapterId, retryChapter }: Omit<Props, 'initialId'> & {
   word: DictionaryRow;
+  first?: number;
   chapterId?: string;
   retryChapter?: () => void;
 }) {
@@ -263,7 +272,7 @@ function WordDetail({ word, learning, navigate, chapterId, retryChapter }: Omit<
       <h3>История повторений</h3>
       <dl>
         <dt>Узнавание RO → RU</dt>
-        <dd>{dictionaryDateTime(reviews.recognition)} · Попыток: {snapshot.wordReviews[wordReviewKey(word.id, 'recognition')]?.attempts ?? 0}</dd>
+        <dd>{dictionaryDateTime(first ?? reviews.recognition)} · Попыток: {snapshot.wordReviews[wordReviewKey(word.id, 'recognition')]?.attempts ?? 0}</dd>
         <dt>Вспоминание RU → RO</dt>
         <dd>{dictionaryDateTime(reviews.recall)} · Попыток: {snapshot.wordReviews[wordReviewKey(word.id, 'recall')]?.attempts ?? 0}</dd>
       </dl>

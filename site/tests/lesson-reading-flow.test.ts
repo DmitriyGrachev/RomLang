@@ -43,23 +43,29 @@ test('reading a rule keeps the gap draft, records help before opening and closes
     bundle: {chapter, coverage: {}, sources: {}, visuals: []}, learning, onClose: () => assert.fail(),
   });
   const control = (type: unknown) => nodes(render()).find(node => node.type === type);
-  const read = () => {
-    const button = nodes(render()).find(node => node.props.children === 'Полное объяснение')!;
+  const buttonFor = (label: string) => nodes(render()).find(node => node.props.children === label);
+  const click = (label: string) => {
+    const button = buttonFor(label);
+    assert.ok(button, label);
     (button.props.onClick as () => void)();
   };
   render().props.feedback.onAction();
   const html = renderToStaticMarkup(render().props.children);
-  assert.match(html, /пропущенный фрагмент.*да.*lang="ro"[^>]*>d___/);
-  assert.ok(html.indexOf('Твой ответ') < html.indexOf('Подсказка'));
+  assert.match(html, /lang="ro"[^>]*>d___.*пропущенный фрагмент.*· да</);
+  assert.match(html, /aria-label="Твой ответ".*Подсказка/);
   (control(TypedAnswer)!.props.onChange as (value: string) => void)('a');
-  read();
+  click('Правило');
+  assert.equal(buttonFor('Полное объяснение'), undefined);
   assert.equal(control(LessonReading), undefined);
   assert.equal(events.some(event => event.action === 'help'), false);
   assert.equal(control(TypedAnswer)?.props.value, 'a');
   offline = false;
-  read();
+  click('Правило');
   assert.equal(events.at(-1)?.action, 'help');
   assert.equal(events.at(-1)?.targetId, exercise.id);
+  assert.equal(control(LessonReading), undefined);
+  click('Полное объяснение');
+  assert.equal(events.filter(event => event.action === 'help').length, 1);
   const dialog = control(LessonReading)!;
   assert.equal(dialog.props.returnLabel, 'Вернуться к заданию');
   (dialog.props.onClose as () => void)();
@@ -97,13 +103,23 @@ test('the phrase summary waits for sync and offers the exact spoken model withou
   render().props.feedback.onAction();
   const pending = render();
   assert.notEqual(pending.props.feedback.actionLabel, 'Проверить себя');
-  assert.ok(nodes(pending).some(node => node.type === AudioRecorder && node.props.scopeId === chapter.id));
-  assert.ok(nodes(pending).some(node => node.type === SayButton && node.props.text === model));
+  assert.notEqual(pending.props.feedback.actionLabel, 'Разговор · 2 мин');
+  assert.equal(nodes(pending).some(node => node.props.children === 'Проверить себя' || node.type === AudioRecorder), false);
+  assert.ok(nodes(pending).some(node => node.props.children === 'Следующий шаг откроется после сохранения ответов.'));
   learning.status = 'saved';
   learning.hasPending = false;
   const summary = render();
-  assert.equal(summary.props.feedback.actionLabel, 'Проверить себя');
+  const extra = nodes(summary).find(node => node.type === 'details' &&
+    nodes(node).some(child => child.props.children === 'Ещё по теме'));
+  assert.ok(extra);
+  assert.ok(nodes(extra).some(node => node.type === AudioRecorder && node.props.scopeId === chapter.id));
+  assert.ok(nodes(extra).some(node => node.type === SayButton && node.props.text === model));
+  assert.equal(summary.props.feedback.actionLabel, 'Разговор · 2 мин');
+  const check = nodes(summary).find(node => node.props.children === 'Проверить себя');
+  assert.ok(check);
+  (check.props.onClick as () => void)();
+  assert.deepEqual(navigate.mock.calls[0].arguments, ['check', chapter.id]);
   summary.props.feedback.onAction();
-  assert.deepEqual(navigate.mock.calls[0].arguments, ['deep-practice', chapter.id + '~control']);
+  assert.deepEqual(navigate.mock.calls[1].arguments, ['talk', chapter.id]);
   screen.unmount();
 });

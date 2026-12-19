@@ -1,0 +1,543 @@
+{
+  "batches": [
+    {
+      "batch": "A1-05",
+      "file": "content/lexicon/A1-05.json"
+    },
+    {
+      "batch": "A2-07",
+      "file": "content/lexicon/A2-07.json"
+    },
+    {
+      "batch": "B1-09",
+      "file": "content/lexicon/B1-09.json"
+    }
+  ],
+  "lemmas": [
+    {
+      "id": "LX.A1.7000",
+      "lemma": "sănătos",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7001",
+      "lemma": "stomac",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7002",
+      "lemma": "gripă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7003",
+      "lemma": "stomatolog",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7004",
+      "lemma": "cremă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7005",
+      "lemma": "plită",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7006",
+      "lemma": "șifonier",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7007",
+      "lemma": "confortabil",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7008",
+      "lemma": "șampon",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7009",
+      "lemma": "descuia",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7010",
+      "lemma": "usca",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7011",
+      "lemma": "murdar",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7012",
+      "lemma": "sparge",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7013",
+      "lemma": "mămăligă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7014",
+      "lemma": "cireașă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7015",
+      "lemma": "șuncă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7100",
+      "lemma": "educatoare",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7101",
+      "lemma": "economist",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7102",
+      "lemma": "chirurg",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7103",
+      "lemma": "muncitor",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7104",
+      "lemma": "auriu",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7105",
+      "lemma": "mall",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7106",
+      "lemma": "policlinică",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7107",
+      "lemma": "distracție",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7108",
+      "lemma": "camping",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7109",
+      "lemma": "computer",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7110",
+      "lemma": "rufă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A1.7111",
+      "lemma": "poștă",
+      "batch": "A1-05"
+    },
+    {
+      "id": "LX.A2.7200",
+      "lemma": "blugi",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7201",
+      "lemma": "încălțăminte",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7202",
+      "lemma": "bumbac",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7203",
+      "lemma": "strâmt",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7204",
+      "lemma": "larg",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7205",
+      "lemma": "halat",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7206",
+      "lemma": "dungă",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7207",
+      "lemma": "costum",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7208",
+      "lemma": "bijuterie",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7209",
+      "lemma": "încălța",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7210",
+      "lemma": "găină",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7211",
+      "lemma": "rață",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7212",
+      "lemma": "gâscă",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7213",
+      "lemma": "fluture",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7214",
+      "lemma": "țânțar",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7215",
+      "lemma": "gândac",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7216",
+      "lemma": "tradiție",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7217",
+      "lemma": "sarma",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7218",
+      "lemma": "adidași",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7219",
+      "lemma": "pasăre",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7220",
+      "lemma": "petrecere",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7300",
+      "lemma": "zmeură",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7301",
+      "lemma": "piersică",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7302",
+      "lemma": "caisă",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7303",
+      "lemma": "nucă",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7304",
+      "lemma": "dovlecel",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7305",
+      "lemma": "vânătă",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7306",
+      "lemma": "conopidă",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7307",
+      "lemma": "spanac",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7308",
+      "lemma": "ridiche",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7309",
+      "lemma": "dovleac",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7310",
+      "lemma": "porumb",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7311",
+      "lemma": "mărar",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7312",
+      "lemma": "mură",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7313",
+      "lemma": "salam",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7314",
+      "lemma": "gem",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7315",
+      "lemma": "curcan",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7316",
+      "lemma": "miel",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7317",
+      "lemma": "crevete",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7318",
+      "lemma": "prepara",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7319",
+      "lemma": "unge",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7400",
+      "lemma": "oftalmolog",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7401",
+      "lemma": "cardiolog",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7402",
+      "lemma": "medicină",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7403",
+      "lemma": "vitamină",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7404",
+      "lemma": "vindeca",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7405",
+      "lemma": "alimentație",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7406",
+      "lemma": "grăsime",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7407",
+      "lemma": "telefona",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7408",
+      "lemma": "ierta",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7409",
+      "lemma": "tăcea",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7410",
+      "lemma": "speria",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7411",
+      "lemma": "visa",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7412",
+      "lemma": "cuminte",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7413",
+      "lemma": "încântat",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7414",
+      "lemma": "darnic",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7415",
+      "lemma": "deștept",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7416",
+      "lemma": "situat",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7417",
+      "lemma": "lat",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7418",
+      "lemma": "depărtare",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7419",
+      "lemma": "cetate",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7420",
+      "lemma": "superb",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.A2.7421",
+      "lemma": "lovi",
+      "batch": "A2-07"
+    },
+    {
+      "id": "LX.B1.7500",
+      "lemma": "carieră",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7501",
+      "lemma": "învățământ",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7502",
+      "lemma": "știință",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7503",
+      "lemma": "colectiv",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7504",
+      "lemma": "rezistență",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7505",
+      "lemma": "folositor",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7506",
+      "lemma": "emisiune",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7507",
+      "lemma": "arhitectură",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7508",
+      "lemma": "război",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7509",
+      "lemma": "civilizație",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7510",
+      "lemma": "personalitate",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7511",
+      "lemma": "simboliza",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7512",
+      "lemma": "divers",
+      "batch": "B1-09"
+    },
+    {
+      "id": "LX.B1.7513",
+      "lemma": "natural",
+      "batch": "B1-09"
+    }
+  ]
+}

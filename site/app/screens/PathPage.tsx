@@ -15,6 +15,8 @@ import './path.css';
 import { lessonCompletions } from '../../lib/course/lesson-words.ts';
 import members from '../../lib/course/lesson-members.json' with {type: 'json'};
 import { speakingRoutePlan } from '../../lib/course/next-action.ts';
+import { browserLocalStorage } from '../../lib/course/backup.ts';
+import { planSkips } from '../../lib/course/reading-place.ts';
 import { preferredRoute } from '../../lib/course/learner-path.ts';
 import { pathGroups, pathLesson } from '../../lib/course/view-data/path.ts';
 
@@ -132,7 +134,9 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
     const completed = lessonCompletions(snapshot);
     const progress = pathProgress(index, route, today, snapshot.study, now);
     const ids = progress.levels.flatMap(item => item.chapters.map(chapter => chapter.id));
-    const { chapterId } = speakingRoutePlan(snapshot, ids, { completed, now });
+    const { chapterId } = speakingRoutePlan(snapshot, ids, {
+      completed, now, skipped: planSkips(learning.accountScope, browserLocalStorage()),
+    });
     const levels = progress.levels.map(item => {
       const chapters = item.chapters.map(chapter => ({
         ...chapter, lesson: pathLesson(chapter, snapshot, completed, members, now),
@@ -141,7 +145,7 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
       return { id: item.id, chapters, total: main.length, passed: main.filter(c => c.lesson.done).length };
     });
     return { levels, next: index.deep.find(item => item.id === chapterId) };
-  }, [index, route, today, snapshot, mode, now]);
+  }, [index, route, today, snapshot, mode, now, learning.accountScope]);
   const [reading, setReading] = useState<string>();
   const [query, setQuery] = useState('');
   const [searchStarted, setSearchStarted] = useState(false);

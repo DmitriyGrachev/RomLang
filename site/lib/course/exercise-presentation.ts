@@ -132,16 +132,20 @@ export function exerciseRuleTable(chapter: DeepChapter, item: Pick<DeepExercise,
   return selected;
 }
 
-/** Replace only an unqualified command. Keep every authored restriction and translation. */
-export function lessonQuestion(item: ExerciseText, ask?: string) {
-  const view = exercisePresentation(item);
+/** Keep a Romanian speaker or subject label with its sentence, including the gap. */
+export function lessonPresentation(item: ExerciseText, ask?: string) {
+  if (!ask?.trim()) return exercisePresentation(item);
+  const prompt = item.prompt.replace(/\.\s+(?=[\p{Script=Latin} ]+:\s+[\p{Script=Latin}_])/u, '.\n');
+  const view = exercisePresentation({...item, prompt});
+  if (view.translation && ask.includes(view.translation.replace(/\.$/u, ''))) view.translation = '';
+  return view;
+}
+
+/** A full authored question replaces the typing prompt. Only a bare action needs the old conditions. */
+export function lessonQuestion(item: ExerciseText, ask?: string, view = lessonPresentation(item, ask)) {
   const original = view.task ? view.conditions || view.instruction : item.prompt;
   const instruction = ask?.trim();
   if (!instruction) return original;
-  if (instruction.includes(original)) return instruction;
-  const rest = original
-    .replace(/\s+и напиши(?:те)? (?:фразу|предложение|вопрос) целиком(?=[.!?]|$)/giu, '')
-    .replace(/^(?:(?:напиши(?:те)?|запиши(?:те)?|впиши(?:те)?)(?: ответ| фразу| предложение)?|заполни(?:те)? пропуск)(?:[.:]\s*|$)/iu, '');
-  const condition = rest.replace(/^(?:напиши(?:те)?|запиши(?:те)?|впиши(?:те)?)\s+/iu, 'Нужно указать ');
-  return condition && !instruction.includes(condition) ? instruction + ' ' + condition : instruction;
+  if (!/^(?:Послушай и )?[Вв]ыбери(?: ответ| вариант)?[.!]?$/u.test(instruction)) return instruction;
+  return instruction + ' ' + original.replace(/^(?:напиши(?:те)?|запиши(?:те)?|впиши(?:те)?)\s+/iu, 'Нужно указать ');
 }

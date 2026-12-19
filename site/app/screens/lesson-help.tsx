@@ -56,18 +56,19 @@ export function lessonLanguageHelp(exercise: DeepExercise, chapterId: string, ma
   if (support.words.length || support.phrases.length || translation) return {...support, translation};
 }
 
-export function LessonLanguageHelp({help, dictionary, exercise}: {
+export function LessonLanguageHelp({help, dictionary, exercise, options = []}: {
   help: Help;
+  options?: readonly string[];
   dictionary?: readonly WordEntry[];
   exercise?: Pick<DeepExercise, 'kind' | 'choices' | 'answers'>;
 }) {
-  const mask = lessonAnswerMask((exercise?.kind === 'choice' ? exercise.choices : exercise?.answers) ?? []);
+  const mask = lessonAnswerMask([...(exercise?.answers ?? []), ...(exercise?.choices ?? []), ...options]);
   return <div className="rl-lesson-hint">
-    {help.translation && <p>{help.translation}</p>}
+    {help.translation && <p>{mask.text(help.translation)}</p>}
     {help.phrases.length > 0 && <dl className="rl-lesson-vocabulary" aria-label="Перевод фраз">
       {help.phrases.map(({ro, ru}) => <div key={ro}>
         <dt><RomanianText>{ro}</RomanianText></dt>
-        <dd>{ru}</dd>
+        <dd>{mask.text(ru)}</dd>
       </div>)}
     </dl>}
     {help.words.length > 0 && <dl className="rl-lesson-vocabulary" aria-label="Значения слов">
@@ -75,7 +76,7 @@ export function LessonLanguageHelp({help, dictionary, exercise}: {
         const grammar = dictionary && lookupLexiconGrammar(entry, dictionary);
         return <div key={surface}>
           <dt><RomanianText>{surface}</RomanianText></dt>
-          <dd>{entry.ru}{entry.meaningKind === 'lemma' && entry.lemma && <p>Значение основы «{mask.text(entry.lemma)}»</p>}
+          <dd>{mask.text(entry.ru)}{entry.meaningKind === 'lemma' && entry.lemma && <p>Значение основы «{mask.text(entry.lemma)}»</p>}
             {grammar && <p>{mask.grammar(grammar)}</p>}
             {entry.note && <p className="ro-lookup-note">{mask.text(entry.note)}</p>}
           </dd>
@@ -86,7 +87,8 @@ export function LessonLanguageHelp({help, dictionary, exercise}: {
 }
 
 /** Keep the shared shell's focus handling, shortcut scope and progress bar. */
-export function LessonControls({children, onVoice, feedbackRef}: {
+export function LessonControls({children, onVoice, feedbackRef, stepId}: {
+  stepId?: string;
   children: ReactNode;
   onVoice: (available: boolean) => void;
   feedbackRef: {current: ReturnType<typeof useLessonSound>['feedback'] | null};
@@ -94,7 +96,7 @@ export function LessonControls({children, onVoice, feedbackRef}: {
   const marker = useRef<HTMLSpanElement>(null);
   const [header, setHeader] = useState<HTMLElement | null>(null);
   const voice = useRomanianVoice();
-  const {enabled, toggle, feedback} = useLessonSound();
+  const {enabled, toggle, feedback} = useLessonSound(stepId);
   useLayoutEffect(() => {
     const top = marker.current?.closest('.rl-ds-lesson-grid')?.querySelector<HTMLElement>('.rl-ds-lesson-top');
     if (top) setHeader(top);

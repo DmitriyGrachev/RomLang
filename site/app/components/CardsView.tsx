@@ -312,13 +312,13 @@ function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint,e
       <option value="all">Все уровни</option>
       {LEX_LEVELS.map(level => <option key={level}>{level}</option>)}
     </select></label>
-    <label htmlFor={`${controlId}-topic`}>{newWords ? 'Тема' : 'Тема / модуль'}<select id={`${controlId}-topic`} value={filters.topic}
+    <label htmlFor={`${controlId}-topic`}>Тема<select id={`${controlId}-topic`} value={filters.topic}
       onChange={event => configure({ topic: event.target.value })}>
       <option value="all">Все темы</option>
       {newWords
         ? LEX_THEMES.map(theme => <option key={theme} value={theme}>{LEX_THEME_LABELS[theme]}</option>)
         : topics.map(topic => <option key={topic} value={topic}>{topic === 'personal'
-          ? 'Личные · без уровня' : `${topic} · ${moduleNames.get(topic) ?? 'Слова модуля'}`}</option>)}
+          ? 'Личные · без уровня' : `${topic} · ${moduleNames.get(topic) ?? 'Слова темы'}`}</option>)}
     </select></label>
    </div>
    {!newWords && <div className="cards-mode" role="group" aria-label="Направление карточек">{([['recognition','RO → RU · самооценка'],['recall','RU → RO · письменная проверка']] as const).map(([value,label])=><button key={value} aria-pressed={mode===value} className={mode===value?'selected':''} onClick={()=>configure({mode:value as WordReviewMode})}>{label}</button>)}</div>}

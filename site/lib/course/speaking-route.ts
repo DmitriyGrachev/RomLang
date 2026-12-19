@@ -1,4 +1,4 @@
-import {bucharestDay, dailyEventKey, studyActivityKey, wordActivityKey} from './daily-event.ts';
+import {bucharestDay, dailyEventKey, dialogueActivityKey, studyActivityKey, wordActivityKey} from './daily-event.ts';
 import {isOptionalChapter, preferredRoute, type SpeakingRoute} from './learner-path.ts';
 import type {Snapshot} from './types.ts';
 
@@ -27,11 +27,7 @@ export function speakingPath(ids: readonly string[], preferences?: Parameters<ty
   return {route, required, optional};
 }
 
-export function dialogueActivityKey(payload: {dialogueId?: unknown; step?: unknown}) {
-  const {dialogueId, step} = payload;
-  if (typeof dialogueId === 'string' && dialogueId.trim() && typeof step === 'number'
-    && Number.isInteger(step) && step >= 1 && step <= 4) return dialogueId + '|' + step;
-}
+export {dialogueActivityKey} from './daily-event.ts';
 
 /** Only elapsed time between answers counts. A long break contributes nothing. */
 export function activeMinutes(snapshot: Snapshot, now: number): number {
@@ -44,7 +40,7 @@ export function activeMinutes(snapshot: Snapshot, now: number): number {
     if (time <= now && now - time <= 25 * 3600000 && bucharestDay(time) === day) times.add(time);
   }
   for (const event of snapshot.events ?? []) {
-    if (dailyEventKey(event) || (event.type === 'dialogue' && dialogueActivityKey(event.payload))) {
+    if (dailyEventKey(event)) {
       add(event.at);
     }
   }
@@ -56,8 +52,18 @@ export function activeMinutes(snapshot: Snapshot, now: number): number {
   for (const [id, attempts] of Object.entries(snapshot.wordAttempts ?? {})) {
     for (const attempt of attempts) if (wordActivityKey(attempt.wordId || id, attempt.mode)) add(attempt.at);
   }
-  for (const review of Object.values(snapshot.endingReviews ?? {})) add(review.lastAt);
+  if (snapshot.endingActivity) {
+    for (const time of snapshot.endingActivity[day] ?? []) {
+      if (Number.isFinite(time) && time <= now) times.add(time);
+    }
+  } else {
+    for (const review of Object.values(snapshot.endingReviews ?? {})) add(review.lastAt);
+  }
   for (const item of Object.values(snapshot.dialogues ?? {})) if (dialogueActivityKey(item)) add(item.at);
+
+  for (const stamps of Object.values(snapshot.dialogueActivity?.[day] ?? {})) {
+    for (const time of stamps) if (Number.isFinite(time) && time <= now) times.add(time);
+  }
 
   let elapsed = 0;
   let previous: number | undefined;

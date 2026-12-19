@@ -155,20 +155,20 @@ export default function TextbookChapter({chapter,navigate,accountScope,studying,
      <button type="button" className="lesson-primary" disabled={!guest&&markingRead} aria-busy={!guest&&markingRead} onClick={()=>void markRead(true)}>{guest?'Перейти к практике':markingRead?'Сохраняем отметку…':markFailed?'Повторить сохранение и перейти к практике':theoryRead?'Перейти к практике':'Отметить прочитанным и перейти к практике'}<ArrowRight size={18} aria-hidden="true"/></button>
      {!guest&&(!theoryRead||markFailed)&&<button type="button" className="lesson-mark-read" disabled={markingRead} onClick={()=>void markRead(false)}>{markFailed?'Повторить сохранение отметки':'Только отметить теорию прочитанной'}</button>}
      {!guest&&markFailed&&<p ref={readError} role="alert" tabIndex={-1} className="lesson-error">{error||'Не удалось сохранить отметку. Проверьте соединение и попробуйте ещё раз.'}</p>}
-     {!guest&&<p className="lesson-progress-note">Чтение, практика и самостоятельная проверка отмечаются отдельно.</p>}
+     {!guest&&<p className="lesson-progress-note">Чтение, практика и проверка отмечаются отдельно.</p>}
     </section>
     <section className="lesson-supplements">
      <div id={textbookAnchor('vocabulary')} data-reading-label="Словарь главы" tabIndex={-1}><ChapterVocabulary chapter={chapter} navigate={navigate}/></div>
-     <details className="edition-tools"><summary>О теме и учебных целях</summary><p><RomanianText text={chapter.summary} chapterId={chapter.id} navigate={navigate}/></p><BookExcerpt chapter={chapter} navigate={navigate}/><ul>{chapter.objectives.map(objective=><li key={objective.id}>{objective.label}</li>)}</ul>
+     <details className="edition-tools"><summary>Чему ты научишься</summary><p><RomanianText text={chapter.summary} chapterId={chapter.id} navigate={navigate}/></p><BookExcerpt chapter={chapter} navigate={navigate}/><ul>{chapter.objectives.map(objective=><li key={objective.id}>{objective.label}</li>)}</ul>
       {chapter.prerequisites.length>0&&<p>Подготовка · {chapter.prerequisites.map((id,i)=><Fragment key={id}>{i>0?' · ':''}<button className="edition-text-link" onClick={()=>navigate('deep',id)}>{deepChapterMap.get(id)?.title??id}</button></Fragment>)}</p>}
      </details>
      <details className="edition-tools"><summary>Другие способы практиковаться</summary><div className="lesson-training-links">
       <button onClick={()=>navigate('deep-practice',chapter.id)}>Вся практика главы <ArrowRight size={15} aria-hidden="true"/></button>
-      <button onClick={()=>navigate('deep-practice',chapter.id+'~control')}>Самостоятельная проверка <ArrowRight size={15} aria-hidden="true"/></button>
+      <button onClick={()=>navigate('deep-practice',chapter.id+'~control')}>Проверить себя <ArrowRight size={15} aria-hidden="true"/></button>
       <button onClick={()=>navigate('contexts')}>Применить в жизненной ситуации <ArrowRight size={15} aria-hidden="true"/></button>
       {articleChapter&&<button onClick={()=>navigate('endings','articles')}>Карточки артиклей <ArrowRight size={15} aria-hidden="true"/></button>}
       {conjugationChapter&&<button onClick={()=>navigate('endings')}>Карточки глагольных окончаний <ArrowRight size={15} aria-hidden="true"/></button>}
-      {[['listening','Аудирование'],['speaking','Речь'],['portfolio','Письмо'],['grammar-guide','Справочник грамматики']].map(([page,label])=><button key={page} onClick={()=>navigate(page,page==='grammar-guide'?undefined:chapter.id)}>{label} <ArrowRight size={15} aria-hidden="true"/></button>)}
+      {[['listening','На слух'],['speaking','Речь'],['portfolio','Письмо'],['grammar-guide','Справочник грамматики']].map(([page,label])=><button key={page} onClick={()=>navigate(page,page==='grammar-guide'?undefined:chapter.id)}>{label} <ArrowRight size={15} aria-hidden="true"/></button>)}
      </div></details>
      <details className="deep-related"><summary>Связанные уроки и источники</summary>{chapter.ruleReferences?.map(ref=><p key={ref.url+ref.title}><a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title} ↗</a><br/>{ref.note}</p>)}<div className="deep-link-list">{chapter.legacyLessonIds.map(id=><button key={id} onClick={()=>navigate('theory',id)}>Базовый урок {id} →</button>)}{chapter.academyIds.map(id=><button key={id} onClick={()=>navigate('academy',id)}>Жизненная тема {id} →</button>)}</div>{chapter.sourceIds.map(id=>deepSources[id]&&<p key={id}><a href={deepSources[id].url} target="_blank" rel="noopener noreferrer">{deepSources[id].title} ↗</a></p>)}<p className="fine-print">Авторские учебные объяснения. Источники используются для сверки форм и содержания программы.</p></details>
     </section>

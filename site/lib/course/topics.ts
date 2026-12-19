@@ -1,4 +1,4 @@
-import data from '../../content/topics.json' with {type: 'json'};
+import data from './topic-index.json' with {type: 'json'};
 import type {Snapshot, WordRecallItem} from './types.ts';
 
 type Phrase = {ro: string; ru: string};
@@ -11,9 +11,10 @@ export type Topic = {
   cards: Record<string, Phrase & {example: Phrase}>;
 };
 
-export const topics = data as Topic[];
+export type TopicSummary = Omit<Topic, 'cards'>;
+export const topics: TopicSummary[] = data;
 
-export function topicAfter(chapterId: string): Topic | undefined {
+export function topicAfter(chapterId: string): TopicSummary | undefined {
   return topics.find(topic => topic.after === chapterId);
 }
 
@@ -23,11 +24,11 @@ export function answeredAll(snapshot: Snapshot, words: string[]) {
     || snapshot.wordReviews[id + ':recall']?.attempts > 0);
 }
 
-export function topicDone(snapshot: Snapshot, topic: Topic) {
+export function topicDone(snapshot: Snapshot, topic: TopicSummary) {
   return answeredAll(snapshot, topic.words);
 }
 
-export function topicParts(topic: Topic) {
+export function topicParts(topic: TopicSummary) {
   const size = topic.words.length <= 12 ? 12 : Math.ceil(topic.words.length / 2);
   return [topic.words.slice(0, size), topic.words.slice(size)].filter(part => part.length);
 }

@@ -143,7 +143,7 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
   assert.equal(elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr')).length, 101);
   const topic = elements(render(), 'select')[2];
   assert.deepEqual(elements(topic.props.children, 'option').map(node => node.props.children),
-    ['Все модули', 'B1.module1 · Школа', 'B1.ACA.01 · Работа']);
+    ['Все разделы', 'B1.module1 · Школа', 'B1.ACA.01 · Работа']);
   topic.props.onChange!({ target: { value: 'B1.ACA.01' } });
   assert.deepEqual(elements(render(), SayButton).map(node => node.props.label), ['Послушать: birou']);
   elements(render(), 'select')[2].props.onChange!({ target: { value: '' } });

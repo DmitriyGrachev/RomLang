@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, Check, Hand, Ear, ShoppingCart, Coins, DoorOpen, 
   Pencil, Briefcase, FileText, BookMarked, Languages, MessagesSquare, GraduationCap, ListChecks,
   Gift, Train, CloudSun, Shirt, House, Music, Dog, Palette, Apple, Brush, type LucideIcon } from 'lucide-react';
 import {
-  levelRows, pathCaption, pathGroups, taskCount, pathReturnTargets, pathScrollDelta, pathTargetId,
+  levelRows, lessonLabel, pathCaption, pathGroups, taskCount, pathReturnTargets, pathScrollDelta, pathTargetId,
   resolvePathVisit, validatePathPosition,
   type PathAction, type PathPosition, type PathReturn, type PathRow, type PathSearchResult, type PathSection,
 } from '../../lib/course/view-data/path.ts';
@@ -140,7 +140,7 @@ export function PathLevel({ mode = 'fast', level, levelId, sections, nextId, acc
   const openEntry = entries.find(item => item.chapter.id === openChapter);
   const card = openEntry && <aside key={openEntry.chapter.id} id={pathTargetId(openEntry.chapter.id, 'details')} className="rl-p-card rl-p-info"
     tabIndex={-1} data-chapter={openEntry.chapter.id} aria-label="Выбранный урок">
-    <p>Урок {ordered.indexOf(openEntry.chapter) + 1}</p>
+    <p>{lessonLabel(ordered.map(item => item.id), openEntry.chapter.id)}</p>
     <h2><ChapterTitle title={pathCaption(openEntry.chapter).title} /></h2>
     <ChapterBody {...openEntry} onJump={onJump} onAction={openAction} />
   </aside>;

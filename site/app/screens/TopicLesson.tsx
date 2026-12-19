@@ -2,7 +2,9 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {Check, House, Play, Users, Volume2, VolumeX, X} from 'lucide-react';
-import {loadDictionary, loadIndex} from '../../lib/course/content-client';
+import {chatGPTSignInPath} from '../../lib/auth-paths';
+import {pageHref} from '../shell/routing';
+import {loadDictionary, loadIndex, loadTopicCards} from '../../lib/course/content-client';
 import {useRomanianVoice} from '../../lib/course/lesson-sound';
 import {
   answeredAll, assembled, matchPair, recognition, topicDone, topicParts, topicPlan, topics, written,
@@ -24,6 +26,11 @@ type Plan = ReturnType<typeof topicPlan>;
 type Result = {correct: boolean; ro: string; ru: string; spelling?: boolean};
 
 export function TopicLesson({learning, navigate, id}: Props) {
+  if (learning.status === 'signin') return <section className="rl-topic">
+    <h1>Войди, чтобы пройти тему</h1>
+    <p>Тогда твои ответы сохранятся, а слова попадут на повторение.</p>
+    <a className="underline" target="_top" href={chatGPTSignInPath('/' + pageHref('topic', id))}>Войти через ChatGPT</a>
+  </section>;
   if (!learning.hasSnapshot) return <section className="rl-topic" role="status">
     {learning.status === 'error'
       ? <Button onClick={() => void learning.retry()}>Загрузить ещё раз</Button>
@@ -34,9 +41,28 @@ export function TopicLesson({learning, navigate, id}: Props) {
 
 function SelectedTopic({learning, navigate, id}: Props) {
   // Keep the summary open when the last word changes topicDone.
-  const [topic] = useState(() => id ? topics.find(t => t.id === id)
+  const [summary] = useState(() => id ? topics.find(t => t.id === id)
     : topics.find(t => !topicDone(learning.snapshot, t)) ?? topics[0]);
-  if (!topic?.words.length || topic.words.some(key => !topic.cards?.[key])) {
+  const [topic, setTopic] = useState<Topic | null>();
+  useEffect(() => {
+    if (!summary?.words.length) return;
+    let active = true;
+    void loadTopicCards(summary.id).then(cards => {
+      if (!active) return;
+      const complete = summary.words.every(id => {
+        const card = cards?.[id];
+        return [card?.ro, card?.ru, card?.example?.ro, card?.example?.ru]
+          .every(text => typeof text === 'string' && text.trim());
+      });
+      setTopic(complete ? {...summary, cards} : null);
+    }).catch(() => { if (active) setTopic(null); });
+    return () => { active = false; };
+  }, [summary]);
+
+  if (summary?.words.length && topic === undefined) {
+    return <section className="rl-topic" role="status">Загружаем слова…</section>;
+  }
+  if (!topic) {
     return <section className="rl-topic"><h1>Тема пока недоступна</h1>
       <Button onClick={() => navigate('course')}>К урокам</Button></section>;
   }

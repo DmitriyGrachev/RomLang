@@ -111,6 +111,7 @@ test('skip locally, submit tiles, resume the same assisted choice and reach talk
   assert.match(renderToStaticMarkup(render().props.children), /Задание вернётся/u);
   render().props.feedback.onAction();
   const bank = get(WordBank);
+  assert.ok((get(LessonPrompt).tap as {mask: string[]}).mask.includes('sunt'));
   (bank.onChange as (indices: number[]) => void)(['Noi', 'suntem', 'aici.'].map(t => (bank.tokens as string[]).indexOf(t)));
   render().props.feedback.onAction();
   assert.equal(sent.at(-1)?.answer, 'Noi suntem aici.');
@@ -130,6 +131,50 @@ test('skip locally, submit tiles, resume the same assisted choice and reach talk
   assert.deepEqual(navigate.mock.calls[0].arguments, ['talk', chapter.id]);
   screen.unmount();
 
+});
+
+test('отложенный звук не раскрывает фразы итога до возврата', () => {
+  const audio = {...item, audio: 'Noi suntem aici.'};
+  const data = {...bundle, chapter: {...chapter, exercises: [audio], examples: [{ro: audio.audio, ru: 'Мы здесь.'}]}};
+  const learning = {
+    accountScope: null, conflicts: [], hasPending: false, status: 'saved', snapshot: {study: []},
+    send() { return {id: 'read'}; },
+  };
+  const screen = mount();
+  const render = () => screen.render(LessonRun, {bundle: data, learning, onClose() {}});
+  render().props.feedback.onAction();
+  const control = nodes(render()).find(node => node.type === LessonAudio)!;
+  (control.props.onDefer as () => void)();
+  const summary = renderToStaticMarkup(render().props.children);
+  assert.match(summary, /Вернуться к аудиозаданию/u);
+  assert.doesNotMatch(summary, /Noi suntem aici|rl-lesson-highlights/u);
+  screen.unmount();
+  saveLessonSession(null, lessonStorageKey(null, chapter.id, data));
+});
+
+test('после ошибки выделяется вариант с заглавной буквы по сохранённому образцу', () => {
+  const data = {...bundle, presentation: {[id]: {as: 'choice', options: ['De obicei', 'Acum']}}};
+  const sent: StudyEvidence[] = [];
+  const learning = {
+    accountScope: null, conflicts: [], hasPending: false, status: 'saved', snapshot: {study: sent},
+    send(_: string, payload: StudyEvidence) {
+      const event = {...payload, chapterVersion: DEEP_VERSION, id: String(sent.length + 1),
+        mode: 'practice' as const, status: 'incorrect' as const, canonical: 'de obicei'};
+      sent.push(event);
+      learning.snapshot.study = [...sent];
+      return event;
+    },
+  };
+  const screen = mount();
+  const render = () => screen.render(LessonRun, {bundle: data, learning, onClose() {}});
+  const choice = () => nodes(render()).find(n => n.type === ChoiceOptions)!.props;
+  render().props.feedback.onAction();
+  const options = choice().options as string[];
+  (choice().onSelect as (index: number) => void)(options.indexOf('Acum'));
+  render().props.feedback.onAction();
+  assert.equal(choice().correctIndex, options.indexOf('De obicei'));
+  screen.unmount();
+  saveLessonSession(null, lessonStorageKey(null, chapter.id, data));
 });
 
 test('late voice discovery preserves typed input, word help and the linked rule', () => {

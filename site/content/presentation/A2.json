@@ -1,1 +1,3052 @@
-{}
+{
+  "G.A2.01.practice.o1.1": {
+    "as": "listen",
+    "say": "Ana trimite un mesaj.",
+    "options": [
+      "trimit",
+      "trimite",
+      "trimiți"
+    ],
+    "ask": "Послушай и выбери пропущенное слово. «Ана отправляет сообщение»."
+  },
+  "G.A2.01.practice.o1.2": {
+    "as": "tiles",
+    "tokens": [
+      "Vecinii",
+      "primesc",
+      "un",
+      "colet."
+    ],
+    "extra": [
+      "primește"
+    ],
+    "ask": "Собери «Соседи получают посылку». Заполни пропуск, сохрани все слова и точку."
+  },
+  "G.A2.01.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери «Я читаю адрес». Исправь только слово в кавычках.",
+    "tokens": [
+      "Eu",
+      "citesc",
+      "adresa."
+    ],
+    "extra": [
+      "citește"
+    ]
+  },
+  "G.A2.01.practice.o2.1": {
+    "as": "choice",
+    "options": [
+      "scrisorii",
+      "scrisoarea",
+      "scrisorilor"
+    ],
+    "ask": "Выбери пропущенное слово. «Ана отправляет письмо». Об этом письме уже говорили."
+  },
+  "G.A2.01.practice.o3.1": {
+    "as": "listen",
+    "say": "Îi dau Anei cheia.",
+    "options": [
+      "Anei",
+      "Ana",
+      "pe Ana"
+    ],
+    "ask": "Послушай и выбери, что пропущено. «Я даю Ане ключ»."
+  },
+  "G.A2.01.practice.o3.2": {
+    "as": "tiles",
+    "ask": "Собери «Я пишу соседям». Заполни пропуск, сохрани все слова и точку.",
+    "tokens": [
+      "Le",
+      "scriu",
+      "vecinilor."
+    ],
+    "extra": [
+      "vecinii."
+    ]
+  },
+  "G.A2.01.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери «Я объясняю преподавателю проблему». Исправь только слово в кавычках, сохрани порядок слов.",
+    "tokens": [
+      "Îi",
+      "explic",
+      "profesorului",
+      "problema."
+    ],
+    "extra": [
+      "profesorul"
+    ]
+  },
+  "G.A2.02.practice.o1.1": {
+    "as": "listen",
+    "say": "Îl cumpăr azi.",
+    "options": [
+      "O",
+      "Îl",
+      "Îi"
+    ],
+    "ask": "Послушай ответ и выбери пропущенное слово. «Билет? Я покупаю его сегодня»."
+  },
+  "G.A2.02.practice.o1.2": {
+    "as": "tiles",
+    "tokens": [
+      "Rochia?",
+      "O",
+      "aleg",
+      "pe",
+      "cea",
+      "albastră."
+    ],
+    "extra": [
+      "Îl"
+    ],
+    "ask": "Собери обе реплики «Платье? Я выбираю синее». Заполни пропуск, сохрани все слова и знаки."
+  },
+  "G.A2.02.practice.o1.3": {
+    "as": "tiles",
+    "tokens": [
+      "Pantofii?",
+      "Îi",
+      "probez",
+      "acum."
+    ],
+    "extra": [
+      "Îl",
+      "Le"
+    ],
+    "ask": "Собери обе реплики «Туфли? Я примеряю их сейчас». Замени только Îl."
+  },
+  "G.A2.02.practice.o2.1": {
+    "as": "listen",
+    "say": "Nu îl găsesc.",
+    "options": [
+      "Nu o",
+      "Nu îi",
+      "Nu îl"
+    ],
+    "ask": "Послушай ответ и выбери два пропущенных слова. «Паспорт? Я его не нахожу»."
+  },
+  "G.A2.02.practice.o2.3": {
+    "as": "tiles",
+    "tokens": [
+      "Documentele?",
+      "Le",
+      "aducem",
+      "mâine."
+    ],
+    "extra": [
+      "O",
+      "Îi"
+    ],
+    "ask": "Собери обе реплики «Документы? Мы принесём их завтра». Замени только O."
+  },
+  "G.A2.02.practice.o3.1": {
+    "ask": "Выбери пропущенное слово. «Книга новая. Я её читаю».",
+    "as": "choice",
+    "options": [
+      "O",
+      "Îl",
+      "Le"
+    ]
+  },
+  "G.A2.02.practice.o3.3": {
+    "as": "tiles",
+    "tokens": [
+      "Bagajele",
+      "sunt",
+      "grele.",
+      "Le",
+      "ridic."
+    ],
+    "extra": [
+      "O",
+      "Îi"
+    ],
+    "ask": "Собери оба предложения «Багаж тяжёлый. Я его поднимаю». Замени только O."
+  },
+  "G.A2.03.practice.a155-placut": {
+    "as": "listen",
+    "say": "Mi-a plăcut supa.",
+    "options": [
+      "Mi-au plăcut",
+      "Mi-a plăcut",
+      "Ți-a plăcut"
+    ],
+    "ask": "После обеда скажи «Мне понравился суп». Послушай и выбери оба слова для пропуска. Используй a plăcea в прошедшем времени. ___ supa."
+  },
+  "G.A2.03.practice.o1.1": {
+    "as": "listen",
+    "say": "Tu îmi scrii des.",
+    "options": [
+      "îi",
+      "îmi",
+      "ne"
+    ],
+    "ask": "Послушай и выбери слово для фразы «Ты часто мне пишешь»."
+  },
+  "G.A2.03.practice.o1.2": {
+    "as": "tiles",
+    "tokens": [
+      "Eu",
+      "îți",
+      "trimit",
+      "adresa."
+    ],
+    "extra": [
+      "te"
+    ],
+    "ask": "Собери фразу «Я отправляю тебе адрес». Заполни пропуск, сохрани все слова и знаки."
+  },
+  "G.A2.03.practice.o1.3": {
+    "as": "tiles",
+    "tokens": [
+      "Noi",
+      "îi",
+      "explicăm",
+      "lui",
+      "Dan."
+    ],
+    "extra": [
+      "îl"
+    ],
+    "ask": "Собери фразу «Мы объясняем Дану». Замени только îl."
+  },
+  "G.A2.03.practice.o2.1": {
+    "ask": "Выбери слово для фразы «Мне нравится музыка».",
+    "as": "choice",
+    "options": [
+      "place",
+      "placi",
+      "plac"
+    ]
+  },
+  "G.A2.03.practice.o2.3": {
+    "as": "tiles",
+    "tokens": [
+      "Nu",
+      "ne",
+      "place",
+      "zgomotul."
+    ],
+    "extra": [
+      "plac"
+    ],
+    "ask": "Собери фразу «Нам не нравится шум». Замени только plac."
+  },
+  "G.A2.03.practice.o3.1": {
+    "as": "listen",
+    "say": "Mi-e frig.",
+    "options": [
+      "I-e",
+      "Ți-e",
+      "Mi-e"
+    ],
+    "ask": "Послушай и выбери начало фразы «Мне холодно»."
+  },
+  "G.A2.03.practice.o3.3": {
+    "as": "tiles",
+    "tokens": [
+      "Îi",
+      "este",
+      "sete."
+    ],
+    "extra": [
+      "sunt"
+    ],
+    "ask": "Собери фразу «Он хочет пить». Замени только первые два слова."
+  },
+  "G.A2.04.practice.o1.1": {
+    "as": "listen",
+    "say": "Îl văd pe Mihai.",
+    "options": [
+      "la",
+      "lui",
+      "pe"
+    ],
+    "ask": "Послушай и выбери пропущенное слово. «Я вижу Михая»."
+  },
+  "G.A2.04.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери «Я звоню Раду». Исправь только слово в кавычках.",
+    "tokens": [
+      "Îl",
+      "sun",
+      "pe",
+      "Radu."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.04.practice.o2.1": {
+    "as": "choice",
+    "options": [
+      "Cine",
+      "Pe cine",
+      "Cui"
+    ],
+    "ask": "Выбери, что пропущено. «Кто придёт сегодня?»"
+  },
+  "G.A2.04.practice.o2.2": {
+    "as": "tiles",
+    "tokens": [
+      "Pe",
+      "cine",
+      "aștepți?"
+    ],
+    "extra": [],
+    "ask": "Собери вопрос «Кого ты ждёшь?» Спроси в общем, без выбора из списка людей. Сохрани слово и знак вопроса."
+  },
+  "G.A2.04.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Кого мы приглашаем?» Исправь только часть в кавычках.",
+    "tokens": [
+      "Pe",
+      "cine",
+      "invităm?"
+    ],
+    "extra": []
+  },
+  "G.A2.04.practice.o3.1": {
+    "as": "listen",
+    "say": "Îl chem pe Andrei.",
+    "options": [
+      "O",
+      "Îl",
+      "Îi"
+    ],
+    "ask": "Послушай и выбери пропущенное слово. «Я зову Андрея»."
+  },
+  "G.A2.04.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери «Я помогаю мальчикам». Исправь только слово в кавычках.",
+    "tokens": [
+      "Îi",
+      "ajut",
+      "pe",
+      "băieți."
+    ],
+    "extra": [
+      "Îl"
+    ]
+  },
+  "G.A2.05.practice.o1.1": {
+    "as": "listen",
+    "say": "Cheia vecinului este aici.",
+    "options": [
+      "vecinului",
+      "vecinul",
+      "vecin"
+    ],
+    "ask": "Послушай и выбери пропущенное слово. «Ключ соседа здесь»."
+  },
+  "G.A2.05.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери «Адрес школы верен». Исправь только слово в кавычках.",
+    "tokens": [
+      "Adresa",
+      "școlii",
+      "este",
+      "corectă."
+    ],
+    "extra": [
+      "școala"
+    ]
+  },
+  "G.A2.05.practice.o2.1": {
+    "as": "choice",
+    "options": [
+      "unei",
+      "unor",
+      "unui"
+    ],
+    "ask": "Выбери пропущенное слово. «Это адрес одного отеля»."
+  },
+  "G.A2.05.practice.o2.2": {
+    "as": "tiles",
+    "tokens": [
+      "Caut",
+      "cheia",
+      "unei",
+      "camere."
+    ],
+    "extra": [
+      "unui"
+    ],
+    "ask": "Собери «Я ищу ключ от одной комнаты». Заполни пропуск, сохрани все слова и точку."
+  },
+  "G.A2.05.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери «Я слушаю мнение одного коллеги». Исправь только слово в кавычках.",
+    "tokens": [
+      "Ascult",
+      "părerea",
+      "unui",
+      "coleg."
+    ],
+    "extra": [
+      "unei"
+    ]
+  },
+  "G.A2.05.practice.o3.1": {
+    "as": "listen",
+    "say": "Îi dau cheia vecinei.",
+    "options": [
+      "vecina",
+      "vecinei",
+      "vecină"
+    ],
+    "ask": "Послушай и выбери пропущенное слово. «Я даю ключ соседке»."
+  },
+  "G.A2.05.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери «Я отвечаю преподавателю». Исправь только слово в кавычках.",
+    "tokens": [
+      "Îi",
+      "răspund",
+      "profesorului."
+    ],
+    "extra": [
+      "profesorul."
+    ]
+  },
+  "G.A2.06.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Это мой брат.",
+    "say": "Acesta este fratele meu.",
+    "options": [
+      "mea",
+      "meu",
+      "mei"
+    ]
+  },
+  "G.A2.06.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это моя сестра». Начни с Aceasta este.",
+    "tokens": [
+      "Aceasta",
+      "este",
+      "sora",
+      "mea."
+    ],
+    "extra": [
+      "meu."
+    ]
+  },
+  "G.A2.06.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это мои друзья». Замени только mele.",
+    "tokens": [
+      "Aceștia",
+      "sunt",
+      "prietenii",
+      "mei."
+    ],
+    "extra": [
+      "mele."
+    ]
+  },
+  "G.A2.06.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Ручка моя.",
+    "say": "Pixul este al meu.",
+    "options": [
+      "ai",
+      "a",
+      "al"
+    ]
+  },
+  "G.A2.06.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Туфли мои». Замени только ale.",
+    "tokens": [
+      "Pantofii",
+      "sunt",
+      "ai",
+      "mei."
+    ],
+    "extra": [
+      "ale",
+      "al"
+    ]
+  },
+  "G.A2.06.practice.o3.1": {
+    "as": "choice",
+    "ask": "У Аны есть телефон. Её телефон новый. Выбери пропущенное слово.",
+    "options": [
+      "ei",
+      "lor",
+      "lui"
+    ]
+  },
+  "G.A2.06.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери обе фразы «У них есть дом. Их дом небольшой». Замени только lui.",
+    "tokens": [
+      "Ei",
+      "au",
+      "o",
+      "casă.",
+      "Casa",
+      "lor",
+      "este",
+      "mică."
+    ],
+    "extra": [
+      "lui"
+    ]
+  },
+  "G.A2.07.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я рано просыпаюсь.",
+    "say": "Eu mă trezesc devreme.",
+    "options": [
+      "se",
+      "ne",
+      "mă"
+    ]
+  },
+  "G.A2.07.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ты быстро собираешься». Начни с Tu и закончи словом repede.",
+    "tokens": [
+      "Tu",
+      "te",
+      "pregătești",
+      "repede."
+    ],
+    "extra": [
+      "se"
+    ]
+  },
+  "G.A2.07.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Она сейчас одевается». Замени только își.",
+    "tokens": [
+      "Ea",
+      "se",
+      "îmbracă",
+      "acum."
+    ],
+    "extra": [
+      "își"
+    ]
+  },
+  "G.A2.07.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери начало фразы «Я не спешу».",
+    "say": "Nu mă grăbesc.",
+    "options": [
+      "Nu mă",
+      "Nu se",
+      "Nu ne"
+    ]
+  },
+  "G.A2.07.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Когда возвращается Ана?». Замени только își и оставь имя в конце.",
+    "tokens": [
+      "Când",
+      "se",
+      "întoarce",
+      "Ana?"
+    ],
+    "extra": [
+      "își"
+    ]
+  },
+  "G.A2.07.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери начало фразы «Я мою машину».",
+    "options": [
+      "Mă spăl",
+      "Spăl",
+      "Speli"
+    ]
+  },
+  "G.A2.07.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я думаю об экскурсии». Исправь только начало, сохрани la excursie.",
+    "tokens": [
+      "Mă",
+      "gândesc",
+      "la",
+      "excursie."
+    ],
+    "extra": [
+      "Îmi"
+    ]
+  },
+  "G.A2.08.practice.o1.1": {
+    "as": "listen",
+    "ask": "Выбери пропущенное слово для фразы «Я купил хлеб».",
+    "say": "Eu am cumpărat pâine.",
+    "options": [
+      "ai",
+      "am",
+      "a"
+    ]
+  },
+  "G.A2.08.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ты отправил сообщение». Сохрани слова из задания и точку.",
+    "tokens": [
+      "Tu",
+      "ai",
+      "trimis",
+      "mesajul."
+    ],
+    "extra": [
+      "am",
+      "ați"
+    ]
+  },
+  "G.A2.08.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Она закончила курс». Замени только выделенное слово.",
+    "tokens": [
+      "Ea",
+      "a",
+      "terminat",
+      "cursul."
+    ],
+    "extra": [
+      "al",
+      "au"
+    ]
+  },
+  "G.A2.08.practice.o2.1": {
+    "as": "listen",
+    "ask": "Выбери пропущенное слово для фразы «Я сделал бронирование».",
+    "say": "Am făcut o rezervare.",
+    "options": [
+      "făcut",
+      "fac",
+      "face"
+    ]
+  },
+  "G.A2.08.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Он посмотрел фильм». Замени только выделенное слово.",
+    "tokens": [
+      "A",
+      "văzut",
+      "filmul."
+    ],
+    "extra": [
+      "vede",
+      "vezi"
+    ]
+  },
+  "G.A2.08.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери начало фразы «Я ещё не заплатил».",
+    "options": [
+      "Nu ai",
+      "Nu a",
+      "Nu am"
+    ]
+  },
+  "G.A2.08.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Что вы выбрали?». Замени только выделенное слово.",
+    "tokens": [
+      "Ce",
+      "ați",
+      "ales?"
+    ],
+    "extra": [
+      "ai",
+      "au"
+    ]
+  },
+  "G.A2.09.practice.o1.1": {
+    "as": "choice",
+    "ask": "Билет? Я его купил. Выбери начало ответа.",
+    "options": [
+      "I-am",
+      "L-am",
+      "Le-am"
+    ]
+  },
+  "G.A2.09.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос и ответ «Туфли? Я их примерил». Замени только Îi am.",
+    "tokens": [
+      "Pantofii?",
+      "I-am",
+      "probat."
+    ],
+    "extra": [
+      "L-am",
+      "Le-am"
+    ]
+  },
+  "G.A2.09.practice.o1.caller-eu": {
+    "as": "choice",
+    "ask": "Выбери пропущенную часть фразы «Я тебе позвонил(а)». A suna pe cineva — звонить кому-либо. Sunat — позвонил(а).",
+    "options": [
+      "m-ai",
+      "te-am",
+      "ți-am"
+    ]
+  },
+  "G.A2.09.practice.o1.caller-tu": {
+    "as": "choice",
+    "ask": "Выбери пропущенную часть фразы «Ты мне позвонил(а)». A suna pe cineva — звонить кому-либо. Sunat — позвонил(а).",
+    "options": [
+      "m-ai",
+      "te-am",
+      "mi-ai"
+    ]
+  },
+  "G.A2.09.practice.o1.writer-tu": {
+    "as": "choice",
+    "ask": "Выбери пропущенную часть фразы «Ты мне написал(а)». A scrie cuiva — писать кому-либо. Scris — написал(а).",
+    "options": [
+      "m-ai",
+      "ți-am",
+      "mi-ai"
+    ]
+  },
+  "G.A2.09.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенную часть фразы «Я рано проснулся».",
+    "say": "Eu m-am trezit devreme.",
+    "options": [
+      "m-am",
+      "te-ai",
+      "s-a"
+    ]
+  },
+  "G.A2.09.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ты поздно вернулся». Начни с Tu и закончи словом târziu.",
+    "tokens": [
+      "Tu",
+      "te-ai",
+      "întors",
+      "târziu."
+    ],
+    "extra": [
+      "m-am",
+      "s-a"
+    ]
+  },
+  "G.A2.09.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Она быстро собралась». Исправь только se a.",
+    "tokens": [
+      "Ea",
+      "s-a",
+      "pregătit",
+      "repede."
+    ],
+    "extra": [
+      "sa"
+    ]
+  },
+  "G.A2.09.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери начало фразы «Я не видел Дана».",
+    "say": "Nu l-am văzut pe Dan.",
+    "options": [
+      "Nu l-ai",
+      "Nu l-a",
+      "Nu l-am"
+    ]
+  },
+  "G.A2.09.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Где вы встретились?». Замени только vă ai.",
+    "tokens": [
+      "Unde",
+      "v-ați",
+      "întâlnit?"
+    ],
+    "extra": [
+      "vă"
+    ]
+  },
+  "G.A2.10.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я тогда был студентом.",
+    "say": "Eu eram student atunci.",
+    "options": [
+      "erai",
+      "eram",
+      "era"
+    ]
+  },
+  "G.A2.10.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ты был дома». Начни с Tu.",
+    "tokens": [
+      "Tu",
+      "erai",
+      "acasă."
+    ],
+    "extra": [
+      "eram",
+      "era"
+    ]
+  },
+  "G.A2.10.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Комната была небольшой». Исправь только erau.",
+    "tokens": [
+      "Camera",
+      "era",
+      "mică."
+    ],
+    "extra": [
+      "erau"
+    ]
+  },
+  "G.A2.10.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. В то время я ходил пешком.",
+    "say": "Pe atunci mergeam pe jos.",
+    "options": [
+      "mergeam",
+      "mergeai",
+      "mergeau"
+    ]
+  },
+  "G.A2.10.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Бабушка готовила дома». Замени только găteau.",
+    "tokens": [
+      "Bunica",
+      "gătea",
+      "acasă."
+    ],
+    "extra": [
+      "găteau"
+    ]
+  },
+  "G.A2.10.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери начало фразы «Шёл дождь, когда я вышел».",
+    "options": [
+      "Plouau",
+      "Va ploua",
+      "Ploua"
+    ]
+  },
+  "G.A2.10.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Было холодно, когда я приехал». Исправь только am ajunge.",
+    "tokens": [
+      "Era",
+      "frig",
+      "când",
+      "am",
+      "ajuns."
+    ],
+    "extra": [
+      "ajunge."
+    ]
+  },
+  "G.A2.11.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери последнее слово. Я приду.",
+    "say": "Eu o să vin.",
+    "options": [
+      "vii",
+      "vină",
+      "vin"
+    ]
+  },
+  "G.A2.11.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ты уедешь». Начни с Tu и сохрани o să.",
+    "tokens": [
+      "Tu",
+      "o",
+      "să",
+      "pleci."
+    ],
+    "extra": [
+      "plece."
+    ]
+  },
+  "G.A2.11.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Она будет работать». Замени только lucrează.",
+    "tokens": [
+      "Ea",
+      "o",
+      "să",
+      "lucreze."
+    ],
+    "extra": [
+      "lucrează."
+    ]
+  },
+  "G.A2.11.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери форму для «я» во фразе «Я отправлю сообщение».",
+    "options": [
+      "voi",
+      "vei",
+      "vor"
+    ]
+  },
+  "G.A2.11.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Ты получишь ответ». Начни с Tu и сохрани порядок данных слов.",
+    "tokens": [
+      "Tu",
+      "vei",
+      "primi",
+      "răspunsul."
+    ],
+    "extra": [
+      "voi",
+      "va"
+    ]
+  },
+  "G.A2.11.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Он придёт завтра». Исправь только vor.",
+    "tokens": [
+      "El",
+      "va",
+      "veni",
+      "mâine."
+    ],
+    "extra": [
+      "vor"
+    ]
+  },
+  "G.A2.11.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери форму будущего времени с a avea. Я позвоню завтра.",
+    "say": "Eu am să sun mâine.",
+    "options": [
+      "ai să",
+      "am să",
+      "are să"
+    ]
+  },
+  "G.A2.11.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Она придёт» в будущем времени с a avea. Замени только a să.",
+    "tokens": [
+      "Ea",
+      "are",
+      "să",
+      "vină."
+    ],
+    "extra": [
+      "ai",
+      "am"
+    ]
+  },
+  "G.A2.12.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери форму a pleca. Я хочу уйти.",
+    "say": "Vreau să plec.",
+    "options": [
+      "pleci",
+      "plec",
+      "plecăm"
+    ]
+  },
+  "G.A2.12.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я хочу, чтобы ты пришёл».",
+    "tokens": [
+      "Vreau",
+      "să",
+      "vii."
+    ],
+    "extra": [
+      "vină.",
+      "vin."
+    ]
+  },
+  "G.A2.12.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Ему нужно работать. Исправь только выделенное слово и собери фразу.",
+    "tokens": [
+      "Trebuie",
+      "să",
+      "lucreze."
+    ],
+    "extra": [
+      "lucrează."
+    ]
+  },
+  "G.A2.12.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери форму. Я хочу быть внимательным.",
+    "say": "Vreau să fiu atent.",
+    "options": [
+      "fie",
+      "fii",
+      "fiu"
+    ]
+  },
+  "G.A2.12.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Тебе нужно быть здесь. Собери фразу по образцу.",
+    "tokens": [
+      "Trebuie",
+      "să",
+      "fii",
+      "aici."
+    ],
+    "extra": [
+      "fiu",
+      "fie"
+    ]
+  },
+  "G.A2.12.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Хорошо, чтобы было тихо. Замени только слово в кавычках и собери фразу.",
+    "tokens": [
+      "Este",
+      "bine",
+      "să",
+      "fie",
+      "liniște."
+    ],
+    "extra": [
+      "fiu",
+      "fii"
+    ]
+  },
+  "G.A2.12.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери форму a întârzia. Я хочу не опоздать.",
+    "say": "Vreau să nu întârzii.",
+    "options": [
+      "nu întârzii",
+      "nu întârziem",
+      "nu întârzie"
+    ]
+  },
+  "G.A2.12.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Нам нужно не забыть адрес. Собери фразу, исправив только часть в кавычках.",
+    "tokens": [
+      "Trebuie",
+      "să",
+      "nu",
+      "uităm",
+      "adresa."
+    ],
+    "extra": [
+      "uitați"
+    ]
+  },
+  "G.A2.13.practice.o1.1": {
+    "as": "listen",
+    "ask": "Выбери начало просьбы «Иди сюда!» на «ты».",
+    "say": "Vino aici!",
+    "options": [
+      "Veni",
+      "Vino",
+      "Veniți"
+    ]
+  },
+  "G.A2.13.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери просьбу «Сделай копию!». Исправь первое слово и обратись на «ты».",
+    "tokens": [
+      "Fă",
+      "o",
+      "copie!"
+    ],
+    "extra": [
+      "Face",
+      "Faceți"
+    ]
+  },
+  "G.A2.13.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери начало фразы «Не приходи слишком рано!». Обратись на «ты».",
+    "options": [
+      "Nu veniți",
+      "Nu vino",
+      "Nu veni"
+    ]
+  },
+  "G.A2.13.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Не шуми!» на «ты». Сохрани слово и знак в конце.",
+    "tokens": [
+      "Nu",
+      "face",
+      "zgomot!"
+    ],
+    "extra": [
+      "fă",
+      "faceți"
+    ]
+  },
+  "G.A2.13.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Не говори пароль!» на «ты». Исправь только выделенную часть.",
+    "tokens": [
+      "Nu",
+      "spune",
+      "parola!"
+    ],
+    "extra": [
+      "spuneți"
+    ]
+  },
+  "G.A2.13.practice.o3.1": {
+    "as": "listen",
+    "ask": "Выбери начало вежливой просьбы «Войдите, пожалуйста!».",
+    "say": "Intrați, vă rog!",
+    "options": [
+      "Intrați",
+      "Intră",
+      "Intri"
+    ]
+  },
+  "G.A2.13.practice.o3.2": {
+    "as": "tiles",
+    "ask": "Собери просьбу «Подождите здесь, пожалуйста!». Сохрани порядок слов и знаки.",
+    "tokens": [
+      "Așteptați",
+      "aici,",
+      "vă",
+      "rog!"
+    ],
+    "extra": [
+      "Așteaptă"
+    ]
+  },
+  "G.A2.14.practice.a014-vocativ": {
+    "as": "listen",
+    "ask": "Позови друга по имени Ion. Выбери обращение на -e. ___, ai timp?",
+    "say": "Ioane, ai timp?",
+    "options": [
+      "Ion",
+      "Ioane",
+      "Ioana"
+    ]
+  },
+  "G.A2.14.practice.a101": {
+    "as": "choice",
+    "ask": "Ты впервые видишь сотрудника. Выбери полное вежливое «вы» и форму a putea в настоящем времени. ___ să repetați numărul?",
+    "options": [
+      "Dumneavoastră puteați",
+      "Dumneavoastră puteți",
+      "Voi puteți"
+    ]
+  },
+  "G.A2.14.practice.o1.1": {
+    "as": "listen",
+    "ask": "Выбери начало просьбы «Повторите, пожалуйста». Обратись на «вы».",
+    "say": "Puteți să repetați, vă rog?",
+    "options": [
+      "Poți",
+      "Putem",
+      "Puteți"
+    ]
+  },
+  "G.A2.14.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери просьбу «Прошу тебя подождать». Замени только обращение.",
+    "tokens": [
+      "Te",
+      "rog",
+      "să",
+      "aștepți."
+    ],
+    "extra": [
+      "Vă"
+    ]
+  },
+  "G.A2.14.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери конец фразы «Я хотел бы один билет».",
+    "options": [
+      "un bilet",
+      "două bilete",
+      "trei bilete"
+    ]
+  },
+  "G.A2.14.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я хотел бы изменить время». Время меняешь ты сам. Сохрани порядок слов.",
+    "tokens": [
+      "Aș",
+      "dori",
+      "să",
+      "schimb",
+      "ora."
+    ],
+    "extra": [
+      "schimbi",
+      "schimbă"
+    ]
+  },
+  "G.A2.14.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери просьбу «Прошу вас проверить заказ». Замени только выделенное слово.",
+    "tokens": [
+      "Vă",
+      "rog",
+      "să",
+      "verificați",
+      "comanda."
+    ],
+    "extra": [
+      "verificate",
+      "verifici"
+    ]
+  },
+  "G.A2.14.practice.o3.1": {
+    "as": "listen",
+    "ask": "Выбери пропущенные слова для фразы «Мне жаль, я не могу прийти сегодня».",
+    "say": "Îmi pare rău, nu pot veni azi.",
+    "options": [
+      "nu poate",
+      "nu pot",
+      "nu poți"
+    ]
+  },
+  "G.A2.14.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Спасибо, я не хочу кофе». Исправь только выделенную часть.",
+    "tokens": [
+      "Mulțumesc,",
+      "nu",
+      "doresc",
+      "cafea."
+    ],
+    "extra": []
+  },
+  "G.A2.15.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери первое слово. Сколько молока покупаем?",
+    "say": "Cât lapte cumpărăm?",
+    "options": [
+      "Câtă",
+      "Câte",
+      "Cât"
+    ]
+  },
+  "G.A2.15.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Сколько воды у нас есть?».",
+    "tokens": [
+      "Câtă",
+      "apă",
+      "avem?"
+    ],
+    "extra": [
+      "Cât",
+      "Câte"
+    ]
+  },
+  "G.A2.15.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Сколько людей придёт? Исправь только первое слово и собери вопрос.",
+    "tokens": [
+      "Câți",
+      "oameni",
+      "vin?"
+    ],
+    "extra": [
+      "Câte",
+      "Câtă"
+    ]
+  },
+  "G.A2.15.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я хочу килограмм яблок.",
+    "say": "Vreau un kilogram de mere.",
+    "options": [
+      "de",
+      "la",
+      "din"
+    ]
+  },
+  "G.A2.15.practice.o2.3": {
+    "as": "tiles",
+    "ask": "У нас три пачки риса. Исправь только выделенное слово и собери фразу.",
+    "tokens": [
+      "Avem",
+      "trei",
+      "pachete",
+      "de",
+      "orez."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.15.practice.o3.1": {
+    "as": "choice",
+    "ask": "У нас мало соли. Выбери подходящее слово.",
+    "options": [
+      "puțin",
+      "puțină",
+      "puține"
+    ]
+  },
+  "G.A2.15.practice.o3.2": {
+    "as": "tiles",
+    "ask": "Здесь несколько студентов. Собери фразу в указанном порядке.",
+    "tokens": [
+      "Sunt",
+      "câțiva",
+      "studenți",
+      "aici."
+    ],
+    "extra": [
+      "câteva"
+    ]
+  },
+  "G.A2.15.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Я покупаю несколько яблок. Замени только выделенное слово и собери фразу.",
+    "tokens": [
+      "Cumpăr",
+      "câteva",
+      "mere."
+    ],
+    "extra": [
+      "câțiva"
+    ]
+  },
+  "G.A2.16.practice.a095": {
+    "as": "tiles",
+    "ask": "На ярмарке никто ничего не покупает. ___ cumpără ___. Собери только «никто не» и «ничего» по порядку через запятую.",
+    "tokens": [
+      "nimeni",
+      "nu,",
+      "nimic"
+    ],
+    "extra": [
+      "cineva",
+      "ceva"
+    ]
+  },
+  "G.A2.16.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Никто не отвечает.",
+    "say": "Nimeni nu răspunde.",
+    "options": [
+      "nici",
+      "nu",
+      "nimic"
+    ]
+  },
+  "G.A2.16.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я ничего не покупаю».",
+    "tokens": [
+      "Nu",
+      "cumpăr",
+      "nimic."
+    ],
+    "extra": [
+      "nimeni.",
+      "ceva."
+    ]
+  },
+  "G.A2.16.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Я никогда не опаздываю. Замени только первое слово и собери фразу.",
+    "tokens": [
+      "Niciodată",
+      "nu",
+      "întârzii."
+    ],
+    "extra": [
+      "Cineva"
+    ]
+  },
+  "G.A2.16.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери первое слово. Кто-то стучит в дверь.",
+    "say": "Cineva bate la ușă.",
+    "options": [
+      "Cineva",
+      "Nimeni",
+      "Nimic"
+    ]
+  },
+  "G.A2.16.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я хочу что-нибудь тёплое».",
+    "tokens": [
+      "Vreau",
+      "ceva",
+      "cald."
+    ],
+    "extra": [
+      "cineva",
+      "nimic"
+    ]
+  },
+  "G.A2.16.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Кто-то позвонил. Исправь только последнее слово и собери фразу.",
+    "tokens": [
+      "A",
+      "sunat",
+      "cineva."
+    ],
+    "extra": [
+      "nimeni."
+    ]
+  },
+  "G.A2.16.practice.o3.1": {
+    "as": "choice",
+    "ask": "У меня нет ни одного сообщения. Выбери слово перед mesaj.",
+    "options": [
+      "nicio",
+      "nici",
+      "niciun"
+    ]
+  },
+  "G.A2.16.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Посылка ещё не пришла. Я её жду. Собери обе части, заменив только слова в кавычках.",
+    "tokens": [
+      "Încă",
+      "nu",
+      "a",
+      "sosit",
+      "coletul;",
+      "îl",
+      "aștept."
+    ],
+    "extra": []
+  },
+  "G.A2.17.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я иду на работу.",
+    "say": "Merg la serviciu.",
+    "options": [
+      "din",
+      "de",
+      "la"
+    ]
+  },
+  "G.A2.17.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я живу в Бухаресте».",
+    "tokens": [
+      "Locuiesc",
+      "în",
+      "București."
+    ],
+    "extra": [
+      "din",
+      "spre"
+    ]
+  },
+  "G.A2.17.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Я вхожу в магазин. Исправь только выделенное слово и собери фразу.",
+    "tokens": [
+      "Intru",
+      "în",
+      "magazin."
+    ],
+    "extra": [
+      "de",
+      "din"
+    ]
+  },
+  "G.A2.17.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я выхожу из дома.",
+    "say": "Ies din casă.",
+    "options": [
+      "în",
+      "din",
+      "spre"
+    ]
+  },
+  "G.A2.17.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я иду с работы». Начни с Vin.",
+    "tokens": [
+      "Vin",
+      "de",
+      "la",
+      "serviciu."
+    ],
+    "extra": [
+      "în"
+    ]
+  },
+  "G.A2.17.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Я иду в сторону центра. Исправь только выделенное слово и собери фразу.",
+    "tokens": [
+      "Merg",
+      "spre",
+      "centru."
+    ],
+    "extra": [
+      "din"
+    ]
+  },
+  "G.A2.17.practice.o3.1": {
+    "as": "choice",
+    "ask": "Я жду перед магазином. Выбери форму слова magazin.",
+    "options": [
+      "magazinului",
+      "magazinul",
+      "magazin"
+    ]
+  },
+  "G.A2.17.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Банк между отелем и аптекой. Собери фразу, исправив только слова в кавычках. Сохрани их порядок.",
+    "tokens": [
+      "Banca",
+      "este",
+      "între",
+      "hotel",
+      "și",
+      "farmacie."
+    ],
+    "extra": [
+      "că"
+    ]
+  },
+  "G.A2.18.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Мне нужна помощь.",
+    "say": "Am nevoie de ajutor.",
+    "options": [
+      "la",
+      "de",
+      "cu"
+    ]
+  },
+  "G.A2.18.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Мы зависим от расписания поезда».",
+    "tokens": [
+      "Depindem",
+      "de",
+      "programul",
+      "trenului."
+    ],
+    "extra": [
+      "la",
+      "cu"
+    ]
+  },
+  "G.A2.18.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Я занимаюсь документами. Исправь только выделенное слово и собери фразу.",
+    "tokens": [
+      "Mă",
+      "ocup",
+      "de",
+      "documente."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.18.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я разговариваю с преподавательницей.",
+    "say": "Vorbesc cu profesoara.",
+    "options": [
+      "cu",
+      "despre",
+      "de"
+    ]
+  },
+  "G.A2.18.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Мы говорим об экскурсии».",
+    "tokens": [
+      "Vorbim",
+      "despre",
+      "excursie."
+    ],
+    "extra": [
+      "cu"
+    ]
+  },
+  "G.A2.18.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Я думаю об отпуске. Исправь только выделенное слово и собери фразу.",
+    "tokens": [
+      "Mă",
+      "gândesc",
+      "la",
+      "vacanță."
+    ],
+    "extra": [
+      "de",
+      "cu"
+    ]
+  },
+  "G.A2.18.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово. Я изучаю румынский язык.",
+    "say": "Învăț româna.",
+    "options": [
+      "românul",
+      "românii",
+      "româna"
+    ]
+  },
+  "G.A2.19.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Соседка, которая живёт здесь, — врач».",
+    "say": "Vecina care locuiește aici este medic.",
+    "options": [
+      "pe care",
+      "care",
+      "unde"
+    ]
+  },
+  "G.A2.19.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это поезд, который отправляется в десять». Исправь только то, что в кавычках.",
+    "tokens": [
+      "Acesta",
+      "este",
+      "trenul",
+      "care",
+      "pleacă",
+      "la",
+      "zece."
+    ],
+    "extra": [
+      "unde"
+    ]
+  },
+  "G.A2.19.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Книга, которую я читаю, новая».",
+    "say": "Cartea pe care o citesc este nouă.",
+    "options": [
+      "îl",
+      "le",
+      "o"
+    ]
+  },
+  "G.A2.19.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Фильм, который я смотрю, румынский». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Filmul",
+      "pe",
+      "care",
+      "îl",
+      "văd",
+      "este",
+      "românesc."
+    ],
+    "extra": [
+      "o"
+    ]
+  },
+  "G.A2.19.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Сообщения, которые я получаю, короткие». Исправь только слово в кавычках.",
+    "tokens": [
+      "Mesajele",
+      "pe",
+      "care",
+      "le",
+      "primesc",
+      "sunt",
+      "scurte."
+    ],
+    "extra": [
+      "o"
+    ]
+  },
+  "G.A2.19.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Город, где я живу, большой».",
+    "options": [
+      "unde",
+      "care",
+      "pe care"
+    ]
+  },
+  "G.A2.19.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это школа, где я учусь». Исправь только слово в кавычках.",
+    "tokens": [
+      "Aceasta",
+      "este",
+      "școala",
+      "unde",
+      "învăț."
+    ],
+    "extra": [
+      "când"
+    ]
+  },
+  "G.A2.20.practice.a225": {
+    "as": "tiles",
+    "ask": "Поезд точно придёт. Собери фразу «Я выхожу, когда поезд прибывает на станцию». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Cobor",
+      "când",
+      "trenul",
+      "ajunge",
+      "în",
+      "gară."
+    ],
+    "extra": [
+      "dacă"
+    ]
+  },
+  "G.A2.20.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери, что пропущено. «Я знаю, что Ана придёт».",
+    "say": "Știu că vine Ana.",
+    "options": [
+      "să",
+      "că",
+      "ca să"
+    ]
+  },
+  "G.A2.20.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Я хочу, чтобы Ана пришла». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Vreau",
+      "să",
+      "vină",
+      "Ana."
+    ],
+    "extra": [
+      "că"
+    ]
+  },
+  "G.A2.20.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Он говорит, что занят». Исправь только слово в кавычках.",
+    "tokens": [
+      "El",
+      "spune",
+      "că",
+      "este",
+      "ocupat."
+    ],
+    "extra": [
+      "să"
+    ]
+  },
+  "G.A2.20.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери первое слово. «Если пойдёт дождь, останемся дома».",
+    "say": "Dacă plouă, rămânem acasă.",
+    "options": [
+      "Să",
+      "Că",
+      "Dacă"
+    ]
+  },
+  "G.A2.20.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Не знаю, опаздывает ли поезд». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Nu",
+      "știu",
+      "dacă",
+      "trenul",
+      "are",
+      "întârziere."
+    ],
+    "extra": [
+      "să"
+    ]
+  },
+  "G.A2.20.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери просьбу «Если есть время, позвони мне». Исправь только первое слово.",
+    "tokens": [
+      "Dacă",
+      "ai",
+      "timp,",
+      "sună-mă."
+    ],
+    "extra": [
+      "Că"
+    ]
+  },
+  "G.A2.20.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери, что пропущено. «Я позвоню тебе, когда приеду».",
+    "options": [
+      "când",
+      "să",
+      "ca să"
+    ]
+  },
+  "G.A2.20.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Он уходит, когда заканчивает работу». Замени только слово в кавычках.",
+    "tokens": [
+      "Pleacă",
+      "când",
+      "termină",
+      "lucrul."
+    ],
+    "extra": [
+      "unde"
+    ]
+  },
+  "G.A2.21.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери начало фразы «Сначала я купил билет».",
+    "say": "Mai întâi am cumpărat biletul.",
+    "options": [
+      "După ce",
+      "Mai întâi",
+      "Înainte de"
+    ]
+  },
+  "G.A2.21.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «В конце я сел в поезд». Исправь только начало в кавычках.",
+    "tokens": [
+      "La",
+      "final",
+      "am",
+      "urcat",
+      "în",
+      "tren."
+    ],
+    "extra": [
+      "Din"
+    ]
+  },
+  "G.A2.21.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «После того как я заплатил, я ушёл».",
+    "say": "După ce am plătit, am plecat.",
+    "options": [
+      "ce",
+      "că",
+      "să"
+    ]
+  },
+  "G.A2.21.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «После занятия я пошёл домой». Сохрани порядок слов и точку.",
+    "tokens": [
+      "După",
+      "curs",
+      "am",
+      "mers",
+      "acasă."
+    ],
+    "extra": [
+      "cursul"
+    ]
+  },
+  "G.A2.21.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Перед отъездом я проверил время». Исправь только слово в кавычках.",
+    "tokens": [
+      "Înainte",
+      "de",
+      "plecare",
+      "am",
+      "verificat",
+      "ora."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.21.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слова для пропуска. «Было поздно, но я нашёл такси».",
+    "options": [
+      "ai găsit",
+      "a găsit",
+      "am găsit"
+    ]
+  },
+  "G.A2.21.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я позвонил, но никто не ответил». Исправь только то, что в кавычках.",
+    "tokens": [
+      "Am",
+      "sunat,",
+      "dar",
+      "nu",
+      "a",
+      "răspuns",
+      "nimeni."
+    ],
+    "extra": [
+      "au"
+    ]
+  },
+  "G.A2.22.practice.a156": {
+    "as": "tiles",
+    "ask": "Сравни с прошлой неделей. Ответы точнее, ученицы отвечают точнее. Răspunsurile sunt ___. Ele răspund ___. Собери обе формы с precis по порядку через запятую.",
+    "tokens": [
+      "mai",
+      "precise,",
+      "mai",
+      "precis"
+    ],
+    "extra": [
+      "precisă,"
+    ]
+  },
+  "G.A2.22.practice.a298": {
+    "as": "tiles",
+    "ask": "Scaunele noi sunt ___ decât cele vechi. Собери три слова со значением «менее удобные». Измени форму слова comod.",
+    "tokens": [
+      "mai",
+      "puțin",
+      "comode"
+    ],
+    "extra": [
+      "comozi"
+    ]
+  },
+  "G.A2.22.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенные слова. «Этот билет дешевле другого».",
+    "say": "Acest bilet este mai ieftin decât celălalt.",
+    "options": [
+      "mai ieftină",
+      "mai ieftin",
+      "mai ieftine"
+    ]
+  },
+  "G.A2.22.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Эти стулья удобнее». Исправь только то, что в кавычках.",
+    "tokens": [
+      "Aceste",
+      "scaune",
+      "sunt",
+      "mai",
+      "comode."
+    ],
+    "extra": [
+      "comod."
+    ]
+  },
+  "G.A2.22.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Он такой же дорогой, как другой».",
+    "say": "Este la fel de scump ca celălalt.",
+    "options": [
+      "ca",
+      "decât",
+      "de"
+    ]
+  },
+  "G.A2.22.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Эта куртка слишком мала, я не могу её носить». Сохрани порядок слов и знаки в примере.",
+    "tokens": [
+      "Această",
+      "haină",
+      "este",
+      "prea",
+      "mică;",
+      "nu",
+      "o",
+      "pot",
+      "purta."
+    ],
+    "extra": [
+      "îl"
+    ]
+  },
+  "G.A2.22.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Комната такая же большая, как наша». Исправь только слово в кавычках.",
+    "tokens": [
+      "Camera",
+      "este",
+      "la",
+      "fel",
+      "de",
+      "mare",
+      "ca",
+      "a",
+      "noastră."
+    ],
+    "extra": [
+      "decât"
+    ]
+  },
+  "G.A2.22.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слово для пропуска. «Это лучший маршрут».",
+    "options": [
+      "cel",
+      "cei",
+      "cea"
+    ]
+  },
+  "G.A2.22.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это лучшие туфли». Исправь только слово в кавычках.",
+    "tokens": [
+      "Aceștia",
+      "sunt",
+      "cei",
+      "mai",
+      "buni",
+      "pantofi."
+    ],
+    "extra": [
+      "cele"
+    ]
+  },
+  "G.A2.23.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Я живу здесь два года».",
+    "say": "Locuiesc aici de doi ani.",
+    "options": [
+      "până",
+      "din",
+      "de"
+    ]
+  },
+  "G.A2.23.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Он работает здесь с понедельника». Исправь только слово в кавычках.",
+    "tokens": [
+      "Lucrează",
+      "aici",
+      "de",
+      "luni."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.23.practice.o2.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Отправь ответ до пятницы».",
+    "say": "Trimite răspunsul până vineri.",
+    "options": [
+      "până",
+      "peste",
+      "în"
+    ]
+  },
+  "G.A2.23.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Увидимся через два дня». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Ne",
+      "vedem",
+      "peste",
+      "două",
+      "zile."
+    ],
+    "extra": [
+      "din"
+    ]
+  },
+  "G.A2.23.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Встреча начинается в десять». Исправь только слово в кавычках.",
+    "tokens": [
+      "Întâlnirea",
+      "începe",
+      "la",
+      "zece."
+    ],
+    "extra": [
+      "de"
+    ]
+  },
+  "G.A2.23.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери слова для пропуска. «Я пробыл там два дня».",
+    "options": [
+      "în timp",
+      "timp de",
+      "după ce"
+    ]
+  },
+  "G.A2.23.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я всё ещё жду, ответ не пришёл». Исправь только первое слово.",
+    "tokens": [
+      "Încă",
+      "aștept;",
+      "răspunsul",
+      "nu",
+      "a",
+      "venit."
+    ],
+    "extra": [
+      "Deja"
+    ]
+  },
+  "G.A2.24.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери первое слово. «Я рад, что ты пришёл».",
+    "say": "Mă bucur că ai venit.",
+    "options": [
+      "Ne",
+      "Mă",
+      "Te"
+    ]
+  },
+  "G.A2.24.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Мне жаль, что я опаздываю». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Îmi",
+      "pare",
+      "rău",
+      "că",
+      "întârzii."
+    ],
+    "extra": [
+      "Mă"
+    ]
+  },
+  "G.A2.24.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Мы рады, что вы здесь». Замени только первое слово.",
+    "tokens": [
+      "Ne",
+      "bucurăm",
+      "că",
+      "sunteți",
+      "aici."
+    ],
+    "extra": [
+      "Vă",
+      "Le"
+    ]
+  },
+  "G.A2.24.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери последнее слово. «Ана устала».",
+    "options": [
+      "obosiți",
+      "obosit",
+      "obosită"
+    ]
+  },
+  "G.A2.24.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Девушки удивлены». Исправь только последнее слово.",
+    "tokens": [
+      "Fetele",
+      "sunt",
+      "surprinse."
+    ],
+    "extra": [
+      "surprinsă.",
+      "surprinși."
+    ]
+  },
+  "G.A2.24.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово для пропуска. «Я скучаю по семье».",
+    "say": "Mi-e dor de familie.",
+    "options": [
+      "de",
+      "la",
+      "cu"
+    ]
+  },
+  "G.A2.24.practice.o3.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Я рад, что у тебя получилось». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Mă",
+      "bucur",
+      "că",
+      "ai",
+      "reușit."
+    ],
+    "extra": [
+      "să"
+    ]
+  },
+  "G.A2.25.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери конец фразы «Телефон не включается».",
+    "say": "Telefonul nu pornește.",
+    "options": [
+      "nu pornesc",
+      "nu pornești",
+      "nu pornește"
+    ]
+  },
+  "G.A2.25.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Стиральная машина останавливается». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Mașina",
+      "de",
+      "spălat",
+      "se",
+      "oprește."
+    ],
+    "extra": [
+      "opresc."
+    ]
+  },
+  "G.A2.25.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери форму a verifica для фразы «Я проверил кабель».",
+    "options": [
+      "verificat",
+      "verific",
+      "verifică"
+    ]
+  },
+  "G.A2.25.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Я отправил фотографию». Используй форму a trimite и сохрани порядок слов и точку.",
+    "tokens": [
+      "Am",
+      "trimis",
+      "o",
+      "fotografie."
+    ],
+    "extra": [
+      "trimit"
+    ]
+  },
+  "G.A2.25.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я позвонил владельцу». Исправь только форму a suna в кавычках.",
+    "tokens": [
+      "L-am",
+      "sunat",
+      "pe",
+      "proprietar."
+    ],
+    "extra": [
+      "suna"
+    ]
+  },
+  "G.A2.25.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери пропущенное слово. «Прошу вас проверить прибор».",
+    "say": "Vă rog să verificați aparatul.",
+    "options": [
+      "verifici",
+      "verificați",
+      "verifica"
+    ]
+  },
+  "G.A2.25.practice.o3.2": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Когда вы можете прийти?» Сохрани порядок слов и знак в конце.",
+    "tokens": [
+      "Când",
+      "puteți",
+      "veni?"
+    ],
+    "extra": [
+      "Cât"
+    ]
+  },
+  "G.A2.26.practice.o1.1": {
+    "as": "listen",
+    "ask": "Выбери пропущенное слово для фразы «Я хотел бы изменить дату». Дату меняешь ты сам.",
+    "say": "Aș dori să schimb data.",
+    "options": [
+      "schimbi",
+      "schimb",
+      "schimbăm"
+    ]
+  },
+  "G.A2.26.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Мы можем изменить время?». Замени только выделенное слово.",
+    "tokens": [
+      "Putem",
+      "modifica",
+      "ora?"
+    ],
+    "extra": [
+      "modificăm",
+      "modifică"
+    ]
+  },
+  "G.A2.26.practice.o2.1": {
+    "as": "listen",
+    "ask": "Выбери пропущенные слова для фразы «Вчера я забронировал комнату».",
+    "say": "Ieri am rezervat o cameră.",
+    "options": [
+      "ai rezervat",
+      "a rezervat",
+      "am rezervat"
+    ]
+  },
+  "G.A2.26.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери фразу «Сейчас поезд опаздывает». Сохрани порядок данных слов и точку.",
+    "tokens": [
+      "Acum",
+      "trenul",
+      "are",
+      "întârziere."
+    ],
+    "extra": [
+      "au",
+      "este"
+    ]
+  },
+  "G.A2.26.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Завтра я уеду раньше». Исправь только выделенную часть. Сохрани будущее время.",
+    "tokens": [
+      "Mâine",
+      "voi",
+      "pleca",
+      "mai",
+      "devreme."
+    ],
+    "extra": [
+      "pleacă"
+    ]
+  },
+  "G.A2.26.practice.o3.1": {
+    "as": "choice",
+    "ask": "Выбери пропущенное слово для фразы «Не знаю, есть ли ещё места».",
+    "options": [
+      "dacă",
+      "deși",
+      "fiindcă"
+    ]
+  },
+  "G.A2.26.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Когда отправляется следующий поезд?». Замени только первое слово.",
+    "tokens": [
+      "Când",
+      "pleacă",
+      "următorul",
+      "tren?"
+    ],
+    "extra": [
+      "Unde",
+      "Cum"
+    ]
+  },
+  "G.A2.27.practice.o1.1": {
+    "as": "listen",
+    "ask": "Выбери пропущенное слово для фразы «У меня болит голова».",
+    "say": "Mă doare capul.",
+    "options": [
+      "doare",
+      "dor",
+      "durea"
+    ]
+  },
+  "G.A2.27.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «У тебя болит горло?». Замени только выделенное слово.",
+    "tokens": [
+      "Te",
+      "doare",
+      "gâtul?"
+    ],
+    "extra": [
+      "dor",
+      "durea"
+    ]
+  },
+  "G.A2.27.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери пропущенное слово для фразы «У меня болит уже два дня».",
+    "options": [
+      "peste",
+      "în",
+      "de"
+    ]
+  },
+  "G.A2.27.practice.o2.2": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Как давно у вас болит?». Сохрани данные слова и знак вопроса.",
+    "tokens": [
+      "De",
+      "când",
+      "vă",
+      "doare?"
+    ],
+    "extra": [
+      "dor"
+    ]
+  },
+  "G.A2.27.practice.o2.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Это началось в понедельник». Исправь только выделенную часть.",
+    "tokens": [
+      "A",
+      "început",
+      "luni."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.27.practice.o3.1": {
+    "as": "listen",
+    "ask": "Выбери конец фразы «Я хотел бы записаться на приём».",
+    "say": "Aș dori o programare.",
+    "options": [
+      "o rețetă",
+      "o programare",
+      "o trimitere"
+    ]
+  },
+  "G.A2.27.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери вопрос «Какой документ нужно принести?». Замени только первое слово.",
+    "tokens": [
+      "Ce",
+      "document",
+      "trebuie",
+      "să",
+      "aduc?"
+    ],
+    "extra": [
+      "Cui",
+      "Cât"
+    ]
+  },
+  "G.A2.28.practice.o1.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери слово для пропуска. «Я пишу вам по поводу записи».",
+    "say": "Vă scriu în legătură cu înscrierea.",
+    "options": [
+      "de",
+      "la",
+      "cu"
+    ]
+  },
+  "G.A2.28.practice.o1.2": {
+    "as": "tiles",
+    "ask": "Собери всю фразу «Мне нужна копия». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Am",
+      "nevoie",
+      "de",
+      "o",
+      "copie."
+    ],
+    "extra": [
+      "la"
+    ]
+  },
+  "G.A2.28.practice.o1.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я пишу секретарю». Исправь только последнее слово.",
+    "tokens": [
+      "Îi",
+      "scriu",
+      "secretarei."
+    ],
+    "extra": [
+      "secretara."
+    ]
+  },
+  "G.A2.28.practice.o2.1": {
+    "as": "choice",
+    "ask": "Выбери пропущенные слова. «Вчера я отправил заявление».",
+    "options": [
+      "ai trimis",
+      "am trimis",
+      "au trimis"
+    ]
+  },
+  "G.A2.28.practice.o3.1": {
+    "as": "listen",
+    "ask": "Послушай и выбери форму a confirma. «Прошу вас подтвердить получение».",
+    "say": "Vă rog să confirmați primirea.",
+    "options": [
+      "confirmați",
+      "confirmă",
+      "confirmi"
+    ]
+  },
+  "G.A2.28.practice.o3.2": {
+    "as": "tiles",
+    "ask": "Собери просьбу «Скажите, где мне подать заявление». Сохрани порядок слов и точку.",
+    "tokens": [
+      "Spuneți-mi",
+      "unde",
+      "depun",
+      "cererea."
+    ],
+    "extra": [
+      "cum"
+    ]
+  },
+  "G.A2.28.practice.o3.3": {
+    "as": "tiles",
+    "ask": "Собери фразу «Я хотел бы уточнить одну деталь». Исправь только форму a clarifica в кавычках.",
+    "tokens": [
+      "Aș",
+      "dori",
+      "să",
+      "clarific",
+      "un",
+      "detaliu."
+    ],
+    "extra": [
+      "clarifică"
+    ]
+  },
+  "G.A2.29.practice.01": {
+    "as": "listen",
+    "ask": "С первой попытки получилось. Послушай и выбери слово со значением «первой».",
+    "say": "Am reușit din prima încercare.",
+    "options": [
+      "primul",
+      "prima",
+      "primele"
+    ]
+  },
+  "G.A2.29.practice.02": {
+    "as": "choice",
+    "ask": "Мой кабинет на втором этаже. Выбери два слова для пропуска.",
+    "options": [
+      "a doua",
+      "al treilea",
+      "al doilea"
+    ]
+  },
+  "G.A2.29.practice.03": {
+    "as": "tiles",
+    "ask": "Сегодня второй день поездки. Собери «второй» в полной форме с указательным словом.",
+    "tokens": [
+      "cea",
+      "de-a",
+      "doua"
+    ],
+    "extra": [
+      "cel"
+    ]
+  },
+  "G.A2.29.practice.05": {
+    "as": "tiles",
+    "ask": "На склад пришло 119 коробок. Собери число словами. Реши, нужна ли связка перед cutii.",
+    "tokens": [
+      "o",
+      "sută",
+      "nouăsprezece"
+    ],
+    "extra": [
+      "de"
+    ]
+  },
+  "G.A2.29.practice.07": {
+    "as": "tiles",
+    "ask": "На праздник купили 200 стаканов. Собери число словами вместе со связкой перед pahare.",
+    "tokens": [
+      "două",
+      "sute",
+      "de"
+    ],
+    "extra": [
+      "doi"
+    ]
+  },
+  "G.A2.29.practice.09": {
+    "as": "tiles",
+    "ask": "Семья переехала в 2025 году. Собери только год словами, без anul.",
+    "tokens": [
+      "două",
+      "mii",
+      "douăzeci",
+      "și",
+      "cinci"
+    ],
+    "extra": [
+      "doi"
+    ]
+  },
+  "G.A2.29.practice.11": {
+    "as": "tiles",
+    "ask": "Я хожу за покупками дважды в неделю. Собери только «дважды».",
+    "tokens": [
+      "de",
+      "două",
+      "ori"
+    ],
+    "extra": [
+      "doi"
+    ]
+  },
+  "G.A2.29.practice.12": {
+    "as": "listen",
+    "ask": "Послушай и выбери длинную форму слова «оба».",
+    "say": "Amândoi băieții joacă tenis.",
+    "options": [
+      "amândoi",
+      "amândouă",
+      "ambele"
+    ]
+  },
+  "G.A2.29.practice.13": {
+    "as": "choice",
+    "ask": "Выбери короткую форму слова «обе».",
+    "options": [
+      "ambii",
+      "ambele",
+      "amândoi"
+    ]
+  },
+  "G.A2.29.practice.15": {
+    "as": "choice",
+    "ask": "На уроке каждый получает по одной тетради. Выбери два слова со значением «по одной».",
+    "options": [
+      "câte o",
+      "câte doi",
+      "câte un"
+    ]
+  },
+  "G.A2.29.practice.16": {
+    "as": "listen",
+    "ask": "На каждую тарелку кладём по две сливы. Послушай и выбери два пропущенных слова.",
+    "say": "Punem câte două prune pe fiecare farfurie.",
+    "options": [
+      "câte doi",
+      "câte o",
+      "câte două"
+    ]
+  },
+  "G.A2.29.practice.18": {
+    "as": "choice",
+    "ask": "Заполнены две трети зала. Выбери, как сказать «две трети».",
+    "options": [
+      "două treimi",
+      "trei sferturi",
+      "două cincimi"
+    ]
+  },
+  "G.A2.30.practice.01": {
+    "as": "choice",
+    "ask": "Каждый курьер получает свой маршрут. Выбери по порядку «каждый» и форму a primi в настоящем времени.",
+    "options": [
+      "fiecare, primesc",
+      "fiecare, primește",
+      "fiecărui, primește"
+    ]
+  },
+  "G.A2.30.practice.03": {
+    "as": "listen",
+    "ask": "На вокзале ждут несколько туристов. Послушай и выбери слово со значением «несколько».",
+    "say": "La gară așteaptă câțiva turiști.",
+    "options": [
+      "câteva",
+      "câtorva",
+      "câțiva"
+    ]
+  },
+  "G.A2.30.practice.05": {
+    "as": "choice",
+    "ask": "Мешок порвался. Попроси другой. Выбери пару форм «другой» — сначала с названием вещи, потом без него.",
+    "options": [
+      "alt, altul",
+      "altul, alt",
+      "alt, alt"
+    ]
+  },
+  "G.A2.30.practice.07": {
+    "as": "choice",
+    "ask": "Ты примеряешь брюки. Выбери две формы слова «другие» в порядке пропусков.",
+    "options": [
+      "alții, alți",
+      "alți, alții",
+      "alți, alți"
+    ]
+  },
+  "G.A2.30.practice.09": {
+    "as": "choice",
+    "ask": "Есть ли ночью хоть какой-нибудь автобус? Нет ни одного. Выбери пару слов для вопроса и ответа по порядку.",
+    "options": [
+      "vreun, nicio",
+      "vreo, niciun",
+      "vreun, niciun"
+    ]
+  },
+  "G.A2.30.practice.10": {
+    "as": "choice",
+    "ask": "Осталась ли хоть какая-нибудь скидка? Скидок больше нет. Выбери пару слов для вопроса и ответа по порядку.",
+    "options": [
+      "vreo, nicio",
+      "vreun, nicio",
+      "vreo, niciun"
+    ]
+  },
+  "G.A2.30.practice.12": {
+    "as": "listen",
+    "ask": "Две подруги заняты. Ни одна не может прийти. Послушай и выбери три слова с a putea в настоящем времени.",
+    "say": "Am două prietene ocupate. Niciuna nu poate veni.",
+    "options": [
+      "Niciuna nu pot",
+      "Niciuna nu poate",
+      "Niciunul nu poate"
+    ]
+  },
+  "G.A2.31.practice.f05": {
+    "as": "tiles",
+    "ask": "У брата день рождения. Собери из трёх слов обычное пожелание долгих лет. ___, frate!",
+    "tokens": [
+      "La",
+      "mulți",
+      "ani"
+    ],
+    "extra": []
+  },
+  "G.A2.31.practice.f06": {
+    "as": "listen",
+    "ask": "Друзья садятся за стол. Выбери два слова, чтобы пожелать им приятного аппетита. ___, prieteni!",
+    "say": "Poftă bună, prieteni!",
+    "options": [
+      "Drum bun",
+      "Poftă bună",
+      "Somn ușor"
+    ]
+  },
+  "G.A2.31.practice.f08": {
+    "as": "choice",
+    "ask": "Пригласи соседа на «ты». Выбери два слова со значением «приглашаю тебя», без «я». ___ la cafea sâmbătă.",
+    "options": [
+      "Vă invit",
+      "Te invită",
+      "Te invit"
+    ]
+  },
+  "G.A2.31.practice.f11": {
+    "as": "tiles",
+    "ask": "Ты забыл билеты. Собери «прошу прощения» из трёх слов с глаголом «просить». ___, am uitat biletele.",
+    "tokens": [
+      "Îmi",
+      "cer",
+      "scuze"
+    ],
+    "extra": []
+  },
+  "G.A2.31.practice.guest": {
+    "as": "choice",
+    "ask": "Спроси одну гостью на «вы», может ли она прийти. Выбери «можете прийти» без союза. ___ la noi pe zece iunie?",
+    "options": [
+      "Poți veni",
+      "Puteți veni",
+      "Puteți vine"
+    ]
+  },
+  "G.A2.31.practice.kin": {
+    "as": "listen",
+    "ask": "Ион — отец Сони. Кем приходится Иону дочь Сони? Выбери одно слово. Fata este ___ lui Ion.",
+    "say": "Fata este nepoata lui Ion.",
+    "options": [
+      "nepoata",
+      "fiica",
+      "mătușa"
+    ]
+  },
+  "G.A2.31.practice.t04": {
+    "as": "choice",
+    "ask": "Лия — сестра Павла. Кем она приходится сыну Павла? Ответь за него. Выбери слово с артиклем. Lia este ___ mea.",
+    "options": [
+      "sora",
+      "bunica",
+      "mătușa"
+    ]
+  },
+  "G.A2.31.practice.thanks": {
+    "as": "listen",
+    "ask": "Подруга тебя поздравила. Выбери два слова со значением «благодарю тебя», без «я». ___ pentru felicitare!",
+    "say": "Îți mulțumesc pentru felicitare!",
+    "options": [
+      "Îți mulțumesc",
+      "Vă mulțumesc",
+      "Îți mulțumim"
+    ]
+  },
+  "G.A2.32.practice.cancel": {
+    "as": "choice",
+    "options": [
+      "Rezerv",
+      "Anulez",
+      "Confirm"
+    ]
+  },
+  "G.A2.32.practice.compare": {
+    "as": "choice",
+    "options": [
+      "Centru",
+      "Nord",
+      "București-Ilfov"
+    ]
+  },
+  "G.A2.32.practice.f44": {
+    "as": "choice",
+    "options": [
+      "Confirm",
+      "Anulez",
+      "Rezerv"
+    ]
+  },
+  "G.A2.32.practice.reverse": {
+    "as": "listen",
+    "say": "La final revenim la Chișinău.",
+    "options": [
+      "Bălți",
+      "Ungheni",
+      "Chișinău"
+    ]
+  },
+  "G.A2.32.practice.t28": {
+    "as": "listen",
+    "say": "După pod trecem prin pădure.",
+    "options": [
+      "tunel",
+      "pădure",
+      "parc"
+    ]
+  },
+  "G.A2.32.practice.t29": {
+    "as": "choice",
+    "options": [
+      "veveriță",
+      "vulpe",
+      "pisică"
+    ]
+  },
+  "G.A2.32.practice.t33": {
+    "as": "choice",
+    "options": [
+      "Sibiu",
+      "Brașov",
+      "București"
+    ]
+  },
+  "G.A2.33.practice.extra1": {
+    "as": "tiles",
+    "ask": "Друг впервые выступил на сцене. Собери «я рад за тебя» без слова «я». Начни с возвратного глагола. Bravo! ___!",
+    "tokens": [
+      "Mă",
+      "bucur",
+      "pentru",
+      "tine"
+    ],
+    "extra": []
+  },
+  "G.A2.33.practice.extra2": {
+    "as": "choice",
+    "ask": "Ты боишься темноты. Выбери «я боюсь» с возвратным глаголом, без слова «я». ___ de întuneric. Aprinzi lumina?",
+    "options": [
+      "Mă tem",
+      "Te temi",
+      "Se teme"
+    ]
+  },
+  "G.A2.33.practice.f26": {
+    "as": "listen",
+    "ask": "Ты ждал один пакет, а привезли десять. Как переспросить «Серьёзно?» одним словом? ___? Zece pachete?",
+    "say": "Serios? Zece pachete?",
+    "options": [
+      "Serioasă",
+      "Serios",
+      "Serioși"
+    ]
+  },
+  "G.A2.33.practice.f30": {
+    "as": "choice",
+    "ask": "Поблагодари за приглашение. Выбери «я рад» в двух словах с возвратным глаголом. Mulțumesc! ___ că pot veni.",
+    "options": [
+      "Te bucuri",
+      "Ne bucurăm",
+      "Mă bucur"
+    ]
+  },
+  "G.A2.33.practice.f31": {
+    "as": "listen",
+    "ask": "После переезда тебе не хватает моря. Как сказать «я скучаю» с короткой формой слова «мне»? ___ de mare. Îmi trimiți o poză?",
+    "say": "Mi-e dor de mare. Îmi trimiți o poză?",
+    "options": [
+      "Mi-e dor",
+      "Ți-e dor",
+      "Mi-e frică"
+    ]
+  },
+  "G.A2.33.practice.f68": {
+    "as": "choice",
+    "ask": "Пока неизвестно, будет ли солнце. Выбери глагол со значением «надеюсь». ___ să fie soare.",
+    "options": [
+      "Speră",
+      "Sper",
+      "Speri"
+    ]
+  },
+  "G.A2.33.practice.r05": {
+    "as": "choice",
+    "ask": "Пётр остановился у ворот. Выбери короткую форму перед глаголом. Petru ___ oprit la poartă.",
+    "options": [
+      "sa",
+      "s-au",
+      "s-a"
+    ]
+  },
+  "G.A2.33.practice.r06": {
+    "as": "listen",
+    "ask": "В коробке пусто. Выбери начало фразы «я не нашёл» без сокращения и без слова «я». ___ găsit nimic în cutie.",
+    "say": "Nu am găsit nimic în cutie.",
+    "options": [
+      "Nu ai",
+      "Nu am",
+      "Nu a"
+    ]
+  },
+  "G.A2.34.practice.c04": {
+    "as": "choice",
+    "options": [
+      "predă fișa",
+      "ia fișa",
+      "completează fișa"
+    ]
+  },
+  "G.A2.34.practice.f67": {
+    "as": "tiles",
+    "ask": "Собери из трёх слов начало фразы со смыслом «я намерен». ___ să cumpăr o pompă pentru minge.",
+    "tokens": [
+      "am",
+      "de",
+      "gând"
+    ],
+    "extra": [
+      "ai"
+    ]
+  },
+  "G.A2.34.practice.order": {
+    "as": "choice",
+    "options": [
+      "după",
+      "înainte de",
+      "fără"
+    ]
+  },
+  "G.A2.34.practice.plan": {
+    "as": "tiles",
+    "ask": "Спроси одного друга о планах. Собери «ты собираешься» из трёх слов без местоимения. ___ să vii la antrenament?",
+    "tokens": [
+      "ai",
+      "de",
+      "gând"
+    ],
+    "extra": [
+      "aveți"
+    ]
+  },
+  "G.A2.34.practice.t07": {
+    "as": "listen",
+    "say": "Uscătorul nu pornește.",
+    "options": [
+      "nu încălzește",
+      "nu pornește",
+      "nu usucă"
+    ]
+  },
+  "G.A2.34.practice.t12": {
+    "as": "choice",
+    "options": [
+      "schimbați",
+      "schimb",
+      "schimbe"
+    ]
+  },
+  "G.A2.34.practice.team": {
+    "as": "listen",
+    "say": "Promitem să strângem vestele după joc.",
+    "options": [
+      "promit",
+      "promiteți",
+      "promitem"
+    ]
+  },
+  "G.A2.35.practice.copy": {
+    "as": "choice",
+    "ask": "Для возврата нужна копия билета, для замены — сам билет. Тебе нужен возврат. Выбери одно слово со значением «копию». Trimit o ___ a biletului.",
+    "options": [
+      "listă",
+      "cerere",
+      "copie"
+    ]
+  },
+  "G.A2.35.practice.f37": {
+    "as": "listen",
+    "ask": "Ты расслышал только начало адреса. Попроси повторить название улицы. Выбери один глагол из словаря урока. Puteți ___ strada, vă rog?",
+    "say": "Puteți repeta strada, vă rog?",
+    "options": [
+      "repeta",
+      "repetați",
+      "repet"
+    ]
+  },
+  "G.A2.35.practice.hold": {
+    "as": "choice",
+    "ask": "Оператор просит остаться на линии. Ты согласен. Выбери один глагол из урока со значением «жду». Da, ___.",
+    "options": [
+      "aștepți",
+      "aștept",
+      "așteptăm"
+    ]
+  },
+  "G.A2.35.practice.receipt": {
+    "as": "choice",
+    "ask": "Два платежа по 30 леев. С комиссией вышло 31 и 34 лея. Какова комиссия за второй платёж? Выбери число прописью. Comisionul este de ___ lei?",
+    "options": [
+      "trei",
+      "doi",
+      "patru"
+    ]
+  },
+  "G.A2.35.practice.t16": {
+    "as": "choice",
+    "ask": "В банке указано «Transfer 20 lei, total 22 lei». Спроси о размере комиссии. Выбери слово с определённым артиклем. Cât este ___?",
+    "options": [
+      "totalul",
+      "comisionul",
+      "transferul"
+    ]
+  },
+  "G.A2.35.practice.t20": {
+    "as": "listen",
+    "ask": "Симптомы появились в субботу в полдень. Приём в среду. Когда всё началось? Выбери два слова из урока. Primele simptome au apărut sâmbătă ___.",
+    "say": "Primele simptome au apărut sâmbătă la prânz.",
+    "options": [
+      "la prânz",
+      "spre seară",
+      "la răsărit"
+    ]
+  },
+  "G.A2.35.practice.t49": {
+    "as": "choice",
+    "ask": "Для пропуска нужен снимок, для абонемента — список. Что приложишь к заявке на абонемент? Выбери название из таблицы с неопределённым артиклем. Atașez ___.",
+    "options": [
+      "o copie",
+      "o listă",
+      "o fotografie"
+    ]
+  }
+}

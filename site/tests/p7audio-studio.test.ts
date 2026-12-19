@@ -14,6 +14,7 @@ const {ListeningStudio, RomanianAudio, SpeakingStudio, WritingPortfolio} =
 type Item = ReactElement<{
   children?: ReactNode;
   hidden?: boolean;
+  disabled?: boolean;
   className?: string;
   title?: string;
   step?: number;
@@ -83,6 +84,72 @@ test('На слух — до проверки скрыты тема и текс�
   action(render());
   assert.deepEqual(events, [{kind: 'study', payload: {chapterId: chapter.id, action: 'listening',
     scenario: 'main', assisted: false, answers: questions.map((_, i) => i ? 'B' : 'A')}}]);
+});
+
+test('На слух — записи сохраняют свои ответы, этап и помощь только в текущей главе', async t => {
+  const chapter = deepChapterMap.get('G.B1.27')!;
+  const questions = chapter.listening.questions.map((q, i) =>
+    ({...q, focus: i ? 'detail' as const : 'gist' as const}));
+  deepChapterMap.set(chapter.id, {...chapter, listening: {
+    ...chapter.listening, questions, transferQuestions: questions,
+  }});
+  const renderer = mount();
+  t.after(() => {
+    deepChapterMap.set(chapter.id, chapter);
+    renderer.unmount();
+  });
+  const {props, events} = session(chapter.id);
+  props.learning.whenQueued = async () => true;
+  const render = () => visible(renderer.render(ListeningStudio, props));
+  const inputs = () => render().filter(node => node.type === 'input');
+  const click = (label: string) => render().find(node => node.props.children === label)!.props.onClick!();
+  const submit = () => render().find(node => node.type === 'form')!.props.onSubmit!({preventDefault() {}});
+  const answer = (i: number, value: string) => inputs()[i].props.onChange!({target: {value}});
+  const player = () => render().find(node => node.type === RomanianAudio)!.props;
+
+  answer(0, 'Prima');
+  const stale = player().onComplete!;
+  click('Новый контекст');
+  assert.equal(inputs()[0].props.value, '');
+  answer(0, 'Alta');
+  click('Первый контекст');
+  stale();
+  assert.equal(inputs()[0].props.value, 'Prima');
+  assert.equal(action(render()).disabled, true);
+  submit();
+  assert.equal(inputs().length, 1);
+  player().onComplete!();
+  submit();
+  answer(1, 'Detaliu');
+  click('Новый контекст');
+  assert.equal(inputs()[0].props.value, 'Alta');
+  assert.equal(action(render()).disabled, true);
+  assert.deepEqual(events, []);
+  await click('Работать с помощью по тексту вместо аудио');
+  click('Первый контекст');
+  assert.equal(inputs()[0].props.disabled, true);
+  assert.equal(inputs()[1].props.value, 'Detaliu');
+  assert.ok(!render().some(node => node.props.children === chapter.listening.script ||
+    node.props.children === chapter.listening.transferScript || node.props.children === questions[0].explanation));
+  click('Новый контекст');
+  player().onComplete!();
+  submit();
+  questions.slice(1).forEach((_, i) => answer(i + 1, 'Da'));
+  submit();
+  assert.deepEqual(events[1], {kind: 'study', payload: {
+    chapterId: chapter.id, action: 'listening', scenario: 'transfer', assisted: true,
+    answers: questions.map((_, i) => i ? 'Da' : 'Alta'),
+  }});
+  click('Попробовать ещё раз');
+  assert.equal(inputs()[0].props.value, '');
+  answer(0, 'Nou');
+  click('Первый контекст');
+  assert.equal(inputs()[1].props.value, 'Detaliu');
+  props.id = 'G.B1.28';
+  render();
+  assert.equal(inputs()[0].props.value, '');
+  click('Новый контекст');
+  assert.equal(inputs()[0].props.value, '');
 });
 
 test('Письмо — переход к источникам сохраняет черновик и не добавляет событий', t => {

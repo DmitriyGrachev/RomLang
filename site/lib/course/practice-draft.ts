@@ -40,8 +40,28 @@ export function insertPracticeLetter(answer: string, letter: string, start: numb
  const next = answer.slice(0, start) + letter + answer.slice(end);
  return next.length <= PRACTICE_ANSWER_LIMIT ? next : answer;
 }
-export type PracticeDraft=Input & {rules?:number;droppedDraft?:boolean;version:string;mode:Mode;ids:string[];index:number;receipt:string;choiceRun?:number;inputs?:SavedInput[];previousReceipt?:string};
+export type PracticeDraft=Input & {rules?:number;droppedDraft?:boolean;version:string;mode:Mode;ids:string[];index:number;receipt:string;choiceRun?:number;inputs?:SavedInput[];previousReceipt?:string;runReceipts?:string[];automatic?:boolean};
 const guestDrafts=new Map<string,string>();
+
+function practiceKey(scope: string | null, route: string) {
+  return 'romana-deep-practice:' + DEEP_VERSION + ':' + (scope ?? 'guest') + ':' + route;
+}
+
+// A submitted answer can change the automatically selected mode before the next page load.
+export function unfinishedCheckMode(scope: string | null, chapter: DeepChapter) {
+  for (const mode of ['retention', 'control', 'practice'] as const) {
+    try {
+      const key = practiceKey(scope, chapter.id + '~' + mode);
+      const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
+      if (!raw || raw.length > (1 + 4 * chapter.exercises.length) * 26000) continue;
+      const saved = JSON.parse(raw) as PracticeDraft;
+      if (saved.version === DEEP_VERSION && saved.automatic === true && Array.isArray(saved.ids)
+        && saved.index >= 0 && saved.index < saved.ids.length && (saved.receipt || saved.runReceipts?.length)) {
+        return mode;
+      }
+    } catch { /* Missing or unreadable storage leaves selection to the normal schedule. */ }
+  }
+}
 
 /** Ask only on restoration, never when the learner requests a hint in the open form. */
 export function needsDraftChoice(draft: PracticeDraft) {
@@ -88,6 +108,7 @@ export function changePracticeItem(saved: PracticeDraft, next: Pick<PracticeDraf
  const rest = inputs.filter(input => input !== match);
  const previousReceipt = receipt || saved.previousReceipt;
  return {
+   ...(saved.runReceipts && index < ids.length && {runReceipts: saved.runReceipts}),
    ...(saved.droppedDraft && {droppedDraft: true}),
    version: DEEP_VERSION, mode: next.mode, ids: next.ids, index: next.index, receipt: '', answer: match?.answer ?? '',
    help: !!match?.help, wordHelp: !!match?.wordHelp, ...(match?.retrying && {retrying:true}),
@@ -102,7 +123,7 @@ function validInput(input: Input) {
 }
 
 export function readPracticeDraft(scope:string|null,route:string,chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string,now?:number):PracticeDraft{
- const key='romana-deep-practice:'+DEEP_VERSION+':'+(scope??'guest')+':'+route;
+ const key = practiceKey(scope, route);
  const fresh:PracticeDraft={version:DEEP_VERSION,...practiceSelection(chapter,mode,history,objectiveId,now),index:0,answer:'',help:false,wordHelp:false,receipt:''};
  try{
   const raw=scope?window.sessionStorage.getItem(key):guestDrafts.get(key);
@@ -113,6 +134,12 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
   if(saved.version!==DEEP_VERSION||!['practice','control','retention'].includes(saved.mode)||!Array.isArray(saved.ids)||
    !saved.ids.length||saved.ids.length>chapter.exercises.length||new Set(saved.ids).size!==saved.ids.length||
    !Number.isInteger(saved.index)||saved.index<0||saved.index>saved.ids.length||typeof saved.receipt!=='string')return fresh;
+  if (Array.isArray(saved.runReceipts)) {
+    const receipts = new Set(saved.runReceipts);
+    saved.runReceipts = history.filter(e => receipts.has(e.id) && e.action === 'attempt'
+      && e.chapterId === chapter.id && (!objectiveId || e.objectiveId === objectiveId)
+      && e.status && e.status !== 'submitted').map(e => e.id);
+  } else delete saved.runReceipts;
   if (!validInput(saved)) {
     saved.answer = '';
     saved.help = saved.help === true;
@@ -166,6 +193,15 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
   }
   const first = chapter.exercises.find(item => item.id === fresh.ids[0]);
   const active = chapter.exercises.find(item => item.id === saved.ids[saved.index]);
+  // An unconfirmed submission may still resolve. If it is returned to the
+  // editor, never silently reuse the saved text as an independent answer.
+  if (active && active.mode !== 'practice' && saved.receipt &&
+    (!stored || stored.chapterId !== chapter.id || stored.exerciseId !== active.id ||
+      stored.answer !== saved.answer || !stored.status || stored.status === 'submitted')) {
+    saved.retrying = true;
+  }
+  if (active && saved.runReceipts && saved.receipt && (saved.mode === mode ||
+    (mode === 'retention' && saved.mode === 'practice'))) return saved;
   if (!active || saved.mode !== fresh.mode) return changePracticeItem(saved, fresh);
   if (first && fresh.mode !== 'practice') {
     if (saved.receipt || !fresh.ids.includes(active.id)) return changePracticeItem(saved, fresh);
@@ -187,7 +223,7 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
 }
 
 export function savePracticeDraft(scope:string|null,route:string,draft:PracticeDraft){
- const key='romana-deep-practice:'+DEEP_VERSION+':'+(scope??'guest')+':'+route;
+ const key = practiceKey(scope, route);
  try{
   if(draft.index>=draft.ids.length&&!draft.inputs?.length){if(scope)window.sessionStorage.removeItem(key);else guestDrafts.delete(key);return;}
   const value=JSON.stringify({...draft, rules: GRADING_RULES, droppedDraft: undefined});

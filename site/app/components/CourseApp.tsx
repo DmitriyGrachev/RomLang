@@ -193,7 +193,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'grammar-tables':return <GrammarTablesPage id={loc.id} navigate={navigate}/>;
    case 'grammar-guide':return <GrammarSystemGuide navigate={navigate} renderExample={(text,id)=><RomanianText text={text} chapterId={id} navigate={navigate}/>}/>;
    case 'deep-practice':
-   case 'check':return <CheckFlow key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'check':return <CheckFlow legacy={loc.page === 'deep-practice'} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'talk':return <TalkPage key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'topic':return <TopicLesson key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'extra':return <ExtraPractice key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;

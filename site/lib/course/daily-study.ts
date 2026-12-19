@@ -14,7 +14,7 @@ export const DAILY_TARGETS=[5,10,15] as const;
 export type DailyTarget=typeof DAILY_TARGETS[number];
 export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number;dialogues?:number};
 export type DailyActivity={today:ActivityDay;week:ActivityDay[];streak:number;activeDaysThisWeek:number};
-type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'|'dialogues'>>;
+type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'|'dialogues'|'dialogueActivity'>>;
 
 export const DAILY_MINUTES = [5, 10, 20, 30] as const;
 export type DailyMinutes = typeof DAILY_MINUTES[number];
@@ -56,7 +56,9 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  const add=(at:string,kind:keyof Bucket,key:string)=>{
   if(!key)return;
   if(!dates.has(at))dates.set(at,bucharestDay(at));
-  const day=dates.get(at);
+  addDay(dates.get(at), kind, key);
+ };
+ const addDay=(day:string|undefined,kind:keyof Bucket,key:string)=>{
   if(!day||Date.parse(day)>todayTime)return;
   let bucket=days.get(day);
   if(!bucket){bucket={deep:new Set(),legacy:new Set(),words:new Set(),endings:new Set(),dialogues:new Set()};days.set(day,bucket)}
@@ -71,7 +73,9 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  if(projection){
   for(const [day,bucket] of Object.entries(projection.derived.daily)){
    if(Date.parse(day)>todayTime)continue;
-   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings),dialogues:new Set(bucket.dialogues)});
+   // Timed steps are merged below so future answers do not count yet.
+   const dialogues = bucket.dialogues?.filter(key => !snapshot.dialogueActivity?.[day]?.[key]);
+   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings),dialogues:new Set(dialogues)});
   }
  }else{
   for (const event of snapshot.events ?? []) if (event.type !== 'dialogue') addKey(event.at, dailyEventKey(event));
@@ -82,6 +86,12 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
   }
  }
 
+ for (const [day, steps] of Object.entries(snapshot.dialogueActivity ?? {})) {
+  if (Date.parse(day) > todayTime) continue;
+  for (const [key, times] of Object.entries(steps)) {
+   if (times.some(value => Number.isFinite(value) && value <= now.getTime())) addDay(day, 'dialogues', key);
+  }
+ }
  const addDialogue = (at: string, payload: {dialogueId?: unknown; step?: unknown}) => {
   const key = dialogueActivityKey(payload);
   if (key && Date.parse(at) <= now.getTime()) add(at, 'dialogues', key);
@@ -103,10 +113,12 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
   .filter(day=>day!==undefined).map(activityFor);
  let day=todayActivity.total?today:shiftCalendarDay(today,-1);
  let streak=0;
- while(day&&activityFor(day).total){streak++;day=shiftCalendarDay(day,-1)}
  const latest=projection?.watermark&&bucharestDay(projection.watermark.at);
  const boundary=latest&&dailyRetentionStart(latest);
- if(boundary&&day===shiftCalendarDay(boundary,-1))streak+=projection.derived.streakBefore;
+ // Older dialogue positions can overlap the streak already folded into V2.
+ const beforeWindow = boundary && shiftCalendarDay(boundary, -1);
+ while(day && day !== beforeWindow && activityFor(day).total){streak++;day=shiftCalendarDay(day,-1)}
+ if(beforeWindow && day === beforeWindow && projection) streak += projection.derived.streakBefore;
  return {today:todayActivity,week,streak,activeDaysThisWeek:week.filter(item=>item.total>0).length};
 }
 

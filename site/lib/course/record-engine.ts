@@ -4,6 +4,7 @@ import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
+import {bucharestDay, dailyEventKey, dailyRetentionStart, dialogueActivityKey} from './daily-event.ts';
 import {dialoguePayload} from './dialogue-ids.ts';
 import {followsExpiredTimer, MAX_CLOCK_SKEW} from './learning-event.ts';
 import {GRADING_RULES} from './grading-rules.ts';
@@ -244,6 +245,67 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
 export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],initial?:{snapshot:Snapshot;xpItems:string[]},keepEvents=true){
  if(c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  const s=initial?.snapshot??emptySnapshot();const seen=new Set(s.events.map(e=>e.id));const xpItems=new Set(initial?.xpItems);
+ // Keep detailed timing for the last week of conversations. Older dates
+ // still count towards days studied, even across gaps in the daily streak.
+ const timedDays = new Set(Object.keys(s.dialogueActivity ?? {}).filter(day =>
+  Object.keys(s.dialogueActivity![day]).length));
+ let firstTimedDay = dailyRetentionStart([...timedDays].sort().at(-1) ?? '');
+ function recordDialogueTime(item: {dialogueId: string; step: number; at: string}) {
+  const day = bucharestDay(item.at);
+  const key = dialogueActivityKey(item);
+  if (!day || !key) return;
+  const days = s.dialogueActivity ??= {};
+  const steps = days[day] ??= {};
+  if (firstTimedDay && day < firstTimedDay) return;
+  if (!timedDays.has(day)) {
+   const start = dailyRetentionStart(day);
+   if (start && (!firstTimedDay || start > firstTimedDay)) {
+    firstTimedDay = start;
+    for (const old of timedDays) {
+     if (old < start) {
+      days[old] = {};
+      timedDays.delete(old);
+     }
+    }
+   }
+   timedDays.add(day);
+  }
+  (steps[key] ??= []).push(Date.parse(item.at));
+ }
+ if (!s.dialogueActivity) {
+  for (const item of Object.values(s.dialogues ?? {})) recordDialogueTime(item);
+ }
+ // Keep retries independently of the card's latest scheduling state.
+ const endingDays = new Set(Object.keys(s.endingActivity ?? {}).filter(day => s.endingActivity![day].length));
+ const endingBoundary = (day: string) => {
+  const start = dailyRetentionStart(day);
+  return start ? Date.parse(start) : -Infinity;
+ };
+ let endingStart = Math.max(-Infinity, ...Array.from(endingDays, endingBoundary));
+ function recordEndingTime(at: string) {
+  const day = bucharestDay(at);
+  if (!day) return;
+  const days = s.endingActivity ??= {};
+  const times = days[day] ??= [];
+  if (!endingDays.has(day)) {
+   if (Date.parse(day) < endingStart) return;
+   const start = endingBoundary(day);
+   if (start > endingStart) {
+    endingStart = start;
+    for (const old of endingDays) {
+     if (Date.parse(old) < endingStart) {
+      days[old] = [];
+      endingDays.delete(old);
+     }
+    }
+   }
+   endingDays.add(day);
+  }
+  times.push(Date.parse(at));
+ }
+ if (!s.endingActivity) {
+  for (const review of Object.values(s.endingReviews)) recordEndingTime(review.lastAt);
+ }
  const append=(e:LearningEvent)=>{if(keepEvents&&seen.has(e.id))return;const p=e.payload;
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
@@ -293,9 +355,14 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
   break;
  }
  case 'endingReview':{
+  // Full legacy snapshots already retain each timestamp in events. Keep their
+  // serialized shape unchanged. Compacted histories need the timing index.
+  const indexTime = !keepEvents || p.rules !== undefined || s.endingActivity !== undefined;
+  if (indexTime && dailyEventKey(e)) recordEndingTime(e.at);
   const id=String(p.cardId);
   const card=c.endingCards.get(id);
   if(!card)break;
+  if (indexTime) s.endingActivity ??= {};
   const result=(p.result as Grade|undefined)??gradeEndingAnswer(String(p.answer??''),card);
   const prior=s.endingReviews[id];
   const next=scheduleWordPractice(prior,result.correct,p.assisted===true,e.at);
@@ -323,12 +390,17 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
  case 'note':s.notes[String(p.wordId)]=String(p.text);break;
  case 'dialogue': {
   const entry = dialoguePayload(p);
+  recordDialogueTime({...entry, at: e.at});
   s.dialogues ??= {};
   const previous = s.dialogues[entry.dialogueId];
   // Pending events may predate the server snapshot. Journal order breaks ties.
-  if (!previous || Date.parse(previous.at) <= Date.parse(e.at)) {
-   s.dialogues[entry.dialogueId] = {...entry, at: e.at};
+  const latest = !previous || Date.parse(previous.at) <= Date.parse(e.at)
+   ? {...entry, at: e.at} : previous;
+  let completedAt = previous?.completedAt ?? (previous?.step === 4 && previous.ok ? previous.at : undefined);
+  if (entry.step === 4 && entry.ok && (!completedAt || Date.parse(e.at) < Date.parse(completedAt))) {
+   completedAt = e.at;
   }
+  s.dialogues[entry.dialogueId] = completedAt ? {...latest, completedAt} : latest;
   break;
  }
  case 'preference':s.preferences={...s.preferences,...p} as Snapshot['preferences'];break;

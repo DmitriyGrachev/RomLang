@@ -88,3 +88,19 @@ test('translation stays inside a narrow, offset viewport and moves above a low t
   assert.deepEqual(tapPanelPosition({ left: 250, top: 175, bottom: 200 }, { ...panel, height: 340 }, bounds),
     { left: 48, top: 28 });
 });
+
+test('dictionary glosses may include explanations and linked lesson cards take priority', () => {
+  const {snapshot} = session();
+  const words = [
+    {id: 'A1.d016', word: 'aici', ru: 'здесь; сюда в подходящем контексте', examples: []},
+    {id: 'A1.d052', word: 'timp', ru: 'время; временной ресурс', examples: []},
+    ...['A1.d109', 'A1.d2094'].map(id => ({id, word: 'ușă', ru: 'дверь', lexiconId: 'door', examples: []})),
+  ];
+  const lookup = (ro: string, ru: string) => tapCardId({ro, ru, example: ''}, words, snapshot);
+  assert.equal(lookup('aici', 'здесь'), 'A1.d016');
+  assert.equal(lookup('timp', 'время'), 'A1.d052');
+  assert.equal(lookup('uşă', 'дверь'), 'A1.d2094');
+  snapshot.savedWords.push('A1.d109');
+  assert.equal(lookup('ușă', 'дверь'), 'A1.d109');
+  assert.equal(lookup('usa', 'дверь'), undefined);
+});

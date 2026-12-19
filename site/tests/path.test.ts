@@ -16,9 +16,12 @@ import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import { deepChapterMap, deepChapters, studyLevels } from '../lib/course/deep.ts';
 import type { DeepExercise, StudyEvidence, StudyLevel } from '../lib/course/deep-types.ts';
 import { emptySnapshot } from '../lib/course/record-engine.ts';
+import { checkMode } from '../lib/course/check-flow.ts';
+import { chapterCheckTarget } from '../lib/course/next-action.ts';
+import { isOptionalChapter } from '../lib/course/learner-path.ts';
 import { chapterLearningState } from '../lib/course/study-navigation.ts';
 import {
-  chapterRows, levelRows, loadPath, pathDestination, pathProgress, pathReturnTargets, pathScrollDelta, pathSections,
+  pathCaption, pathGroups, chapterRows, levelRows, loadPath, pathDestination, pathProgress, pathReturnTargets, pathScrollDelta, pathSections,
   pathTargetId, resolvePathTarget, resolvePathVisit, searchPath, validatePathPosition, withPathReturn, type PathChapter, type PathReturn,
 } from '../lib/course/view-data/path.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
@@ -61,7 +64,7 @@ function sectionsFor(level: StudyLevel, history: StudyEvidence[] = []) {
 }
 
 register('./fixtures/jsx-loader.mjs', import.meta.url);
-const [{ default: PathPage }, { ChapterTitle, PathLevel }, { StudyDiagnostic }] = await Promise.all([
+const [{ default: PathPage, withReading }, { ChapterTitle, PathLevel }, { StudyDiagnostic }] = await Promise.all([
   import('../app/screens/PathPage.tsx'),
   import('../app/screens/path-level.tsx'),
   import('../app/components/StudyDiagnostic.tsx'),
@@ -86,13 +89,29 @@ test('all chapters are available to a new learner, with a prerequisite hint and 
   const later = chapters.at(-1)!;
   assert(later.missing.length > 0);
   const output = renderToStaticMarkup(createElement(PathLevel, {
-    level: later.level, sections: sectionsFor(later.level), nextId: later.id,
+    level: later.level, sections: sectionsFor(later.level).map(withReading), nextId: later.id,
     onAction: noop, onJump: noop,
   }));
-  assert.match(output, /Рекомендуем сначала:/);
+  assert.match(output, /Если трудно, начни с этих уроков/);
   assert.match(output, /aria-current="step"/);
-  assert.match(output, />Урок<\/span><svg/);
-  assert.match(output, />Проверка главы<\/span><svg/);
+  assert.match(output, /<b>Урок<\/b>/);
+  assert.match(output, /<b>Проверить себя<\/b>/);
+  assert.match(output, /Полное объяснение/);
+  assert.equal(output.match(/class="rl-p-start"/g)?.length, 1);
+  assert.doesNotMatch(output, /нет данных/);
+  const early = chapters.filter(c => /^A[012]$/.test(c.level));
+  const fast = pathGroups(early, 'fast');
+  const full = pathGroups(early, 'full');
+  assert.equal(fast.main.length, 41);
+  const order = [
+    ['A0', '09 10 11 12 13 14 15 16 17 18 19 20'],
+    ['A1', '01 02 03 25 04 05 06 10 11 15 16 17 18 19 20 21 22 26 23'],
+    ['A2', '02 03 08 13 14 31 33 26 27 35'],
+  ].flatMap(([level, ids]) => ids.split(' ').map(id => 'G.' + level + '.' + id));
+  assert.deepEqual(fast.main.map(c => c.id), order);
+  assert.equal(fast.later.length, 32);
+  assert.deepEqual(new Set([...fast.main, ...fast.later]), new Set(full.main));
+  assert.deepEqual(fast.sounds, full.sounds);
   assert.doesNotMatch(output, /\bdisabled\b/);
 });
 
@@ -104,7 +123,9 @@ test('completed optional practice still opens its own check without entering the
   assert.equal(entry.chapter.statusLabel, 'В процессе');
   const check = entry.rows.find(row => row.key === 'check')!.actions[0];
   assert.equal(check.title, 'Проверить себя');
-  assert.equal(pathDestination(check, index, {...snapshot, study: history}, now).id, sounds.id + '~control');
+  assert.deepEqual(pathDestination(check, index, {...snapshot, study: history}, now), {page: 'check', id: sounds.id});
+  assert.equal(chapterCheckTarget(sounds.id, history, now, sounds).id, sounds.id + '~control');
+  assert.equal(checkMode(sounds, history, now), 'control');
   assert.equal(pathProgress(index, route, today, history).next?.id, entryId);
 });
 
@@ -211,8 +232,11 @@ test('the chapter check offers a due delayed check before the chapter earns cred
   assert.equal(entry.chapter.credited, false);
   assert.equal(entry.chapter.status, 'pending-delayed-check');
   const action = entry.rows.find(row => row.key === 'check')!.actions[0];
-  assert.deepEqual(pathDestination(action, index, { ...snapshot, study }, now), { page: 'deep-practice', id: `${first.id}~control` });
-  assert.deepEqual(pathDestination(action, index, { ...snapshot, study }, now + day), { page: 'deep-practice', id: `${first.id}~retention` });
+  assert.deepEqual(pathDestination(action, index, { ...snapshot, study }, now), { page: 'check', id: first.id });
+  assert.equal(checkMode(first, study, now), 'control');
+  assert.equal(checkMode(first, study, now + day), 'retention');
+  assert.deepEqual(chapterCheckTarget(first.id, study, now, first), { page: 'deep-practice', id: `${first.id}~control` });
+  assert.deepEqual(chapterCheckTarget(first.id, study, now + day, first), { page: 'deep-practice', id: `${first.id}~retention` });
 });
 
 test('the B2 level check reaches B2 diagnostics, and missing or invalid links default to A0', () => {
@@ -311,7 +335,7 @@ test('search finds chapters, material rows and module titles from other levels',
   const output = renderToStaticMarkup(createElement(PathLevel, {
     level: 'A2', sections: sectionsFor('A2'), jump: hit, onAction: noop, onJump: noop,
   }));
-  assert.match(output, /id="path-section-A2\.6" aria-expanded="true"/);
+  assert.match(output, /id="path-section-A2\.6" tabindex="-1">Уверенное повседневное общение/);
   assert.equal(searchPath('G.B2.32', search, 'A1', sections, index)[0].target, pathTargetId('G.B2.32'));
 
   const { chapter, rows } = sections.flatMap(section => section.entries).find(entry => entry.rows.some(row => row.key === 'practice'))!;
@@ -329,7 +353,7 @@ test('search finds sections, section checks and level-end rows of every level fr
   assert.equal(fromB2?.target, pathTargetId('section-' + a0.id));
   const mock = searchPath('Пробный экзамен', search, 'A1', all, index).find(result => result.target === pathTargetId('B2', 'mock-exam'));
   assert.equal(mock?.level, 'B2');
-  const levelCheck = searchPath('Проверка уровня B2', search, 'A1', all, index)[0];
+  const levelCheck = searchPath('Узнать свой уровень · B2', search, 'A1', all, index)[0];
   assert.deepEqual([levelCheck.level, levelCheck.target], ['B2', pathTargetId('B2', 'level-check')]);
   for (const section of all) {
     for (const open of ['A0', 'B2'] as const) {
@@ -428,7 +452,7 @@ function mountPath(t: TestContext, offline?: (path: string) => boolean) {
   }
   function stubRowButton(label: string, top: number) {
     const button = container.findButton(label)!;
-    return Object.assign(button, { closest: () => ({ getBoundingClientRect: () => ({ top }) }) });
+    return Object.assign(button, { getBoundingClientRect: () => ({ top }), closest: () => ({ getBoundingClientRect: () => ({ top }) }) });
   }
   async function remount(accountScope?: string) {
     await act(() => root.render(null));
@@ -496,7 +520,15 @@ test('a fresh Path entry opens at the top after leaving for a level check', asyn
   try {
     await path.show();
     path.flushFrames();
-    await act(() => path.stubRowButton('Проверка уровня A0', 635).click());
+    assert.ok(path.container.findButton('Быстрый путь'));
+    assert.ok(path.container.findButton('Весь курс'));
+    for (const label of ['A0 0 из 12', 'A1 0 из 19', 'A2 0 из 10']) {
+      assert.ok(path.container.findButton(label), label);
+    }
+    assert.ok(path.container.findButton('Разговор вслух'));
+    assert.ok(path.container.findButton('Проверить себя'));
+    assert.ok(path.container.findButton('Полное объяснение'));
+    await act(() => path.stubRowButton('Узнать свой уровень · A0', 635).click());
     path.navigate('today');
     path.navigate('course');
     path.viewportActions.length = 0;
@@ -518,7 +550,7 @@ test('Back from a mock exam restores the activated row offset and focuses it', a
   try {
     await path.show();
     path.flushFrames();
-    await act(() => path.container.findButton(chapter.title)!.click());
+    await act(() => path.container.findButton(pathCaption(chapter).title)!.click());
     await act(() => path.stubRowButton('Пробный экзамен', 635).click());
     assert.deepEqual(path.navigate.mock.calls[0].arguments, ['exam-lab', undefined]);
     path.viewportActions.length = 0;
@@ -543,10 +575,10 @@ test('two history entries at the same Path level restore their own row and offse
     await path.show();
     path.flushFrames();
     if (entryId !== first.id) await act(() => path.container.findButton(first.title)!.click());
-    await act(() => path.stubRowButton('Проверка главы', 354).click());
+    await act(() => path.stubRowButton('Проверить себя', 354).click());
     path.navigate('course', 'A0');
     await path.remount();
-    await act(() => path.stubRowButton('Проверка уровня A0', 635).click());
+    await act(() => path.stubRowButton('Узнать свой уровень · A0', 635).click());
 
     path.viewportActions.length = 0;
     await path.back();
@@ -580,8 +612,8 @@ test('Back expands and restores the chosen B2 lesson when accessing sessionStora
   try {
     await path.show();
     path.flushFrames();
-    await act(() => path.container.findButton(section.title)!.click());
-    await act(() => path.container.findButton(chapter.title)!.click());
+    assert.ok(path.container.textContent.includes(section.title));
+    await act(() => path.container.findButton(pathCaption(chapter).title)!.click());
     await act(() => path.stubRowButton('Урок', 700).click());
     assert.deepEqual(path.navigate.mock.calls[0].arguments, ['learn', chapterId]);
     path.viewportActions.length = 0;
@@ -675,12 +707,15 @@ test('every chapter lists listening, speaking and writing after the chapter chec
   for (const chapter of deepChapters) {
     const rows = chapterRows(pathChapter(chapter.id), index);
     const keys = rows.map(row => row.key);
-    assert.deepEqual(keys.slice(0, 5), ['lesson', 'check', 'listening', 'speaking', 'writing'], chapter.id);
+    const talk = /^A[012]$/.test(chapter.level) && !isOptionalChapter(chapter.id);
+    assert.equal(keys.indexOf('talk'), talk ? 1 : -1);
+    if (talk) assert.deepEqual(rows[1].actions, [{ title: 'Разговор вслух', page: 'talk', id: chapter.id }]);
+    assert.deepEqual(keys.filter(key => !['talk', 'topic', 'extra'].includes(key)).slice(0, 5), ['lesson', 'check', 'listening', 'speaking', 'writing'], chapter.id);
     const byKey = new Map(rows.map(row => [row.key, row]));
     assert.deepEqual(byKey.get('listening')!.actions.map(({ page, id }) => ({ page, id })), [{ page: 'listening', id: chapter.id }]);
     assert.deepEqual(byKey.get('speaking')!.actions.map(({ page, id }) => ({ page, id })), [{ page: 'speaking', id: chapter.id }]);
     assert.deepEqual(byKey.get('writing')!.actions.map(({ page, id }) => ({ page, id })), [{ page: 'portfolio', id: chapter.id }]);
-    assert.equal(byKey.get('listening')!.title, 'Аудирование');
+    assert.equal(byKey.get('listening')!.title, 'На слух');
     assert.equal(byKey.get('speaking')!.detail, 'Самопроверка');
     assert.equal(byKey.get('writing')!.detail, 'Самопроверка · ' + chapter.writing.targetWords.join('–') + ' слов');
     assert.match(byKey.get('listening')!.detail!, new RegExp('^' + chapter.listening.questions.length + ' вопрос'));
@@ -706,7 +741,7 @@ test('skill rows show done only for saved results of the same chapter', () => {
 test('a skill without chapter data gets no row', () => {
   const chapter = pathChapter(first.id);
   const keysFor = (skills: PathChapter['skills']) => chapterRows({ ...chapter, skills }, index).map(row => row.key);
-  assert.deepEqual(keysFor(undefined).slice(0, 2), ['lesson', 'check']);
+  assert.deepEqual(keysFor(undefined).slice(0, 3), ['lesson', 'talk', 'check']);
   assert(!keysFor(undefined).some(key => ['listening', 'speaking', 'writing'].includes(key)));
   const keys = keysFor({ speaking: true });
   assert(keys.includes('speaking') && !keys.includes('listening') && !keys.includes('writing'));

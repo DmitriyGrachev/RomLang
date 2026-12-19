@@ -8,12 +8,33 @@ import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import type {StudyEvidence, StudyLevel} from '../lib/course/deep-types.ts';
 import {lessonCompletions} from '../lib/course/lesson-words.ts';
 import members from '../lib/course/lesson-members.json' with {type: 'json'};
-import {chapterRows, hasExtraPractice, pathCaption, pathGroups, pathLesson, taskCount,
+import {chapterRows, hasExtraPractice, lessonLabel, pathCaption, pathGroups, pathLesson, taskCount,
   type PathChapter, type PathSection} from '../lib/course/view-data/path.ts';
 import {productiveLabels, productiveWork} from '../lib/course/view-data/productive-work.ts';
+import {speakingRoutePlan} from '../lib/course/next-action.ts';
 
 const sounds = Array.from({length: 8}, (_, i) => "G.A0.0" + (i + 1));
-const items = [...new Set([...Object.keys(members), ...sounds])].map(id => ({id, level: id.split('.')[1] as StudyLevel}));
+const items = [...new Set([...Object.keys(members).filter(id => id.startsWith('G.')), ...sounds])].map(id => ({id, level: id.split('.')[1] as StudyLevel}));
+test('P5c — пропуск разговора меняет выбранный урок, пропуск темы сам по себе нет', () => {
+  const ids = ['G.A1.02', 'G.A1.03'];
+  const completed = new Map([[ids[0], 1]]);
+  const next = (...skip: string[]) => speakingRoutePlan(emptySnapshot(), ids, {
+    now: 2, completed, skipped: new Set(skip),
+  }).chapterId;
+  assert.equal(next('T.FAMILY'), ids[0]);
+  assert.equal(next(ids[0]), ids[1]);
+  assert.equal(next(ids[0], 'T.FAMILY'), ids[1]);
+});
+
+test('P5c — номер внутри уровня учитывает порядок быстрого пути и отложенные уроки', () => {
+  const {main, later} = pathGroups(items, 'fast');
+  const ids = [...main, ...later].map(item => item.id);
+  assert.equal(lessonLabel(ids, 'G.A1.01'), 'Урок 1');
+  assert.equal(lessonLabel(ids, 'G.A1.25'), 'Урок 4');
+  assert.equal(lessonLabel(ids, 'G.A2.03'), 'Урок 2');
+  assert.equal(lessonLabel(ids, later.find(item => item.level === 'A1')!.id), 'Урок 20');
+});
+
 test('P5c — все уроки доступны, 29 дополнительных тренировок, звуки отдельно', () => {
   const fast = pathGroups(items, 'fast');
   const full = pathGroups(items, 'full');
@@ -93,4 +114,31 @@ test('P5c — звуки без записи в общей карте досту
   const rows = chapterRows({...chapter, optional:true, legacyLessonIds:[], academyIds:[]} as unknown as PathChapter,
     {lessons:[], academy:[]});
   assert.deepEqual(rows.map(row => row.actions[0].page), ['learn','check','session']);
+});
+
+test('P1-01 — дополнительные уроки сохраняют завершение старой и текущей серии', () => {
+  const id = 'G.A0.07';
+  const old = Array.from({length: 16}, (_, i) => String(i + 1).padStart(2, '0'));
+  const current = ['cafea', 'studenti', 'dimineata'];
+  const exercises = [...old, ...current].map(key => ({
+    id: id + '.practice.' + key, objectiveId: 'o', familyId: 'f', mode: 'practice' as const,
+    practiceRevision: current.includes(key) ? 2 : 1,
+  }));
+  const now = Date.parse('2026-12-19T13:00:00Z');
+  for (const series of [exercises.slice(0, 16), exercises.slice(16)]) {
+    const snapshot = emptySnapshot();
+    const attempts = series.map(({id: exerciseId, practiceRevision}): StudyEvidence => ({
+      id: exerciseId, exerciseId, chapterId: id, chapterVersion: DEEP_VERSION,
+      at: new Date(now).toISOString(), action: 'attempt', mode: 'practice', assisted: true,
+      skill: 'grammar', ...(practiceRevision === 2 ? {practiceRevision, schedulePolicy: 5} : {}),
+    }));
+    const result = () => pathLesson({id, exercises}, snapshot, new Map(), members, now);
+    const last = attempts.pop()!;
+    snapshot.study.push(...attempts, {...last, studyIntent: 'review'}, {...last, intent: 'training'},
+      {...last, at: new Date(now + 1).toISOString()});
+    assert.equal(result().done, false);
+    snapshot.study.push(last);
+    const {done, answered, total} = result();
+    assert.deepEqual([done, answered, total], [true, series.length, series.length]);
+  }
 });

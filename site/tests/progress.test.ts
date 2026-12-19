@@ -90,9 +90,9 @@ test('G.B2.26 replays six saved grades as retained forms without productive work
   const result = level.chapters.find(row => row.id === chapterId)!;
   assert.equal(level.completed, 1);
   assert.equal(result.credited, true);
-  assert.equal(result.statusLabel, 'Формы закреплены');
-  assert.equal(result.productive.work, 'Продуктивная работа · нет данных');
-  assert.equal(result.productive.assessment, 'Оценка работы · нет данных');
+  assert.equal(result.statusLabel, 'Правило усвоено');
+  assert.equal(result.productive.work, '');
+  assert.equal(result.productive.assessment, '');
   const progress = progressViewData(today, state, now).levels.at(-1)!;
   assert.equal(progress.retained, 1);
   assert.deepEqual(progress.productive, { done: 0, self: 0, teacher: 0 });
@@ -106,13 +106,13 @@ test('productive activity and both feedback sources are independent of form cred
     evidence('notes', { action: 'review' }), feedback('teacher-reported', 'missing')];
   const path = (study: StudyEvidence[]) => pathProgress(index, route, today, study, now);
   const labels = (study: StudyEvidence[]) => path(study).levels[0].chapters[0].productive;
-  assert.match(labels(ignored).work, /нет данных/);
-  assert.match(labels([...ignored, work]).assessment, /нет данных/);
+  assert.equal(labels(ignored).work, '');
+  assert.equal(labels([...ignored, work]).assessment, '');
   assert.match(labels([work, feedback('self')]).assessment, /самопроверка$/);
-  assert.match(labels([evidence('transfer', { action: 'review', scenario: 'transfer', objectiveId: chapter.objectives[0].id })]).work, /перенос/);
+  assert.match(labels([evidence('transfer', { action: 'review', scenario: 'transfer', objectiveId: chapter.objectives[0].id })]).work, /новая ситуация/);
   const study = [work, feedback('teacher-reported'), feedback('self'),
     evidence('speech', { action: 'speaking', scenario: 'transfer' })];
-  assert.match(labels(study).work, /письмо, говорение, перенос/);
+  assert.match(labels(study).work, /письмо, речь, новая ситуация/);
   assert.match(labels(study).assessment, /самопроверка, оценка преподавателя/);
   assert.equal(path(study).next?.id, path([]).next?.id);
   const row = progressViewData(today, { ...snapshot, study }, now).levels[0];
@@ -171,7 +171,7 @@ test('Прогресс сохраняет зачёт и статистику ч�
   const path = pathProgress(index, route, today, state.study, now);
   const a0 = path.levels[0];
   assert.equal(a0.completed, 0);
-  assert.equal(a0.chapters.find(row => row.id === completed && row.optional)?.statusLabel, 'Формы закреплены');
+  assert.equal(a0.chapters.find(row => row.id === completed && row.optional)?.statusLabel, 'Правило усвоено');
   assert.equal(a0.chapters.find(row => row.id === started && row.optional)?.status, 'studying');
   assert.equal(path.next?.id, 'G.A0.09');
 });
@@ -521,14 +521,14 @@ test('Progress renders new and advanced learners and keeps the legacy history li
     createElement(ProgressPageContent, { data: progressViewData(today, state, now), navigate }),
   );
   const fresh = render(snapshot);
-  assert.match(fresh, /Формы закреплены в 0 из 20/);
-  assert.match(fresh, /Продуктивная работа · нет данных/);
+  assert.match(fresh, /Правило усвоено в 0 из 20/);
+  assert.doesNotMatch(fresh, /нет данных|Письмо и речь · работы в 0/);
   assert.equal([...fresh.matchAll(/ещё не было/g)].length, 4);
   assert.match(fresh, /href="\?page=course&amp;id=B2"/);
 
   const experienced = render({ ...advanced, study: [...advanced.study, evidence('essay', { action: 'writing' })] });
-  assert.match(experienced, /Формы закреплены в 1 из 20/);
-  assert.match(experienced, /Продуктивная работа · выполнена в 1 из 20/);
+  assert.match(experienced, /Правило усвоено в 1 из 20/);
+  assert.match(experienced, /Письмо и речь · работы в 1 из 20/);
   assert.match(experienced, /изучается 1/);
   assert.match(experienced, /Сдано работ: 1/);
   assert.match(experienced, /data-active="true"/);
@@ -538,7 +538,7 @@ test('Progress renders new and advanced learners and keeps the legacy history li
   }));
   assert.match(shell, /role="status">Загружаем прогресс/);
   assert.match(shell, /href="\?page=legacy-progress"/);
-  assert.match(shell, /Уровень CEFR курс не присваивает/);
+  assert.match(shell, /Курс не присваивает уровень CEFR/);
 });
 
 test('Progress offers a history retry when the catalog is ready but the first history load failed', async t => {
@@ -572,18 +572,18 @@ test('Progress offers a history retry when the catalog is ready but the first hi
   const tree = render();
   const html = renderToStaticMarkup(tree);
   assert.match(html, /Не удалось загрузить историю занятий/);
-  assert.doesNotMatch(html, /Формы закреплены в 0|Всего дней с занятиями|ещё не было/);
+  assert.doesNotMatch(html, /Правило усвоено в 0|Всего дней с занятиями|ещё не было/);
   const button = tree.props.children[1].props.children[1];
   assert.equal(button.type, Button);
   assert.equal(button.props.children, 'Повторить');
   historyAvailable = true;
   await button.props.onClick();
   assert.equal(request.mock.callCount(), 2);
-  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 20/);
+  assert.match(renderToStaticMarkup(render()), /Правило усвоено в 0 из 20/);
   historyAvailable = false;
   await sync.refresh();
   assert.equal(sync.getState().status, 'error');
-  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 20/);
+  assert.match(renderToStaticMarkup(render()), /Правило усвоено в 0 из 20/);
 });
 
 test('Progress shows a guest chapter answer from v1 session history and reports a signed-in failure', async t => {

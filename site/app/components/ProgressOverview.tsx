@@ -19,7 +19,7 @@ export default function ProgressOverview({learning,navigate}:{learning:Learning;
    <div><span>Самостоятельно</span><strong>{totals.independent}<small> / {totals.objectives}</small></strong><p>Умения, подтверждённые разными заданиями без помощи.</p></div>
    <div><span>Помню спустя время</span><strong>{totals.retained}<small> / {totals.objectives}</small></strong><p>Умения, подтверждённые отложенной проверкой.</p></div>
   </div>
-  <p className="workspace-caption">Прочитанная тема ещё не означает освоенное правило. Подсказки помогают учиться; самостоятельные проверки учитываются отдельно.</p>
+  <p className="workspace-caption">Ответы без подсказок учитываются отдельно.</p>
   <section className="workspace-section"><h2>Темы, к которым вы уже обращались</h2>{started.length?<ul className="workspace-row-list progress-topic-list">{started.map(({chapter,state})=>{
    const action=chapterNextAction(chapter,learning.snapshot.study);
    return <li key={chapter.id}><div><span className="workspace-eyebrow">{chapter.level}</span><h3>{chapter.title}</h3><p>{state.theoryRead?'Теория прочитана':state.theoryOpened?'Теория открыта':'Теория ещё не отмечена'} · практика {state.practiceAnswered}/{state.practiceTotal}</p><p>Самостоятельно: {state.independentObjectives}/{state.objectiveTotal} · спустя время: {state.retainedObjectives}/{state.objectiveTotal}</p></div><button className="text-button" onClick={()=>navigate(action.page,action.id)}>{action.label}<ArrowRight size={17}/></button></li>;

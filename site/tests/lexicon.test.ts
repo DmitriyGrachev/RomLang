@@ -163,6 +163,10 @@ test('every planned lexicon batch is loaded in order and its ids are unique acro
     batches: {batch: string; file: string}[];
     lemmas: {id: string; batch: string; lemma: string}[];
   };
+  const additions = JSON.parse(readFileSync(path.join(siteRoot, 'docs/audits/speaking-lexicon.json'), 'utf8')) as {batches: typeof batches; lemmas: typeof lemmas};
+  batches.push(...additions.batches);
+  batches.sort((a, b) => a.batch.localeCompare(b.batch));
+  lemmas.push(...additions.lemmas);
   assert.deepEqual(Object.keys(lexiconBatches), batches.map(batch => batch.batch));
   const filesOnDisk = readdirSync(path.join(siteRoot, 'content/lexicon')).filter(name => /^(A0|A1|A2|B1|B2)-\d{2}\.json$/.test(name)).sort();
   assert.deepEqual(filesOnDisk, Object.keys(lexiconBatches).map(batch => batch + '.json').sort());

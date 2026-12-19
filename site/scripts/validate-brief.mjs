@@ -4,7 +4,7 @@
 // Пределы сверху, а не снизу: проверка не даёт теории в уроке снова разрастись.
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {words} from './explanations-metrics.mjs';
+import {shortA2, words} from './explanations-metrics.mjs';
 import {courseSpeech} from '../lib/course/audio-manifest.ts';
 import {tableRowSpeech} from '../lib/course/brief-speech.ts';
 
@@ -14,7 +14,7 @@ export const LIMITS = {
 };
 // Настоящее время и частые глаголы: в главе 25 и 22 задания, таблиц больше.
 export const LARGE = {screens: [3, 9], chapterWords: 280};
-export const largeChapters = new Set(['G.A1.10', 'G.A1.11']);
+export const largeChapters = new Set(['G.A1.10', 'G.A1.11', ...shortA2]);
 export const requiredLevels = ['A1'];
 
 // Слова, которых не должно быть на экране урока. Справа — чем заменить.
@@ -82,6 +82,13 @@ export function briefIssues(chapter, steps, retired = new Set()) {
   const order = chapter.sections.map(section => section.key);
   const flag = (index, text) => issues.push(`${chapter.id}${index === undefined ? '' : ` экран ${index + 1}`}: ${text}`);
   if (brief.length < limits.screens[0] || brief.length > limits.screens[1]) flag(undefined, `экранов ${brief.length}, нужно ${limits.screens.join('–')}`);
+  if (shortA2.has(chapter.id)) for (const item of chapter.exercises) {
+    if (item.mode !== 'practice') continue;
+    if (!item.hint || words(item.hint) > 15) flag(undefined, item.id + ': нужна подсказка до 15 слов');
+    if (!item.explanation || words(item.explanation) < 6 || words(item.explanation) > 24) {
+      flag(undefined, item.id + ': разбор должен содержать 6–24 слова');
+    }
+  }
   const total = brief.reduce((sum, screen) => sum + words(screenText(screen).join(' ')), 0);
   if (total > limits.chapterWords) flag(undefined, `слов ${total}, предел ${limits.chapterWords}`);
 
@@ -168,7 +175,7 @@ async function run(args) {
   for (const chapter of deepChapters) {
     if (only.length && !only.includes(chapter.id)) continue;
     if (!chapter.brief) {
-      if (requiredLevels.includes(chapter.level)) missing.push(chapter.id);
+      if (requiredLevels.includes(chapter.level) || shortA2.has(chapter.id)) missing.push(chapter.id);
       continue;
     }
     const coverage = Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)]));

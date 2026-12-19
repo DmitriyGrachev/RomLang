@@ -4,12 +4,53 @@ import test from 'node:test';
 import {communicationChapters} from './fixtures/communication-chapters.ts';
 import {publishedCoverage} from '../lib/course/coverage-material.ts';
 import {deepChapters, deepCounts} from '../lib/course/deep.ts';
+import {lessonPresentation, lessonQuestion} from '../lib/course/exercise-presentation.ts';
+import {lessonSpeech, shownLessonAnswer} from '../lib/course/lesson-display.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, readLessonSession, saveLessonSession, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
 import {isVisibleLessonStep, buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryScreens, type LessonStep} from '../lib/course/lesson-steps.ts';
 import {practiceItems} from '../lib/course/practice-draft.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
+
+test('разбор произносит сохранённый вариант в полной фразе', () => {
+  const practice = (id: string) => deepChapters.find(c => id.startsWith(c.id + '.'))!.exercises.find(i => i.id === id)!;
+  const gap = practice('G.A1.03.practice.08');
+  assert.equal(lessonSpeech(gap, 'e', 'El nu este din Cluj.'), 'El nu e din Cluj.');
+  assert.equal(lessonSpeech(practice('G.B2.05.practice.01'), 'mi-l', 'Ana mi-l arată.'), 'Ana mi-l arată.');
+  assert.equal(lessonSpeech(practice('G.A1.09.practice.03'), 'lui'), 'Cartea lui este nouă.');
+  assert.equal(lessonSpeech({...gap, prompt: 'Впиши слово. Tu ___ aici?'}, 'ești'), 'Tu ești aici?');
+  assert.equal(lessonSpeech({...gap, prompt: 'Впиши слова. Tu ___ ___?'}, 'ești'), 'ești');
+});
+
+test('образец можно составить из показанных плиток или выбрать в текущем списке', () => {
+  const practice = (id: string) => deepChapters.find(c => id.startsWith(c.id + '.'))!.exercises.find(i => i.id === id)!;
+  const item = practice('G.B2.30.practice.12');
+  const tokens = ['cincizeci', 'la', 'sută'];
+  assert.equal(shownLessonAnswer(item, {as: 'tiles', tokens}, item.answers[0]), 'cincizeci la sută');
+  const pair = practice('G.B1.16.practice.a261');
+  const options = ['era/este', 'este/era', 'este/este'];
+  assert.equal(shownLessonAnswer(pair, {as: 'choice', options}, pair.answers[0]), 'este/era');
+  assert.equal(shownLessonAnswer(pair), pair.answers[0]);
+});
+
+test('новая инструкция сохраняет пример, пропуск и дополнительные условия без повтора команд', () => {
+  const practice = (id: string) => deepChapters.find(c => id.startsWith(c.id + '.'))!.exercises.find(i => i.id === id)!;
+  for (const [id, ask, task] of [
+    ['G.A1.03.practice.10', 'Собери вопрос без ошибки. Сохрани обращение Dumneavoastră.', 'Dumneavoastră ai timp?'],
+    ['G.A1.18.practice.09', 'Собери фразу «Мы можем прийти». Начни с Noi и исправь только poate.', 'Noi poate veni.'],
+    ['G.A1.03.practice.05', 'Выбери слово «они» для Аны и Ирины.', 'Ana și Irina: ___ sunt aici.'],
+  ]) {
+    const item = practice(id);
+    assert.equal(lessonQuestion(item, ask), ask);
+    assert.equal(lessonPresentation(item, ask).task, task);
+  }
+  const item = practice('G.A1.10.practice.15');
+  const ask = 'Выбери «обычно» для фразы «___ lucrez dimineața».';
+  assert.equal(lessonQuestion(item, ask), ask);
+  assert.doesNotMatch(lessonQuestion(item, ask), /obicei/u);
+  assert.match(lessonQuestion(item, 'Выбери ответ.'), /___ lucrez dimineața/u);
+});
 
 test('the teacher question budget accounts for the complete review payload', () => {
   const chapter = deepChapters[0];
@@ -176,8 +217,18 @@ test('rules and examples precede the audited exercises on the paginated path', (
     ['G.B2.39', 'instrument', /замеров называют măsurători/u],
   ] as const) {
     const chapter = deepChapters.find(item => item.id === chapterId)!;
-    const steps = buildLessonSteps(chapter, [], publishedCoverage);
-    const index = steps.findIndex(step => step.id === `${chapterId}.practice.${suffix}`);
+    const id = `${chapterId}.practice.${suffix}`;
+    if (chapterId === 'G.A2.33') {
+      const current = buildLessonSteps(chapter, [], publishedCoverage);
+      const position = current.findIndex(step => step.id === id);
+      assert.ok(position > 0);
+      const shown = current.slice(0, position).flatMap(step => step.kind === 'theory' ? step.brief ?? [] : []);
+      const text = shown.flatMap(screen => [...screen.text ?? [], ...screen.lines?.map(line => line.ro) ?? []]).join(' ');
+      assert.match(text, suffix === 'extra1' ? /pentru tine.*Mă bucur pentru/iu : /Mi-e teamă că.*Mă tem de/u);
+    }
+    // The full article must still cover these rules in its original order.
+    const steps = buildLessonSteps(chapterId === 'G.A2.33' ? {...chapter, brief: undefined} : chapter, [], publishedCoverage);
+    const index = steps.findIndex(step => step.id === id);
     assert.ok(index > 0);
     const cards = steps.slice(0, index).filter(step => step.kind === 'theory').flatMap(theoryScreens);
     assert.match(cards.flatMap(card => card.paragraphs).join(' '), rule, chapterId);

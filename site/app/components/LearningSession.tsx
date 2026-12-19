@@ -4,7 +4,8 @@ import {WordBank} from '../ds/WordBank.tsx';
 import {practiceTiles} from '../../lib/course/practice-draft';
 
 import {AnswerDetail} from './AnswerDetail.tsx';
-import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
+import {answerSentence} from '../../lib/course/exercise-feedback';
+import {attemptAlternatives} from '../../lib/course/answer-notes/index';
 import {exercisePresentation, exerciseRuleTable, phraseInstruction, stressMarker} from '../../lib/course/exercise-presentation';
 import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility';
 import {orderedOptions} from '../../lib/course/exercise-order';
@@ -79,19 +80,24 @@ function SessionHeader({chapter, title, navigate, helpNavigate, task = false}: {
 }
 
 /** Move only when the next reading target is outside the unobscured viewport. */
-function focusSessionHeading(heading: HTMLHeadingElement | null) {
+export function focusSessionHeading(heading: HTMLHeadingElement | null, result = false) {
   if (!heading) return;
   heading.focus({preventScroll: true});
+  const pane = heading.closest('.rl-shell-content');
+  const scroller = pane && getComputedStyle(pane).overflowY === 'auto' ? pane : window;
+  const frame = scroller === window ? null : pane?.getBoundingClientRect();
   const viewport = window.visualViewport;
-  const visibleTop = (viewport?.offsetTop ?? 0) + 24;
+  const visibleTop = Math.max(frame?.top ?? 0, viewport?.offsetTop ?? 0) + 24;
   const navigation = document.querySelector('.workspace-bottom-nav')?.getBoundingClientRect();
   const visibleBottom = Math.min((viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight),
-    navigation?.height ? navigation.top : Infinity) - 24;
-  const bounds = heading.getBoundingClientRect();
-  if (bounds.top >= visibleTop && bounds.bottom <= visibleBottom) return;
+    frame?.bottom ?? Infinity, navigation?.height ? navigation.top : Infinity) - 24;
+  const target = result ? heading.closest('.learning-session') ?? heading : heading;
+  const bounds = target.getBoundingClientRect();
+  if (!result && bounds.top >= visibleTop && bounds.bottom <= visibleBottom) return;
   // Keep some preceding answer/progress visible when bringing feedback or a new task into view.
-  const contextSpace = Math.max(0, Math.min(72, (visibleBottom - visibleTop) / 4));
-  window.scrollTo({top: Math.max(0, window.scrollY + bounds.top - visibleTop - contextSpace), behavior: 'instant'});
+  const available = visibleBottom - visibleTop;
+  const contextSpace = result ? 0 : Math.max(0, Math.min(72, available / 4, available - bounds.height));
+  scroller.scrollBy({top: bounds.top - visibleTop - contextSpace, behavior: 'instant'});
 }
 
 /** A different account or route gets its own mounted workspace, never another user's draft. */
@@ -167,9 +173,11 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const tiles = item && round && practiceTiles(item, feedback?.answer ?? round.draft, selectedTiles, step?.pass === 'repair');
   const invalidTiles = tiles?.selectedIndices === null;
   const feedbackText = feedback && item ? answerSentence(item,feedback.canonical) : '';
-  const alternatives=feedback && item ? otherAnswerVariants(item,feedback.canonical) : [];
   const receiptFor = (attempt: StudySessionAttempt) => history.find(entry => entry.id === attempt.eventId
     && entry.status === attempt.status && entry.answer === attempt.answer);
+  const feedbackReceipt = feedback && receiptFor(feedback);
+  const alternatives = feedback && item && chapter
+    ? attemptAlternatives(chapter, item, feedback.canonical, feedbackReceipt) : [];
   const languageTexts = item ? [item.prompt, item.context ?? '', ...(item.choices ?? [])] : [];
   const report = round ? studySessionReport(round) : null;
   const focusKey = round ? `${round.id}:${round.acknowledged}:${feedback?.eventId ?? round.phase}` : '';
@@ -181,10 +189,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     priorFocus.current = focusKey;
     if (feedback) focusSessionHeading(feedbackHeadingRef.current);
     else if (round?.phase === 'complete') {
-      const heading = resultHeadingRef.current;
-      heading?.focus({preventScroll: true});
-      const section = heading?.closest('.learning-session');
-      if (section) window.scrollTo({top: Math.max(0, window.scrollY + section.getBoundingClientRect().top - 24), behavior: 'instant'});
+      focusSessionHeading(resultHeadingRef.current, true);
     }
     else if (!firstRender) focusSessionHeading(taskHeadingRef.current);
   }, [focusKey, feedback, round?.phase]);
@@ -336,9 +341,9 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
       : report.deferred > 0
         ? {title: 'Вернись к сложным примерам', description: `После разбора осталось повторить: ${report.deferred}. Правило можно открыть рядом с заданием.`, label: 'Повторить ошибки', run: repeatErrors}
         : chapter && state?.practiceComplete && !state.independent
-          ? {title: 'Теперь попробуй без подсказок', description: 'Практика по теме пройдена. Самостоятельная проверка покажет, что получается без опоры на правило.', label: 'Проверить себя', run: () => navigate('deep-practice', chapter.id + '~control')}
+          ? {title: 'Проверь себя без подсказок', description: 'Ты закончил практику. Попробуй применить правило на новых примерах.', label: 'Проверить себя', run: () => navigate('deep-practice', chapter.id + '~control')}
           : chapter && state?.independent && nextChapter
-            ? {title: `Следующая тема: ${nextChapter.title}`, description: 'Самостоятельная проверка этой темы уже есть в истории. Можно продолжить курс; повторение через время останется в плане.', label: 'Открыть следующую тему', run: () => navigate('deep', nextChapter.id + '~study')}
+            ? {title: `Следующая тема: ${nextChapter.title}`, description: 'Ты уже проверил себя. Можно идти дальше. Повторение останется в плане.', label: 'Открыть следующую тему', run: () => navigate('deep', nextChapter.id + '~study')}
             : chapter && !state?.practiceComplete
               ? {title: 'Продолжи практику по теме', description: `В теме выполнено ${state?.practiceAnswered ?? 0} из ${state?.practiceTotal ?? 0} заданий. Следующий подход начнётся с тех, которые ещё не встречались.`, label: 'Продолжить практику', run: () => startFresh(route.size)}
               : {title: 'Вернись к своему плану', description: 'На сегодня собраны следующая тема и повторения, которым уже подошло время.', label: 'На сегодня', run: () => navigate('today')};
@@ -357,7 +362,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
         {sessionArchive(round)}
         <dl className="session-result-grid">{metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd><span>{metric.detail}</span></div>)}</dl>
         {(report.repaired > 0 || report.deferred > 0 || report.pending > 0) && <p className="session-result-repairs">{report.repaired > 0 && <span>Исправлено после разбора: <strong>{report.repaired}</strong>.</span>}{report.deferred > 0 && <span>Нужно повторить: <strong>{report.deferred}</strong>.</span>}{report.pending > 0 && <span>Объяснений для самопроверки: <strong>{report.pending}</strong>. Они не получают автоматической оценки.</span>}</p>}
-        <p className="session-result-note">Это результат практики. Верные ответы без помощи и исправления сохраняются отдельно; освоение темы подтверждается самостоятельной проверкой и повторением через время.</p>
+        <p className="session-result-note">Верные ответы без помощи и исправления сохраняются отдельно. Повтори правило через несколько дней.</p>
         {storageWarning && <p className="session-storage-note" role="status">Продолжение после обновления сейчас недоступно. Ответы сохраняются отдельно в истории курса.</p>}
         {error && <p className="session-error" role="alert">{error}</p>}
         <section className="session-next-step" aria-labelledby="session-next-title"><p className="session-eyebrow">Следующий шаг</p><h3 id="session-next-title">{nextAction.title}</h3><p>{nextAction.description}</p><button className="button green" onClick={nextAction.run}>{nextAction.label}<ArrowRight size={18}/></button></section>
@@ -437,7 +442,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     ? {instruction: 'Собери фразу', conditions: item.prompt, context: item.context, task: '', translation: '', gap: undefined, input: 'long'}
     : exercisePresentation(item);
   const ruleTable = exerciseRuleTable(chapter, item);
-  const ruleObjective = objectiveMarker(chapter, item.objectiveId, !!feedback);
+  const ruleObjective = feedback && objectiveMarker(chapter, item.objectiveId, true);
   const shortField = <input ref={element => {answerRef.current = element;}} id="session-answer" type="text" lang="ro" className={'session-short-input' + (presentation.gap?.fragment ? ' is-fragment' : '')} maxLength={4000} autoComplete="off" autoCapitalize="off" spellCheck={false} value={round.draft} disabled={!!feedback} aria-label={presentation.gap?.fragment ? 'Пропущенный фрагмент' : 'Твой ответ'} onChange={event => editDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter' && !event.nativeEvent.isComposing) {event.preventDefault(); check();}}}/>;
   const translatedText = (text: string) => <RomanianText text={text} chapterId={chapter.id} onLookup={() => markHelp()} navigate={helpNavigate}/>;
 
@@ -502,8 +507,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           {feedback && <section className={'session-feedback ' + feedback.status} aria-labelledby="session-feedback-title">
             <div className="session-feedback-title"><span aria-hidden="true">{feedback.status === 'correct' ? <CheckCircle2 size={24}/> : feedback.status === 'pending' ? <BookOpen size={24}/> : <RotateCcw size={24}/>}</span><h3 id="session-feedback-title" ref={feedbackHeadingRef} tabIndex={-1}>{feedbackTitle(feedback)}</h3></div>
             {feedback.canonical && <div className="session-canonical"><span>{feedbackText === feedback.canonical ? 'Возможный ответ' : 'Фраза целиком'}</span><strong><RomanianText text={feedbackText} chapterId={chapter.id} navigate={helpNavigate}/></strong></div>}
-            {savedMarksNote(item, receiptFor(feedback))}
-            <AnswerDetail learning={learning} chapter={chapter} item={item} receipt={receiptFor(feedback)}/>
+            {savedMarksNote(item, feedbackReceipt)}
+            <AnswerDetail learning={learning} chapter={chapter} item={item} receipt={feedbackReceipt}/>
             <div className="session-explanation"><strong>{feedback.status === 'pending' ? 'Ориентир для самопроверки' : 'Почему так'}</strong><p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={helpNavigate}/></p></div>
             {alternatives.length > 0 && <details className="session-accepted"><summary>Другие допустимые варианты</summary><ul>{alternatives.map(answer => <li key={answer}><RomanianText text={answer} chapterId={chapter.id} navigate={helpNavigate}/></li>)}</ul></details>}
             <p className="session-feedback-note" role="status">{feedback.status === 'pending' ? 'Свободное объяснение требует проверки по смыслу и не получает автоматическую оценку.' : feedback.status !== 'correct' ? step.pass === 'first' ? 'Этот пример вернётся ещё один раз в конце подхода.' : 'Пример остаётся в отчёте. К нему можно вернуться после чтения правила.' : step.pass === 'repair' ? 'Исправление отмечено отдельно от первого ответа.' : feedback.assisted ? 'Верный ответ отмечен как практика с помощью.' : 'Верно с первого ответа в этом подходе.'}</p>

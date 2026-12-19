@@ -1,5 +1,5 @@
 import {exerciseReport, independentMissionId} from './activity.ts';
-import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay} from './daily-event.ts';
+import {bucharestDay, dailyEventKey, dailyRetentionStart, dialogueActivityKey, shiftCalendarDay, type ActivityKey} from './daily-event.ts';
 import {createAccumulator, emptySnapshot, validateEvent, type GradingCatalog} from './record-engine.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 
@@ -35,7 +35,6 @@ export function toWire<T>(value: T): T {
 
 function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state'>, history?: {lastKey?: OrderKey}) {
   const {derived} = env;
-  const accumulator = createAccumulator(c, [], {snapshot, xpItems: env.xpItems}, false);
   const missionDone = new Set(Object.keys(derived.missionDone));
   const daily = new Map(Object.entries(derived.daily).map(([day, categories]) => [
     day, new Map(Object.entries(categories).map(([kind, keys]) => [kind, new Set(keys)])),
@@ -49,15 +48,9 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
   // Calendar days can arrive out of order. Only their presence is needed before the final window.
   const olderActivity = history ? new Set<string>() : undefined;
 
-  function apply(event: LearningEvent, key: OrderKey, day: string | undefined, activityDay: string | undefined, olderActivity?: Set<string>) {
-    accumulator.append(event);
-    const missionId = independentMissionId(event);
-    if (missionId !== undefined) missionDone.add(missionId);
-    const report = exerciseReport(event);
-    if (report) reports.push(report);
-
-    const action = dailyEventKey(event);
-    if (action && activityDay && firstDay && Date.parse(activityDay) < Date.parse(firstDay)) {
+  function recordActivity(action: ActivityKey | undefined, activityDay: string | undefined, olderActivity?: Set<string>) {
+    const expired = activityDay && firstDay && Date.parse(activityDay) < Date.parse(firstDay);
+    if (action && activityDay && expired) {
       olderActivity?.add(activityDay);
     } else if (action && activityDay) {
       const [kind, id] = action;
@@ -67,6 +60,34 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
       if (!keys) categories.set(kind, keys = new Set());
       keys.add(id);
     }
+  }
+
+  // A pre-upgrade snapshot still knows the last answer of each conversation.
+  if (!snapshot.dialogueActivity && snapshot.dialogues) {
+    for (const item of Object.values(snapshot.dialogues)) {
+      const key = dialogueActivityKey(item);
+      if (key) recordActivity(['dialogues', key], bucharestDay(item.at));
+    }
+  }
+
+  const legacyEndings = !snapshot.endingActivity;
+  const accumulator = createAccumulator(c, [], {snapshot, xpItems: env.xpItems}, false);
+  // Older envelopes can still identify days that the latest card state lost.
+  if (legacyEndings) {
+    for (const [day, bucket] of Object.entries(derived.daily)) {
+      if (bucket.endings?.length) (snapshot.endingActivity ??= {})[day] ??= [];
+    }
+  }
+
+  function apply(event: LearningEvent, key: OrderKey, day: string | undefined, activityDay: string | undefined, olderActivity?: Set<string>) {
+    accumulator.append(event);
+    const missionId = independentMissionId(event);
+    if (missionId !== undefined) missionDone.add(missionId);
+    const report = exerciseReport(event);
+    if (report) reports.push(report);
+
+    const action = dailyEventKey(event);
+    recordActivity(action, activityDay, olderActivity);
     revision++;
     watermark = {...key};
     watermarkDay = day;
@@ -84,7 +105,9 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
     streakBefore = streak + (day && day === previousBoundary ? streakBefore : 0);
     const firstTime = Date.parse(nextFirst);
     for (const retainedDay of daily.keys()) {
-      if (Date.parse(retainedDay) < firstTime) daily.delete(retainedDay);
+      if (Date.parse(retainedDay) < firstTime) {
+        daily.delete(retainedDay);
+      }
     }
     firstDay = nextFirst;
   }

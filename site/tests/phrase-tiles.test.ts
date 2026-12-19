@@ -12,7 +12,7 @@ import type {StudyEvidence} from '../lib/course/deep-types.ts';
 import {orderedOptions} from '../lib/course/exercise-order.ts';
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {newLearningEvent} from '../lib/course/learning-event.ts';
-import {practiceTiles, savePracticeDraft} from '../lib/course/practice-draft.ts';
+import {practiceTiles, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {emptySnapshot} from '../lib/course/record-engine.ts';
 import {recordStudySessionAttempt, saveStoredStudySession, startStudySession, studySessionReport} from '../lib/course/study-session-core.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
@@ -139,7 +139,12 @@ function fixture(t: TestContext, short: boolean, draft: string, confirmed = fals
     };
     return {bank, click, render, select, submit, sessionMemory, unmount: screen.unmount};
   }
-  return {open, sent, snapshot};
+  function restoreLegacyHint() {
+    const draft = readPracticeDraft(scope, id, chapter, 'practice', snapshot.study);
+    assert.equal(draft.answer, 'Bună seara!');
+    savePracticeDraft(scope, id, {...draft, help: true});
+  }
+  return {open, sent, snapshot, restoreLegacyHint};
 }
 
 for (const short of [false, true]) {
@@ -149,30 +154,36 @@ for (const short of [false, true]) {
     const view = open();
     assert.equal(view.bank().checked, true);
     assert.deepEqual(view.bank().selectedIndices, []);
-    assert.ok(view.render().some(n => n.props.lang === 'ro' && n.props.children === 'Buna seara'));
-    assert.ok(view.render().some(n => n.props.className === (short ? 'session-feedback incorrect' : 'deep-feedback incorrect')));
+    assert.ok(view.render().some(n => short
+      ? n.props.className === 'session-feedback incorrect' : n.props['data-grade'] === 'incorrect'));
     assert.equal(sent.length, 0);
+    assert.ok(view.render().some(n => n.props.lang === 'ro' && n.props.children === 'Buna seara'),
+      item.id + ' · старый ответ должен отображаться дословно с lang="ro"');
     view.unmount();
   });
 
   test(name + ' · сборка, снятие, возврат с подсказкой и сохранённая оценка', async t => {
-    const {open, sent, snapshot} = fixture(t, short, 'Bună');
+    const {open, sent, snapshot, restoreLegacyHint} = fixture(t, short, 'Bună');
     let view = open();
     const {tokens, selectedIndices} = view.bank();
     assert.deepEqual(selectedIndices, [tokens.indexOf('Bună')]);
     view.select();
     view.submit();
     assert.equal(sent.length, 0);
-    view.click(short ? 'Подсказка' : 'Показать подсказку');
+    if (short) view.click('Подсказка');
+    else assert.ok(!view.render().some(n => n.type === 'button' && /подсказк/i.test(String(n.props.children))));
     view.select('Bună', 'seara!');
     view.render();
     await Promise.resolve();
     view.unmount();
+    if (!short) restoreLegacyHint();
     view = open();
     if (!short) {
       assert.ok(!view.render().some(n => n.type === WordBank));
-      view.click('Продолжить с подсказкой');
+      view.click('Продолжить с помощью');
       await new Promise(resolve => setImmediate(resolve));
+      assert.equal(sent.at(-1)?.payload.action, 'help');
+      assert.equal(sent.at(-1)?.payload.targetId, item.id);
     }
     assert.deepEqual(view.bank().selectedIndices, [tokens.indexOf('Bună'), tokens.indexOf('seara!')]);
     view.submit();
@@ -199,7 +210,7 @@ for (const short of [false, true]) {
     view.select('dimineața!');
     view.submit();
     assert.equal(sent.at(-1)?.payload.assisted, false);
-    view.click(short ? 'К повтору ошибок' : 'Исправить после разбора');
+    view.click(short ? 'К повтору ошибок' : 'Исправить после разбора · только тренировка');
     assert.deepEqual(view.bank().selectedIndices, []);
     view.select('Bună', 'seara!');
     view.submit();

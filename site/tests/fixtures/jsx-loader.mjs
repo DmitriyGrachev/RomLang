@@ -7,6 +7,9 @@ const app = new URL('../../app/', import.meta.url);
 const site = new URL('../../', import.meta.url);
 const jsx = new Set([
   'screens/TodayPage.tsx',
+  'screens/today/QuickReview.tsx',
+  'screens/CheckFlow.tsx',
+  'screens/DiagnosticPage.tsx',
   'screens/today/Constellation.tsx',
   'screens/today/MissionCard.tsx',
   'screens/today/WordChips.tsx',
@@ -30,6 +33,7 @@ const jsx = new Set([
   'components/StudyDiagnostic.tsx',
 ].map(path => new URL(path, app).href));
 const css = new Set([
+  'screens/today/plan.css', 'screens/check-flow.css', 'screens/diagnostic.css',
   'ds/tokens.css', 'screens/today.css', 'screens/today/mission.css', 'screens/lesson.css', 'screens/path.css', 'screens/path-route.css',
   'screens/progress.css', 'screens/review.css', 'screens/lesson-reading.css',
 ].map(path => new URL(path, app).href));
@@ -64,7 +68,7 @@ export function resolve(specifier, context, nextResolve) {
     return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
   }
   if (lessonInteractions && parent?.startsWith(site.href)) {
-    if (specifier === 'react' && ['screens/ReferencePage.tsx', 'screens/GrammarTablesPage.tsx', 'screens/LessonFlow.tsx', 'shell/AppShell.tsx', 'components/DeepCourse.tsx', 'components/LearningSession.tsx', 'components/TextbookChapter.tsx', 'components/SavedStudyAnswer.tsx',
+    if (specifier === 'react' && ['screens/CheckFlow.tsx', 'screens/ReferencePage.tsx', 'screens/GrammarTablesPage.tsx', 'screens/LessonFlow.tsx', 'shell/AppShell.tsx', 'components/DeepCourse.tsx', 'components/LearningSession.tsx', 'components/TextbookChapter.tsx', 'components/SavedStudyAnswer.tsx',
       'screens/DictionaryPage.tsx', 'screens/ReviewPage.tsx', 'components/StudyStudio.tsx',
       'components/useRoundReceipts.ts', 'ds/LessonShell.tsx', 'ds/useModal.ts']
       .some(path => parent === new URL(path, app).href)) {

@@ -1,5 +1,5 @@
 import {bucharestDay, shiftCalendarDay} from './daily-event.ts';
-import {lessonCompletions, lessonWordIds} from './lesson-words.ts';
+import {lessonCompletions, lessonWordIds, preferredWord, wordAliases} from './lesson-words.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
@@ -64,7 +64,7 @@ function midnight(day: string): number {
   return high;
 }
 
-export function lessonWordSchedules(snapshot: Snapshot, catalog: Pick<PhraseCatalog, 'wordIds'>, now: number) {
+export function lessonWordSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now: number, includeFuture = false) {
   const today = bucharestDay(now);
   const items: {id: string; key: string; due: string}[] = [];
   if (!today) return {items, nextDue: Infinity};
@@ -73,40 +73,53 @@ export function lessonWordSchedules(snapshot: Snapshot, catalog: Pick<PhraseCata
   const pending: {id: string; day: string}[] = [];
   let slots = newWordLimit;
   let nextDay: string | undefined;
-  const completed = [...lessonCompletions(snapshot)].sort(([a, x], [b, y]) => x - y || a.localeCompare(b));
+  const completed = [...lessonCompletions(snapshot, undefined, catalog.phraseChapters ?? catalog.studyChapters?.values())].sort(([a, x], [b, y]) => x - y || a.localeCompare(b));
   for (const [chapterId, time] of completed) {
     const day = shiftCalendarDay(bucharestDay(time)!, 1);
     if (!day) continue;
-    for (const id of lessonWordIds(chapterId)) {
-      if (seen.has(id) || !catalog.wordIds.has(id) || id.startsWith('phrase.A0.') || snapshot.customCards[id]) continue;
-      seen.add(id);
-      // Either direction already has its own schedule. Only the first contact
-      // can consume a slot, even after an error, a retry or a page reload.
-      const recognition = snapshot.wordReviews[wordReviewKey(id, 'recognition')];
-      const recall = snapshot.wordReviews[wordReviewKey(id, 'recall')];
-      const attempts = snapshot.wordAttempts[id];
-      if (recognition || recall || attempts?.length) {
-        if (day > today) continue;
-        let first = Infinity;
-        for (const attempt of attempts ?? []) first = Math.min(first, Date.parse(attempt.at));
-        if (!attempts?.length) {
-          for (const state of [recognition, recall]) {
+    for (const original of lessonWordIds(chapterId)) {
+      const group = wordAliases(original);
+      if (seen.has(group[0])) continue;
+      const available = group.filter(id => catalog.wordIds.has(id) && !id.startsWith('phrase.A0.') && !snapshot.customCards[id]);
+      if (!available.length) continue;
+      seen.add(group[0]);
+      // A schedule on any spelling belongs to that original card. Never move
+      // its deadline or create a second schedule under another dictionary ID.
+      let first = Infinity;
+      for (const id of group) {
+        const attempts = snapshot.wordAttempts[id];
+        if (attempts?.length) {
+          for (const attempt of attempts) first = Math.min(first, Date.parse(attempt.at));
+        } else {
+          for (const mode of ['recognition', 'recall'] as const) {
+            const state = snapshot.wordReviews[wordReviewKey(id, mode)];
             if (state) first = Math.min(first, Date.parse(state.lastAt));
           }
         }
-        if (bucharestDay(first) === today) slots--;
-      } else if (day > today) {
-        if (!nextDay || day < nextDay) nextDay = day;
+      }
+      if (first !== Infinity) {
+        if (day <= today && bucharestDay(first) === today) slots--;
       } else {
-        pending.push({id, day});
+        pending.push({id: preferredWord(available, snapshot), day});
       }
     }
   }
 
-  const available = Math.max(0, slots);
-  if (pending.length > available) nextDay = shiftCalendarDay(today, 1);
+  // The dictionary can preview later batches. The queue only receives today's batch.
   const dates = new Map<string, string>();
-  for (const {id, day} of pending.slice(0, available)) {
+  let batch = today;
+  for (const entry of pending) {
+    const {id} = entry;
+    if (slots <= 0 || entry.day > batch) {
+      const next = shiftCalendarDay(batch, 1);
+      if (!next) break;
+      batch = entry.day > next ? entry.day : next;
+      slots = newWordLimit;
+      nextDay ??= batch;
+      if (!includeFuture) break;
+    }
+    slots--;
+    const day = batch === today ? entry.day : batch;
     const due = dates.get(day) ?? new Date(midnight(day)).toISOString();
     dates.set(day, due);
     items.push({id, key: wordReviewKey(id, 'recognition'), due});

@@ -53,6 +53,9 @@ type SearchBundles = {
 };
 
 type Bundle = {
+  dialogues: import('./dialogues.ts').Dialogue[];
+  'extra-practice': Record<string, unknown[]>;
+  topics: import('./topics.ts').Topic['cards'];
   deep: ChapterBundle;
   lesson: LessonBundle;
   academy: AcademyBundle;
@@ -272,6 +275,9 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     loadAcademy: (id: string) => load('academy', id),
     loadLife: (id: string) => load('life', id),
     loadExam,
+    loadDialogueCatalog: () => load('dialogues', 'all'),
+    loadExtraPractice: () => load('extra-practice', 'all'),
+    loadTopicCards: (id: string) => load('topics', id),
     loadPhrases: () => load('phrases', 'A0'),
     loadDictionary: (level: Level) => load('dict', level),
     loadEndings: (group: EndingGroup) => load('endings', group),
@@ -281,5 +287,5 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
 export const {
   loadIndex, revalidateIndex, onContentUpdated, currentContentHash, loadFragment, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
-  loadDictionary, loadPhrases, loadEndings, loadSearch,
+  loadDialogueCatalog, loadExtraPractice, loadTopicCards, loadDictionary, loadPhrases, loadEndings, loadSearch,
 } = createContentClient();

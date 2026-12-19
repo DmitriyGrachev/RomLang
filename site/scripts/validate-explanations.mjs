@@ -22,7 +22,7 @@
 //                                     post-answer explanation equals another's once every «…» fragment and every
 //                                     accepted answer is masked; tol 0.02 / 0 (the count stops dilution by new exercises)
 //   templatedHintShare / ...Count     same for hints
-//   meanExplanationWords              mean words of exercise explanations; tol 1 (informational only for A1)
+//   meanExplanationWords              mean words of exercise explanations; tol 1 (short A1 and fast A2 feedback uses separate checks)
 //   uncoveredExercises                exercises whose first correct answer has a token absent from this and earlier
 //                                     chapters' theory (sections, forms, examples, contrasts, pitfalls, vocabulary);
 //                                     tokens from the exercise prompt/context are not required; tol 0.

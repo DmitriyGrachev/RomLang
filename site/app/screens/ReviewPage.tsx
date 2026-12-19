@@ -6,9 +6,10 @@ import {russianCount} from '../../lib/course/curriculum.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {endingCardMap} from '../../lib/course/ending-practice.ts';
-import {checkTitle, objectiveMarker} from '../../lib/course/exercise-visibility.ts';
+import {checkTitle} from '../../lib/course/exercise-visibility.ts';
 import {newLearningEvent} from '../../lib/course/learning-event.ts';
 import {InvalidEventError} from '../../lib/course/learning-errors.ts';
+import {relatedWordHelp} from '../../lib/course/review-queue.ts';
 import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
 import {isPhraseAudio} from '../../lib/course/word-memory.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
@@ -405,6 +406,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const remember = useRef<HTMLButtonElement>(null);
   const forget = useRef<HTMLButtonElement>(null);
   const recognition = target?.kind === 'word' && target.mode === 'recognition';
+  const canRate = revealed || (target?.kind === 'word' && !phrase && !portion.shownWordIds.includes(target.refId));
   const newLessonWord = target?.kind === 'word' && recognition && !phrase && !custom
     && !learning.snapshot.wordReviews[key.slice(5)] && !feedback;
   const word = target?.kind === 'word'
@@ -502,18 +504,20 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     const hasRecall = 'recalled' in response;
     const reveal = 'reveal' in response && response.reveal;
     const typed = reveal ? '' : answer.trim();
-    if (hasRecall ? !recognition || !revealed : recognition || (!typed && !reveal)) return;
+    if (hasRecall ? !recognition || !canRate : recognition || (!typed && !reveal)) return;
     try {
       if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
       const locked = phrase && hasRecall && translation?.lockedAt !== undefined ? translation : undefined;
+      const linkedHelp = target.kind === 'word' && !phrase
+        && relatedWordHelp(learning.snapshot, target.refId, target.mode, now);
       const event = prepareReviewAnswer(target, typed, hasRecall ? response.recalled : undefined,
         phrase && hasRecall ? !locked
-          : reveal || revealed || hasReviewHelp(outbox, portion, target, now),
+          : reveal || revealed || linkedHelp || hasReviewHelp(outbox, portion, target, now),
         learning.snapshot, locked?.lockedAt ?? now, locked?.id);
       const writes = [event];
       if (phrase && target.kind === 'word' && !hasRecall) {
         writes.push(phraseSolutionExposure(event));
-      } else if (target.kind === 'word' && !hasRecall) {
+      } else if (target.kind === 'word' && !phrase && !revealed) {
         // A replay of this answer must grade it before the solution it displays.
         writes.push(newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}, new Date(now + 1).toISOString()));
       }
@@ -592,7 +596,6 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     const days = lastCheck ? Math.max(1, Math.ceil((Date.parse(current.due) - Date.parse(lastCheck)) / 86_400_000)) : 1;
     card = <>
       <h2>{checkTitle(objective)}</h2>
-      <p>{objectiveMarker(objective, target.refId)}</p>
       <p>{current.reason === 'maintenance' ? 'Поддерживающая проверка'
         : current.reason === 'failed-recently' ? 'Повторная проверка после ошибки'
         : `Проверка через ${russianCount(days, ['день', 'дня', 'дней'])} после ${lastCheck ? 'предыдущей проверки' : 'изучения'}`}</p>
@@ -645,8 +648,9 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         {textHelp && <p>С текстом ты тренируешь чтение.</p>}
       </form>}
       {phrase && answer && (revealed || feedback) && <p>Твой перевод · {answer}</p>}
-      {revealed || feedback ? <p>{word.ru}</p> : !phrase && <Button variant="primary" data-autofocus="" onClick={openTranslation}>Показать перевод</Button>}
-      {revealed && !feedback && <div className="rl-review-actions">
+      {revealed || feedback ? <p>{word.ru}</p> : !phrase && <p>Вспомни перевод и оцени себя.</p>}
+      {!phrase && !revealed && !feedback && <Button data-autofocus={canRate ? undefined : ''} onClick={openTranslation}>Показать перевод</Button>}
+      {canRate && !feedback && <div className="rl-review-actions">
         <Button ref={forget} data-autofocus="" onClick={() => submit({recalled: false}, Date.now())} aria-keyshortcuts="1">Не помню <kbd>1</kbd></Button>
         <Button ref={remember} variant="primary" onClick={() => submit({recalled: true}, Date.now())} aria-keyshortcuts="2">Помню <kbd>2</kbd></Button>
       </div>}

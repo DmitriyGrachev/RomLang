@@ -3,7 +3,10 @@
 import {useEffect, useRef, useState} from 'react';
 import {X} from 'lucide-react';
 import {loadChapter} from '../../lib/course/content-client.ts';
-import {checkFeedback, checkMode, checkSummary} from '../../lib/course/check-flow.ts';
+import {
+  awaitingCheck, checkChoices, checkFeedback, checkMode, checkRoute, checkSummary, completedReceipts, writtenAlternatives,
+  checkReplyMeaning, needsSavedReview, nextCheckExample, previousCheck,
+} from '../../lib/course/check-flow.ts';
 import type {DeepChapter} from '../../lib/course/deep-types.ts';
 import {retentionAccess, nextStudyReview} from '../../lib/course/deep-progress.ts';
 import {draftEditionNote} from '../../lib/course/editions.ts';
@@ -16,7 +19,7 @@ import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/
 import {
   archiveAssistedInput, assistedInput, changePracticeItem, insertPracticeLetter, needsDraftChoice,
   PRACTICE_ANSWER_LIMIT, practiceTiles, preparePracticeAttempt, readPracticeDraft, savePracticeDraft,
-  type PracticeDraft,
+  unfinishedCheckMode, type PracticeDraft,
 } from '../../lib/course/practice-draft.ts';
 import {queueStudyHelp, SavedStudyAnswer} from '../components/SavedStudyAnswer';
 import {AnswerDetail} from '../components/AnswerDetail.tsx';
@@ -70,18 +73,21 @@ function dateLabel(at: number) {
 export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
   chapter: DeepChapter; id: string;
 }) {
-  const [, requested, objectiveId] = id.split('~');
+  const {requested, objectiveId, draftKey} = checkRoute(id, legacy);
   const history = learning.snapshot.study;
   const [now, setNow] = useState(() => Date.now());
-  const [initialMode] = useState(() => checkMode(chapter, history, now, requested || (legacy ? 'practice' : undefined), objectiveId));
-  const route = requested || legacy ? id : id + '~' + initialMode;
+  const automatic = !requested && !legacy && !objectiveId;
+  const [initialMode] = useState(() => {
+    const resumeMode = automatic ? unfinishedCheckMode(learning.accountScope, chapter) : undefined;
+    return checkMode(chapter, history, now, requested || resumeMode, objectiveId);
+  });
+  const route = draftKey(initialMode);
   const [draft, setDraft] = useState(() => {
     const saved = readPracticeDraft(learning.accountScope, route, chapter, initialMode, history, objectiveId, now);
-    return {...saved, choiceRun: Number.isFinite(saved.choiceRun) ? saved.choiceRun : history.length};
+    return {...saved, runReceipts: saved.runReceipts ?? [], choiceRun: Number.isFinite(saved.choiceRun) ? saved.choiceRun : history.length};
   });
-  const [priorId] = useState(draft.previousReceipt);
   const [restore, setRestore] = useState(() => needsDraftChoice(draft));
-  const [receipts, setReceipts] = useState<string[]>([]);
+  const [liveReceipt, setLiveReceipt] = useState('');
   const [played, setPlayed] = useState(false);
   const [deferred, setDeferred] = useState<string[]>([]);
   const [paused, setPaused] = useState(false);
@@ -95,22 +101,26 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
   const top = useRef<HTMLElement>(null);
   const {mode, index, ids, answer, receipt, inputs} = draft;
   const item = chapter.exercises.find(e => e.id === ids[index]);
-  const pending = !!receipt && (learning.pendingEventIds?.has(receipt) ?? learning.hasPending);
+  const pending = awaitingCheck(learning.accountScope, receipt, learning.pendingEventIds, learning.hasPending);
   const rejected = learning.conflicts.some(c => c.event.id === receipt);
   const result = item && checkFeedback(item, draft, history, chapter.id, pending || rejected);
   const assisted = assistedInput(draft);
   const access = item && retentionAccess(chapter, item, history, now, assisted);
   const waiting = mode === 'retention' && !receipt && !assisted && !access?.available;
   const tiles = item && mode === 'practice' && practiceTiles(item, answer, selected);
-  const choices = item?.kind === 'choice' && item.choices
-    ? orderedOptions(item.choices, item.id + ':' + (draft.choiceRun ?? history.length)) : undefined;
+  const [typing, setTyping] = useState(false);
+  const options = item && !typing && checkChoices(item, mode, answer);
+  const alternatives = item && writtenAlternatives(item, mode);
+  const seed = item?.id + ':' + (draft.choiceRun ?? history.length);
+  const choices = item && options
+    ? orderedOptions(options, seed) : undefined;
   const blocked = !!receipt || busy || !answer.trim() || (!!item?.audio && !played)
     || (!!tiles && tiles.selectedIndices === null);
   const close = () => navigate('course', chapter.level);
 
   useEffect(() => {
-    savePracticeDraft(learning.accountScope, route, draft);
-  }, [learning.accountScope, route, draft]);
+    savePracticeDraft(learning.accountScope, route, {...draft, automatic});
+  }, [learning.accountScope, route, draft, automatic]);
   useEffect(() => {
     const refresh = () => setNow(Date.now());
     const timer = window.setInterval(refresh, 60000);
@@ -127,9 +137,11 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
   }
 
   function move(nextIndex: number, nextIds = ids) {
+    setNow(Date.now);
+    setLiveReceipt('');
     const next = changePracticeItem(draft, {mode, ids: nextIds, index: nextIndex});
-    if (receipt && result) setReceipts(old => [...old, receipt]);
-    setDraft({...next, choiceRun: draft.choiceRun});
+    setDraft({...next, runReceipts: result ? completedReceipts(draft) : draft.runReceipts, choiceRun: draft.choiceRun});
+    setTyping(false);
     setRestore(needsDraftChoice(next));
     setPlayed(false);
     setSelected(undefined);
@@ -189,6 +201,7 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
     lock.current = true;
     try {
       const sent = learning.sendPrepared(newLearningEvent('study', payload, new Date(at).toISOString()));
+      setLiveReceipt(sent.id);
       update({receipt: sent.id, choiceRun: draft.choiceRun ?? history.length});
       setError('');
     } catch (issue) {
@@ -202,6 +215,7 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
     if (!input || receipt) return;
     const start = input.selectionStart;
     const next = insertPracticeLetter(answer, letter, start, input.selectionEnd);
+    setTyping(true);
     update({answer: next});
     requestAnimationFrame(() => { input.focus(); input.setSelectionRange(start + 1, start + 1); });
   }
@@ -228,11 +242,26 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
     <span>{Math.min(index + 1, ids.length)} из {ids.length}</span>
   </div>;
 
+  const priorId = draft.previousReceipt;
+  const previous = priorId && !awaitingCheck(learning.accountScope, priorId, learning.pendingEventIds, learning.hasPending)
+    && !learning.conflicts.some(c => c.event.id === priorId) && previousCheck(chapter, history, priorId);
+  const prior = previous && previous.receipt;
+  const earlier = previous && previous.item;
+  const reviewPanel = previous && prior && earlier && <details key={JSON.stringify([prior.id, index, item?.id])}>
+    <summary>Предыдущий разбор</summary>
+    <SavedStudyAnswer chapter={chapter} exerciseId={earlier.id} learning={learning} receipt={prior}>
+      <p>{earlier.prompt}</p>
+      <p>Твой ответ — {prior.answer}</p>
+      <p>{prior.status === 'correct' ? 'Верно' : prior.status === 'spelling' ? 'Проверь написание'
+        : prior.status === 'incorrect' ? 'Неверно' : 'Для самопроверки'}</p>
+      {previous.canonical && <p lang="ro">{previous.canonical}</p>}
+      {savedMarksNote(earlier, prior)}
+      <p>{earlier.explanation}</p>
+    </SavedStudyAnswer>
+  </details>;
+
   if (!item) {
-    const summary = checkSummary(history, receipts);
-    const prior = priorId && history.find(e => e.id === priorId && e.action === 'attempt'
-      && e.chapterId === chapter.id && !learning.pendingEventIds?.has(e.id));
-    const earlier = prior && chapter.exercises.find(e => e.id === prior.exerciseId);
+    const summary = checkSummary(history, draft.runReceipts);
     const review = nextStudyReview(chapter.id, history, chapter, now);
     const canCheck = mode === 'practice' && checkMode(chapter, history, now, undefined, objectiveId) !== 'practice';
     return <section ref={top} tabIndex={-1} className="rl-ds rl-check">
@@ -242,35 +271,28 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
           : 'Сейчас нет заданий для проверки'}</h1>
         <p>{chapter.title}</p>
         {!!summary.total && <p>Верно за этот раз — {summary.correct} из {summary.total}</p>}
-        {!!summary.pending && <p>Ждут проверки — {summary.pending}</p>}
-        {!!summary.training && <p>Ответов для тренировки — {summary.training}. Они не считаются самостоятельной проверкой.</p>}
+        {!!summary.pending && <p>Для самопроверки — {summary.pending}</p>}
+        {!!summary.training && <p>Ответов для тренировки — {summary.training}.</p>}
         {review && Date.parse(review) > now && <p>Следующее повторение — {dateLabel(Date.parse(review))} по Бухаресту.</p>}
         {canCheck ? <button className="rl-check-main" onClick={() => navigate('deep-practice',
           [chapter.id, checkMode(chapter, history, Date.now(), undefined, objectiveId), objectiveId].filter(Boolean).join('~'))}>
           Проверить себя</button> : <button className="rl-check-main" onClick={close}>К урокам</button>}
         <button className="rl-check-link" onClick={() => navigate('today')}>Хватит на сегодня</button>
-        {prior && earlier && <details>
-          <summary>Предыдущий разбор</summary>
-          <SavedStudyAnswer chapter={chapter} exerciseId={earlier.id} learning={learning} receipt={prior}>
-            <p>{earlier.prompt}</p>
-            <p>Твой ответ — {prior.answer}</p>
-            <p>{prior.status === 'correct' ? 'Верно' : prior.status === 'spelling' ? 'Проверь написание'
-              : prior.status === 'incorrect' ? 'Неверно' : 'Ответ ждёт проверки'}</p>
-            {prior.canonical && <p lang="ro">{prior.canonical}</p>}
-            {savedMarksNote(earlier, prior)}
-            <p>{earlier.explanation}</p>
-          </SavedStudyAnswer>
-        </details>}
+        {reviewPanel}
       </div>
     </section>;
   }
 
   const training = assisted || access?.role === 'training';
-  const choiceInput = mode === 'practice' && choices && (!answer || choices.includes(answer));
+  const alternative = mode === 'retention' && (result?.status === 'incorrect' || result?.status === 'spelling')
+    ? nextCheckExample(chapter, item, history, now) : undefined;
   const next = () => move(index + 1);
+  const meaning = checkReplyMeaning(item, mode);
+  const protect = result && needsSavedReview(item, result.receipt, liveReceipt, now);
   return <section className="rl-ds rl-check" ref={top} tabIndex={-1} aria-label={title}>
     {header}
-    <p className="rl-check-label">{title} · {chapter.title}</p>
+    <p className="rl-check-label">{title}{receipt && <> · {chapter.title}</>}</p>
+    {!receipt && reviewPanel}
     {draft.droppedDraft && <p role="status">{draftEditionNote}</p>}
     {error && <p role="alert">{error}</p>}
     {paused ? <div className="rl-check-card">
@@ -290,28 +312,39 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
         {access?.readyAt && access.readyAt > now ? 'Проверка откроется ' + dateLabel(access.readyAt) + ' по Бухаресту.'
           : 'Проверка через несколько дней пока недоступна.'} Сейчас можно потренироваться.
       </p>}
+      {(!receipt || result) && <SavedStudyAnswer key={receipt} chapter={chapter} learning={learning}
+        exerciseId={protect ? item.id : undefined} receipt={result?.receipt} skip={next}>
       {item.context && <div className="rl-check-bubble" lang={/[а-яё]/i.test(item.context) ? 'ru' : 'ro'}>{item.context}</div>}
       <h1>{item.prompt}{stressMarker(item) && <span className="rl-ds-visually-hidden">{stressMarker(item)}</span>}</h1>
       {item.audio && <LessonAudio key={item.id} item={item} answered={!!result}
         onPlayback={setPlayed} onDefer={receipt ? undefined : defer}/>}
       <form onSubmit={event => submitAnswer(event, submit)}>
+        {meaning && <p className="rl-check-options-text">Составь фразу по образцу урока. Передай по-румынски «{meaning}»
+          {item.id === 'G.A0.11.control.01' && ' Используй сокращённое отрицание.'}
+          {item.id === 'G.A0.14.control.01' && ' Задай вопрос с глаголом a chema.'}</p>}
         {tiles ? <>
           <WordBank tokens={tiles.tokens} selectedIndices={tiles.selectedIndices ?? []} checked={!!receipt}
             onChange={positions => { setSelected(positions); update({answer: tiles.phrase(positions)}); }}/>
-          {tiles.selectedIndices === null && <p>{receipt ? 'Твой ответ' : 'Собери фразу заново. Прежний черновик'} — {answer}</p>}
-        </> : choiceInput && choices ? <fieldset disabled={!!receipt} className="rl-check-options">
+          {tiles.selectedIndices === null && <p>{receipt ? 'Твой ответ' : 'Собери фразу заново. Прежний черновик'} — <span lang="ro">{answer}</span></p>}
+        </> : choices ? <fieldset disabled={!!receipt} className="rl-check-options">
           <legend className="rl-ds-visually-hidden">Выбери ответ</legend>
           <ChoiceOptions name={item.id} choices={choices} answer={answer} lang={audioChoiceLanguage(item)}
             onChange={value => update({answer: value})}
             gradeChoice={result ? value => value === answer ? result.status
               : value === result.canonical ? 'correct' : 'incorrect' : undefined}/>
         </fieldset> : <>
-          {choices && <p className="rl-check-options-text" lang={audioChoiceLanguage(item)}>{choices.join(' / ')}</p>}
+          {alternatives ? <p className="rl-check-options-text">
+            Напиши подходящий вариант.
+            {orderedOptions(alternatives, seed).map(value => <span key={value} lang="ro"><br/>{value}</span>)}
+          </p> : item.kind === 'choice' && <p className="rl-check-options-text">Учитывай заглавные буквы, знаки препинания и диакритику.</p>}
           <textarea aria-label="Твой ответ" placeholder={item.kind === 'explain' ? 'Объясни своими словами' : 'Твой ответ'}
             lang={item.kind === 'explain' ? 'ru' : 'ro'} ref={field} disabled={!!receipt}
             rows={item.kind === 'explain' ? 5 : 2} autoComplete="off" autoCorrect="off" spellCheck={false}
             maxLength={PRACTICE_ANSWER_LIMIT} value={answer}
-            onChange={event => update({answer: event.target.value.slice(0, PRACTICE_ANSWER_LIMIT)})}
+            onChange={event => {
+              setTyping(true);
+              update({answer: event.target.value.slice(0, PRACTICE_ANSWER_LIMIT)});
+            }}
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                 if (event.repeat) event.preventDefault();
@@ -329,19 +362,10 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
           <button type="submit" className="rl-check-main" disabled={blocked}>Проверить <kbd>Enter</kbd></button>
         </div>}
       </form>
-      {receipt && !result && <div className="rl-check-footer" role="status">
-        {rejected || !pending ? <>
-          <span>Не удалось подтвердить ответ. Текст сохранён.</span>
-          <button className="rl-check-main" onClick={() => { lock.current = false; update({receipt: ''}); }}>Вернуться к ответу</button>
-        </> : <>
-          <span>{learning.status === 'error' ? 'Нет связи. Ответ ждёт отправки.' : 'Проверяем ответ…'}</span>
-          {learning.status === 'error' && <button className="rl-check-main" onClick={() => learning.retry()}>Повторить отправку</button>}
-        </>}
-      </div>}
       {result && <>
         <div className="rl-check-footer" data-grade={result.status}>
           <div role="status">
-            <strong>{result.status === 'correct' ? 'Верно' : result.status === 'pending' ? 'Ответ ждёт проверки'
+            <strong>{result.status === 'correct' ? 'Верно' : result.status === 'pending' ? 'Сравни с образцом. Это для себя, без оценки.'
               : result.status === 'spelling' ? 'Проверь написание' : 'Разберём ответ'}</strong>
             {result.canonical && <p lang="ro">{normalizeRomanianDiacritics(answerSentence(item, result.canonical))}</p>}
             {savedMarksNote(item, result.receipt)}
@@ -358,16 +382,34 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
           <button className="rl-check-link" disabled={!report.trim() || reported} onClick={saveQuestion}>
             {reported ? 'Вопрос сохранён' : 'Сохранить вопрос'}</button>
         </details>}
+        {alternative && !ids.slice(0, index + 1).includes(alternative.id) &&
+          <button className="rl-check-link" onClick={() => move(index + 1, [
+            ...ids.slice(0, index + 1), alternative.id, ...ids.slice(index + 1).filter(id => id !== alternative.id),
+          ])}>Проверить на новом примере</button>}
         {(result.status === 'incorrect' || result.status === 'spelling') &&
           <button className="rl-check-link" onClick={() => {
             lock.current = false;
-            update({answer: '', receipt: '', retrying: true, previousReceipt: receipt});
+            update({answer: '', receipt: '', retrying: true, previousReceipt: receipt, runReceipts: completedReceipts(draft)});
             setPlayed(false);
             setSelected(undefined);
             setReport('');
             setReported(false);
           }}>Исправить после разбора · только тренировка</button>}
       </>}
+      </SavedStudyAnswer>}
+      {receipt && !result && <div className="rl-check-footer" role="status">
+        {rejected || !pending ? <>
+          <span>Не удалось подтвердить ответ. Текст сохранён.</span>
+          <button className="rl-check-main" onClick={() => {
+            lock.current = false;
+            setRestore(needsDraftChoice(draft));
+            update({receipt: ''});
+          }}>Вернуться к ответу</button>
+        </> : <>
+          <span>{learning.status === 'error' ? 'Нет связи. Ответ ждёт отправки.' : 'Проверяем ответ…'}</span>
+          {learning.status === 'error' && <button className="rl-check-main" onClick={() => learning.retry()}>Повторить отправку</button>}
+        </>}
+      </div>}
     </>}
   </section>;
 }

@@ -1,0 +1,732 @@
+# Практика, разговоры и переводы
+
+Счёт по видимым шагам урока с доступным румынским голосом. Без него задания на слух превращаются в обычные пропуски. Контроль и проверка через несколько дней остаются письменными.
+
+| Уровень | Заданий | Ввод | Выбор | Плитки | На слух | Доля ввода |
+|---|---:|---:|---:|---:|---:|---:|
+| A1 | 423 | 161 | 106 | 67 | 89 | 38,1 % |
+| A2 | 450 | 182 | 59 | 132 | 77 | 40,4 % |
+| B1 | 456 | 232 | 45 | 109 | 70 | 50,9 % |
+| B2 | 836 | 380 | 238 | 87 | 131 | 45,5 % |
+| Всего | 2165 | 955 | 448 | 395 | 367 | 44,1 % |
+
+В 136 уроках выбрано 928 слов для повторения. В 13 темах 176 карточек. Всего 127 разговоров и 445 дополнительных фраз.
+
+## Исключения
+
+В указанных главах B2 четыре развёрнутых объяснения идут подряд. Ученик формулирует ответ сам. Числа обозначают последние части ID заданий.
+
+- G.B1.30 — подходящих пропусков нет.
+- G.B2.02 — 17, 18, 19, 20
+- G.B2.03 — 17, 18, 19, 20
+- G.B2.08 — 17, 18, 19, 20
+- G.B2.09 — 17, 18, 19, 20
+- G.B2.10 — 17, 18, 19, 20
+- G.B2.12 — 17, 18, 19, 20
+- G.B2.14 — 17, 18, 19, 20
+- G.B2.17 — 17, 18, 19, 20
+- G.B2.18 — 17, 18, 19, 20
+- G.B2.20 — 17, 18, 19, 20
+- G.B2.26 — 17, 18, 19, 20
+- G.B2.27 — 17, 18, 19, 20
+- G.B2.28 — 17, 18, 19, 20
+- G.B2.29 — 17, 18, 19, 20
+- G.B2.32 — 17, 18, 19, 20
+
+## Перевод по нажатию
+
+Проверены латинские слова в исходных условиях, контексте и вариантах практики, а также все реплики. Повторы учтены. Имена, сокращения, фрагменты слов и обозначения тоже попадают в подсчёт. До проверки ответа приложение дополнительно скрывает слова, которые могут его выдать.
+
+- Условия практики A1–B2 — 10805 из 11516 (93,8 %).
+- Разговоры — 4347 из 4532 (95,9 %).
+
+### Формы без отдельного перевода
+
+Рядом приведены первые три места, где встретилась форма. Список можно обновить из site командой `node --experimental-strip-types scripts/speaking-audit.mjs`.
+
+- abia — G.B2.38
+- actorul — G.B1.07
+- adâncă — G.B2.38
+- admitere — G.B1.34
+- adoptat — G.B2.36
+- adoptată — G.B2.36
+- ador — T.HOLIDAYS
+- aduci — G.B1.29, G.A2.33
+- adună — G.A2.32
+- aflați — G.B2.21
+- agenda — G.B2.33
+- aglomerația — G.B2.39
+- aha — G.B1.25
+- ajungeți — G.A2.23
+- ajutam — G.B1.02
+- ajuți — G.A2.07, T.CHORES
+- alături — G.B2.39
+- album — G.B2.36
+- aleargă — G.B1.30
+- alegarea — G.B2.17
+- altcineva — G.B2.33
+- amb — G.B2.26
+- amintesc — G.A2.10
+- amintești — G.B2.34
+- andreiului — G.B2.08
+- anna — G.A1.25
+- anulați — G.A2.26
+- anunțați — G.B2.12
+- apare — G.A2.32, G.B1.35, G.B2.36
+- apăsând — G.B2.38
+- aprinzi — G.A2.33
+- apucăm — G.B2.40
+- apus — G.B2.39
+- arată-o-mi — G.B2.07
+- arătați — G.A2.30
+- arătăm — G.B2.33
+- artista — G.B2.36
+- ascunde — G.B2.40
+- ascundea — G.B2.38
+- ascuns — G.B2.38
+- aseară — G.A2.27
+- asistente — G.A1.05
+- așezat — G.B2.39
+- așteaptă-mă — G.B1.10, G.A1.14
+- atașați — G.A2.35
+- atâtea — G.B1.32, G.B2.40
+- atelierului — G.B2.39
+- aude — G.B2.40
+- autoare — G.B2.33
+- autonomia — G.B2.20
+- autor — G.B2.26
+- b — G.B1.34, G.B2.26, G.B2.40
+- ba — G.A1.26
+- balet — G.B2.40
+- baltă — G.B2.38
+- barbă — G.B1.32
+- bazat — G.B2.39
+- băiatul — G.B2.38
+- bărbatul — G.B1.32
+- bătăi — G.B2.40
+- bătea — G.B1.19
+- bâta — G.B2.38
+- bibliotecara — G.B1.35
+- bibliotecii — G.B2.39
+- biciclete — G.B1.33, G.B2.39
+- biletului — G.A2.35
+- bis — G.B2.40
+- blocului — G.A2.12
+- bravo — G.A2.33
+- bucătar — T.JOBS
+- buchet — G.A2.03
+- buchetul — G.A2.03
+- bugetului — G.B2.39
+- buletinul — G.A2.27, G.A2.35
+- buletinului — G.A2.28
+- burse — G.B2.12
+- cabină — G.B2.37
+- cabine — G.B2.37
+- caiete — G.A1.04
+- calcă — G.B2.38
+- calculatoare — G.A2.30
+- camerei — G.B1.19
+- canalul — G.B2.10
+- candidați — G.B2.33
+- carne — G.A2.16
+- cartes — G.A1.04
+- cartofii — T.CHORES
+- carton — G.B2.40
+- casăul — G.A1.06
+- castraveți — T.FOOD
+- cazul — G.B2.33, G.B2.12
+- călătorească — G.A1.22
+- călătoriei — G.B2.26
+- cănilor — G.B2.39
+- câine — T.ANIMALS
+- câinele — G.B2.38
+- cântat — G.A2.31
+- cântec — G.B2.38
+- câtă — G.A2.15
+- cearșaful — G.B2.38
+- ceata — G.B1.30
+- ceie — G.B1.30
+- cenușii — G.B2.38
+- cenușiu — G.B2.38
+- cercetători — G.B2.36
+- cerul — G.B2.38
+- chelneri — T.JOBS
+- cheltuit — G.A2.29
+- chemat — G.B1.30
+- chipul — G.B2.40
+- chiria — G.B2.34
+- chitaristul — G.B2.40
+- citit — G.B2.18
+- cititori — G.B1.35
+- cititorii — G.B2.39
+- clasă — G.B2.35
+- clădiri — G.B2.40
+- clientul — G.B1.20
+- clientului — G.B2.35
+- clinica — G.A1.20
+- clipă — G.B1.34, G.A2.16, G.A2.28
+- club — G.B2.36
+- clubul — G.B2.39
+- clubului — G.B2.37
+- cluburi — G.B2.37
+- coada — G.B2.37
+- coadă — G.B2.37
+- coasă — G.B2.40
+- codul — G.B1.02, G.B1.30, G.B2.34
+- coincidența — G.B2.39
+- coletului — G.A2.16
+- comandat — G.B1.13
+- comandăm — G.B2.19
+- comentați — G.B2.34
+- comisionul — G.A2.35
+- completați — G.A2.13
+- concurs — G.B2.38
+- consemnat — G.B2.37
+- consiliul — G.B1.35
+- constituția — G.B2.36
+- construi — G.B1.13
+- construit-o — G.B1.13
+- consultarea — G.B2.36
+- consumăm — G.B2.34
+- contorul — G.B2.39
+- controlul — G.B2.10
+- controlului — G.B2.35
+- coordonatorul — G.B1.30
+- copaci — G.B2.40
+- coperți — G.B1.33
+- copiat — G.B1.34
+- corectați — G.A2.34
+- corecturi — G.B2.10
+- cortul — G.B2.40
+- corului — G.B2.36
+- coseam — G.B2.38
+- crea — G.B1.35, G.B2.31
+- crează — G.B2.31
+- crede — G.B1.35
+- critică — G.B2.38, G.B2.26
+- cronometrare — G.B2.39
+- cronometrul — G.B2.38
+- culoarea — G.B2.38
+- culorile — G.A1.10
+- cumpărare — G.B2.39
+- cumpărături — G.A2.29
+- curăț — T.CHORES
+- curățătorie — G.B2.38
+- curățenia — G.A2.34
+- curentul — G.B2.35
+- cursuri — G.B2.37
+- cutia — G.B2.38
+- dai — G.A2.33, G.A1.23, G.A2.20
+- dans — G.B1.31
+- dansatorii — G.B2.40
+- dansează — G.B2.40
+- dansez — G.A1.26
+- dansezi — G.A1.26
+- daria — G.B1.30
+- dariei — G.B1.30
+- daruri — G.B2.36
+- dați — G.A2.30, G.A2.16
+- dă-l-mi — G.B2.07
+- dăruiesc — G.B2.36
+- de-a — G.B2.10
+- debutat — G.B2.36
+- declarația — G.B2.37
+- declarației — G.B2.36
+- decursul — G.B2.35
+- degetele — G.B2.38
+- delegați — G.B2.33
+- dentară — G.A1.20
+- deosebim — G.A2.06
+- departamentul — G.A2.35
+- depășit — G.B2.39
+- deranjează — G.B1.32
+- desen — G.A1.10, G.B1.33
+- desenat — G.B1.33
+- desigur — G.B2.39
+- destui — G.B1.19
+- devenit — G.B2.38
+- diagonalelor — G.B2.40
+- dimensiunilor — G.B1.19
+- dincolo — G.B2.40
+- diplomă — G.B1.34
+- diplome — G.B1.05
+- directorului — G.B2.39
+- discutată — G.B1.35
+- diseară — G.A2.11, G.A2.34, T.FOOD
+- dispare — G.B2.39, G.B2.40
+- dispariția — G.B1.35
+- disputa — G.B2.37
+- distanța — G.B2.40
+- do — G.A1.17
+- dorim — G.B2.36
+- drag — G.A2.31
+- dublează — G.B2.40
+- duc — G.A1.09, T.CHORES
+- duci — T.CHORES
+- dus-o — G.B2.38
+- e — G.A2.14
+- echipe — G.A2.29
+- ecranul — G.B2.40
+- ecusonul — G.B2.37
+- ecusonului — G.B2.37
+- editarea — G.B2.38
+- egală — G.B2.40
+- eliberați — G.B2.37
+- elimina — G.B2.39
+- emblemă — G.A2.32
+- emil — G.B2.37
+- epuizați — G.B2.34
+- estimările — G.B2.39
+- ește — G.A1.10
+- examenul — G.B1.05
+- excursiei — G.A2.29
+- expedierea — G.B1.34
+- expert — G.B2.34
+- explicată-o — G.B2.06
+- explică-ne-le — G.B2.07
+- expoziția — G.A2.35
+- extinderea — G.B2.39
+- familii — G.A2.32
+- familiile — G.A2.32
+- fantomă — G.B2.34
+- farfurie — G.A2.29
+- farfurii — G.A2.30
+- fata — G.A2.31, G.B2.36, G.B2.40
+- făceam — G.B2.36, G.B2.38
+- fând — G.B2.11
+- felicitare — G.A2.31
+- fermoar — G.A2.06
+- festivalul — G.B2.37
+- fiecărei — G.B2.33
+- fiecărui — G.B2.33
+- fiim — G.B1.14
+- fișierul — G.B1.31
+- fiuseserăm — G.B2.01
+- foloseam — G.B1.02
+- fondului — G.B2.39
+- fotolii — G.B2.39
+- fotoliu — G.B2.39
+- fratelui — G.A2.05
+- fruct — G.B1.33
+- furat — G.B1.35
+- furnizorul — G.B2.35
+- furt — G.B1.35
+- galbenă — G.A2.34
+- gaze — G.B2.39
+- găsit-o — G.A2.19, G.A2.33
+- gândit — G.A2.18
+- geci — G.A2.19
+- gene — G.B2.40
+- genunchii — G.A2.27
+- gestul — G.B2.36
+- ghișeului — G.B2.39
+- gidul — G.B1.30
+- glugă — G.A2.19
+- golul — G.B2.33
+- gratuite — G.B2.37
+- grăbește — G.B2.34
+- grupul — G.A2.04
+- gulerul — G.B2.40
+- guști — T.HOLIDAYS
+- hai — G.A1.10, G.A1.11, G.A1.17
+- i — G.A1.25, G.B2.33, G.B2.18
+- impresia — G.B2.39
+- in — G.B2.28
+- ina — G.A1.25, G.B1.20
+- inclusiv — G.B2.39
+- indiferent — G.B2.13
+- inflație — G.B2.39
+- inflației — G.B2.39
+- insignele — G.B1.35
+- instrument — G.B2.39
+- instrumente — G.B2.39
+- instrumentul — G.B2.36
+- intermediul — G.B2.10
+- interpret — G.B2.33
+- intersecția — G.B2.40
+- intram — G.A2.10
+- intrăm — G.A2.10
+- introducerea — G.B1.34
+- introduceți-l — G.B1.02
+- ira — G.B1.34
+- îi-o — G.B2.05
+- îmbraci — T.COLORS
+- îmbrăcat — G.A2.04
+- îmi-l — G.B2.05
+- înapoi — G.A2.34
+- încap — G.A1.08
+- încape — G.B1.33, G.B2.40, G.A1.08
+- încălzirea — G.A2.34
+- încep — G.B2.35, T.CHORES
+- închidem — G.B2.39
+- închiderea — G.B2.39
+- închiria — G.B1.21
+- închiriază — G.B2.36
+- închizi — G.B1.34
+- încredințat — G.B2.33
+- îndepărtată — G.B2.40
+- înfundat — T.BODY
+- înghețe — G.B2.38
+- înlocuit — G.B2.40
+- înot — G.B1.31, G.A1.26
+- înotat — G.A2.29
+- înoți — G.A1.26
+- însă — G.B2.40
+- înscrie — G.A2.32
+- înscrierii — G.B2.36
+- înscriși — G.B1.35
+- întâlnit — G.B2.18
+- întâmplă — G.B2.40
+- întâmplările — G.B2.40
+- întârzierile — G.B2.35
+- întindă — G.B2.38
+- întinzând — G.B2.38
+- într — G.B2.12
+- întrebat-o — G.B2.38
+- întrebi — G.B2.34
+- întregi — G.B2.34
+- întrerupi — G.B1.32
+- joacă — G.A2.29, G.B1.30, G.B2.38
+- jocului — G.B1.31
+- jocuri — G.B1.32
+- jucătorilor — G.B2.33
+- jurnalul — G.B2.38, G.B2.39
+- justifica — G.B2.39
+- l-ați — G.A2.09
+- lacrimă — G.B2.40
+- lacrimi — G.B2.38
+- lanterna — G.B2.35
+- lași — G.B1.32, G.B1.33, G.A2.05
+- laudă — G.B2.26
+- lămpile — G.B1.18
+- lăsat-o — G.A2.19
+- lecției — G.B1.34
+- legate — G.B2.39
+- lesa — G.B2.38
+- lia — G.A1.10, G.A2.31, G.A2.22
+- linia — G.B2.40
+- lipsit — G.B1.34, G.B2.36
+- litri — G.B2.39
+- locală — G.B2.10, G.B2.20
+- luca — G.A1.25, G.B2.38
+- lungul — G.B2.10
+- m — G.A1.25, G.A2.32
+- m-au — G.B1.29
+- magazinului — G.B2.36
+- mail — G.A2.28
+- mamei — G.A2.03
+- margine — G.B2.38
+- martie — G.B2.36
+- matei — G.A1.25
+- materiale — G.B2.33, G.B2.39
+- mănușile — G.B2.38
+- măsoară — G.B1.26
+- măsor — G.B1.31
+- măsurăm — G.B2.39
+- mânecă — G.B2.38
+- meci — G.A2.29
+- medicul — G.B1.02
+- melodie — G.B2.40
+- membrii — G.B2.37
+- mergut — G.A1.21
+- meșteri — G.B2.33
+- mi-a-o — G.B2.06, G.B2.32
+- mi-ar — G.B1.34
+- mi-i — G.A2.34
+- mi-l-a — G.B2.06, G.B2.32
+- mine — G.A1.10, G.A1.11, G.B2.38
+- minge — G.A2.34
+- mingea — G.A2.34
+- minunat — G.A2.33, G.B2.38
+- mira — G.A1.25
+- montare — G.B2.40
+- montat — G.B2.18
+- mulți — G.B2.33, G.A2.31, T.HOLIDAYS
+- muncitorii — G.B1.13
+- munții — G.B2.40
+- munților — G.B2.40
+- musafirul — G.B2.38
+- muzicienii — G.B2.40
+- n — G.A1.25
+- n-ai — G.A2.08
+- n-aveam — G.B2.38
+- naratorul — G.B2.38
+- nasul — T.BODY
+- ne — G.B2.28
+- ne-am — G.A2.29
+- ne-le — G.B2.05
+- ni-a — G.B2.06
+- ninge — G.B2.37
+- norii — T.WEATHER
+- noroi — G.B2.38
+- nu-mi — G.B1.32
+- numerelor — G.B2.39
+- oana — G.B2.40
+- oaspeții — G.B2.35
+- observăm — G.B2.34
+- obține — G.B2.12
+- obținere — G.B2.12
+- oceanul — G.B1.31
+- ocupate — G.A2.29, G.A2.30, G.B2.37
+- odihnesc — G.B1.29
+- oftat — G.B2.40
+- oglinzi — G.B2.40
+- oprește — G.B1.31, G.A1.17, G.A2.25
+- orchestră — G.A2.31
+- orei — G.B2.39
+- orele — G.A2.32
+- oricare — G.B2.33
+- palme — G.B2.38
+- paltonul — G.A2.02
+- pană — G.B2.35
+- panglica — G.B2.36
+- parada — G.B2.35
+- parca — G.B1.13
+- parcare — G.B1.20
+- parcarea — G.B1.32
+- parcă — G.B2.34
+- paris — G.A1.25
+- participante — G.B2.33
+- participanților — G.B2.39
+- pașapoartele — G.A2.02
+- păcat — G.A2.31
+- părinților — G.B2.33
+- pânzei — G.B2.40
+- pereche — G.A2.30
+- perechi — G.A2.30
+- permitem — G.B2.34
+- pernă — G.A2.21
+- pește — G.A2.16, G.B2.40
+- petru — G.A2.22, G.A2.33, G.B2.37
+- pian — G.B2.36, G.B2.38
+- pianul — G.B2.36
+- piața — G.B2.40
+- piesei — G.B2.40
+- piscină — G.A1.26
+- pisica — T.ANIMALS
+- pisică — G.B2.38, T.ANIMALS
+- pisoiul — G.B1.32
+- pista — G.B2.10
+- plantăm — G.B1.31
+- plante — G.A1.06
+- planului — G.B2.38
+- plapumă — G.B2.38
+- plasa — G.B2.40
+- platforma — G.B2.10
+- plătite — G.A2.08
+- plecării — G.B1.35
+- plicuri — G.A1.05
+- plouăm — G.B1.10
+- podeaua — G.B2.37, G.B2.40
+- pompă — G.A2.34
+- pornit — G.B2.38, G.B2.40
+- portar — G.B1.35
+- porții — G.B2.19
+- poștală — G.B2.36
+- poștale — G.A2.30
+- pote — G.B1.22
+- povestim — G.B1.16
+- prânzul — G.A1.16
+- predarea — G.B2.37
+- prefăcea — G.B2.38
+- preferată — G.B2.37
+- pregătim — G.B2.36
+- preluat — G.B2.33
+- prelungire — G.B2.39
+- prezenți — G.B2.36
+- prezumtiv — G.B2.15
+- prietenilor — G.A2.03
+- primărie — G.A2.35
+- primeam — G.B2.36
+- primele — G.A2.35
+- prind — G.B2.36
+- prinsă — G.B2.40
+- printre — G.B2.40
+- privit — G.B2.38, G.B2.40
+- privitor — G.B2.40
+- probați — G.A2.02
+- procentul — G.B2.39
+- procesul-verbal — G.B1.35, G.B2.39
+- profesoarei — G.B1.17
+- programat — G.A1.16
+- programării — G.A2.14
+- pronunțat — G.B2.36
+- proporția — G.B2.37
+- proprietarii — G.B2.36
+- propunarea — G.B2.17
+- proteja — G.B2.20
+- provin — G.B2.39
+- provine — G.B2.39
+- prune — G.A2.29
+- publica — G.B2.37
+- publicate — G.B2.36
+- publicul — G.B2.40
+- pune — G.B2.39
+- punem — G.A2.29, G.A1.06, T.HOME
+- purtăm — G.B2.34
+- puterea — G.B2.39
+- r — G.A1.25, G.A2.32
+- rama — G.B2.40
+- ră — G.B2.01, G.B2.32
+- răci — G.B1.18
+- rămână — G.B2.36
+- rări — G.B2.40
+- răspundă — G.B2.40
+- răspunsurile — G.A2.22
+- râul — G.B1.35
+- re — G.A1.11, G.B2.28
+- reclar — G.B2.28
+- redactează — G.B2.37
+- reduceți — G.B2.35
+- reforma — G.B2.20
+- regiunea — G.A2.32
+- regulamentul — G.B1.31
+- reia — G.B2.40
+- relaxezi — G.B2.34
+- renunță — G.B1.20
+- repar — G.B1.34
+- repartizare — G.B1.35
+- respecte — G.B2.35
+- responsabilnost — G.B2.28
+- restituie — G.B2.37
+- restituite — G.B1.35
+- retrase — G.B2.19
+- rețeta — G.A2.33
+- revenit — G.B1.35
+- rezistent — G.B1.20
+- ridicat — G.B2.40
+- ridică — G.B1.35
+- robinetul — G.A2.25
+- rolul — G.B2.33
+- roșiile — G.A2.07
+- rucsacul — G.B1.20
+- rute — G.B2.26
+- s-ar — G.B2.02
+- sac — G.A2.30
+- salariu — G.A2.29
+- salt — G.B2.38
+- salutat — G.B1.33
+- sandviș — G.A1.05
+- sandvișuri — G.A1.21
+- săgeților — G.B1.33
+- sălii — G.B2.39, G.A1.18
+- săptămânii — G.B2.37
+- scauniile — G.A1.06
+- schema — G.B1.33
+- schiez — G.A1.26
+- schimbați — G.A2.34
+- schimbările — G.B2.40
+- scos — G.B2.38
+- scrieți-ne — G.B2.35
+- scumpit — G.B2.39
+- scuze — G.A2.14, G.A2.33
+- secret — G.B2.10
+- semestrul — G.B2.35
+- semnalat — G.B1.35
+- semnalul — G.B2.35
+- senină — G.B2.38
+- serios — G.A2.33
+- sfert — G.A2.23
+- simpatic — G.B1.32
+- simptome — G.A2.35
+- simte — G.B2.38
+- sincere — G.B1.32
+- singurele — G.B2.39
+- solicitanților — G.B2.37
+- sonor — G.B2.35
+- spălarea — G.B2.39
+- sper — G.A2.33
+- stabilim — G.B2.39
+- stagiar — G.B2.33
+- statutul — G.B2.10
+- stați — G.A2.34
+- stațiile — G.B1.35
+- stă — G.A2.29, G.B1.32
+- stea — G.B2.38
+- stinge — G.B2.35
+- strângem — G.A2.34
+- strigă — G.B1.06
+- succes — G.B1.35, G.B2.33
+- sunați — G.A2.11
+- sunetul — G.B1.34
+- supere — G.B1.32
+- surorii — G.A1.22
+- surorile — G.B1.29
+- susținătorii — G.B2.37
+- sute — G.A2.15, G.A2.16
+- șahul — G.B1.32
+- șapca — G.A1.26
+- șnururi — G.B2.36
+- șoapta — G.B2.40
+- șoptești — G.B2.38
+- știi — G.A1.26, T.JOBS
+- tabelul — G.B2.39
+- tabloul — G.A2.35
+- tarabe — G.B2.40
+- te-ai — G.A2.18
+- tei — G.B1.31
+- telefonului — G.B1.34
+- tenis — G.A2.29
+- titlul — G.B1.34
+- toată — G.B2.38, G.B2.40
+- toba — G.B2.40
+- toma — G.B2.40
+- tonul — G.B2.38
+- tort — G.A2.33, G.A2.31
+- traducem — G.B1.30
+- trandafiri — G.A2.03
+- trandafirii — G.A2.03
+- transmitem — G.B1.32
+- trebuia — G.B2.38
+- trecem — G.A2.32
+- treia — G.B2.37
+- treilea — G.B2.38, G.A2.29
+- tremură — G.B2.34
+- tremurând — G.B2.38
+- trenurile — G.B2.38
+- trimită-ni-le — G.B2.05
+- trosnet — G.B2.38
+- tura — G.B2.39
+- ture — G.B1.32
+- turiști — G.A2.30
+- turnul — G.B2.40
+- tururile — G.B2.35
+- ți-ai — G.B2.38
+- ți-au — G.B1.32
+- țineam — G.B2.38
+- uf — G.B1.25
+- uitați — G.A1.01, G.A1.05, G.A1.07
+- uite-l — G.A2.04
+- ultimul — G.B1.30, G.B2.38
+- umbră — G.A1.22
+- umple — G.B2.40
+- unii — G.B2.36, G.B2.33, G.B2.39
+- urăm — G.B2.33
+- urcăm — G.A2.20, G.A2.33
+- urechea — T.BODY
+- urmărim — G.B2.40
+- urmărit — G.B2.38, G.B2.40
+- urmează — G.B1.35, G.B2.37
+- uscătorul — G.A2.34
+- ușori — G.A2.22
+- v-a — G.A2.16
+- v-ați — G.A2.09
+- variază — G.B2.39
+- vasele — G.B1.29, T.CHORES
+- vă-l — G.B2.05
+- văzuseți — G.B2.01
+- vederea — G.B2.12
+- vestele — G.A2.34
+- vești — G.B2.34
+- vizat — G.B2.37
+- vizitase — G.B2.36
+- vizitatoarea — G.B2.36
+- vizitatorii — G.B1.35
+- vizitei — G.B2.13
+- voluntari — G.B1.35, G.B2.34
+- vorba — G.A2.35
+- votul — G.B2.10
+- zborul — G.B1.32
+- zeci — G.B2.37
+- zgomotului — G.B2.39
+- zilele — G.B2.37

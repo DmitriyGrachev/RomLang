@@ -36,15 +36,17 @@ import type { Snapshot } from '../lib/course/types.ts';
 import { requiredProjection, loadTodayContent, loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
 import { legacyReviewCatalog, reviewQueueData, todayReviewSummary } from '../lib/course/view-data/review.ts';
 import { legacySource } from '../lib/course/review-queue.ts';
-import { todayViewData } from '../lib/course/view-data/today.ts';
+import { minutesLabel, todayViewData } from '../lib/course/view-data/today.ts';
+import { mount } from './fixtures/lesson-hook-harness.mjs';
 import { unitEvidence } from '../lib/course/writing.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 import { todayRoot } from './fixtures/today-dom.ts';
 
-register('./fixtures/jsx-loader.mjs', import.meta.url);
+register('./fixtures/jsx-loader.mjs', import.meta.url, { data: { lessonInteractions: true } });
 register('./fixtures/today-jsx-loader.mjs', import.meta.url);
 const { default: TodayPage, TodayPageContent } = await import('../app/screens/TodayPage.tsx');
 const { default: PracticeHub } = await import('../app/components/PracticeHub.tsx');
+const { default: ReferencePage } = await import('../app/screens/ReferencePage.tsx');
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-today-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -107,24 +109,70 @@ function view(
 }
 
 function render(data: ReturnType<typeof view>) {
-  return renderToString(createElement(TodayPageContent, { data, navigate() {} }));
+  return renderToString(createElement(TodayPageContent, { data, navigate() {},
+    source: { plan: data.speaking, index, snapshot: emptySnapshot() },
+  })).replaceAll('<!-- -->', '');
 }
 
 test('the first lesson has one start action and the loading shell renders with session memory', () => {
   const data = view();
   assert.equal(data.firstLesson, true);
   assert.deepEqual(data.next?.destination, { page: 'learn', id: first.id });
-  assert.match(render(data), /Начни с первого урока/);
   const html = render(data);
+  assert.deepEqual(data.speaking.steps.map(s => [s.page, s.id]), [['learn', first.id], ['talk', first.id]]);
+  assert.match(html, /Поздоровайся и поблагодари/);
+  assert.match(html, /Начать урок/);
+  assert.match(html, /Есть только 3 минуты/);
   assert.match(html, /Послушать «Bună ziua!»/);
   assert.match(html, /Добрый день!/);
-  assert.match(html, /href="\?page=diagnostic">Уже учил румынский/);
-  assert.match(html, /href="\?page=reference&amp;id=romanian-map">Карта румынского/);
-  assert.equal((html.match(/data-variant="go"/g) ?? []).length, 1);
+  assert.equal(html.match(/class="rl-day-primary"/g)?.length, 1);
   const learning = { snapshot: emptySnapshot(), accountScope: null, status: 'saved' } as Learning;
   const shell = renderToString(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() }));
   assert.match(shell, /Загружаем план на сегодня/);
 });
+
+test('короткое повторение открывается из плана и показывает ответ после сравнения', async t => {
+  const { root, container, close } = todayRoot();
+  const doc = container.ownerDocument;
+  const create = doc.createElement.bind(doc);
+  const showModal = t.mock.fn();
+  t.mock.method(doc, 'createElement', (tag: string) => {
+    const node = create(tag);
+    return tag === 'dialog' ? Object.assign(node, { showModal }) : node;
+  });
+  // Use only projected examples so the shared chapter cache stays cold for the menu tests.
+  const data = view();
+  const navigate = t.mock.fn();
+  try {
+    await act(() => root.render(createElement(TodayPageContent, {
+      data, navigate, source: { plan: { ...data.speaking, vocabularyId: undefined }, index, snapshot: emptySnapshot() },
+    })));
+    await act(() => container.findButton('Есть только 3 минуты')!.click());
+    assert.equal(showModal.mock.callCount(), 1);
+    const dialog = container.children[0].children.find(node => node.tagName === 'DIALOG')!;
+    assert.match(dialog.textContent, /Повтори вслух/);
+    assert.match(dialog.textContent, /Добрый день!/);
+    assert.doesNotMatch(dialog.textContent, /Bună ziua!/);
+    await act(() => dialog.findButton('Сравнить с образцом')!.click());
+    assert.match(dialog.textContent, /Bună ziua!/);
+    assert.equal(navigate.mock.callCount(), 0);
+  } finally {
+    await close();
+  }
+});
+
+test('Найти сохраняет карту, диагностику и переход к тренировке', () => {
+  const html = renderToString(mount().render(ReferencePage, { navigate() {} }));
+  assert.match(html, />Найти</);
+  assert.match(html, />Карта румынского</);
+  assert.deepEqual(
+    ['diagnostic', 'training'].filter(page => !html.includes('href="?page=' + page + '"')),
+    [],
+    'В «Найти» должны оставаться переходы к диагностике и тренировке',
+  );
+  assert.match(html, /Узнать свой уровень/);
+});
+
 
 test('Today continues an interrupted lesson after reading or practice without a saved legacy round', () => {
   const read: StudyEvidence = { ...visit(studyChapter), action: 'read' };
@@ -148,9 +196,10 @@ test('the projection supplies the section, chapter title and Romanian example', 
   assert(data.next?.context.includes(section.title));
   assert.deepEqual(data.next?.example, studyChapter.examples[0]);
   const html = render(data);
-  assert.match(html, /<h1[^>]*>Сегодня/);
+  assert.match(html, /<h1[^>]*>План на сегодня/);
+  assert.equal(data.speaking.steps[0].id, studyChapter.id);
   assert.match(html, /lang="ro"/);
-  assert.match(html, /Послушать пример/);
+  assert.ok(html.includes('Послушать «' + studyChapter.examples[0].ro + '»'));
   assert.match(html, /Продолжить урок/);
   assert.match(html, /aria-keyshortcuts="Enter"/);
 });
@@ -264,11 +313,12 @@ test('completed practice opens control separately after the daily target', () =>
   assert.equal(control.independent, 0);
   assert.equal(control.minutesRemaining, 2);
   assert.equal(control.next?.progress, 0);
-  assert.match(render(control), /aria-label="Проверить себя"/);
+  assert.equal(control.next?.action, 'Проверить себя');
+  assert.ok(control.plan.some(step => step.done && step.title === 'Дневная порция выполнена'));
   assert.doesNotMatch(render(control), /выполнено \d+%/);
-  assert.match(render(control), /Дневная порция выполнена/);
-  assert.equal((render(control).match(/data-variant="go"/g) ?? []).length, 1);
-  assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Проверить себя/);
+  assert.deepEqual(control.speaking.steps.map(s => [s.page, !!s.done]), [['learn', true], ['talk', false]]);
+  assert.equal(render(control).match(/class="rl-day-primary"/g)?.length, 1);
+  assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>Начать разговор/);
 });
 
 test('exhausting every control closes the portion until phrase review and shows the later control date', () => {
@@ -287,8 +337,8 @@ test('exhausting every control closes the portion until phrase review and shows 
   const controlDue = +now + 21 * 86_400_000;
   assert.equal(data.nextReviewDue, phrasesDue);
   assert.equal(data.plan.some(item => item.destination.page === 'deep-practice'), false);
-  assert.match(render(data), /будет доступна 22 декабря/);
-  assert.match(render(data), /Дополнительная тренировка/);
+  assert.match(data.waitingForCheck ?? '', /будет доступна 22 декабря/);
+  assert.match(render(data), /Начать разговор/);
   assert.doesNotMatch(render(data), /Проверить себя/);
 
   // The first lesson also schedules both directions of each phrase after one day.
@@ -315,7 +365,7 @@ test('a fresh bookmark cannot make early retention mandatory or open a practice 
   assert.equal(delayed.done, true);
   assert.equal(delayed.minutesRemaining, 0);
   assert.equal(delayed.nextReviewDue, +now + 86_400_000);
-  assert.match(render(delayed), /будет доступна 2 декабря/);
+  assert.match(delayed.waitingForCheck ?? '', /будет доступна 2 декабря/);
   assert.doesNotMatch(render(delayed), /Повторить тему/);
   const partial = view(request(snapshot.study.filter(item => item.mode === 'control')).snapshot, now, continuation);
   assert.equal(partial.done, false);
@@ -323,7 +373,8 @@ test('a fresh bookmark cannot make early retention mandatory or open a practice 
     [{ page: 'learn', id: projection.chapters[1].id }]);
   const due = view(snapshot, new Date(delayed.nextReviewDue), continuation);
   assert.equal(due.next?.destination.id, first.id + '~retention');
-  assert.match(render(due), /aria-label="Повторить тему"/);
+  assert.equal(due.next?.action, 'Повторить тему');
+  assert.match(render(due), /Начать повторение/);
   assert.equal(due.done, false);
 });
 
@@ -341,7 +392,8 @@ test('exhausted control selects a due retention task using projected exercise me
   assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention~' + first.objectives[0].id });
   assert.equal(delayed.next?.goal, 'Первая цель');
   assert.equal(delayed.next?.example, undefined);
-  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Повторить тему/);
+  assert.equal(delayed.next?.action, 'Повторить тему');
+  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Начать повторение/);
 });
 
 test('due chapter checks follow scheduler order and remove their rules from the Today review row', () => {
@@ -362,7 +414,8 @@ test('due chapter checks follow scheduler order and remove their rules from the 
     assert.deepEqual(data.plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), expected);
     assert.equal(data.plan.some(item => item.destination.page === 'review'), false);
     const html = render(data);
-    assert.equal((html.match(/>Открыть<\/button>/g) ?? []).length, count);
+    assert.equal(data.plan.filter(step => step.destination.page === 'deep-practice' && !step.done).length, count);
+    assert.equal(html.match(/class="rl-day-primary"/g)?.length, 1);
     assert.doesNotMatch(html, /На сегодня всё повторено/);
   }
 });
@@ -402,7 +455,8 @@ test('the consolidated chapter count and label require delayed confirmation of a
     assert.equal(data.completed, expected);
     assert.equal(data.independent, study.length ? 1 : 0);
     assert.equal(data.practiced, 0);
-    assert.match(render(data), new RegExp(`Закреплено глав <strong>${expected}</strong>`));
+    assert.equal(data.allRetained, expected === data.chapterTotal);
+    assert.doesNotMatch(render(data), /Закреплено глав/);
   }
 });
 
@@ -428,7 +482,8 @@ test('a finite portion uses distinct activities, the selected target and Buchare
   assert.equal(data.done, true);
   assert.equal(data.minutesRemaining, 0);
   assert.equal(data.next?.optional, true);
-  assert.match(render(data), /Дополнительно/);
+  assert.match(render(data), /Продолжить урок/);
+  assert.equal(data.speaking.elapsed, 0);
   assert.equal(view(snapshot, new Date('2026-12-01T21:59:59Z')).done, true);
   assert.equal(view(snapshot, new Date('2026-12-01T22:00:00Z')).done, false);
   snapshot.preferences.dailyTarget = 15;
@@ -476,7 +531,8 @@ test('a completed chapter only closes the day when the portion is complete', () 
     assert.equal(data.minutesRemaining === 0, count > 1);
     assert.equal(data.plan.every(item => item.done), count > 1);
     if (count === 1) assert.ok(data.plan.some(item => item.title === 'Формы закреплены'));
-    assert.equal(render(data).includes('Формы всех глав закреплены'), count === projection.chapters.length);
+    assert.equal(data.completed, count);
+    assert.doesNotMatch(render(data), /Все уроки пройдены/, 'control and retention alone do not complete practice');
     if (count < projection.chapters.length) {
       assert.equal(data.next?.optional, count > 1);
       assert.equal(view(snapshot, new Date('2026-01-03T11:00:00Z')).done, false);
@@ -500,10 +556,10 @@ test('P2-6: the last delayed check of a chapter counts as one of fifteen activit
   assert.equal(data.done, false);
   assert.equal(data.next?.optional, false);
   assert.ok(data.plan.some(item => item.done && item.title === 'Формы закреплены'));
-  assert.match(render(data), /1 из 15 заданий/);
+  assert.deepEqual([data.tasks, data.target], [1, 15]);
 });
 
-test('a completed plan with an empty Review screen opens the practice hub', async () => {
+test('a completed legacy plan keeps lesson choice and the practice hub still supports review', async () => {
   const snapshot = { ...emptySnapshot(), study: retainedStudy(fullProjection) };
   assert.equal(view(snapshot).done, false);
   snapshot.preferences.dailyTarget = 5;
@@ -521,17 +577,17 @@ test('a completed plan with an empty Review screen opens the practice hub', asyn
   const navigate = (page: string) => { destinations.push(page); };
   try {
     await act(() => root.render(createElement(TodayPageContent, { data, navigate })));
-    assert.match(container.textContent, /План на сегодня выполнен/);
-    const training = container.findButton('Открыть тренировку');
-    assert(training);
-    training.click();
-    assert.deepEqual(destinations, ['training']);
+    assert.match(container.textContent, /Начать урок/);
+    const choose = container.findButton('Выбрать другой урок');
+    assert(choose);
+    choose.click();
+    assert.deepEqual(destinations, ['course']);
     await act(() => root.render(createElement(PracticeHub, { learning, sessionMemory, navigate })));
     assert.match(container.textContent, /Практика/);
     const reviewTopic = container.findButton('Повторить тему');
     assert(reviewTopic);
     reviewTopic.click();
-    assert.deepEqual(destinations, ['training', 'deep-practice']);
+    assert.deepEqual(destinations, ['course', 'deep-practice']);
   } finally {
     await close();
   }
@@ -566,7 +622,8 @@ test('Today lists the review kinds with Russian plurals and estimates minutes', 
   assert.equal(data.plan[0].detail, '8 слов, 4 окончания, 5 заданий уроков');
   assert.equal(data.plan[0].minutes, 7);
   assert.deepEqual(data.plan[0].destination, { page: 'review' });
-  assert.match(render(data), /aria-label="Начать повторение"[^>]*>Начать повторение/);
+  assert.deepEqual(data.speaking.steps.map(s => s.page), ['review', 'learn', 'talk']);
+  assert.match(render(data), /aria-keyshortcuts="Enter"[^>]*>Начать повторение/);
 
   // The queue corrects future-dated failures for clock skew before the chapter check is due.
   const future = new Date(+now + 60_000).toISOString();
@@ -733,10 +790,10 @@ test('Today keeps the lesson, activity and plan when a review chapter fails and 
     assert.equal(requests.length, 1);
     assert(container.findButton('Начать урок'));
     assert.match(container.textContent, /План на сегодня/);
-    assert.match(container.textContent, /Проверка главы/);
-    assert.match(container.textContent, /Серия1 день/);
+    assert.match(container.textContent, /вслух/);
+    assert.match(container.textContent, /На этой неделе/);
     assert.match(container.textContent, /Не удалось загрузить повторение/);
-    const retry = container.findButton('Повторить');
+    const retry = container.findButton('Попробовать ещё раз');
     assert(retry);
 
     await act(() => retry.click());
@@ -746,7 +803,7 @@ test('Today keeps the lesson, activity and plan when a review chapter fails and 
     await act(async () => pending.resolve(await bundleResponse(requests[1])));
     assert.equal(readSession.mock.callCount(), 1);
     assert.doesNotMatch(container.textContent, /Не удалось загрузить повторение/);
-    assert.match(container.textContent, /1 задание урока/);
+    assert.match(container.textContent, /Повторить 2 задания/);
     assert(container.findButton('Начать повторение'));
   } finally {
     await close();
@@ -764,12 +821,13 @@ test('mounted Today makes a review startable at the deadline without a focus or 
   const { container, root, close } = todayRoot();
   try {
     await act(() => root.render(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() })));
-    assert.match(container.textContent, /На сегодня всё повторено/);
+    assert.doesNotMatch(container.textContent, /Повторение|Повторить 1 задание/);
+    assert(container.findButton('Продолжить урок'));
     assert.equal(container.findButton('Начать повторение'), undefined);
     await act(() => t.mock.timers.tick(999));
     assert.equal(container.findButton('Начать повторение'), undefined);
     await act(() => t.mock.timers.tick(1));
-    assert.match(container.textContent, /1 задание урока/);
+    assert.match(container.textContent, /Повторить 1 задание/);
     assert(container.findButton('Начать повторение'));
   } finally {
     await close();
@@ -791,7 +849,8 @@ test('finishing the last review keeps the earned minute and the remaining portio
   assert.equal(after.minutesDone, 1);
   assert.equal(after.minutes, 6);
   const html = render(after);
-  assert.match(html, /Заданий выполнено <strong[^>]*>1<\/strong>/);
+  assert.equal(after.tasks, 1);
+  assert.doesNotMatch(html, /Начать повторение/);
   assert.doesNotMatch(html, /1\/0|План на сегодня выполнен/);
 });
 
@@ -1068,17 +1127,26 @@ test('mounted Today waits for confirmation of the last required task and keeps a
     const learning = { snapshot, accountScope: null, status: ids.length ? 'saving' : 'saved', pendingEventIds } as Learning;
     await act(() => root.render(createElement(TodayPage, { learning, navigate() {}, sessionMemory })));
   };
+  const confirmed = (id: string) => todayViewData({
+    snapshot, now, pendingEventIds: new Set([id]),
+    content: { index, projection, continuation: undefined, savedSession: false,
+      bookmarked: false, example: undefined, review: null },
+  });
   try {
     await show(practice[4].id);
-    assert.match(container.textContent, /Заданий подтверждено 4/);
+    assert.equal(confirmed(practice[4].id).tasks, 4);
+    assert.match(container.textContent, /Ждём подтверждения/);
+    assert.equal(container.findButton('Продолжить урок'), undefined);
     assert.doesNotMatch(container.textContent, /План на сегодня выполнен|Дневная порция выполнена|всё повторено/);
     await show();
-    assert.match(container.textContent, /План на сегодня выполнен/);
-    assert.match(container.textContent, /Дневная порция выполнена5 заданий/);
+    assert.equal(view(snapshot).done, true);
+    assert.equal(view(snapshot).tasks, 5);
+    assert(container.findButton('Продолжить урок'));
     assert.doesNotMatch(container.textContent, /Ждём подтверждения/);
     snapshot.study.push({ ...snapshot.study[4], id: 'repeat' });
     await show('repeat');
-    assert.match(container.textContent, /Заданий подтверждено 5/);
+    assert.equal(confirmed('repeat').tasks, 5);
+    assert.match(container.textContent, /Ждём подтверждения/);
     await show('unknown');
     assert.doesNotMatch(container.textContent, /Заданий выполнено|Заданий подтверждено|План на сегодня выполнен/);
   } finally {
@@ -1255,23 +1323,45 @@ test('a stored round rejected by current content is removed, so session entry ca
   assert.equal(rows.has(key), true);
 });
 
-test('the Air layout: greeting, hero ring, plan strip, constellation, altitude', () => {
+test('Сегодня показывает один активный шаг, длительность и семь дней практики', () => {
   const data = view({ ...emptySnapshot(), study: [visit(studyChapter)] });
   const html = render(data);
-  assert.match(html, /<h1[^>]*rl-ds-visually-hidden[^>]*>Сегодня<\/h1>/);
-  assert.match(html, /class="rl-today-greeting"><span lang="ro" class="rl-ds-ro">Bună (dimineața|ziua|seara)<\/span><span>[^<]+<\/span>/);
-  assert.doesNotMatch(html, /<time dateTime=[^>]*>[^<]*(понедельник|вторник|среда|четверг|пятница|суббота|воскресенье)/i, 'the date lives in the top bar');
-  assert.match(html, /data-variant="go"/);
-  assert.match(html, /rl-ds-go-value/);
-  assert.equal((html.match(/<span data-state="(done|current|pending)" style="flex-grow:/g) ?? []).length, data.plan.length);
-  assert.match(html, /aria-label="Дни с практикой на этой неделе"/);
-  assert.equal((html.match(/class="rl-today-star"/g) ?? []).length, 7);
-  assert.match(html, /Закреплено глав/);
-  assert.match(html, /class="rl-today-meter" aria-hidden="true"/);
-  assert.doesNotMatch(html, /Слова дня/, 'without vocabulary no chips are drawn');
+  assert.match(html, /<h1[^>]*>План на сегодня · 10 минут/);
+  assert.match(html, /10 минут в день · Быстрый путь/);
+  assert.doesNotMatch(html, /<time dateTime=|Слова дня|нет данных/);
+  assert.equal(html.match(/class="rl-day-primary"/g)?.length, 1);
+  assert.equal(html.match(/aria-current="step"/g)?.length, 1);
+  const list = html.match(/<ol class="rl-day-steps"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(list);
+  assert.doesNotMatch(list, /data-done="true"/);
+  const rows = [...list.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.deepEqual(data.speaking.steps.map(s => s.page), ['learn', 'talk']);
+  assert.equal(rows.length, 2);
+  data.speaking.steps.forEach((step, i) => {
+    assert.ok(step.minutes > 0 && rows[i][1].includes(minutesLabel(step.minutes)));
+    assert.ok(step.title && rows[i][1].includes(step.title));
+  });
+  assert.match(html, /На этой неделе/);
+  assert.equal(html.match(/data-active="/g)?.length, 7);
+  assert.equal(html.match(/aria-current="date"/g)?.length, 1);
 });
 
-test('the hero ring shows the progress of the current chapter', () => {
+test('цель в минутах исключает длинные паузы и сохраняет старую норму заданий', () => {
+  const snapshot = emptySnapshot();
+  snapshot.preferences.dailyTarget = 15;
+  snapshot.preferences.dailyMinutes = 5;
+  snapshot.preferences.route = 'full';
+  const items = first.exercises.filter(item => item.mode === 'practice');
+  snapshot.study = [0, 2, 5, 7, 8].map((minute, i) =>
+    studyAttempt(first, items[i], new Date(+now + minute * 60000).toISOString()));
+  const data = view(snapshot, new Date(+now + 480000));
+  assert.equal(data.target, 15);
+  assert.equal(data.speaking.elapsed, 5);
+  assert.match(render(data), /Сегодня 5 минут · План выполнен/);
+  assert.match(render(data), /5 минут в день · Весь курс/);
+});
+
+test('the continuation tracks the progress of the current chapter', () => {
   const none = view({ ...emptySnapshot(), study: [visit(studyChapter)] });
   assert.equal(none.next?.progress, 0);
   const answered = view({ ...emptySnapshot(), study: [studyAttempt(studyChapter, studyChapter.exercises.find(item => item.mode === 'practice')!)] });
@@ -1283,9 +1373,9 @@ test('words of the day render with listening buttons and without side effects', 
   const html = renderToString(createElement(TodayPageContent, {
     data, navigate() {}, vocabulary: [{ ro: 'apă', ru: 'вода' }, { ro: 'pâine', ru: 'хлеб' }, { ro: 'casă', ru: 'дом' }],
   }));
-  assert.match(html, /Слова дня/);
+  assert.match(html, /Послушай и повтори/);
   assert.equal((html.match(/aria-label="Послушать «/g) ?? []).length, 2);
-  assert.match(html, /lang="ro" class="rl-ds-ro">(apă|pâine|casă)</);
+  assert.match(html, /lang="ro">(apă|pâine|casă)</);
 });
 
 test('vocabulary comes from the current chapter, else the previous one, and failures are silent', async () => {

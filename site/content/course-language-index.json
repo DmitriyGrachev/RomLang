@@ -77137,6 +77137,2517 @@
       "note": "",
       "scope": "A1.04",
       "source": "content/practice-a1.1.json"
+    },
+    {
+      "word": "sănătos",
+      "ru": "здоровый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "sănătos"
+    },
+    {
+      "word": "sănătoasă",
+      "ru": "здоровый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "sănătos",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "sănătoși",
+      "ru": "здоровый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "sănătos",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "sănătoase",
+      "ru": "здоровый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "sănătos",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "stomac",
+      "ru": "желудок",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "stomac"
+    },
+    {
+      "word": "stomacuri",
+      "ru": "желудок",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "stomac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "stomacul",
+      "ru": "желудок",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "stomac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gripă",
+      "ru": "грипп",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "gripă"
+    },
+    {
+      "word": "gripe",
+      "ru": "грипп",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "gripă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gripa",
+      "ru": "грипп",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "gripă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "stomatolog",
+      "ru": "стоматолог",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "stomatolog"
+    },
+    {
+      "word": "stomatologi",
+      "ru": "стоматолог",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "stomatolog",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "stomatologul",
+      "ru": "стоматолог",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "stomatolog",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cremă",
+      "ru": "крем",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "cremă"
+    },
+    {
+      "word": "creme",
+      "ru": "крем",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "cremă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "crema",
+      "ru": "крем",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "cremă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "plită",
+      "ru": "варочная панель",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "plită"
+    },
+    {
+      "word": "plite",
+      "ru": "варочная панель",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "plită",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "plita",
+      "ru": "варочная панель",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "plită",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "șifonier",
+      "ru": "шкаф для одежды",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șifonier"
+    },
+    {
+      "word": "șifoniere",
+      "ru": "шкаф для одежды",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șifonier",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "șifonierul",
+      "ru": "шкаф для одежды",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șifonier",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "confortabil",
+      "ru": "удобный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "confortabil"
+    },
+    {
+      "word": "confortabilă",
+      "ru": "удобный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "confortabil",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "confortabili",
+      "ru": "удобный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "confortabil",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "confortabile",
+      "ru": "удобный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "confortabil",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "șampon",
+      "ru": "шампунь",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șampon"
+    },
+    {
+      "word": "șampoane",
+      "ru": "шампунь",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șampon",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "șamponul",
+      "ru": "шампунь",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șampon",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "descuia",
+      "ru": "отпирать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a descuia"
+    },
+    {
+      "word": "descui",
+      "ru": "отпирать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a descuia",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "descuie",
+      "ru": "отпирать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a descuia",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "descuiat",
+      "ru": "отпирать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a descuia",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "usca",
+      "ru": "сушить",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a usca"
+    },
+    {
+      "word": "usuc",
+      "ru": "сушить",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a usca",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "usucă",
+      "ru": "сушить",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a usca",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "uscat",
+      "ru": "сушить",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a usca",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "murdar",
+      "ru": "грязный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "murdar"
+    },
+    {
+      "word": "murdară",
+      "ru": "грязный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "murdar",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "murdari",
+      "ru": "грязный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "murdar",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "murdare",
+      "ru": "грязный",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "murdar",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "sparge",
+      "ru": "разбивать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a sparge"
+    },
+    {
+      "word": "sparg",
+      "ru": "разбивать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a sparge",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "spart",
+      "ru": "разбивать",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "a sparge",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mămăligă",
+      "ru": "мамалыга",
+      "note": "Мамалыга — густая каша из кукурузной крупы.",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "mămăligă"
+    },
+    {
+      "word": "mămăligi",
+      "ru": "мамалыга",
+      "note": "Мамалыга — густая каша из кукурузной крупы.",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "mămăligă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mămăliga",
+      "ru": "мамалыга",
+      "note": "Мамалыга — густая каша из кукурузной крупы.",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "mămăligă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cireașă",
+      "ru": "черешня",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "cireașă"
+    },
+    {
+      "word": "cireșe",
+      "ru": "черешня",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "cireașă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cireașa",
+      "ru": "черешня",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "cireașă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "șuncă",
+      "ru": "ветчина",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șuncă"
+    },
+    {
+      "word": "șunci",
+      "ru": "ветчина",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șuncă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "șunca",
+      "ru": "ветчина",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "șuncă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "educatoare",
+      "ru": "воспитательница в детском саду",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "educatoare"
+    },
+    {
+      "word": "educatoarea",
+      "ru": "воспитательница в детском саду",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "educatoare",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "economist",
+      "ru": "экономист",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "economist"
+    },
+    {
+      "word": "economiști",
+      "ru": "экономист",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "economist",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "economistul",
+      "ru": "экономист",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "economist",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "chirurg",
+      "ru": "хирург",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "chirurg"
+    },
+    {
+      "word": "chirurgi",
+      "ru": "хирург",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "chirurg",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "chirurgul",
+      "ru": "хирург",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "chirurg",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "muncitor",
+      "ru": "рабочий",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "muncitor"
+    },
+    {
+      "word": "muncitori",
+      "ru": "рабочий",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "muncitor",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "muncitorul",
+      "ru": "рабочий",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "muncitor",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "auriu",
+      "ru": "золотистый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "auriu"
+    },
+    {
+      "word": "aurie",
+      "ru": "золотистый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "auriu",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "aurii",
+      "ru": "золотистый",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "auriu",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mall",
+      "ru": "торговый центр",
+      "note": "Читается «мол».",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "mall"
+    },
+    {
+      "word": "malluri",
+      "ru": "торговый центр",
+      "note": "Читается «мол».",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "mall",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mallul",
+      "ru": "торговый центр",
+      "note": "Читается «мол».",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "mall",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "policlinică",
+      "ru": "поликлиника",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "policlinică"
+    },
+    {
+      "word": "policlinici",
+      "ru": "поликлиника",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "policlinică",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "policlinica",
+      "ru": "поликлиника",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "policlinică",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "distracție",
+      "ru": "веселье, развлечение",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "distracție"
+    },
+    {
+      "word": "distracții",
+      "ru": "веселье, развлечение",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "distracție",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "distracția",
+      "ru": "веселье, развлечение",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "distracție",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "camping",
+      "ru": "кемпинг, стоянка для палаток",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "camping"
+    },
+    {
+      "word": "campinguri",
+      "ru": "кемпинг, стоянка для палаток",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "camping",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "campingul",
+      "ru": "кемпинг, стоянка для палаток",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "camping",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "computer",
+      "ru": "компьютер",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "computer"
+    },
+    {
+      "word": "computere",
+      "ru": "компьютер",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "computer",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "computerul",
+      "ru": "компьютер",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "computer",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "rufă",
+      "ru": "бельё",
+      "note": "Одна вещь — o rufă. Чаще говорят rufe, например rufe curate — чистое бельё.",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "rufe"
+    },
+    {
+      "word": "rufe",
+      "ru": "бельё",
+      "note": "Одна вещь — o rufă. Чаще говорят rufe, например rufe curate — чистое бельё.",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "rufe",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "rufa",
+      "ru": "бельё",
+      "note": "Одна вещь — o rufă. Чаще говорят rufe, например rufe curate — чистое бельё.",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "rufe",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "poștă",
+      "ru": "почта, почтовое отделение",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "poștă"
+    },
+    {
+      "word": "poște",
+      "ru": "почта, почтовое отделение",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "poștă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "poșta",
+      "ru": "почта, почтовое отделение",
+      "note": "",
+      "source": "content/lexicon/A1-05.json",
+      "lemma": "poștă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "blugi",
+      "ru": "джинсы",
+      "note": "O pereche de blugi — одна пара джинсов.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "blugi"
+    },
+    {
+      "word": "blugii",
+      "ru": "джинсы",
+      "note": "O pereche de blugi — одна пара джинсов.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "blugi",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încălțăminte",
+      "ru": "обувь",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "încălțăminte"
+    },
+    {
+      "word": "încălțămintea",
+      "ru": "обувь",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "încălțăminte",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "bumbac",
+      "ru": "хлопок",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "bumbac"
+    },
+    {
+      "word": "bumbacul",
+      "ru": "хлопок",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "bumbac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "strâmt",
+      "ru": "тесный; узкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "strâmt"
+    },
+    {
+      "word": "strâmtă",
+      "ru": "тесный; узкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "strâmt",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "strâmți",
+      "ru": "тесный; узкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "strâmt",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "strâmte",
+      "ru": "тесный; узкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "strâmt",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "larg",
+      "ru": "свободный; широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "larg"
+    },
+    {
+      "word": "largă",
+      "ru": "свободный; широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "larg",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "largi",
+      "ru": "свободный; широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "larg",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "halat",
+      "ru": "халат",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "halat"
+    },
+    {
+      "word": "halate",
+      "ru": "халат",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "halat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "halatul",
+      "ru": "халат",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "halat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "dungă",
+      "ru": "полоска; полоса",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dungă"
+    },
+    {
+      "word": "dungi",
+      "ru": "полоска; полоса",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dungă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "dunga",
+      "ru": "полоска; полоса",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dungă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "costum",
+      "ru": "костюм",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "costum"
+    },
+    {
+      "word": "costume",
+      "ru": "костюм",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "costum",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "costumul",
+      "ru": "костюм",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "costum",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "bijuterie",
+      "ru": "украшение; драгоценность",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "bijuterie"
+    },
+    {
+      "word": "bijuterii",
+      "ru": "украшение; драгоценность",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "bijuterie",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "bijuteria",
+      "ru": "украшение; драгоценность",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "bijuterie",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încălța",
+      "ru": "обуваться",
+      "note": "A se încălța — обуваться. Tu te încalți — ты обуваешься.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se încălța"
+    },
+    {
+      "word": "încalț",
+      "ru": "обуваться",
+      "note": "A se încălța — обуваться. Tu te încalți — ты обуваешься.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se încălța",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încalță",
+      "ru": "обуваться",
+      "note": "A se încălța — обуваться. Tu te încalți — ты обуваешься.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se încălța",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încălțat",
+      "ru": "обуваться",
+      "note": "A se încălța — обуваться. Tu te încalți — ты обуваешься.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se încălța",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "găină",
+      "ru": "курица",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "găină"
+    },
+    {
+      "word": "găini",
+      "ru": "курица",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "găină",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "găina",
+      "ru": "курица",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "găină",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "rață",
+      "ru": "утка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "rață"
+    },
+    {
+      "word": "rațe",
+      "ru": "утка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "rață",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "rața",
+      "ru": "утка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "rață",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gâscă",
+      "ru": "гусыня",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gâscă"
+    },
+    {
+      "word": "gâște",
+      "ru": "гусыня",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gâscă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gâsca",
+      "ru": "гусыня",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gâscă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "fluture",
+      "ru": "бабочка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "fluture"
+    },
+    {
+      "word": "fluturi",
+      "ru": "бабочка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "fluture",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "fluturele",
+      "ru": "бабочка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "fluture",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "țânțar",
+      "ru": "комар",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "țânțar"
+    },
+    {
+      "word": "țânțari",
+      "ru": "комар",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "țânțar",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "țânțarul",
+      "ru": "комар",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "țânțar",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gândac",
+      "ru": "жук",
+      "note": "Gândac de bucătărie — таракан.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gândac"
+    },
+    {
+      "word": "gândaci",
+      "ru": "жук",
+      "note": "Gândac de bucătărie — таракан.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gândac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gândacul",
+      "ru": "жук",
+      "note": "Gândac de bucătărie — таракан.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gândac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "tradiție",
+      "ru": "традиция",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "tradiție"
+    },
+    {
+      "word": "tradiții",
+      "ru": "традиция",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "tradiție",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "tradiția",
+      "ru": "традиция",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "tradiție",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "sarma",
+      "ru": "голубец",
+      "note": "Один голубец — o sarma, два — două sarmale.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "sarma"
+    },
+    {
+      "word": "sarmale",
+      "ru": "голубец",
+      "note": "Один голубец — o sarma, два — două sarmale.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "sarma",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "sarmaua",
+      "ru": "голубец",
+      "note": "Один голубец — o sarma, два — două sarmale.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "sarma",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "adidași",
+      "ru": "кроссовки",
+      "note": "Одна кроссовка — un adidas. Пара кроссовок — o pereche de adidași.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "adidași"
+    },
+    {
+      "word": "adidașii",
+      "ru": "кроссовки",
+      "note": "Одна кроссовка — un adidas. Пара кроссовок — o pereche de adidași.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "adidași",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "pasăre",
+      "ru": "птица",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "pasăre"
+    },
+    {
+      "word": "păsări",
+      "ru": "птица",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "pasăre",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "pasărea",
+      "ru": "птица",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "pasăre",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "petrecere",
+      "ru": "вечеринка; праздник",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "petrecere"
+    },
+    {
+      "word": "petreceri",
+      "ru": "вечеринка; праздник",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "petrecere",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "petrecerea",
+      "ru": "вечеринка; праздник",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "petrecere",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "zmeură",
+      "ru": "малина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "zmeură"
+    },
+    {
+      "word": "zmeura",
+      "ru": "малина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "zmeură",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "piersică",
+      "ru": "персик",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "piersică"
+    },
+    {
+      "word": "piersici",
+      "ru": "персик",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "piersică",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "piersica",
+      "ru": "персик",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "piersică",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "caisă",
+      "ru": "абрикос",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "caisă"
+    },
+    {
+      "word": "caise",
+      "ru": "абрикос",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "caisă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "caisa",
+      "ru": "абрикос",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "caisă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "nucă",
+      "ru": "грецкий орех",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "nucă"
+    },
+    {
+      "word": "nuci",
+      "ru": "грецкий орех",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "nucă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "nuca",
+      "ru": "грецкий орех",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "nucă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "dovlecel",
+      "ru": "кабачок",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dovlecel"
+    },
+    {
+      "word": "dovlecei",
+      "ru": "кабачок",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dovlecel",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "dovlecelul",
+      "ru": "кабачок",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dovlecel",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vânătă",
+      "ru": "баклажан",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "vânătă"
+    },
+    {
+      "word": "vinete",
+      "ru": "баклажан",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "vânătă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vânăta",
+      "ru": "баклажан",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "vânătă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "conopidă",
+      "ru": "цветная капуста",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "conopidă"
+    },
+    {
+      "word": "conopide",
+      "ru": "цветная капуста",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "conopidă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "conopida",
+      "ru": "цветная капуста",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "conopidă",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "spanac",
+      "ru": "шпинат",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "spanac"
+    },
+    {
+      "word": "spanacul",
+      "ru": "шпинат",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "spanac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "ridiche",
+      "ru": "редиска",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "ridiche"
+    },
+    {
+      "word": "ridichi",
+      "ru": "редиска",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "ridiche",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "ridichea",
+      "ru": "редиска",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "ridiche",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "dovleac",
+      "ru": "тыква",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dovleac"
+    },
+    {
+      "word": "dovleci",
+      "ru": "тыква",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dovleac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "dovleacul",
+      "ru": "тыква",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "dovleac",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "porumb",
+      "ru": "кукуруза",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "porumb"
+    },
+    {
+      "word": "porumbul",
+      "ru": "кукуруза",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "porumb",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mărar",
+      "ru": "укроп",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "mărar"
+    },
+    {
+      "word": "mărarul",
+      "ru": "укроп",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "mărar",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mură",
+      "ru": "ежевика",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "mură"
+    },
+    {
+      "word": "mure",
+      "ru": "ежевика",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "mură",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mura",
+      "ru": "ежевика",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "mură",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "salam",
+      "ru": "колбаса",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "salam"
+    },
+    {
+      "word": "salamuri",
+      "ru": "колбаса",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "salam",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "salamul",
+      "ru": "колбаса",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "salam",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gem",
+      "ru": "джем",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gem"
+    },
+    {
+      "word": "gemuri",
+      "ru": "джем",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gem",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "gemul",
+      "ru": "джем",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "gem",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "curcan",
+      "ru": "индюк; индейка (мясо)",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "curcan"
+    },
+    {
+      "word": "curcani",
+      "ru": "индюк; индейка (мясо)",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "curcan",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "curcanul",
+      "ru": "индюк; индейка (мясо)",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "curcan",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "miel",
+      "ru": "ягнёнок; ягнятина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "miel"
+    },
+    {
+      "word": "miei",
+      "ru": "ягнёнок; ягнятина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "miel",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "mielul",
+      "ru": "ягнёнок; ягнятина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "miel",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "crevete",
+      "ru": "креветка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "crevete"
+    },
+    {
+      "word": "creveți",
+      "ru": "креветка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "crevete",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "crevetele",
+      "ru": "креветка",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "crevete",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "prepara",
+      "ru": "готовить; приготовить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a prepara"
+    },
+    {
+      "word": "prepar",
+      "ru": "готовить; приготовить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a prepara",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "prepară",
+      "ru": "готовить; приготовить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a prepara",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "preparat",
+      "ru": "готовить; приготовить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a prepara",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "unge",
+      "ru": "смазывать; намазывать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a unge"
+    },
+    {
+      "word": "ung",
+      "ru": "смазывать; намазывать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a unge",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "uns",
+      "ru": "смазывать; намазывать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a unge",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "oftalmolog",
+      "ru": "офтальмолог",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "oftalmolog"
+    },
+    {
+      "word": "oftalmologi",
+      "ru": "офтальмолог",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "oftalmolog",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "oftalmologul",
+      "ru": "офтальмолог",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "oftalmolog",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cardiolog",
+      "ru": "кардиолог",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cardiolog"
+    },
+    {
+      "word": "cardiologi",
+      "ru": "кардиолог",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cardiolog",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cardiologul",
+      "ru": "кардиолог",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cardiolog",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "medicină",
+      "ru": "медицина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "medicină"
+    },
+    {
+      "word": "medicina",
+      "ru": "медицина",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "medicină",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vitamină",
+      "ru": "витамин",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "vitamină"
+    },
+    {
+      "word": "vitamine",
+      "ru": "витамин",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "vitamină",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vitamina",
+      "ru": "витамин",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "vitamină",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vindeca",
+      "ru": "вылечить, залечить",
+      "note": "A se vindeca — выздоравливать, заживать.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a vindeca"
+    },
+    {
+      "word": "vindec",
+      "ru": "вылечить, залечить",
+      "note": "A se vindeca — выздоравливать, заживать.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a vindeca",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vindecă",
+      "ru": "вылечить, залечить",
+      "note": "A se vindeca — выздоравливать, заживать.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a vindeca",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "vindecat",
+      "ru": "вылечить, залечить",
+      "note": "A se vindeca — выздоравливать, заживать.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a vindeca",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "alimentație",
+      "ru": "питание",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "alimentație"
+    },
+    {
+      "word": "alimentații",
+      "ru": "питание",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "alimentație",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "alimentația",
+      "ru": "питание",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "alimentație",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "grăsime",
+      "ru": "жир",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "grăsime"
+    },
+    {
+      "word": "grăsimi",
+      "ru": "жир",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "grăsime",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "grăsimea",
+      "ru": "жир",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "grăsime",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "telefona",
+      "ru": "звонить по телефону",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a telefona"
+    },
+    {
+      "word": "telefonez",
+      "ru": "звонить по телефону",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a telefona",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "telefonează",
+      "ru": "звонить по телефону",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a telefona",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "telefonat",
+      "ru": "звонить по телефону",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a telefona",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "ierta",
+      "ru": "прощать; простить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a ierta"
+    },
+    {
+      "word": "iert",
+      "ru": "прощать; простить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a ierta",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "iartă",
+      "ru": "прощать; простить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a ierta",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "iertat",
+      "ru": "прощать; простить",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a ierta",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "tăcea",
+      "ru": "молчать; замолчать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a tăcea"
+    },
+    {
+      "word": "tac",
+      "ru": "молчать; замолчать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a tăcea",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "tace",
+      "ru": "молчать; замолчать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a tăcea",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "tăcut",
+      "ru": "молчать; замолчать",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a tăcea",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "speria",
+      "ru": "пугаться; испугаться",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se speria"
+    },
+    {
+      "word": "sperii",
+      "ru": "пугаться; испугаться",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se speria",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "sperie",
+      "ru": "пугаться; испугаться",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se speria",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "speriat",
+      "ru": "пугаться; испугаться",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a se speria",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "visa",
+      "ru": "видеть во сне; мечтать",
+      "note": "A visa la ceva — мечтать о чём-то.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a visa"
+    },
+    {
+      "word": "visez",
+      "ru": "видеть во сне; мечтать",
+      "note": "A visa la ceva — мечтать о чём-то.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a visa",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "visează",
+      "ru": "видеть во сне; мечтать",
+      "note": "A visa la ceva — мечтать о чём-то.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a visa",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "visat",
+      "ru": "видеть во сне; мечтать",
+      "note": "A visa la ceva — мечтать о чём-то.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a visa",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cuminte",
+      "ru": "послушный; благоразумный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cuminte"
+    },
+    {
+      "word": "cuminți",
+      "ru": "послушный; благоразумный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cuminte",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încântat",
+      "ru": "очень рад; в восторге",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "încântat"
+    },
+    {
+      "word": "încântată",
+      "ru": "очень рад; в восторге",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "încântat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încântați",
+      "ru": "очень рад; в восторге",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "încântat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "încântate",
+      "ru": "очень рад; в восторге",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "încântat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "darnic",
+      "ru": "щедрый",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "darnic"
+    },
+    {
+      "word": "darnică",
+      "ru": "щедрый",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "darnic",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "darnici",
+      "ru": "щедрый",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "darnic",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "darnice",
+      "ru": "щедрый",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "darnic",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "deștept",
+      "ru": "умный; сообразительный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "deștept"
+    },
+    {
+      "word": "deșteaptă",
+      "ru": "умный; сообразительный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "deștept",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "deștepți",
+      "ru": "умный; сообразительный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "deștept",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "deștepte",
+      "ru": "умный; сообразительный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "deștept",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "situat",
+      "ru": "расположенный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "situat"
+    },
+    {
+      "word": "situată",
+      "ru": "расположенный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "situat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "situați",
+      "ru": "расположенный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "situat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "situate",
+      "ru": "расположенный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "situat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "lat",
+      "ru": "широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "lat"
+    },
+    {
+      "word": "lată",
+      "ru": "широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "lat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "lați",
+      "ru": "широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "lat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "late",
+      "ru": "широкий",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "lat",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "depărtare",
+      "ru": "даль; расстояние",
+      "note": "În depărtare — вдали.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "depărtare"
+    },
+    {
+      "word": "depărtări",
+      "ru": "даль; расстояние",
+      "note": "În depărtare — вдали.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "depărtare",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "depărtarea",
+      "ru": "даль; расстояние",
+      "note": "În depărtare — вдали.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "depărtare",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cetate",
+      "ru": "крепость",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cetate"
+    },
+    {
+      "word": "cetăți",
+      "ru": "крепость",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cetate",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cetatea",
+      "ru": "крепость",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "cetate",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "superb",
+      "ru": "великолепный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "superb"
+    },
+    {
+      "word": "superbă",
+      "ru": "великолепный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "superb",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "superbi",
+      "ru": "великолепный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "superb",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "superbe",
+      "ru": "великолепный",
+      "note": "",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "superb",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "lovi",
+      "ru": "ударить; задеть",
+      "note": "A se lovi — удариться, ушибиться.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a lovi"
+    },
+    {
+      "word": "lovesc",
+      "ru": "ударить; задеть",
+      "note": "A se lovi — удариться, ушибиться.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a lovi",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "lovește",
+      "ru": "ударить; задеть",
+      "note": "A se lovi — удариться, ушибиться.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a lovi",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "lovit",
+      "ru": "ударить; задеть",
+      "note": "A se lovi — удариться, ушибиться.",
+      "source": "content/lexicon/A2-07.json",
+      "lemma": "a lovi",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "carieră",
+      "ru": "карьера",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "carieră"
+    },
+    {
+      "word": "cariere",
+      "ru": "карьера",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "carieră",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "cariera",
+      "ru": "карьера",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "carieră",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "învățământ",
+      "ru": "образование, система образования",
+      "note": "В значении «образование» употребляй в единственном числе. A trage învățăminte — извлечь уроки.",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "învățământ"
+    },
+    {
+      "word": "învățământul",
+      "ru": "образование, система образования",
+      "note": "В значении «образование» употребляй в единственном числе. A trage învățăminte — извлечь уроки.",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "învățământ",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "știință",
+      "ru": "наука",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "știință"
+    },
+    {
+      "word": "științe",
+      "ru": "наука",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "știință",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "știința",
+      "ru": "наука",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "știință",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "colectiv",
+      "ru": "коллектив",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "colectiv"
+    },
+    {
+      "word": "colective",
+      "ru": "коллектив",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "colectiv",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "colectivul",
+      "ru": "коллектив",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "colectiv",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "rezistență",
+      "ru": "сопротивление; выносливость",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "rezistență"
+    },
+    {
+      "word": "rezistențe",
+      "ru": "сопротивление; выносливость",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "rezistență",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "rezistența",
+      "ru": "сопротивление; выносливость",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "rezistență",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "folositor",
+      "ru": "полезный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "folositor"
+    },
+    {
+      "word": "folositoare",
+      "ru": "полезный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "folositor",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "folositori",
+      "ru": "полезный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "folositor",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "emisiune",
+      "ru": "передача на радио или телевидении",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "emisiune"
+    },
+    {
+      "word": "emisiuni",
+      "ru": "передача на радио или телевидении",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "emisiune",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "emisiunea",
+      "ru": "передача на радио или телевидении",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "emisiune",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "arhitectură",
+      "ru": "архитектура",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "arhitectură"
+    },
+    {
+      "word": "arhitecturi",
+      "ru": "архитектура",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "arhitectură",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "arhitectura",
+      "ru": "архитектура",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "arhitectură",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "război",
+      "ru": "война",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "război"
+    },
+    {
+      "word": "războaie",
+      "ru": "война",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "război",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "războiul",
+      "ru": "война",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "război",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "civilizație",
+      "ru": "цивилизация",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "civilizație"
+    },
+    {
+      "word": "civilizații",
+      "ru": "цивилизация",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "civilizație",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "civilizația",
+      "ru": "цивилизация",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "civilizație",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "personalitate",
+      "ru": "личность; выдающийся человек",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "personalitate"
+    },
+    {
+      "word": "personalități",
+      "ru": "личность; выдающийся человек",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "personalitate",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "personalitatea",
+      "ru": "личность; выдающийся человек",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "personalitate",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "simboliza",
+      "ru": "символизировать",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "a simboliza"
+    },
+    {
+      "word": "simbolizez",
+      "ru": "символизировать",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "a simboliza",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "simbolizează",
+      "ru": "символизировать",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "a simboliza",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "simbolizat",
+      "ru": "символизировать",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "a simboliza",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "divers",
+      "ru": "разный, различный; разнообразный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "divers"
+    },
+    {
+      "word": "diversă",
+      "ru": "разный, различный; разнообразный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "divers",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "diverși",
+      "ru": "разный, различный; разнообразный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "divers",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "diverse",
+      "ru": "разный, различный; разнообразный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "divers",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "natural",
+      "ru": "естественный; натуральный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "natural"
+    },
+    {
+      "word": "naturală",
+      "ru": "естественный; натуральный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "natural",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "naturali",
+      "ru": "естественный; натуральный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "natural",
+      "meaningKind": "lemma"
+    },
+    {
+      "word": "naturale",
+      "ru": "естественный; натуральный",
+      "note": "",
+      "source": "content/lexicon/B1-09.json",
+      "lemma": "natural",
+      "meaningKind": "lemma"
     }
   ],
   "phrases": [
@@ -152616,6 +155127,174 @@
       "source": "content/lexicon/A1-04.json"
     },
     {
+      "word": "Acum sunt sănătoasă.",
+      "ru": "Теперь я здорова.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Mă doare stomacul după masă.",
+      "ru": "После еды у меня болит желудок.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Am gripă și stau acasă.",
+      "ru": "У меня грипп, сижу дома.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Mâine merg la stomatolog.",
+      "ru": "Завтра иду к стоматологу.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Aveți cremă de mâini?",
+      "ru": "У вас есть крем для рук?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Avem o plită electrică.",
+      "ru": "У нас электрическая варочная панель.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Am un șifonier în dormitor.",
+      "ru": "У меня в спальне шкаф для одежды.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Vreau un pat confortabil.",
+      "ru": "Хочу удобную кровать.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Mai avem șampon?",
+      "ru": "У нас ещё остался шампунь?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Descui ușa cu cheia.",
+      "ru": "Я открываю дверь ключом.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Usuc rufele pe balcon.",
+      "ru": "Сушу бельё на балконе.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Unde pun rufele murdare?",
+      "ru": "Куда положить грязное бельё?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Ai grijă să nu spargi paharul!",
+      "ru": "Осторожно, не разбей стакан!",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Mai vrei puțină mămăligă?",
+      "ru": "Хочешь ещё немного мамалыги?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Cât costă un kilogram de cireșe?",
+      "ru": "Сколько стоит килограмм черешни?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Aș vrea două felii de șuncă, vă rog.",
+      "ru": "Мне два ломтика ветчины, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Sora mea lucrează ca educatoare.",
+      "ru": "Моя сестра работает воспитательницей.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Tata e economist la o bancă.",
+      "ru": "Папа работает экономистом в банке.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Unchiul meu e chirurg.",
+      "ru": "Мой дядя — хирург.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Doi muncitori repară gardul.",
+      "ru": "Двое рабочих чинят забор.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Îmi place geanta aurie.",
+      "ru": "Мне нравится золотистая сумка.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Când mergem la mall?",
+      "ru": "Когда пойдём в торговый центр?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Ce autobuz merge la policlinică?",
+      "ru": "Какой автобус идёт до поликлиники?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Distracție plăcută la petrecere!",
+      "ru": "Хорошо повеселись на вечеринке!",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Stăm într-un camping lângă lac.",
+      "ru": "Мы остановились в кемпинге у озера.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Îmi place să desenez pe computer.",
+      "ru": "Мне нравится рисовать на компьютере.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Am multe rufe de spălat.",
+      "ru": "Мне надо постирать много белья.",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
+      "word": "Unde e poșta?",
+      "ru": "Где почта?",
+      "note": "",
+      "source": "content/lexicon/A1-05.json"
+    },
+    {
       "word": "București este un oraș mare.",
       "ru": "Бухарест — большой город.",
       "note": "",
@@ -156628,6 +159307,384 @@
       "ru": "Курьер позвонил мне, когда приехал.",
       "note": "",
       "source": "content/lexicon/A2-06.json"
+    },
+    {
+      "word": "Blugii ăștia îmi vin bine.",
+      "ru": "Эти джинсы на мне хорошо сидят.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Caut încălțăminte pentru iarnă.",
+      "ru": "Ищу обувь на зиму.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Tricoul e din bumbac.",
+      "ru": "Футболка из хлопка.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Pantofii sunt prea strâmți.",
+      "ru": "Туфли слишком тесные.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Îmi plac cămășile largi.",
+      "ru": "Мне нравятся свободные рубашки.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Mi-am uitat halatul la hotel.",
+      "ru": "Я забыл халат в отеле.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Ai un tricou în dungi?",
+      "ru": "У тебя есть футболка в полоску?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "La nuntă port costum.",
+      "ru": "На свадьбу я надену костюм.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Nu port bijuterii la serviciu.",
+      "ru": "На работе я не ношу украшений.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Mă încalț și vin!",
+      "ru": "Сейчас обуюсь и приду!",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Bunica are trei găini.",
+      "ru": "У бабушки три курицы.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Uite o rață cu pui!",
+      "ru": "Смотри, утка с утятами!",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Gâsca aleargă după mine!",
+      "ru": "За мной бежит гусыня!",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Un fluture a intrat în casă.",
+      "ru": "В дом залетела бабочка.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "M-a înțepat un țânțar.",
+      "ru": "Меня укусил комар.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Ai un gândac pe mânecă.",
+      "ru": "У тебя на рукаве жук.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "E o tradiție de familie.",
+      "ru": "Это семейная традиция.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Mai vrei o sarma?",
+      "ru": "Хочешь ещё один голубец?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Pot să probez adidașii ăștia?",
+      "ru": "Можно примерить эти кроссовки?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Ce pasăre cântă așa?",
+      "ru": "Что за птица так поёт?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Vii la petrecere sâmbătă?",
+      "ru": "Придёшь на вечеринку в субботу?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Cât costă o caserolă de zmeură?",
+      "ru": "Сколько стоит лоток малины?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Piersicile astea sunt mai dulci.",
+      "ru": "Эти персики слаще.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Pot să gust o caisă?",
+      "ru": "Можно попробовать абрикос?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Pune și o mână de nuci.",
+      "ru": "Добавь ещё горсть грецких орехов.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Ne ajung doi dovlecei?",
+      "ru": "Нам хватит двух кабачков?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Aș vrea două vinete, vă rog.",
+      "ru": "Мне два баклажана, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Unde e conopida pe care ai cumpărat-o?",
+      "ru": "Где цветная капуста, которую ты купил?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Cât spanac pun în omletă?",
+      "ru": "Сколько шпината положить в омлет?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Mai luăm o legătură de ridichi?",
+      "ru": "Возьмём ещё пучок редиски?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Aveți un dovleac mai mic?",
+      "ru": "У вас есть тыква поменьше?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Am luat doi știuleți de porumb.",
+      "ru": "Я купил два початка кукурузы.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "La final, adaugă mărarul tocat.",
+      "ru": "В конце добавь нарезанный укроп.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Murele sunt mai ieftine decât afinele.",
+      "ru": "Ежевика дешевле черники.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Taie salamul în felii subțiri.",
+      "ru": "Нарежь колбасу тонкими ломтиками.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Îmi dai gemul de caise, te rog?",
+      "ru": "Передашь мне абрикосовый джем, пожалуйста?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Preferi carne de pui sau de curcan?",
+      "ru": "Тебе больше нравится курица или индейка?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "De Paște facem friptură de miel.",
+      "ru": "На Пасху мы запекаем ягнятину.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Apoi pune creveții în tigaie.",
+      "ru": "Затем выложи креветки на сковороду.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Vrei să prepar eu sosul?",
+      "ru": "Хочешь, я приготовлю соус?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Unge tava cu puțin unt.",
+      "ru": "Слегка смажь противень сливочным маслом.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Am programare la oftalmolog.",
+      "ru": "Я записан к офтальмологу.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Când mă poate primi cardiologul?",
+      "ru": "Когда кардиолог может меня принять?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Sora mea studiază medicina.",
+      "ru": "Моя сестра изучает медицину.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Ce vitamine iei acum?",
+      "ru": "Какие витамины ты сейчас принимаешь?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Cum pot să vindec rana mai repede?",
+      "ru": "Как мне быстрее залечить рану?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Medicul mă întreabă despre alimentație.",
+      "ru": "Врач спрашивает, как я питаюсь.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Câtă grăsime are iaurtul?",
+      "ru": "Сколько жира в йогурте?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Vă telefonez după prânz.",
+      "ru": "Я вам позвоню после обеда.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Mă ierți că am întârziat?",
+      "ru": "Простишь меня за опоздание?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "De ce taci?",
+      "ru": "Почему ты молчишь?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Mă sperii de tunete.",
+      "ru": "Я пугаюсь грома.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Visez la o vacanță.",
+      "ru": "Мечтаю об отпуске.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Fii cuminte la bunica!",
+      "ru": "Веди себя хорошо у бабушки!",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Sunt încântat de idee!",
+      "ru": "Я в восторге от этой идеи!",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Bunicul e darnic de Crăciun.",
+      "ru": "На Рождество дедушка щедр на подарки.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "E mai deștept decât mine.",
+      "ru": "Он умнее меня.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Hotelul e situat lângă gară.",
+      "ru": "Отель находится рядом с вокзалом.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Drumul acesta e mai lat.",
+      "ru": "Эта дорога шире.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "În depărtare se văd munții.",
+      "ru": "Вдали видны горы.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Cum ajungem la cetate?",
+      "ru": "Как нам добраться до крепости?",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "De aici avem o priveliște superbă.",
+      "ru": "Отсюда открывается великолепный вид.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
+    },
+    {
+      "word": "Am lovit bordura cu roata.",
+      "ru": "Я задел колесом бордюр.",
+      "note": "",
+      "source": "content/lexicon/A2-07.json"
     },
     {
       "word": "Pe curând, Maria!",
@@ -161938,6 +164995,90 @@
       "ru": "Ферма нанимает подённых работников на сбор яблок.",
       "note": "",
       "source": "content/lexicon/B1-08.json"
+    },
+    {
+      "word": "Vreau o carieră în cercetare.",
+      "ru": "Хочу сделать карьеру в науке.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Lucrez în învățământ de zece ani.",
+      "ru": "Я уже десять лет работаю в сфере образования.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Avem un club de știință la școală.",
+      "ru": "У нас в школе есть научный кружок.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Mă simt bine în noul colectiv.",
+      "ru": "Мне нравится в новом коллективе.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Propunerea a întâmpinat rezistență din partea colegilor.",
+      "ru": "Коллеги выступили против этого предложения.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Exemplele tale mi-au fost foarte folositoare.",
+      "ru": "Твои примеры мне очень пригодились.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Am auzit știrea într-o emisiune la radio.",
+      "ru": "Я услышал эту новость в радиопередаче.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Îmi place arhitectura centrului vechi.",
+      "ru": "Мне нравится архитектура старого центра.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Bunica era copil când a început războiul.",
+      "ru": "Когда началась война, бабушка была ребёнком.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Articolul descrie viața cotidiană în civilizația romană.",
+      "ru": "В статье рассказывается о повседневной жизни древних римлян.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Filmul prezintă trei personalități ale culturii române.",
+      "ru": "Фильм рассказывает о трёх выдающихся деятелях румынской культуры.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Știi ce simbolizează ramura de măslin?",
+      "ru": "Знаешь, что символизирует оливковая ветвь?",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Am citit diverse interpretări ale romanului.",
+      "ru": "Я читал разные толкования романа.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
+    },
+    {
+      "word": "Prefer un ton natural în interviuri.",
+      "ru": "Мне нравится, когда в интервью говорят естественно.",
+      "note": "",
+      "source": "content/lexicon/B1-09.json"
     },
     {
       "word": "Nu abandonăm proiectul din cauza unei întârzieri.",

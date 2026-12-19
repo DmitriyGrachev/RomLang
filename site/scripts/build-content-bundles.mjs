@@ -4,6 +4,12 @@ import {mkdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
+import d0 from '../content/dialogues/A0.json' with {type: 'json'};
+import d1 from '../content/dialogues/A1.json' with {type: 'json'};
+import d2 from '../content/dialogues/A2.json' with {type: 'json'};
+import dt from '../content/dialogues/topics.json' with {type: 'json'};
+import extraPractice from '../content/extra-practice.json' with {type: 'json'};
+import topics from '../content/topics.json' with {type: 'json'};
 import editions from '../content/deep/editions.json' with {type: 'json'};
 import A1 from '../content/presentation/A1.json' with {type: 'json'};
 import A2 from '../content/presentation/A2.json' with {type: 'json'};
@@ -296,6 +302,9 @@ export function buildContentBundles(out) {
     const words = dictionary.filter(word => word.moduleId.split('.')[0] === level);
     add('dict', level, {words, recall: words.map(({id}) => catalog.wordRecall.get(id))});
   }
+  add('dialogues', 'all', [...d0, ...d1, ...d2, ...dt]);
+  add('extra-practice', 'all', extraPractice);
+  for (const {id, cards} of topics) add('topics', id, cards);
   add('phrases', 'A0', {words: [...phraseMap.values()], recall: [...phraseRecall.values()]});
   for (const group of endingGroups) add('endings', group, endingCards.filter(card => card.group === group));
 

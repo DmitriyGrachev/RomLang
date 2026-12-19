@@ -1,4 +1,5 @@
 .rl-life {
+  box-sizing: border-box;
   width: 100%;
   max-width: 760px;
   min-width: 0;

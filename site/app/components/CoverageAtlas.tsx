@@ -9,10 +9,10 @@ import type {Learning} from './useLearning';
 import type {Navigate} from './CourseApp';
 
 const materialLabels:Record<string,string>={
- missing:'Требуется материал',unlinked:'Материал есть, часть связей предстоит указать',available:'Материалы связаны с целью',
+ missing:'Требуется материал',unlinked:'Часть материалов пока не связана с правилом',available:'Материалы связаны с правилом',
 };
 const evidenceLabels:Record<string,string>={
- 'needs-review':'Есть ошибка на самостоятельной проверке',unconfirmed:'Самостоятельность ещё предстоит проверить',practiced:'Была тренировка',assisted:'Выполнено с помощью',
+ 'needs-review':'Есть ошибка на проверке',unconfirmed:'Попробуй без подсказок',practiced:'Была тренировка',assisted:'Выполнено с помощью',
  independent:'Выполнено самостоятельно на контроле',spaced:'Подтверждено после перерыва на знакомом задании',fresh:'Подтверждено позже на новом примере',
 };
 
@@ -29,16 +29,16 @@ export default function CoverageAtlas({learning,navigate}:{learning:Learning;nav
  )})).filter(entry=>entry.goals.length);
  return <details className="deep-related coverage-atlas" id="atlas" onToggle={e=>{if(e.target===e.currentTarget)setOpened(e.currentTarget.open)}}>
   <summary>Атлас грамматики и чтения</summary>
-  <p>Открой цель, чтобы найти её пример, подготовить слова и пройти проверку. В каждой строке отдельно указаны материалы курса и твой результат.</p>
+  <p>Открой правило, чтобы посмотреть пример, повторить слова и проверить себя. Рядом с правилом указан твой результат.</p>
   <div className="deep-filter">
    <label>Ступень <select value={level} onChange={e=>setLevel(e.target.value as StudyLevel)}>{studyLevels.map(l=><option key={l}>{l}</option>)}</select></label>
    <label>Показать <select value={filter} onChange={e=>setFilter(e.target.value)}>
-    <option value="all">Все цели</option><option value="review">Предстоит проверить позже</option>
+    <option value="all">Все правила</option><option value="review">Предстоит проверить позже</option>
     <option value="needs-review">После ошибки на проверке</option><option value="fresh">Подтверждено на новом примере</option><option value="spaced">Подтверждено после перерыва на знакомом</option>
-    <option value="missing">Требуется материал</option><option value="unlinked">Нужна связь с целью</option><option value="available">Материалы связаны</option>
+    <option value="missing">Требуется материал</option><option value="unlinked">Не всё связано с правилом</option><option value="available">Материалы связаны</option>
    </select></label>
   </div>
-  <p className="fine-print" role="status">Целей в списке · {visible.reduce((n,e)=>n+e.goals.length,0)}</p>
+  <p className="fine-print" role="status">Правил в списке · {visible.reduce((n,e)=>n+e.goals.length,0)}</p>
   {visible.map(({chapter,goals})=><details key={chapter.id} className="deep-version" open={expanded.has(chapter.id)} onToggle={event=>{
    if(event.target!==event.currentTarget)return;
    const open=event.currentTarget.open;
@@ -58,7 +58,7 @@ export default function CoverageAtlas({learning,navigate}:{learning:Learning;nav
      <button className="text-button" onClick={()=>navigate('deep',chapter.id+'~textbook-example-'+(row.exampleIndex+1))}>Пример в учебнике →</button>
     </div>}
     {row.rule&&<button className="text-button" onClick={()=>navigate('deep',chapter.id+'~textbook-'+row.rule!.anchor)}>{row.rule.label} →</button>}
-    {!!row.vocabulary.length&&<details><summary>Слова для этой цели</summary><dl>{row.vocabulary.slice(0,12).map(w=><div key={w.ro}><dt lang="ro">{w.ro}</dt><dd>{w.ru}</dd></div>)}</dl></details>}
+    {!!row.vocabulary.length&&<details><summary>Слова для практики</summary><dl>{row.vocabulary.slice(0,12).map(w=><div key={w.ro}><dt lang="ro">{w.ro}</dt><dd>{w.ru}</dd></div>)}</dl></details>}
     {row.instruction&&<details><summary>Задание с разбором</summary><p>{row.instruction.context}</p><p>{row.instruction.prompt}</p><p>{row.instruction.explanation}</p></details>}
     {(row.contrast||row.pitfall||row.correction)&&<details><summary>С чем сравнить и что исправить</summary>
      {row.contrast&&<><p lang="ro">{row.contrast.left.ro} / {row.contrast.right.ro}</p><p>{row.contrast.why}</p></>}
@@ -66,14 +66,14 @@ export default function CoverageAtlas({learning,navigate}:{learning:Learning;nav
       row.correction&&<><p>{row.correction.prompt}</p><p>{row.correction.explanation}</p></>}
     </details>}
     <div className="deep-footer">
-     {!!row.practice.length&&<button className="button outline" onClick={()=>navigate('deep-practice',chapter.id+'~practice~'+row.objective.id)}>Тренировка цели</button>}
-     {!!row.controls.length&&<button className="button outline" onClick={()=>navigate('deep-practice',chapter.id+'~control~'+row.objective.id)}>Контроль цели</button>}
-     {!!row.delayed.length&&<button className="text-button" onClick={()=>navigate('deep-practice',chapter.id+'~retention~'+row.objective.id)}>Отсроченная проверка</button>}
+     {!!row.practice.length&&<button className="button outline" onClick={()=>navigate('deep-practice',chapter.id+'~practice~'+row.objective.id)}>Потренироваться</button>}
+     {!!row.controls.length&&<button className="button outline" onClick={()=>navigate('deep-practice',chapter.id+'~control~'+row.objective.id)}>Проверить себя</button>}
+     {!!row.delayed.length&&<button className="text-button" onClick={()=>navigate('deep-practice',chapter.id+'~retention~'+row.objective.id)}>Проверка через несколько дней</button>}
     </div>
-    <p className="fine-print">Контрольных семейств · {new Set(row.controls.map(t=>t.familyId)).size}. Отдельных заданий на повторение · {row.delayed.length}.</p>
-    <details><summary>Как проверяется цель</summary>
-     <p>Контроль сравнивает ответ с допустимыми формами. Учитываются румынские буквы и диакритика. Для самостоятельной отметки нужны ответы без подсказок в разных семействах заданий.</p>
-     <p>Отсроченный ответ учитывается после установленного интервала. Новый пример и знакомое задание после перерыва отмечаются отдельно. У свободного письменного ответа сохраняется статус «без оценки» до разбора.</p>
+    <p className="fine-print">Групп заданий для проверки · {new Set(row.controls.map(t=>t.familyId)).size}. Отдельных заданий на повторение · {row.delayed.length}.</p>
+    <details><summary>Как проходит проверка</summary>
+     <p>Курс сравнивает твой ответ с верными вариантами. Важно писать румынские буквы со всеми знаками. Чтобы показать, что ты знаешь правило, ответь без подсказок на задания из разных групп.</p>
+     <p>Ответ на повторении учитывается, когда приходит время проверки. Новые и знакомые примеры отмечаются отдельно. Если ты пишешь своими словами, ответ остаётся без оценки до разбора.</p>
     </details>
     {!!row.evidence.length&&<details><summary>Мои проверенные ответы · {row.evidence.length}</summary><ol>{row.evidence.slice().reverse().map(e=><li key={e.id}>
      {new Date(e.at).toLocaleDateString('ru-RU')} · {e.mode==='retention'?'Повторение':'Контроль'} · {e.reassessment?'после перерыва':'новый пример'} · {e.status==='correct'?'верно':e.status==='spelling'?'ошибка в написании':'ошибка'}
@@ -84,11 +84,11 @@ export default function CoverageAtlas({learning,navigate}:{learning:Learning;nav
     </details>}
     <details><summary>{materialLabels[row.editorial]}</summary>
      {!!row.gaps.length&&<p>Требуется добавить · {row.gaps.join(', ')}.</p>}
-     {!!row.unlinked.length&&<p>Нужно связать с этой целью · {row.unlinked.join(', ')}.</p>}
+     {!!row.unlinked.length&&<p>Нужно связать с этим правилом · {row.unlinked.join(', ')}.</p>}
      {row.source&&<p>{row.source.note} <a href={row.source.url} target="_blank" rel="noreferrer">{row.source.title} ↗</a></p>}
     </details>
    </details>)}
-   <details><summary>Материалы главы</summary><p>Письменные работы главы оцениваются по своей рубрике. В историю контроля цели входят только ответы на её задания.</p>
+   <details><summary>Материалы главы</summary><p>У письменных работ свои критерии оценки. В истории проверки каждого правила видны только ответы на задания по нему.</p>
     {chapter.writing.transferPrompt&&<p>{chapter.writing.transferPrompt}</p>}
     <button className="text-button" onClick={()=>navigate('portfolio',chapter.id)}>Открыть письмо главы →</button>
     <p>{chapter.ruleReferences?.map(ref=><a key={ref.url+ref.title} href={ref.url} target="_blank" rel="noreferrer">{ref.title} ↗</a>)}</p>
