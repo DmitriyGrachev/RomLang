@@ -1,0 +1,151 @@
+// Короткая теория уроков (поле brief). Из site/:
+//   node --experimental-strip-types scripts/validate-brief.mjs              все главы A1 должны быть готовы
+//   node --experimental-strip-types scripts/validate-brief.mjs --partial    главы без brief — только предупреждение
+// Пределы сверху, а не снизу: проверка не даёт теории в уроке снова разрастись.
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {words} from './explanations-metrics.mjs';
+
+export const LIMITS = {
+  screens: [3, 7], chapterWords: 220, screenWords: 45, textSentences: 2, sentenceWords: 12,
+  titleWords: 7, noteWords: 8, whyWords: 12, lines: 4, rows: 6, columns: 3, mistakes: 2,
+};
+// Настоящее время и частые глаголы: в главе 25 и 22 задания, таблиц больше.
+export const LARGE = {screens: [3, 9], chapterWords: 280};
+export const largeChapters = new Set(['G.A1.10', 'G.A1.11']);
+export const requiredLevels = ['A1'];
+
+// Слова, которых не должно быть на экране урока. Справа — чем заменить.
+export const BANNED = [
+  [/подлежащ|сказуем/iu, 'кто делает / что делает'],
+  [/инфинитив|словарн\S* форм/iu, 'слово из словаря'],
+  [/вспомогательн|клитик|согласован|согласу|спряж|склонен|лексем|словоформ/iu, 'показать на примере'],
+  [/неопредел[её]нн|определ[её]нн/iu, 'какой-то / тот самый'],
+  [/говорящ|слушател|адресат/iu, 'ты / тот, с кем говоришь'],
+  [/опозна|вводит|выступает|служит|употребля|осуществля|представляет|передаёт|обозначает|указывает/iu, 'простой глагол: значит, говорят, добавь'],
+  [/данн(?:ый|ая|ое|ые|ого|ой|ых|ом|ым|ую)(?!\p{L})|следует|необходимо|таким образом|в зависимости|соответству/iu, 'убрать'],
+  [/то есть|обрати(?:те)? внимание|важно понимать|в этой главе/iu, 'убрать'],
+];
+
+const cyrillic = /\p{Script=Cyrillic}/u;
+const badMarks = /[şţŞŢ]/u;
+const plain = text => ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+const sentences = text => text.split(/[.!?…]+/u).filter(part => words(part));
+const screenText = ({title, text = [], lines = [], table, mistakes = []}) => [
+  title, ...text, ...lines.flatMap(({ro, ru, note = ''}) => [ro, ru, note]),
+  ...table ? [...table.headers, ...table.rows.flat()] : [],
+  ...mistakes.flatMap(({wrong, right, why}) => [wrong, right, why]),
+];
+
+/**
+ * @param chapter глава с полем brief
+ * @param steps видимые шаги урока в том порядке, в каком их встречает ученик
+ * @param retired ID заданий, убранных из уроков
+ */
+export function briefIssues(chapter, steps, retired = new Set()) {
+  const issues = [];
+  const limits = {...LIMITS, ...largeChapters.has(chapter.id) && LARGE};
+  const {brief} = chapter;
+  const order = chapter.sections.map(section => section.key);
+  const flag = (index, text) => issues.push(`${chapter.id}${index === undefined ? '' : ` экран ${index + 1}`}: ${text}`);
+  if (brief.length < limits.screens[0] || brief.length > limits.screens[1]) flag(undefined, `экранов ${brief.length}, нужно ${limits.screens.join('–')}`);
+  const total = brief.reduce((sum, screen) => sum + words(screenText(screen).join(' ')), 0);
+  if (total > limits.chapterWords) flag(undefined, `слов ${total}, предел ${limits.chapterWords}`);
+
+  brief.forEach((screen, index) => {
+    const {title, text = [], lines = [], table, mistakes = []} = screen;
+    const all = screenText(screen);
+    const count = words(all.join(' '));
+    if (!order.includes(screen.section)) flag(index, `нет раздела ${screen.section}`);
+    if (index && order.indexOf(screen.section) < order.indexOf(brief[index - 1].section)) flag(index, 'порядок экранов расходится с порядком разделов');
+    if (count > limits.screenWords) flag(index, `слов ${count}, предел ${limits.screenWords}`);
+    if (!cyrillic.test(title) || words(title) > limits.titleWords || /[.:]$/u.test(title)) flag(index, `заголовок «${title}»: до ${limits.titleWords} слов, по-русски, без точки`);
+    if (!lines.length && !table && !mistakes.length) flag(index, 'нет ни одного румынского примера');
+    if (text.flatMap(sentences).length > limits.textSentences) flag(index, `больше ${limits.textSentences} предложений текста`);
+    for (const sentence of text.flatMap(sentences)) if (words(sentence) > limits.sentenceWords) flag(index, `длинное предложение: «${sentence.trim()}»`);
+    for (const {why} of mistakes) if (words(why) > limits.whyWords) flag(index, `длинная причина: «${why}»`);
+    for (const {ro, ru, note} of lines) {
+      if (cyrillic.test(ro) || !cyrillic.test(ru)) flag(index, `перепутаны языки: «${ro}» — «${ru}»`);
+      if (note && words(note) > limits.noteWords) flag(index, `длинное пояснение: «${note}»`);
+    }
+    for (const {wrong, right} of mistakes) if (cyrillic.test(wrong + right) || wrong === right) flag(index, `неверная пара ошибки: «${wrong}» → «${right}»`);
+    if (lines.length > limits.lines || mistakes.length > limits.mistakes) flag(index, 'слишком много строк');
+    if (table && (table.headers.length > limits.columns || table.rows.length > limits.rows
+      || table.rows.some(row => row.length !== table.headers.length))) flag(index, `таблица: до ${limits.columns} столбцов и ${limits.rows} строк одинаковой длины`);
+    if (badMarks.test(all.join(' '))) flag(index, 'ş и ţ с седилью вместо ș и ț');
+    for (const [pattern, instead] of BANNED) {
+      const found = pattern.exec(all.join(' '));
+      if (found) flag(index, `«${found[0]}» — замени: ${instead}`);
+    }
+  });
+
+  // Каждое задание главы должно решаться по экранам, которые ученик уже видел.
+  const position = new Map();
+  steps.forEach((step, index) => {
+    if (step.kind === 'practice') position.set(step.exercise.id, index);
+    else step.brief?.forEach(screen => position.set(screen, index));
+  });
+  const taught = new Map();
+  brief.forEach((screen, index) => {
+    if (!position.has(screen)) flag(index, 'экран не попадает в урок');
+    for (const task of screen.tasks) {
+      const id = chapter.id + '.' + task;
+      if (!chapter.exercises.some(exercise => exercise.id === id)) flag(index, `нет задания ${task}`);
+      taught.set(id, [...taught.get(id) ?? [], index]);
+    }
+  });
+  for (const exercise of chapter.exercises) {
+    // Резервные задания (….recovery) собираются из готовых примеров главы, автор их не размечает.
+    if (retired.has(exercise.id) || exercise.id.endsWith('.recovery')) continue;
+    const screens = taught.get(exercise.id);
+    if (!screens) {
+      flag(undefined, `${exercise.id}: ни один экран не учит этому заданию`);
+      continue;
+    }
+    if (exercise.mode !== 'practice') continue;
+    for (const index of screens) {
+      if (position.get(brief[index]) > position.get(exercise.id)) flag(index, `показан после задания ${exercise.id}`);
+    }
+  }
+
+  // Пример не должен подсказывать ответ следующих заданий слово в слово.
+  let shown = [];
+  for (const step of steps) {
+    if (step.kind === 'theory') {
+      shown = step.brief?.flatMap(screen => (screen.lines ?? []).map(line => plain(line.ro))) ?? [];
+      continue;
+    }
+    const {id, prompt, answers} = step.exercise;
+    const full = answers.flatMap(answer => [answer, ...prompt.includes('___') ? [prompt.split(/[.:]\s/u).find(part => part.includes('___'))?.replace('___', answer) ?? ''] : []]);
+    if (full.some(answer => words(answer) > 1 && shown.some(line => line.includes(plain(answer))))) flag(undefined, `${id}: готовый ответ стоит в примере прямо перед заданием`);
+  }
+  return issues;
+}
+
+async function run(args) {
+  const partial = args.includes('--partial');
+  const only = args.filter(arg => arg.startsWith('G.'));
+  const {deepChapters} = await import('../lib/course/deep.ts');
+  const {coverageLink} = await import('../lib/course/coverage-material.ts');
+  const {buildLessonSteps, isVisibleLessonStep} = await import('../lib/course/lesson-steps.ts');
+  const {retiredIds} = await import('../lib/course/retired-ids.ts');
+  let ready = 0;
+  const missing = [];
+  const issues = [];
+  for (const chapter of deepChapters) {
+    if (only.length && !only.includes(chapter.id)) continue;
+    if (!chapter.brief) {
+      if (requiredLevels.includes(chapter.level)) missing.push(chapter.id);
+      continue;
+    }
+    const coverage = Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)]));
+    ready++;
+    issues.push(...briefIssues(chapter, buildLessonSteps(chapter, [], coverage).filter(isVisibleLessonStep), retiredIds));
+  }
+  for (const issue of issues) console.error('ERROR', issue);
+  if (missing.length) console[partial ? 'warn' : 'error'](`${partial ? 'WARN' : 'ERROR'} без короткой теории: ${missing.join(', ')}`);
+  console.log(`brief: готово глав ${ready}, без короткой теории ${missing.length}, ошибок ${issues.length}`);
+  if (issues.length || (missing.length && !partial)) process.exitCode = 1;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await run(process.argv.slice(2));

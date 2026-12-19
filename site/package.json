@@ -33,6 +33,7 @@
     "precheck:bundles": "npm run generate:server-catalog",
     "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs && node --experimental-strip-types --test tests/server-catalog.test.ts",
     "check:style": "node scripts/validate-style.mjs",
+    "check:brief": "node --experimental-strip-types scripts/validate-brief.mjs",
     "check:terms": "node --experimental-strip-types scripts/validate-terms.mjs",
     "check:lexicon": "node --experimental-strip-types scripts/validate-lexicon.mjs",
     "lexicon:worklist": "node --experimental-strip-types scripts/lexicon-worklist.mjs"

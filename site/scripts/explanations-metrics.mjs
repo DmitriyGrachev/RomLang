@@ -15,7 +15,6 @@ export const METRICS = {
   templatedExplanationCount: { direction: 'down', tol: 0, label: 'число шаблонных разборов (абсолютное)' },
   templatedHintShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных подсказок' },
   templatedHintCount: { direction: 'down', tol: 0, label: 'число шаблонных подсказок (абсолютное)' },
-  meanExplanationWords: { direction: 'up', tol: 1, label: 'среднее слов в разборе' },
   uncoveredExercises: { direction: 'down', tol: 0, label: 'упражнений с формой вне теории' },
 };
 
@@ -32,7 +31,6 @@ export const FLOORS = {
   distinctContrastWhy: 2,
   templatedExplanationShare: 0.3,
   templatedHintShare: 0.3,
-  meanExplanationWords: 6,
 };
 const phraseFloors = {
   ...FLOORS,

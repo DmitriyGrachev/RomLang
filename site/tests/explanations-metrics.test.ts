@@ -165,14 +165,14 @@ test('floors apply to chapters without a baseline entry', () => {
     {
       'G.B2.99': {
         ...good, limitsWords: FLOORS.limitsWords - 1, interferenceWords: 10, repeatedWhyShare: 0.5,
-        templatedExplanationShare: 0.9, templatedHintShare: 0.9, meanExplanationWords: 5,
+        templatedExplanationShare: 0.9, templatedHintShare: 0.9,
       },
     },
     {},
   );
   assert.deepEqual(
     bad.floors.map((f: { metric: string }) => f.metric).sort(),
-    ['interferenceWords', 'limitsWords', 'meanExplanationWords', 'repeatedWhyShare', 'templatedExplanationShare', 'templatedHintShare'],
+    ['interferenceWords', 'limitsWords', 'repeatedWhyShare', 'templatedExplanationShare', 'templatedHintShare'],
   );
   const boundary = compareToBaseline({ 'G.B2.99': { ...good, limitsWords: 80, interferenceWords: 80, repeatedWhyShare: 0.2, templatedExplanationShare: 0.3, templatedHintShare: 0.3, meanExplanationWords: 15 } }, {});
   assert.equal(boundary.floors.length, 0);

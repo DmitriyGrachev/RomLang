@@ -1,7 +1,7 @@
 import {textbookAnchor} from '../../lib/course/textbook.ts';
 import {lessonExampleSpeech} from '../../lib/course/audio-manifest.ts';
 import type {MouseEvent} from 'react';
-import type {DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
+import type {BriefScreen, DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
 import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
 import type {loadChapter} from '../../lib/course/content-client.ts';
 import type {Navigate} from '../components/CourseApp';
@@ -23,6 +23,44 @@ export function LessonExample({example, explain}: {example: Pick<DeepExample, 'r
       {explain && <p>{example.why}</p>}
     </div>
   );
+}
+
+// «un bilet · билет» → «un bilet». Русские пояснения и отдельные окончания («-ul») вслух не читаем.
+function tableRowSpeech(row: readonly string[]) {
+  return row.map(cell => cell.split(' · ')[0])
+    .filter(cell => /^\p{Script=Latin}/u.test(cell) && !/\p{Script=Cyrillic}/u.test(cell)).join(', ');
+}
+
+/** Экран короткой теории: одна мысль и примеры со звуком. В режиме чтения заголовок меньше. */
+export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boolean}) {
+  const {title, text, lines, table, mistakes} = screen;
+  const Heading = nested ? 'h5' : 'h2';
+  return <>
+    <Heading>{title}</Heading>
+    {text?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+    {table && <div className="rl-lesson-table" tabIndex={0} role="region" aria-label={title}>
+      <table>
+        <thead><tr>
+          {table.headers.map((header, index) => <th key={index} scope="col">{header}</th>)}
+          <th scope="col"><span className="rl-ds-visually-hidden">Звук</span></th>
+        </tr></thead>
+        <tbody>{table.rows.map((row, index) => {
+          const speech = tableRowSpeech(row);
+          return <tr key={index}>
+            {row.map((cell, column) => <td key={column}>{cell}</td>)}
+            <td>{speech && <SayButton text={speech} label={'Послушать: ' + speech} />}</td>
+          </tr>;
+        })}</tbody>
+      </table>
+    </div>}
+    {lines && <div className="rl-lesson-examples">
+      {lines.map(({note, ...line}, index) => <LessonExample key={index} example={{...line, why: note}} explain={Boolean(note)} />)}
+    </div>}
+    {mistakes?.map(({wrong, right, why}, index) => <div key={index}>
+      <p><s><RomanianText>{wrong}</RomanianText></s> → <RomanianText>{right}</RomanianText></p>
+      <p>{why}</p>
+    </div>)}
+  </>;
 }
 
 export function focusReadingSection(root: HTMLElement, key: string) {
@@ -74,6 +112,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
       <h3>{chapter.title}</h3>
       <p>{chapter.summary}</p>
       <ReadingContents items={[
+        ...(chapter.brief ? [{key: 'brief', title: 'Коротко'}] : []),
         {key: 'goals', title: 'О теме и учебных целях'},
         ...sections, ...forms,
         {key: 'examples', title: 'Примеры с объяснением'},
@@ -86,6 +125,10 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
         ...(chapter.legacyLessonIds.length || chapter.academyIds.length ? [{key: 'related', title: 'Связанные уроки и темы'}] : []),
         ...(hasSources ? [{key: 'sources', title: 'Источники'}] : []),
       ]} />
+      {chapter.brief && <section>
+        <h4 {...anchor('brief')}>Коротко</h4>
+        {chapter.brief.map((screen, index) => <LessonBrief key={index} screen={screen} nested />)}
+      </section>}
       <section>
         <h4 {...anchor('goals')}>О теме и учебных целях</h4>
         <ul>{chapter.objectives.map(objective => <li key={objective.id}>{objective.label}</li>)}</ul>

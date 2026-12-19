@@ -3,7 +3,7 @@ import {orderedOptions} from './exercise-order.ts';
 import {normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {CoverageLink} from './coverage-material.ts';
-import type {DeepChapter, DeepExample, DeepExercise, StudyEvidence} from './deep-types.ts';
+import type {BriefScreen, DeepChapter, DeepExample, DeepExercise, StudyEvidence} from './deep-types.ts';
 import type {LearningEvent} from './types.ts';
 
 type Section = DeepChapter['sections'][number];
@@ -11,6 +11,8 @@ type LessonExercise = DeepExercise & {tokens?: readonly string[]; audio?: string
 
 export type LessonStep =
   | {kind: 'theory'; id: string; section: Section; paragraphs: string[]; examples: DeepExample[];
+      /** Есть у глав с короткой теорией. Пустой список — шаг скрыт, но место в уроке сохранено. */
+      brief?: BriefScreen[];
       rows: {form: DeepChapter['forms'][number]; cells: string[]}[]}
   | {kind: 'practice'; id: string; exercise: LessonExercise; sectionKey?: Section['key']; choices?: string[]; repair: boolean};
 
@@ -57,12 +59,15 @@ function prepareTheory(chapter: DeepChapter, steps: LessonStep[], coverage: Reco
       continue;
     }
     if (!card) continue;
+    const short = Boolean(card.brief);
     const link = coverage[step.exercise.objectiveId];
     const linked = chapter.sections.find(section => section.key === link?.section);
     const key = words(step.exercise.answers[0] ?? '');
     const matches = (text: string) => key.length > 2 && words(text).includes(key);
     const source = linked?.body.some(matches) ? linked : chapter.sections.find(section => section.body.some(matches));
     step.sectionKey = source?.key ?? linked?.key ?? card.section.key;
+    // Короткие экраны готовит автор: длинные абзацы в урок не подтягиваем.
+    if (short) continue;
     // Bring forward the prerequisites along with the matching rule.
     const section = source ?? (linked && !sections.has(linked.key) ? linked : undefined);
     if (section) {
@@ -119,7 +124,8 @@ function practiceBatches(items: DeepExercise[], gaps: number) {
 }
 
 export function isVisibleLessonStep(step: LessonStep) {
-  return step.kind === 'theory' || !isRetiredExercise(step.exercise.id);
+  if (step.kind === 'theory') return step.brief?.length !== 0;
+  return !isRetiredExercise(step.exercise.id);
 }
 
 // Four cards with two closing dialogue turns. At ten tasks the groups are 2/3/3/2.
@@ -159,7 +165,8 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
     const rotated = chapter.examples.map((_, offset) => chapter.examples[(index * 2 + offset) % chapter.examples.length]);
     const examples = rotated.sort((a, b) => Number(linked.has(b.ro)) - Number(linked.has(a.ro))).slice(0, 2);
     return [
-      {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: [...section.body], examples, rows: []},
+      {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: [...section.body], examples, rows: [],
+        ...(chapter.brief && {brief: chapter.brief.filter(screen => screen.section === section.key)})},
       ...(batch ?? []).map(makePractice),
     ];
   });

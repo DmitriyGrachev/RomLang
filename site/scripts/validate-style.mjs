@@ -60,7 +60,7 @@ export function violations(chapters) {
       }
     }
     for (const key of ['title', 'summary', 'objectives', 'forms', 'examples', 'contrasts', 'pitfalls',
-      'vocabulary', 'selfExplanation', 'listening', 'speaking', 'writing', 'mission']) scan(c[key], key)
+      'vocabulary', 'selfExplanation', 'listening', 'speaking', 'writing', 'mission', 'brief']) scan(c[key], key)
     for (const s of c.sections ?? []) {
       const title = field(s.key, 'title', s.title)
       if (headings.test(s.title.trim())) title('heading')

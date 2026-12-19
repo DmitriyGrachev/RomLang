@@ -77,7 +77,7 @@ function walk(value, scope, source) {
     }
   }
   for (const [key,child] of Object.entries(value)) {
-    if (['answers','choices','tokens','wrong','right'].includes(key)) continue;
+    if (['answers','choices','tokens','wrong','right','brief'].includes(key)) continue;
     walk(child,local,source);
   }
 }

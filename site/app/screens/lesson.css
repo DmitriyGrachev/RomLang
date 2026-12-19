@@ -237,6 +237,8 @@
 .rl-lesson-table table { min-width: 100%; border-collapse: collapse; }
 .rl-lesson-table th { color: var(--rl-ds-ink-2); font-weight: 600; white-space: nowrap; }
 .rl-lesson-table tr:last-child td { border-bottom: 0; }
+/* Обычная зона нажатия 44px вылезает за строку таблицы и даёт лишнюю прокрутку. */
+.rl-lesson-table .rl-ds-say.rl-ds-button::before { inset: -6px; }
 
 /* The end screen: a calm glass panel with one big number. */
 .rl-lesson-summary {

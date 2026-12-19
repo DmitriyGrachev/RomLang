@@ -47,7 +47,7 @@ const {default: LearningSession} = await import('../app/components/LearningSessi
 const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
-const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
+const {LessonArticle, LessonBrief} = await import('../app/screens/lesson-article.tsx');
 const {default: LessonFlow, LessonRun} = await import('../app/screens/LessonFlow.tsx');
 const {LessonRoute} = await import('../app/screens/lesson-route.tsx');
 const {LessonShell} = await import('../app/ds/LessonShell.tsx');
@@ -991,6 +991,39 @@ test('paging within the final theory step only acknowledges reading after the la
   assert.deepEqual(raw.map(event => event.action), ['view', 'read']);
   assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
   flow.unmount();
+});
+
+test('short theory replaces long sections and acknowledges reading on its last visible screen', () => {
+  storage();
+  const [first, second] = fixture.sections;
+  const screen = (title: string) => ({section: first.key, tasks: [], title, lines: [{ro: 'Am un bilet.', ru: 'У меня есть билет.'}]});
+  // The second section has no screen, so its step stays in the queue but is never shown.
+  const chapter = {...fixture, sections: [first, second], brief: [screen('Первая мысль'), screen('Вторая мысль')]};
+  const {learning, raw} = driver(chapter);
+  const flow = openLesson(chapter, learning);
+  const titles = (tree: ReactNode) => descendants(tree).filter(node => node.type === LessonBrief)
+    .map(node => (node.props.screen as {title: string}).title);
+  const start = flow.render();
+  assert.deepEqual(titles(start), ['Первая мысль']);
+  assert.ok(!descendants(start).some(node => node.props.children === first.body[0]), 'long paragraphs stay in the full explanation');
+  assert.equal(feedback(start).actionLabel, 'Дальше');
+  feedback(start).onAction();
+  const end = flow.render();
+  assert.deepEqual(titles(end), ['Вторая мысль']);
+  assert.equal(feedback(end).actionLabel, 'Понятно');
+  feedback(end).onAction();
+  assert.deepEqual(raw.map(event => event.action), ['view', 'read']);
+  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
+  flow.unmount();
+});
+
+test('short theory tables read only Romanian words aloud', () => {
+  const tree = LessonBrief({screen: {section: 'formation', tasks: [], title: 'Окончания', table: {
+    headers: ['Род', 'Какой-то', 'Тот самый'],
+    rows: [['мужской: + ul', 'un bilet · билет', 'biletul'], ['женский', '-ă', 'замена буквы']],
+  }}});
+  const sounds = descendants(tree).filter(node => String(node.props.label).startsWith('Послушать')).map(node => node.props.text);
+  assert.deepEqual(sounds, ['un bilet, biletul']);
 });
 
 test('the lesson journals opening and only the last theory acknowledgement, then reports accepted grades without unrelated XP', () => {

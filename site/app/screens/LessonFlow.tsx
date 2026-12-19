@@ -11,7 +11,7 @@ import {explainKeyTerms} from '../../lib/course/explain-check.ts';
 import {gapWord} from '../../lib/course/gap-word.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
-import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
+import {buildLessonSteps, isVisibleLessonStep, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
 import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   finishLessonSession, lessonCursor, lessonStepIncluded, lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
@@ -38,7 +38,7 @@ import {lessonStepCounter, speakablePrompt} from '../../lib/course/lesson-chrome
 import {loadDictionaryWords} from '../../lib/course/word-lookup.ts';
 import {lessonReturnLabel} from '../shell/routing.ts';
 import {ExplainChecklist} from './explain-checklist.tsx';
-import {LessonExample} from './lesson-article.tsx';
+import {LessonBrief, LessonExample} from './lesson-article.tsx';
 import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
 import '../ds/tokens.css';
 import './lesson.css';
@@ -127,7 +127,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const exposureKey = lessonExposureKey(accountScope, chapter.id);
   // Stable choice positions let an editable choice survive journal updates and reopen.
   const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
-  const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory');
+  const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory' && isVisibleLessonStep(step));
   const chapterHistory = useMemo(() => learning.snapshot.study.filter(event =>
     event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
   const theoryRead = chapterHistory.some(event => event.action === 'read');
@@ -201,9 +201,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const previous = lessonCursor(steps, session, index - 1, -1);
   const [part, setPart] = useState<{id: string; page: number}>();
   const page = part && part.id === step?.id ? part.page : 0;
-  const screens = step?.kind === 'theory' ? theoryScreens(step) : [];
+  const brief = step?.kind === 'theory' ? step.brief : undefined;
+  const screens = step?.kind === 'theory' && !brief ? theoryScreens(step) : [];
   const screen = screens[page];
-  const moreTheory = page + 1 < screens.length;
+  const parts = brief?.length ?? screens.length;
+  const moreTheory = page + 1 < parts;
   const firstExample = isPhrase && index === 0 && !page ? chapter.examples[0] : undefined;
   const rejection = step && rejected.get(step.id);
   useEffect(() => {
@@ -575,8 +577,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         <section className="rl-lesson-scene rl-lesson-theory">
           <p className="rl-lesson-label">Теория · {chapter.title}</p>
           {firstExample && <LessonExample example={firstExample} />}
-          <h2>{step.section.title}</h2>
-          {screens.length > 1 && <p role="status">Часть {page + 1} из {screens.length}</p>}
+          {brief ? <LessonBrief screen={brief[page]} /> : <h2>{step.section.title}</h2>}
+          {parts > 1 && <p role="status">Часть {page + 1} из {parts}</p>}
+          {!brief && <>
           {screen.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
           {screen.rows.map(({form, cells}, index) => (
             <div className="rl-lesson-table" key={index} tabIndex={0} role="region" aria-label={form.title}>
@@ -590,6 +593,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           <div className="rl-lesson-examples">
             {screen.examples.filter(example => !isPhrase || index !== 0 || example.ro !== chapter.examples[0]?.ro).map((example, position) => <LessonExample key={position} example={example} />)}
           </div>
+          </>}
           {page > 0 && <Button onClick={() => setPart({id: step.id, page: page - 1})}>Предыдущая часть</Button>}
           <Button className="rl-lesson-more" onClick={() => setReadingOpen(true)}>Полное объяснение</Button>
         </section>

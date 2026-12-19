@@ -39,7 +39,21 @@ export type ListeningQuestion = {
  format?: 'short' | 'full';
 };
 
+/** Экран короткой теории. Полный текст темы остаётся в sections. */
+export type BriefScreen = {
+  /** Раздел, вместо которого в уроке показан экран. ID и порядок шагов урока не меняются. */
+  section: DeepChapter['sections'][number]['key'];
+  /** Задания, которые нельзя решить без этого экрана, без ID главы: practice.01, control.04. */
+  tasks: string[];
+  title: string;
+  text?: string[];
+  lines?: {ro: string; ru: string; note?: string}[];
+  table?: {headers: string[]; rows: string[][]};
+  mistakes?: {wrong: string; right: string; why: string}[];
+};
 export type DeepChapter = {
+ /** Короткая теория для урока. Если поля нет, урок показывает sections. */
+ brief?: BriefScreen[];
  editionIndex?: import('./editions.ts').EditionIndex;
  profile?:'phrase';
  soundChapterId?:string;

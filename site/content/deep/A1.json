@@ -7723,6 +7723,190 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.03",
+          "practice.planta-bunicii",
+          "practice.fereastra-din-camera",
+          "practice.13",
+          "control.03",
+          "control.04",
+          "control.06",
+          "control.rucsac-in-vitrina",
+          "retention.02",
+          "retention.banca-din-statie"
+        ],
+        "title": "Какой-то билет или тот самый",
+        "lines": [
+          {
+            "ro": "Am un bilet.",
+            "ru": "У меня есть билет.",
+            "note": "Говоришь о нём впервые."
+          },
+          {
+            "ro": "Biletul e aici.",
+            "ru": "Билет здесь.",
+            "note": "Уже понятно, какой."
+          },
+          {
+            "ro": "Stinge lumina!",
+            "ru": "Выключи свет!",
+            "note": "Он здесь один, и так ясно какой."
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.02",
+          "practice.04",
+          "practice.05",
+          "practice.08",
+          "practice.14",
+          "practice.15",
+          "practice.16",
+          "practice.planta-bunicii",
+          "practice.fereastra-din-camera",
+          "control.03",
+          "control.rucsac-in-vitrina",
+          "retention.02",
+          "retention.banca-din-statie",
+          "retention.ceas-la-sapte",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Как сказать «тот самый»",
+        "text": [
+          "Добавь окончание прямо к слову."
+        ],
+        "table": {
+          "headers": [
+            "Какое слово",
+            "Какой-то",
+            "Тот самый"
+          ],
+          "rows": [
+            [
+              "мужской и средний род на согласную",
+              "un bilet · билет",
+              "biletul"
+            ],
+            [
+              "женский род на -ă",
+              "o stradă · улица",
+              "strada"
+            ],
+            [
+              "женский род на -e",
+              "o floare · цветок",
+              "floarea"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.11",
+          "practice.12",
+          "practice.vecinii-la-poarta",
+          "control.01",
+          "control.02",
+          "control.05",
+          "control.linguri-in-sertar",
+          "control.tablouri-mici",
+          "retention.01",
+          "retention.03",
+          "retention.cutii-pentru-cadouri"
+        ],
+        "title": "Если предметов несколько",
+        "text": [
+          "Возьми множественное число и добавь окончание."
+        ],
+        "table": {
+          "headers": [
+            "Род",
+            "Несколько",
+            "Те самые"
+          ],
+          "rows": [
+            [
+              "мужской: + i",
+              "prieteni · друзья",
+              "prietenii"
+            ],
+            [
+              "мужской: + i, всего три i",
+              "copii · дети",
+              "copiii"
+            ],
+            [
+              "женский: + le",
+              "flori · цветы",
+              "florile"
+            ],
+            [
+              "средний: + le",
+              "bilete · билеты",
+              "biletele"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.09",
+          "practice.10"
+        ],
+        "title": "Две частые ошибки",
+        "mistakes": [
+          {
+            "wrong": "un biletul",
+            "right": "un bilet",
+            "why": "Хватит чего-то одного: un или окончания."
+          },
+          {
+            "wrong": "stradăul",
+            "right": "strada",
+            "why": "Слово женского рода, поэтому ă меняется на a."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a174",
+          "control.a174",
+          "control.a174-transfer",
+          "retention.a174"
+        ],
+        "title": "После pe, în и cu",
+        "text": [
+          "После pe и în окончание обычно не нужно. Оно появляется, если ты уточняешь, какой именно предмет."
+        ],
+        "lines": [
+          {
+            "ro": "în cameră",
+            "ru": "в комнате"
+          },
+          {
+            "ro": "în camera mică",
+            "ru": "в маленькой комнате"
+          },
+          {
+            "ro": "cu autobuzul",
+            "ru": "на автобусе",
+            "note": "После cu окончание остаётся."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
