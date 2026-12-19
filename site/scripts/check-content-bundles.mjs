@@ -215,7 +215,9 @@ try {
     const gradingIndex = {};
     for (const [id, entry] of Object.entries(part.exercises)) {
       assert(chapter.exercises.some(item => item.id === id), id);
-      gradingIndex[id] = {published: answerKey(entry.published), base: answerKey(entry.base)};
+      gradingIndex[id] = {
+        published: answerKey(entry.published), base: answerKey(entry.base), before7: answerKey(entry.before7),
+      };
     }
     for (const [id, entry] of Object.entries(part.productive)) {
       assert(id.startsWith(chapter.id + '.'), id);
@@ -251,6 +253,7 @@ try {
   assert(!files.has('grading-catalog.json'), 'Public content includes the server grading catalog');
   const serverBytes = readFileSync(serverOutput, 'utf8');
   for (const [id, chapter] of JSON.parse(serverBytes).studyChapters) {
+    assert.deepStrictEqual(chapter.editionIndex, catalog.studyChapters.get(id).editionIndex, id);
     const keys = new Map(chapter.exercises.map(item => [item.id, answerKey(item)]));
     for (const item of catalog.studyChapters.get(id).exercises) {
       assert.deepStrictEqual(keys.get(item.id), answerKey(item), item.id);

@@ -34698,11 +34698,14 @@
         "kind": "edit",
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Nu vin apoi lucrez. (причина)",
         "answers": [
+          "Nu vin, pentru că lucrez.",
+          "Nu vin, fiindcă lucrez.",
+          "Nu vin, deoarece lucrez.",
           "Nu vin pentru că lucrez.",
           "Nu vin fiindcă lucrez.",
           "Nu vin deoarece lucrez."
         ],
-        "explanation": "В Nu vin pentru că lucrez слова pentru că связывают отказ с причиной, работой. Apoi означало бы «потом» и не выразило бы причину, указанную в условии.",
+        "explanation": "Nu vin, pentru că lucrez. — Я не приду, потому что работаю. Apoi означает «потом». Чтобы объяснить причину, подойдут pentru că, fiindcă или deoarece. Обычно перед союзом ставим запятую. Если подчёркиваем, что причина именно в работе, запятую можно опустить.",
         "hint": "Работа объясняет отказ прийти. Уберите связку очередности и выразите именно причину."
       },
       {
@@ -34724,10 +34727,11 @@
         "kind": "transform",
         "prompt": "Свяжите причиной «Nu vin. Lucrez» через pentru că.",
         "answers": [
+          "Nu vin, pentru că lucrez",
           "Nu vin pentru că lucrez",
           "Pentru că lucrez, nu vin"
         ],
-        "explanation": "Nu vin pentru că lucrez объединяет два сообщения. Главное здесь «я не приду», а lucrez отвечает на вопрос «почему?». В этом примере причина тесно связана с отказом прийти, поэтому перед pentru că запятую можно опустить. Если начать с причины, после неё нужна запятая: Pentru că lucrez, nu vin.",
+        "explanation": "Nu vin, pentru că lucrez. — Я не приду, потому что работаю. Часть pentru că lucrez отвечает на вопрос «почему?». Обычно отделяем её запятой. Можно начать с причины и поставить запятую после неё. Pentru că lucrez, nu vin. Если подчёркиваем, что не придём именно из-за работы, можно написать Nu vin pentru că lucrez.",
         "hint": "Можно начать с отказа или с причины. Если причина стоит впереди, после неё нужна запятая."
       },
       {

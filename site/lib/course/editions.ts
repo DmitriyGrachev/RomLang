@@ -11,6 +11,7 @@ type ProductiveTask = ReturnType<typeof writingAssignment> | DeepChapter['speaki
 
 // undefined reuses today's task, null marks an exercise absent at that point.
 type History<T> = {published?: T | null; base?: T | 'published' | null};
+type ExerciseHistory<T> = History<T> & {before7?: T | null};
 type WorkIndex = {
   edition: number;
   changedAt?: string;
@@ -19,19 +20,20 @@ type WorkIndex = {
   previousQuestions?: ListeningKey[];
   sameScript?: boolean;
 };
-export type EditionIndex = Record<string, History<DeepAnswerKey> | WorkIndex>;
+export type EditionIndex = Record<string, ExerciseHistory<DeepAnswerKey> | WorkIndex>;
 export type ChapterEditions = {
-  exercises: Record<string, History<ExerciseText>>;
+  exercises: Record<string, ExerciseHistory<ExerciseText>>;
   productive: Record<string, History<ProductiveTask> & {previous?: ProductiveTask} & Pick<WorkIndex, 'edition' | 'changedAt'>>;
 };
 
 export const previousEditionNote = 'Ответ дан на прежнюю редакцию задания';
 export const draftEditionNote = 'Задание изменилось. Черновик прежней редакции не перенесён.';
 
-function historical<T>(entry: History<T> | undefined, rules: unknown): T | null | undefined {
+function historical<T>(entry: ExerciseHistory<T> | undefined, rules: unknown): T | null | undefined {
   if (rules === undefined) return entry?.published;
   if (typeof rules !== 'number' || !Number.isSafeInteger(rules) || rules < 2) return null;
-  if (rules >= 5) return undefined;
+  if (rules >= 7) return undefined;
+  if (rules >= 5) return entry?.before7;
   return entry?.base === 'published' ? entry.published : entry?.base;
 }
 
