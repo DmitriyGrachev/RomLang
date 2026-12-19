@@ -1,18 +1,18 @@
-import { ArrowLeft, BookOpen, ChartColumn, House, Map, RotateCcw, Search } from 'lucide-react';
-import { Fragment, useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { ArrowLeft, BookOpen, House, Map, MessageCircle, RotateCcw, Search, Star } from 'lucide-react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import type { Navigate } from '../components/CourseApp';
 import { Button } from '../ds/Button';
 import { SkyBackdrop } from '../ds/SkyBackdrop';
-import { TodayDate } from './TodayDate';
+import { russianCount } from '../../lib/course/curriculum.ts';
+import './navigation.css';
 import { navPage, pageHref, shouldExitLesson, type NavPage } from './routing';
 
 const items = [
   { page: 'today', label: 'Сегодня', Icon: House },
   { page: 'course', label: 'Путь', Icon: Map },
-  { page: 'review', label: 'Повторение', Icon: RotateCcw },
-  { page: 'dictionary', label: 'Словарь', Icon: BookOpen },
-  { page: 'progress', label: 'Прогресс', Icon: ChartColumn },
-  { page: 'reference', label: 'Справочник', Icon: Search },
+  { page: 'talk', label: 'Говорить', Icon: MessageCircle },
+  { page: 'review', label: 'Повторить', Icon: RotateCcw },
+  { page: 'dictionary', label: 'Слова', Icon: BookOpen },
 ] as const;
 
 type AppShellProps = {
@@ -20,7 +20,7 @@ type AppShellProps = {
   modalLesson: boolean;
   sync: string | null;
   reviewCount: number;
-  savedWordCount: number;
+  days?: { count: number; minimum: boolean };
   navigate: Navigate;
   onExitLesson: () => void;
   children: ReactNode;
@@ -30,14 +30,15 @@ type AppShellProps = {
 };
 
 export function AppShell({
-  page, modalLesson, sync, reviewCount, savedWordCount, navigate, onExitLesson, children, saveStatus, signInHref, legacyFocus,
+  page, modalLesson, sync, reviewCount, days, navigate, onExitLesson, children, saveStatus, signInHref, legacyFocus,
 }: AppShellProps) {
   const lesson = page === 'learn';
   const shellExit = lesson && !modalLesson;
   const main = useRef<HTMLElement>(null);
-  const nav = useRef<HTMLElement>(null);
   const active = navPage(page);
-  const counts: Partial<Record<NavPage, number>> = { review: reviewCount, dictionary: savedWordCount };
+  const dayLabel = days
+    ? (days.minimum && days.count ? '≥' : '') + russianCount(days.count, ['день', 'дня', 'дней'])
+    : 'Прогресс';
 
   useEffect(() => {
     if (!shellExit) return;
@@ -75,41 +76,45 @@ export function AppShell({
             <span className="rl-shell-dots" aria-hidden="true"><b /><b /><b /></span>
             <span className="rl-shell-logo" lang="ro">română</span>
           </a>
-          <TodayDate />
-          <div className="rl-shell-account rl-topbar-account">{saveStatus}{signIn}</div>
-        </header>
-      )}
-      {!lesson && (
-        <nav ref={nav} className="rl-shell-nav rl-ds" aria-label="Основные разделы">
-          {items.map(({ page: destination, label, Icon }) => (
-            <Fragment key={destination}>
-              {destination === 'reference' && <span className="rl-dock-sep" aria-hidden="true" />}
-              <a
-                className={'rl-shell-link' + (destination === 'reference' ? ' rl-dock-reference' : '')}
+          <nav className="rl-main-links" aria-label="Основные разделы">
+            {items.map(({ page: destination, label, Icon }) => (
+              <a key={destination}
                 href={pageHref(destination, undefined, sync)}
-                aria-label={destination === 'reference' ? label : undefined}
                 aria-current={active === destination ? 'page' : undefined}
                 onClick={event => follow(event, destination)}
               >
-                <span className="rl-shell-icon"><Icon size={18} aria-hidden="true" /></span>
-                <span className="rl-shell-label">{label}</span>
-                {counts[destination] !== undefined && (
-                  <span className="rl-shell-count rl-ds-number" data-zero={counts[destination] === 0 || undefined}>{counts[destination]}</span>
+                <Icon size={18} aria-hidden="true" />
+                {label}
+                {destination === 'review' && reviewCount > 0 && (
+                  <span className="rl-review-badge">{reviewCount}</span>
                 )}
               </a>
-            </Fragment>
-          ))}
-        </nav>
+            ))}
+          </nav>
+          <div className="rl-shell-tools">
+            <a href={pageHref('progress', undefined, sync)} onClick={event => follow(event, 'progress')}
+              aria-current={active === 'progress' ? 'page' : undefined}
+              aria-label={days ? 'Прогресс. Дни занятий — ' + dayLabel : 'Прогресс'}>
+              <Star className="rl-days-star" size={18} aria-hidden="true" />{dayLabel}
+            </a>
+            <a href={pageHref('reference', undefined, sync)} onClick={event => follow(event, 'reference')}
+              aria-current={active === 'reference' ? 'page' : undefined}>
+              <Search size={18} aria-hidden="true" />Найти
+            </a>
+          </div>
+        </header>
       )}
       <div className="rl-shell-content" onFocus={event => {
-        const bar = nav.current;
+        // Path history restores focus with preventScroll. On phones the pane owns the scroll.
+        const pane = event.currentTarget;
         const target = event.target;
-        if (bar && event.currentTarget.contains(target) && getComputedStyle(bar).position === 'fixed' &&
-          target.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) {
-          target.scrollIntoView({ block: 'nearest' });
-        }
+        if (page !== 'course' || !pane.contains(target) || getComputedStyle(pane).overflowY !== 'auto') return;
+        const bounds = pane.getBoundingClientRect();
+        const rect = target.getBoundingClientRect();
+        if (rect.top < bounds.top || rect.bottom > bounds.bottom) target.scrollIntoView({block: 'nearest'});
       }}>
         <main ref={main} id="main" className="main-content" tabIndex={-1}>
+          {!lesson && <div className="rl-shell-account rl-sync-state">{saveStatus}{signIn}</div>}
           {shellExit && (
             <div className="rl-shell-exit rl-ds">
               <Button onClick={onExitLesson}><ArrowLeft size={16} aria-hidden="true" /> Назад</Button>
@@ -117,7 +122,7 @@ export function AppShell({
             </div>
           )}
           {/* Screens outside the design system keep their own styles; the solid surface keeps them readable on the sky. */}
-          {modalLesson ? children : <div className="rl-legacy-surface">{children}</div>}
+          {modalLesson || ['talk', 'topic', 'extra', 'check', 'deep-practice'].includes(page) ? children : <div className="rl-legacy-surface">{children}</div>}
         </main>
       </div>
     </div>

@@ -131,3 +131,17 @@ export function exerciseRuleTable(chapter: DeepChapter, item: Pick<DeepExercise,
   }
   return selected;
 }
+
+/** Replace only an unqualified command. Keep every authored restriction and translation. */
+export function lessonQuestion(item: ExerciseText, ask?: string) {
+  const view = exercisePresentation(item);
+  const original = view.task ? view.conditions || view.instruction : item.prompt;
+  const instruction = ask?.trim();
+  if (!instruction) return original;
+  if (instruction.includes(original)) return instruction;
+  const rest = original
+    .replace(/\s+и напиши(?:те)? (?:фразу|предложение|вопрос) целиком(?=[.!?]|$)/giu, '')
+    .replace(/^(?:(?:напиши(?:те)?|запиши(?:те)?|впиши(?:те)?)(?: ответ| фразу| предложение)?|заполни(?:те)? пропуск)(?:[.:]\s*|$)/iu, '');
+  const condition = rest.replace(/^(?:напиши(?:те)?|запиши(?:те)?|впиши(?:те)?)\s+/iu, 'Нужно указать ');
+  return condition && !instruction.includes(condition) ? instruction + ' ' + condition : instruction;
+}

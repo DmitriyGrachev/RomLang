@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {Mic,Play,Square} from 'lucide-react';
+import {ArrowLeft,Mic,Play,Square} from 'lucide-react';
 import {studioCues, type CourseCue} from '../../lib/course/audio-manifest.ts';
 import {isRomanian, playCourseAudio, preferVoice, selectVoice} from '../../lib/course/audio-playback.ts';
 import {deepChapters,deepChapterMap,deepSources} from '../../lib/course/deep';
@@ -9,7 +9,6 @@ import {gradeDeepAnswer,listeningReceiptSummary,studyIssueCategories} from '../.
 import type {DeepChapter,StudyEvidence,StudyIssue,WritingSource} from '../../lib/course/deep-types';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
-import {MissingChapter,StudyHeader} from './DeepCourse';
 import AcademicWritingPath from './AcademicWritingPath';
 import AudioRecorder from './AudioRecorder';
 import {draftEditionNote, previousEditionNote, previousWork, productiveHelp, workTask, writingDraft, type ChapterEditions} from '../../lib/course/editions';
@@ -18,6 +17,52 @@ import {writingAssignment} from '../../lib/course/deep-writing';
 import {speakingTurn} from '../../lib/course/speaking-turn';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
+import '../screens/study-studio.css';
+
+function MissingChapter({navigate}: {navigate: Navigate}) {
+  return <section className="rl-studio">
+    <h1>Выбери тему</h1>
+    <button className="rl-studio-primary" onClick={() => navigate('route')}>Открыть путь</button>
+  </section>;
+}
+
+function StudioHeader({chapter, navigate, title, step, total}: {
+  chapter: DeepChapter;
+  navigate: Navigate;
+  title: string;
+  step?: number;
+  total?: number;
+}) {
+  const id = chapter.id;
+  return <header>
+    <div className="rl-studio-top">
+      <button type="button" aria-label="К правилу" onClick={() => navigate('deep', id)}>
+        <ArrowLeft size={20}/>
+      </button>
+      {step && total ? <>
+        <span className="rl-studio-steps" aria-hidden="true">
+          {Array.from({length: total}, (_, i) =>
+            <i key={i} data-state={i+1 < step ? 'done' : i+1 === step ? 'current' : undefined}/>
+          )}
+        </span>
+        <span>{id.slice(2)} · Шаг {step} из {total}</span>
+      </> : <span>{id.slice(2)}</span>}
+    </div>
+    <details className="rl-studio-links">
+        <summary>Другие занятия</summary>
+        <nav aria-label="Другие занятия">
+          <button onClick={() => navigate('deep', id)}>Учебник</button>
+          <button onClick={() => navigate('session', id+'~10')}>Короткое занятие</button>
+          <button onClick={() => navigate('deep-practice', id)}>Практика</button>
+          <button onClick={() => navigate('listening', id)}>На слух</button>
+          <button onClick={() => navigate('speaking', id)}>Речь</button>
+          <button onClick={() => navigate('portfolio', id)}>Письмо</button>
+          <button onClick={() => navigate('grammar-guide')}>Справочник грамматики</button>
+        </nav>
+    </details>
+    <h1>{title}</h1>
+  </header>;
+}
 
 type RomanianAudioProps = {
   text: string;
@@ -167,16 +212,17 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
    setAttempt(a => ({...a, error:(e as Error).message}));
   }
  };
- return <section className="deep-page">
-  <StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+(staged && !results ? chapter.id.slice(2) : chapter.title)}/>
-  <div className="deep-tabs">
+ return <section className="rl-studio">
+  <StudioHeader chapter={chapter} navigate={navigate} title={staged && !results ? 'На слух' : 'На слух · '+chapter.title}
+    step={staged && !results ? firstPass ? 1 : 2 : undefined} total={2}/>
+  <div className="rl-studio-tabs">
    <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && restart('main')}>Первый контекст</button>
    <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && restart('transfer')}>Новый контекст</button>
   </div>
-  {main && (!staged || results) && <p className="deep-lead">{chapter.listening.title}</p>}
+  {main && (!staged || results) && <p className="rl-studio-lead">{chapter.listening.title}</p>}
   {lecture && <>
-   <h2>Конспект мини-лекции</h2>
-   <p>{results ? lecture.prompt : 'Отметь главную мысль и важные детали. При повторном прослушивании дополни заметки и подготовь устный пересказ по-румынски.'}</p>
+   <h2>Запиши главное</h2>
+   <p>{results ? lecture.prompt : 'Запиши главную мысль и детали. Послушай ещё раз и перескажи по-румынски.'}</p>
    <label>Мои заметки
     <textarea rows={4} value={notes} onChange={e=>{
      const value = e.target.value;
@@ -188,7 +234,7 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
   <RomanianAudio key={attempt.generation} text={cues.map(cue => cue.text).join('\n')} cues={cues} onComplete={()=>setAttempt(a =>
    a.generation === attempt.generation ? {...a, played:true} : a)}/>
   {results && <button className="button outline" onClick={()=>restart(scenario)}>Попробовать ещё раз</button>}
-  <div className="deep-transcript">
+  <div className="rl-studio-transcript">
    {transcript ? <>
     <h2>Текст для разбора</h2>
     <p className="deep-script" lang="ro">{script}</p>
@@ -198,9 +244,9 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
    </button>}
   </div>
   <h2>{firstPass ? 'Главная мысль' : 'Что удалось понять'}</h2>
-  {firstPass && <p>Дослушай запись до конца или открой текст с отметкой помощи. Ответь на первый вопрос и переходи к деталям.</p>}
+  {firstPass && <p>Дослушай до конца и ответь на вопрос. Если откроешь текст, ответ будет с помощью.</p>}
   <form onSubmit={e=>{e.preventDefault();submit()}}>
-   <ol className="deep-listening-questions">{visible.map((q,i)=><li key={scenario+i}>
+   <ol className="rl-studio-questions">{visible.map((q,i)=><li key={scenario+i}>
     <label htmlFor={'listen-'+i}>{q.prompt}</label>
     {listeningFormatHint(q)&&<p className="fine-print">{listeningFormatHint(q)}</p>}
     <input id={'listen-'+i} maxLength={1000} lang="ro" value={answers[i]??''} disabled={!!results || (staged && details && i===0)}
@@ -212,16 +258,16 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
        return {...a, answers:next};
       });
      }} autoComplete="off"/>
-    {results && <div className={'deep-answer-note '+results[i].status}>
+    {results && <div className={'rl-studio-result '+results[i].status}>
      <strong>{results[i].status==='correct'?'Верно':results[i].status==='spelling'?'Нужна диакритика':'Разберём'}</strong>
      <span lang="ro">{results[i].canonical}</span>
      <p>{q.explanation}</p>
      {q.evidence?.map(quote => <blockquote key={quote} lang="ro">{quote}</blockquote>)}
     </div>}
    </li>)}</ol>
-   {!results ? <button className="button green" disabled={!ready}>
-    {firstPass ? 'Перейти к деталям' : 'Проверить понимание'}
-   </button> : summary && <div className="deep-notice" role="status">Точных ответов: {summary.score} / {summary.total}. {summary.assisted?'Результат с помощью.':'Учебная проверка синтетической речи.'}</div>}
+   {!results ? <div className="rl-studio-action"><button className="rl-studio-primary" disabled={!ready}>
+    {firstPass ? 'Перейти к деталям' : 'Проверить себя'}
+   </button></div> : summary && <div className="deep-notice" role="status">Верно {summary.score} из {summary.total}.{summary.assisted && ' С помощью.'}</div>}
   </form>
   {results && lecture && <>
    <h2>Сверь конспект</h2>
@@ -231,8 +277,8 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
    <ol lang="ro">{lecture.outline.map(point => <li key={point}>{point}</li>)}</ol>
   </>}
   {error&&<p role="alert" className="error-text">{error}</p>}
-  <div className="deep-footer"><button className="button outline" onClick={()=>navigate('speaking',chapter.id)}>Ответить своими словами<Mic size={17}/></button></div>
-  <NativeListeningResources level={chapter.level}/>
+  <div className={results ? "rl-studio-action" : undefined}><button className={results ? "rl-studio-primary" : "text-button"} onClick={()=>navigate('speaking',chapter.id)}>Ответить своими словами<Mic size={17}/></button></div>
+  <details><summary>Послушать носителей</summary><NativeListeningResources level={chapter.level}/></details>
  </section>
 }
 
@@ -240,13 +286,42 @@ function wordCount(text:string){return (text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L
 function FeedbackForm({chapter,target,learning,rubric}:{chapter:DeepChapter;target:StudyEvidence;learning:Learning;rubric:DeepChapter['writing']['rubric']}){
  const [source,setSource]=useState<'self'|'teacher-reported'>('self');const [scores,setScores]=useState<Record<string,number>>({});const [comment,setComment]=useState('');const [issues,setIssues]=useState<StudyIssue[]>([]);const [error,setError]=useState('');const [saved,setSaved]=useState(false);
  const submit=()=>{try{learning.send('study',{chapterId:chapter.id,action:'feedback',targetId:target.id,evaluation:{source,scores,comment,issues}});setSaved(true);setError('')}catch(e){setError((e as Error).message)}};
- return <div className="deep-feedback-form"><label>Источник разбора<select value={source} onChange={e=>{setSource(e.target.value as typeof source);setSaved(false)}}><option value="self">Моя самопроверка</option><option value="teacher-reported">Оценка преподавателя, внесённая мной</option></select></label><p className="fine-print">0 — не получилось; 1 — частично; 2 — с заметными трудностями; 3 — в основном получилось; 4 — уверенно по этому критерию. Это учебная рубрика.</p>{rubric.map(r=><label className="deep-rubric-score" key={r.key}><span><strong>{r.label}</strong><small>{r.description}</small></span><select value={scores[r.key]??''} onChange={e=>{setScores(s=>({...s,[r.key]:Number(e.target.value)}));setSaved(false)}} aria-label={'Оценка: '+r.label}><option value="" disabled>—</option>{[0,1,2,3,4].map(v=><option key={v}>{v}</option>)}</select></label>)}<h3>Разбор конкретных фрагментов</h3>{issues.map((issue,index)=><div className="deep-issue-form" key={index}><label>Тип ошибки<select value={issue.category} onChange={e=>{setIssues(rows=>rows.map((row,i)=>i===index?{...row,category:e.target.value as StudyIssue['category']}:row));setSaved(false)}}>{Object.entries(studyIssueCategories).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>{([['fragment','Фрагмент работы'],['correction','Исправленный вариант'],['why','Почему так и что проверить в следующей работе']] as const).map(([key,label])=><label key={key}>{label}<textarea rows={2} lang={key==='why'?'ru':'ro'} value={issue[key]} onChange={e=>{setIssues(rows=>rows.map((row,i)=>i===index?{...row,[key]:e.target.value}:row));setSaved(false)}}/></label>)}<button className="text-button" onClick={()=>{setIssues(rows=>rows.filter((_,i)=>i!==index));setSaved(false)}}>Убрать этот фрагмент</button></div>)}<button className="text-button" disabled={issues.length>=12} onClick={()=>{setIssues(rows=>[...rows,{category:'form',fragment:'',correction:'',why:''}]);setSaved(false)}}>+ Добавить фрагмент и объяснение</button><label>Замечания и следующая правка<textarea value={comment} onChange={e=>{setComment(e.target.value);setSaved(false)}} placeholder="Приведи фрагмент, объясни ошибку и запиши, что исправить."/></label><button className="button outline" disabled={saved} onClick={submit}>{saved?'Разбор сохранён':'Сохранить разбор'}</button>{error&&<p role="alert" className="error-text">{error}</p>}</div>
+ return <div className="rl-studio-feedback"><label>Кто проверил<select value={source} onChange={e=>{setSource(e.target.value as typeof source);setSaved(false)}}><option value="self">Моя самопроверка</option><option value="teacher-reported">Оценка преподавателя, внесённая мной</option></select></label><p className="fine-print">0 — не получилось, 1 — частично, 2 — с трудом, 3 — почти всё, 4 — уверенно.</p>{rubric.map(r=><label className="deep-rubric-score" key={r.key}><span><strong>{r.label}</strong><small>{r.description}</small></span><select value={scores[r.key]??''} onChange={e=>{setScores(s=>({...s,[r.key]:Number(e.target.value)}));setSaved(false)}} aria-label={'Оценка: '+r.label}><option value="" disabled>—</option>{[0,1,2,3,4].map(v=><option key={v}>{v}</option>)}</select></label>)}<h3>Что исправить</h3>{issues.map((issue,index)=><div className="deep-issue-form" key={index}><label>Тип ошибки<select value={issue.category} onChange={e=>{setIssues(rows=>rows.map((row,i)=>i===index?{...row,category:e.target.value as StudyIssue['category']}:row));setSaved(false)}}>{Object.entries(studyIssueCategories).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>{([['fragment','Фрагмент работы'],['correction','Исправленный вариант'],['why','Почему так и что проверить в следующей работе']] as const).map(([key,label])=><label key={key}>{label}<textarea rows={2} lang={key==='why'?'ru':'ro'} value={issue[key]} onChange={e=>{setIssues(rows=>rows.map((row,i)=>i===index?{...row,[key]:e.target.value}:row));setSaved(false)}}/></label>)}<button className="text-button" onClick={()=>{setIssues(rows=>rows.filter((_,i)=>i!==index));setSaved(false)}}>Убрать этот фрагмент</button></div>)}<button className="text-button" disabled={issues.length>=12} onClick={()=>{setIssues(rows=>[...rows,{category:'form',fragment:'',correction:'',why:''}]);setSaved(false)}}>+ Добавить фрагмент и объяснение</button><label>Замечания и следующая правка<textarea value={comment} onChange={e=>{setComment(e.target.value);setSaved(false)}} placeholder="Приведи фрагмент, объясни ошибку и запиши, что исправить."/></label><button className="button outline" disabled={saved} onClick={submit}>{saved?'Разбор сохранён':'Сохранить разбор'}</button>{error&&<p role="alert" className="error-text">{error}</p>}</div>
 }
 
 export function WritingPortfolio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
  const [chapterId,requestedScenario,workId]=(id??'').split('~');
  const chapter=deepChapterMap.get(chapterId);const history=learning.snapshot.study;
- if(!chapter){const works=history.filter(e=>e.action==='writing');return <section className="deep-page"><p className="study-context">Первый вариант → разбор → правка → новая задача</p><h1>Мои письменные работы</h1><p className="deep-lead">Сохраняй самостоятельные версии и отмечай, какие замечания помогли сделать следующую работу лучше.</p><AcademicWritingPath navigate={navigate}/>{works.length?<div className="deep-portfolio-list">{[...works].reverse().slice(0,40).map(w=><button key={w.id} onClick={()=>navigate('portfolio',w.chapterId+'~work~'+w.id)}><span>{new Date(w.at).toLocaleDateString('ru-RU')} · {w.scenario==='transfer'?'Новый контекст':'Основная задача'}</span><strong>{deepChapterMap.get(w.chapterId)?.title??w.chapterId}</strong><p>{w.answer?.slice(0,170)}{(w.answer?.length??0)>170?'…':''}</p></button>)}</div>:<p className="deep-notice">Пока нет сохранённых версий. Выбери знакомую тему и напиши первый текст.</p>}<label>Начать работу по теме<select defaultValue="" onChange={e=>navigate('portfolio',e.target.value)}><option value="" disabled>Выбери главу</option>{deepChapters.map(c=><option key={c.id} value={c.id}>{c.level} · {c.title}</option>)}</select></label><button className="text-button" onClick={()=>navigate('writing')}>Портфолио прежнего курса →</button></section>}
+ if (!chapter) {
+   const works = history.filter(e => e.action === 'writing').slice(-40).reverse();
+   return <section className="rl-studio">
+     <h1>Письмо</h1>
+     <form onSubmit={event => {
+       event.preventDefault();
+       const selected = new FormData(event.currentTarget).get('chapter');
+       if (typeof selected === 'string' && deepChapterMap.has(selected)) navigate('portfolio', selected);
+     }}>
+       <label>Тема
+         <select name="chapter" required defaultValue="">
+           <option value="" disabled>Выбери урок</option>
+           {deepChapters.map(c => <option key={c.id} value={c.id}>{c.level} · {c.title}</option>)}
+         </select>
+       </label>
+       <div className="rl-studio-action"><button className="rl-studio-primary">Начать писать</button></div>
+     </form>
+     {works.length > 0 && <section>
+       <h2>Мои письменные работы</h2>
+       {works.map(w => <button key={w.id} className="rl-studio-work-link"
+         onClick={() => navigate('portfolio', w.chapterId+'~work~'+w.id)}>
+         <small>{new Date(w.at).toLocaleDateString('ru-RU')} · {w.scenario === 'transfer' ? 'Новая ситуация' : 'Основная работа'}</small>
+         <strong>{deepChapterMap.get(w.chapterId)?.title ?? w.chapterId}</strong>
+         <span lang="ro">{w.answer?.slice(0,170)}{(w.answer?.length ?? 0)>170 ? '…' : ''}</span>
+       </button>)}
+     </section>}
+     <details><summary>Университетское письмо</summary><AcademicWritingPath navigate={navigate}/></details>
+     <button className="text-button" onClick={() => navigate('writing')}>Работы прежнего курса →</button>
+   </section>;
+ }
  const selected=history.find(e=>e.chapterId===chapter.id&&e.action==='writing'&&e.id===workId);
  if(selected)return <SelectedWork chapter={chapter} work={selected} learning={learning} navigate={navigate}/>;
  return <ChapterWriting key={id} chapter={chapter} initialScenario={requestedScenario==='transfer'||requestedScenario==='main'?requestedScenario:undefined} learning={learning} navigate={navigate}/>;
@@ -333,10 +408,10 @@ function SelectedWork({chapter, work, learning, navigate}: {
   const spoken = work.action === 'speaking';
   const openCurrent = () => spoken ? navigate('speaking', chapter.id)
     : navigate('portfolio', chapter.id + '~' + (work.scenario ?? 'main'));
-  return <section className="deep-page writing-workshop">
-    <StudyHeader chapter={chapter} navigate={navigate} title={(spoken ? 'Речь · ' : 'Письмо · ') + chapter.title}/>
+  return <section className="rl-studio">
+    <StudioHeader chapter={chapter} navigate={navigate} title={(spoken ? 'Речь · ' : 'Письмо · ') + chapter.title}/>
     <WorkRecord key={work.id} chapter={chapter} work={work} learning={learning} review/>
-    <button className="button green" onClick={openCurrent}>Открыть текущее задание</button>
+    <button className="rl-studio-primary" onClick={openCurrent}>Открыть текущее задание</button>
     {!spoken && <button className="text-button" onClick={() => navigate('portfolio')}>Все мои работы</button>}
   </section>;
 }
@@ -402,31 +477,35 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
    setPane('sources');setNotice('');setError('');
  };
  const save=()=>{
-   try{learning.send('study',{chapterId:chapter.id,action:'writing',scenario,answer:text,assisted});setNotice('Версия сохранена. Теперь её можно разобрать по критериям.');setError('')}
+   try{learning.send('study',{chapterId:chapter.id,action:'writing',scenario,answer:text,assisted});setNotice('Текст сохранён. Теперь проверь его.');setError('')}
    catch(e){setError((e as Error).message)}
  };
- return <section className="deep-page writing-workshop">
-   <StudyHeader chapter={chapter} navigate={navigate} title={'Письмо · '+chapter.title}/>
-   <div className="deep-tabs">{(['main','transfer'] as const).map(sc=><button key={sc} aria-pressed={scenario===sc} className={scenario===sc?'selected':''} onClick={()=>switchScenario(sc)}>{sc==='main'?'Основная работа':'Новая ситуация'}</button>)}</div>
+ return <section className="rl-studio">
+   <StudioHeader chapter={chapter} navigate={navigate} title={'Письмо · '+chapter.title}/>
+   <div className="rl-studio-tabs">{(['main','transfer'] as const).map(sc=><button key={sc} aria-pressed={scenario===sc} className={scenario===sc?'selected':''} onClick={()=>switchScenario(sc)}>{sc==='main'?'Основная работа':'Новая ситуация'}</button>)}</div>
    {previousDraft?.action==='draft'&&previousWork(chapter,previousDraft)&&<p role="status" className="deep-notice">{draftEditionNote}</p>}
    <h2>Задание</h2><p className="workshop-prompt" lang={/[А-Яа-яЁё]/.test(task.prompt)?'ru':'ro'}>{task.prompt}</p>
-   <p className="fine-print">Ориентир для этой работы — {task.targetWords.join('–')} слов.</p>
-   {task.sources.length>0 && <nav className="workshop-panes" aria-label="Рабочее место">{(['sources','answer'] as const).map(key=><button key={key} type="button" aria-pressed={pane===key} onClick={()=>setPane(key)}>{key==='sources'?'Источники':'Мой ответ'}</button>)}</nav>}
-   <div className={'workshop-layout '+(task.sources.length?'with-sources show-'+pane:'')}>
-     {task.sources.length>0 && <SourceReader sources={task.sources} chapterId={chapter.id} onLookup={lookup}/>}
-     <div className="workshop-editor">
+   <p className="fine-print">Напиши примерно {task.targetWords.join('–')} слов.</p>
+   {task.sources.length>0 && <nav className="rl-studio-tabs" aria-label="Рабочее место">{(['sources','answer'] as const).map(key=><button key={key} type="button" aria-pressed={pane===key} onClick={()=>setPane(key)}>{key==='sources'?'Источники':'Мой ответ'}</button>)}</nav>}
+   <div className="rl-studio-work">
+     {task.sources.length>0 && <div hidden={pane !== 'sources'}>
+       <SourceReader sources={task.sources} chapterId={chapter.id} onLookup={lookup}/>
+     </div>}
+     {task.sources.length > 0 && pane === 'sources' &&
+       <button className="rl-studio-primary" onClick={() => setPane('answer')}>К ответу</button>}
+     <div className="workshop-editor" hidden={task.sources.length > 0 && pane === 'sources'}>
        <label htmlFor="studio-writing" className="deep-input-label">Твой текст</label>
        <textarea id="studio-writing" lang="ro" rows={10} value={text} onChange={e=>persistDraft(e.target.value,assisted)} placeholder="Scrie aici…"/>
-       <p className="fine-print">{wordCount(text)} слов · {learning.accountScope?'Черновик сохраняется в аккаунте':'Гостевой черновик доступен до перезагрузки'}</p>
-       <details className="deep-related"><summary>План и критерии этой работы</summary>
+       <p className="fine-print">Слов — {wordCount(text)} · {learning.accountScope?'Черновик сохраняется в аккаунте':'Гостевой черновик доступен до перезагрузки'}</p>
+       <details className="deep-related"><summary>План и что проверить</summary>
          <ol>{task.plan.map((p,i)=><li key={i}>{p}</li>)}</ol>{task.rubric.map(r=><p key={r.key}><strong>{r.label}.</strong> {r.description}</p>)}
        </details>
        <label className="deep-check-label"><input type="checkbox" checked={assisted||recordedHelp} disabled={recordedHelp} onChange={e=>persistDraft(text,e.target.checked)}/>{recordedHelp?'Открыт словарь при работе с источником':'Использовал образец, переводчик или внешнюю помощь'}</label>
-       <button className="button green" disabled={!text.trim()||(latest?.answer===text&&latest.assisted===(assisted||recordedHelp))} onClick={save}>Сохранить версию</button>
+       <button className="rl-studio-primary" disabled={!text.trim()||(latest?.answer===text&&latest.assisted===(assisted||recordedHelp))} onClick={save}>Сохранить версию</button>
      </div>
    </div>
    {error&&<p role="alert" className="error-text">{error}</p>}{notice&&<p role="status" className="deep-notice">{notice}</p>}
-   {latest&&<section><h2>Разбор последней версии</h2><FeedbackForm rubric={task.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></section>}
+   {latest&&<details><summary>Разбор последней версии</summary><FeedbackForm rubric={task.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></details>}
    <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
    <button className="text-button" onClick={()=>navigate('portfolio')}>Все мои работы</button>
  </section>;
@@ -459,7 +538,7 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
        answer: [opening.trim(), response.trim(), notes].filter(Boolean).join('\n\n'),
        ...(cloudId ? {recordingId: cloudId} : {}),
      });
-     update({notice: 'Практика отмечена. Добавь разбор по критериям.', error: ''});
+     update({notice: 'Готово. Теперь проверь свой ответ.', error: ''});
    } catch (e) {
      update({error: (e as Error).message});
    }
@@ -468,22 +547,24 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
   const selected=versions.find(e=>e.id===workId);
   if(selected)return <SelectedWork chapter={chapter} work={selected} learning={learning} navigate={navigate}/>;
   const latest=versions.findLast(e=>!previousWork(chapter,e));
- return <section className="deep-page">
-   {draft.handoff && <div className="deep-task-card">
+ return <section className="rl-studio">
+   {draft.handoff && <div className="rl-studio-task">
      {draft.partner ? <>
        <h2>Только для партнёра</h2>
        <p className="workshop-prompt">{task.partnerCard}</p>
-       <button className="button outline" onClick={()=>update({partner: false})}>Скрыть карточку</button>
+       <button className="rl-studio-primary" onClick={()=>update({partner: false})}>Скрыть карточку</button>
      </> : <>
-       <p>Передайте экран партнёру. После чтения скройте карточку и верните экран ученику.</p>
-       <button className="button outline" onClick={()=>update({partner: true})}>Открыть только партнёру</button>
+       <p>Передай экран партнёру. Пусть он прочитает карточку и скроет её.</p>
+       <button className="rl-studio-primary" onClick={()=>update({partner: true})}>Открыть только партнёру</button>
        <button className="text-button" onClick={()=>update({handoff: false})}>Вернуться к заданию ученика</button>
      </>}
    </div>}
    {!draft.handoff && <>
-   <StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/>
-   <div className="deep-task-card">
-     <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Шаг 1 · Твоя позиция'}</h2>
+   <StudioHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}
+     step={turn.phase === 'single' ? undefined : turn.phase === 'opening' ? 1 : turn.phase === 'final' ? 3 : 2}
+     total={task.secondReply ? 3 : 2}/>
+   <div className="rl-studio-task">
+     <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Скажи, что думаешь'}</h2>
      {task.partnerCard && turn.phase === 'opening' && <>
        <p>В паре сначала скрой свои данные. Если занимаешься один, отвечай на реплику тренажёра.</p>
        {draft.micActive && <p>Перед передачей экрана останови запись.</p>}
@@ -495,12 +576,12 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
        <label>Скажи первую реплику вслух и запиши её здесь
          <textarea lang="ro" value={opening} onChange={e=>update({opening: e.target.value})}/>
        </label>
-       <button className="button outline" disabled={!turn.ready} onClick={()=>update({revealed: true})}>{turn.button}</button>
+       <button className="rl-studio-primary" disabled={!turn.ready} onClick={()=>update({revealed: true})}>{turn.button}</button>
      </>}
      {turn.phase !== 'single' && turn.phase !== 'opening' && <>
        <p lang="ro" className="deep-saved-text">{opening}</p>
        <div role="status">
-         <h2>Шаг 2 · Ответ собеседника</h2>
+         <h2>Ответ собеседника</h2>
          <blockquote lang="ro">{turn.reply.text}</blockquote>
          <p>{turn.reply.prompt}</p>
        </div>
@@ -515,11 +596,11 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
      <label>Ответь вслух на возражение и запиши ответ по-румынски (минимум три разных слова)
        <textarea lang="ro" value={response} onChange={e=>update({response: e.target.value})}/>
      </label>
-     <button className="button outline" disabled={!turn.ready} onClick={()=>update({secondRevealed: true})}>{turn.button}</button>
+     <button className="rl-studio-primary" disabled={!turn.ready} onClick={()=>update({secondRevealed: true})}>{turn.button}</button>
    </>}
-   {turn.phase === 'final' && <div role="status" className="deep-task-card">
+   {turn.phase === 'final' && <div role="status" className="rl-studio-task">
      <p lang="ro" className="deep-saved-text">{response}</p>
-     <h2>Шаг 3 · Второй круг</h2>
+     <h2>Второй круг</h2>
      <blockquote lang="ro">{turn.secondReply.text}</blockquote>
      <p>{turn.secondReply.prompt}</p>
    </div>}
@@ -534,22 +615,22 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
      </label>
      <label className="deep-check-label">
        <input type="checkbox" checked={interaction} onChange={e=>update({interaction: e.target.checked})}/>
-       Я говорил с человеком и ответил на его вопрос. При самостоятельной имитации оставь поле пустым.
+       Я говорил с человеком и ответил на его вопрос. Если занимаешься один, оставь поле пустым.
      </label>
-     <button className="button green" disabled={!canSave} onClick={save}>
+     <button className="rl-studio-primary" disabled={!canSave} onClick={save}>
        {turn.phase !== 'single' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
      </button>
-     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматической оценки и экзаменационного зачёта нет.</p>
+     <p className="fine-print">Это для себя, без оценки. Приложение не проверяет произношение.</p>
    </>}
    {error&&<p role="alert" className="error-text">{error}</p>}
    {notice&&<p role="status" className="deep-notice">{notice}</p>}
    {notice && task.model && <details className="deep-related">
-     <summary>Сравни с устным образцом на другом материале</summary>
+     <summary>Сравни с образцом. Это для себя, без оценки.</summary>
      <p lang="ro">{task.model}</p>
    </details>}
    </>}
    <div hidden={draft.handoff}>
-   {latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm rubric={chapter.speaking.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}
+   {latest&&<details><summary>Разбор последнего ответа</summary><FeedbackForm rubric={chapter.speaking.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></details>}
     <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
    </div>
  </section>;

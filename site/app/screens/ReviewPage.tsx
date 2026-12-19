@@ -405,6 +405,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const remember = useRef<HTMLButtonElement>(null);
   const forget = useRef<HTMLButtonElement>(null);
   const recognition = target?.kind === 'word' && target.mode === 'recognition';
+  const newLessonWord = target?.kind === 'word' && recognition && !phrase && !custom
+    && !learning.snapshot.wordReviews[key.slice(5)] && !feedback;
   const word = target?.kind === 'word'
     ? custom ? (!custom.deleted ? {ro: custom.ro, ru: custom.ru, recall: {prompt: custom.ru, answers: [custom.ro]}} : undefined)
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
@@ -640,10 +642,10 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
           {!textHelp && <Button onClick={() => showPhrase('text', Date.now())}>Без звука · показать текст</Button>}
           <Button onClick={() => showPhrase('skip', Date.now())}>Показать перевод</Button>
         </div>
-        {textHelp && <p>Тренировка с текстом · без зачёта на слух</p>}
+        {textHelp && <p>С текстом ты тренируешь чтение.</p>}
       </form>}
       {phrase && answer && (revealed || feedback) && <p>Твой перевод · {answer}</p>}
-      {revealed || feedback ? <p>{word.ru}</p> : !phrase && <Button data-autofocus="" onClick={openTranslation}>Показать перевод</Button>}
+      {revealed || feedback ? <p>{word.ru}</p> : !phrase && <Button variant="primary" data-autofocus="" onClick={openTranslation}>Показать перевод</Button>}
       {revealed && !feedback && <div className="rl-review-actions">
         <Button ref={forget} data-autofocus="" onClick={() => submit({recalled: false}, Date.now())} aria-keyshortcuts="1">Не помню <kbd>1</kbd></Button>
         <Button ref={remember} variant="primary" onClick={() => submit({recalled: true}, Date.now())} aria-keyshortcuts="2">Помню <kbd>2</kbd></Button>
@@ -671,7 +673,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   return <div className="rl-review-layout" ref={panel}>
     <Panel className="rl-review-card">
       {target && <header className="rl-review-card-heading">
-        <span>{target.kind === 'word' ? (recognition ? 'Узнавание · RO → RU' : 'Вспоминание · RU → RO') : names[target.kind]}</span>
+        <span>{newLessonWord ? 'Слово из урока' : target.kind === 'word'
+          ? (recognition ? 'Вспомни перевод' : 'Напиши по-румынски') : names[target.kind]}</span>
         <span>{cursor + 1} / {keys.length}</span>
       </header>}
       <div className="rl-review-body">
@@ -700,6 +703,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         event.preventDefault();
         navigate('legacy-review');
       }}>Открыть <span className="sr-only">задания прежних уроков</span></a>
+      <p>На следующий день после урока здесь появятся его слова. До 10 новых слов в день.</p>
       <p>Слова, окончания и задания прежних уроков повторяются через 1, 3, 7, 14 и 30 дней. Правила — через 1, 7 и 21 день, затем через 60, 120 и 240 дней.</p>
     </aside>
   </div>;

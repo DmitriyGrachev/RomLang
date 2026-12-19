@@ -123,6 +123,7 @@ test('all 20 validated event types replay identically at every resume cut', () =
   const item = chapter.exercises.find(item => item.mode === 'practice')!;
   const paper = catalog.examPapers!.values().next().value!;
   const fixtures: Record<LearningEvent['type'], Record<string, unknown>> = {
+    dialogue: {chapterId: 'G.A1.03', dialogueId: 'D.A1.03.1', step: 1, ok: true},
     study: {chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer: item.answers[0] ?? 'answer'},
     exam: {action: 'start', sessionId: 'session', paperId: paper.id, paperVersion: paper.version, mode: 'learning'},
     customCard: {action: 'upsert', cardId, ro: 'mere', ru: 'fruit'},

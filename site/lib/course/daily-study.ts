@@ -1,5 +1,6 @@
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
 import type {Snapshot} from './types.ts';
+import {activeMinutes, dialogueActivityKey} from './speaking-route.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {nextStudyReview,objectiveProgress,studyReviewMode} from './deep-progress.ts';
 import {requiredPath} from './learner-path.ts';
@@ -11,9 +12,22 @@ export {bucharestDay, dailyEventKey, dailyRetentionStart, DAILY_STUDY_TIME_ZONE,
 
 export const DAILY_TARGETS=[5,10,15] as const;
 export type DailyTarget=typeof DAILY_TARGETS[number];
-export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number};
+export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number;dialogues?:number};
 export type DailyActivity={today:ActivityDay;week:ActivityDay[];streak:number;activeDaysThisWeek:number};
-type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'>>;
+type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'|'dialogues'>>;
+
+export const DAILY_MINUTES = [5, 10, 20, 30] as const;
+export type DailyMinutes = typeof DAILY_MINUTES[number];
+
+export function dailyMinuteTarget(preferences?: {dailyMinutes?: unknown; minutes?: unknown}): DailyMinutes {
+  return DAILY_MINUTES.find(value => value === preferences?.dailyMinutes) ?? 10;
+}
+
+export function dailyMinuteProgress(snapshot: Snapshot, now: number) {
+  const target = dailyMinuteTarget(snapshot.preferences);
+  const minutes = activeMinutes(snapshot, now);
+  return {target, minutes, remaining: Math.max(0, target - minutes), reached: minutes >= target};
+}
 export type StudyContinuation<Chapter = DeepChapter>={chapter:Chapter;theoryOpened:boolean;entry:'theory'|'practice';practiceAnswered:number;practiceTotal:number;practiceComplete:boolean;independentObjectives:number;objectiveTotal:number};
 export type StudyMilestones={openedChapters:number;practiceCompletedChapters:number;independentObjectives:number;retainedObjectives:number;chapterTotal:number;objectiveTotal:number};
 export type DueStudyChapter={chapter:DeepChapter;due:string;mode:'practice'|'control'|'retention'};
@@ -36,7 +50,7 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  const today=bucharestDay(now);
  if(!today)throw new RangeError('Некорректная дата занятия');
  const todayTime=Date.parse(today);
- type Bucket={deep:Set<string>;legacy:Set<string>;words:Set<string>;endings:Set<string>};
+ type Bucket={deep:Set<string>;legacy:Set<string>;words:Set<string>;endings:Set<string>;dialogues:Set<string>};
  const days=new Map<string,Bucket>();
  const dates=new Map<string,string|undefined>();
  const add=(at:string,kind:keyof Bucket,key:string)=>{
@@ -45,7 +59,7 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
   const day=dates.get(at);
   if(!day||Date.parse(day)>todayTime)return;
   let bucket=days.get(day);
-  if(!bucket){bucket={deep:new Set(),legacy:new Set(),words:new Set(),endings:new Set()};days.set(day,bucket)}
+  if(!bucket){bucket={deep:new Set(),legacy:new Set(),words:new Set(),endings:new Set(),dialogues:new Set()};days.set(day,bucket)}
   bucket[kind].add(key);
  };
  const addKey = (at: string, key: ActivityKey | undefined) => {
@@ -57,10 +71,10 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  if(projection){
   for(const [day,bucket] of Object.entries(projection.derived.daily)){
    if(Date.parse(day)>todayTime)continue;
-   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings)});
+   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings),dialogues:new Set(bucket.dialogues)});
   }
  }else{
-  for (const event of snapshot.events ?? []) addKey(event.at, dailyEventKey(event));
+  for (const event of snapshot.events ?? []) if (event.type !== 'dialogue') addKey(event.at, dailyEventKey(event));
   for (const event of snapshot.study ?? []) addKey(event.at, studyActivityKey(event));
   for(const [id,attempts] of Object.entries(snapshot.attempts??{}))for(const attempt of attempts)add(attempt.at,'legacy',id);
   for (const [id, attempts] of Object.entries(snapshot.wordAttempts ?? {})) {
@@ -68,11 +82,21 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
   }
  }
 
+ const addDialogue = (at: string, payload: {dialogueId?: unknown; step?: unknown}) => {
+  const key = dialogueActivityKey(payload);
+  if (key && Date.parse(at) <= now.getTime()) add(at, 'dialogues', key);
+ };
+ for (const event of snapshot.events ?? []) {
+  if (event.type === 'dialogue') addDialogue(event.at, event.payload);
+ }
+ for (const item of Object.values(snapshot.dialogues ?? {})) addDialogue(item.at, item);
+
  const activityFor=(date:string):ActivityDay=>{
   const bucket=days.get(date);
   const deep=bucket?.deep.size??0;const legacy=bucket?.legacy.size??0;const words=bucket?.words.size??0;
   const endings=bucket?.endings.size??0;
-  return {date,total:deep+legacy+words+endings,deep,legacy,words,endings};
+  const dialogues=bucket?.dialogues.size??0;
+  return {date,total:deep+legacy+words+endings+dialogues,deep,legacy,words,endings,...(dialogues ? {dialogues} : {})};
  };
  const todayActivity=activityFor(today);
  const week=Array.from({length:7},(_,index)=>shiftCalendarDay(today,index-6))

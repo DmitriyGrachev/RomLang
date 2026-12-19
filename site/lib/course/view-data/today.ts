@@ -1,5 +1,9 @@
+import { dialogueCompleted } from '../dialogues.ts';
+import { lessonCompletions, lessonWordIds } from '../lesson-words.ts';
+import { activeMinutes, routeLessonIds } from '../speaking-route.ts';
+import { topicAfter, topicDone } from '../topics.ts';
 import { russianCount } from '../curriculum.ts';
-import { bucharestDay, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
+import { bucharestDay, dailyMinuteTarget, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
 import { studyActivityKey } from '../daily-event.ts';
 import { chapterProgress, nextStudyReview, retentionAccess } from '../deep-progress.ts';
 import { checkTitle, checkGoal } from '../exercise-visibility.ts';
@@ -63,7 +67,7 @@ function confirmedPhrases(chapters: readonly Chapter[], history: ReadonlyMap<str
       }
     }
   }
-  return phrases.size;
+  return phrases;
 }
 
 function unresolvedMistakes(history: readonly StudyEvidence[], exercises: Set<string>) {
@@ -163,8 +167,9 @@ function todayActivity(snapshot: Snapshot, now: Date, daily?: Daily, pending?: R
 }
 
 export function todayViewData({
-  content, snapshot, now, daily, pendingEventIds,
+  content, snapshot, now, daily, pendingEventIds, skipped,
 }: {
+  skipped?: ReadonlySet<string>;
   content: TodayContent;
   snapshot: Snapshot;
   now: Date;
@@ -219,7 +224,10 @@ export function todayViewData({
     if (state.independent) independent++;
     if (state.retained) retained.add(chapter.id);
   }
-  const phrases = confirmedPhrases(projection.chapters, history);
+  const confirmed = confirmedPhrases(projection.chapters, history);
+  const phrases = confirmed.size;
+  const samples = projection.chapters.flatMap(c => c.examples ?? []).filter(e =>
+    confirmed.has(e.ro.normalize('NFC').toLowerCase().replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' '))).slice(-2);
   // Word, ending and legacy aggregates have no receipt IDs in a compact snapshot.
   const activityKnown = pending.size === 0;
   const awaitingResults = pendingStudy || !activityKnown;
@@ -372,6 +380,7 @@ export function todayViewData({
   const minutesDone = Math.ceil(((today.deep + today.legacy) * 30 + today.words * 15 + today.endings * 20) / 60);
   const minutesRemaining = plan.reduce((sum, item) => sum + (item.done ? 0 : item.minutes), 0);
   return {
+    samples, speaking: speakingPlan(content, snapshot, now, lessonCompletions(snapshot), skipped),
     date: today.date, dateLabel: dateFormat.format(now), greeting: greetingFor(now), weekdays, streak,
     practiced, independent, phrases, target, tasks: today.total,
     completed: retained.size, chapterTotal: projection.chapters.length,
@@ -384,3 +393,114 @@ export function todayViewData({
 }
 
 export type TodayData = ReturnType<typeof todayViewData>;
+
+type SpeakingStep = {
+  label: string;
+  title: string;
+  description: string;
+  action: string;
+  page: 'review' | 'learn' | 'talk' | 'topic' | 'session' | 'course';
+  id?: string;
+  minutes: number;
+  done?: boolean;
+};
+
+const talkNames: Record<string, string> = {
+  'G.A0.09': 'Разговор с соседом',
+  'G.A0.10': 'Переспроси собеседника',
+  'G.A0.11': 'Разговор с кассиром',
+  'G.A0.12': 'Разговор в киоске',
+};
+
+export function minutesLabel(minutes: number) {
+  return russianCount(minutes, ['минута', 'минуты', 'минут']);
+}
+
+export function speakingPlan(
+  content: TodayContent, snapshot: Snapshot, now: Date, completed: ReadonlyMap<string, number>,
+  skipped: ReadonlySet<string> = new Set(), findTopic = topicAfter,
+) {
+  const { index, review, continuation } = content;
+  const chapters = requiredProjection(content.projection).chapters.toSorted((a, b) => a.order - b.order);
+  const byId = new Map(chapters.map(c => [c.id, c]));
+  const route = snapshot.preferences.route ?? 'fast';
+  const ids = routeLessonIds([...byId.keys()], route);
+  const finished = (id: string) => (completed.get(id) ?? Infinity) <= +now;
+  const recent = ids.filter(finished).reverse().sort((a, b) => completed.get(b)! - completed.get(a)!);
+  const last = recent[0];
+  const saved = continuation && byId.has(continuation.chapter.id) ? continuation : undefined;
+  const session = content.savedSession && saved?.page === 'session' ? saved : undefined;
+  const latest = snapshot.study.filter(e => byId.has(e.chapterId) && Date.parse(e.at) <= +now &&
+    e.chapterVersion === content.projection.chapterVersion && e.studyIntent !== 'review' && e.intent !== 'training' &&
+    (e.action === 'read' || (e.action === 'attempt' && e.mode === 'practice')))
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  const resume = content.bookmarked && saved && !finished(saved.chapter.id) ? saved.chapter.id
+    : latest && !finished(latest.chapterId) ? latest.chapterId : undefined;
+  const nextId = session?.chapter.id ?? resume ?? ids.find(id => !finished(id));
+  const pendingTalk = last && /^G\.A[012]\./.test(last) && !dialogueCompleted(snapshot, last)
+    && !resume && !session && !skipped.has(last);
+  const topic = !pendingTalk && !resume && !session && last && !skipped.has(last) ? findTopic(last) : undefined;
+  const offered = topic && !skipped.has(topic.id) && !topicDone(snapshot, topic) ? topic : undefined;
+  const topicTalk = topic && !skipped.has(topic.id) && !offered && !dialogueCompleted(snapshot, topic.id)
+    ? topic : undefined;
+  const chapterId = pendingTalk || topicTalk ? last : nextId;
+  const chapter = chapterId ? byId.get(chapterId) : undefined;
+  const steps: SpeakingStep[] = [];
+  const items = review?.items ?? [];
+  const wordIds = [...new Set(review?.dueItems.filter(i => i.kind === 'word' && Date.parse(i.due) <= +now).map(i => i.refId))];
+  const date = bucharestDay(now);
+  const reviewed = Object.entries(snapshot.wordAttempts).filter(([, list]) =>
+    list.some(a => Date.parse(a.at) <= +now && bucharestDay(a.at) === date)).map(([id]) => id);
+  if (items.length || (review && reviewed.length)) {
+    const words = items.every(i => i.kind === 'word');
+    const count = items.length || reviewed.length;
+    const forms = !words ? ['задание', 'задания', 'заданий'] as const
+      : (items.length ? items.map(i => i.refId) : reviewed).every(id => id.startsWith('phrase.')) ? ['фразу', 'фразы', 'фраз'] as const
+      : ['слово', 'слова', 'слов'] as const;
+    steps.push({
+      page: 'review', label: 'Повторение', title: 'Повторить ' + russianCount(count, forms),
+      description: 'Вспомни ответ, потом проверь себя.', action: 'Начать повторение',
+      minutes: Math.max(1, Math.ceil(review?.minutes ?? 0)), done: !items.length,
+    });
+  }
+  if (chapter) {
+    const title = index.deep.find(d => d.id === chapter.id)?.title ?? 'Урок румынского';
+    const currentTopic = offered ?? topicTalk;
+    const lesson = currentTopic?.id ?? chapter.id;
+    const practice = chapter.exercises.filter(e => e.mode === 'practice' && !isRetiredExercise(e.id));
+    const answered = new Set(snapshot.study.filter(e => e.chapterId === chapter.id && e.action === 'attempt'
+      && e.mode === 'practice' && e.intent !== 'training' && e.studyIntent !== 'review'
+      && e.chapterVersion === content.projection.chapterVersion && Date.parse(e.at) <= +now).map(e => e.exerciseId));
+    const left = practice.filter(e => !answered.has(e.id)).length;
+    steps.push(currentTopic ? {
+      page: 'topic', id: lesson, title: currentTopic.title, label: 'Тема на каждый день',
+      description: 'Выучи слова, собери фразы и скажи их вслух.', action: 'Начать тему',
+      minutes: Math.min(10, Math.max(3, currentTopic.words.length)), done: !!topicTalk,
+    } : {
+      page: session ? 'session' : 'learn', id: session?.id ?? lesson, title,
+      label: 'Урок ' + (ids.indexOf(lesson) + 1), description: chapter.summary,
+      minutes: Math.max(1, Math.ceil(left / 2) + (resume || session ? 0 : 1)),
+      done: !!pendingTalk, action: resume || session ? 'Продолжить урок' : 'Начать урок',
+    });
+    const direct = !!currentTopic || /^G\.A[012]\./.test(lesson);
+    const started = Object.values(snapshot.dialogues ?? {}).some(d => d.chapterId === lesson);
+    steps.push({
+      page: 'talk', id: direct ? lesson : undefined, label: 'Разговор вслух',
+      title: currentTopic ? 'Разговор на тему «' + currentTopic.title + '»'
+        : talkNames[lesson] ? talkNames[lesson] + ' вслух' : direct ? 'Разговор по уроку вслух' : 'Разговор на выбор',
+      description: 'Послушай собеседника и ответь ему вслух.', minutes: 2,
+      action: started && !dialogueCompleted(snapshot, lesson) ? 'Продолжить разговор' : 'Начать разговор',
+    });
+  }
+  if (!steps.some(s => !s.done)) steps.push({
+    page: 'course', title: 'Все уроки пройдены', label: 'Путь', minutes: 0,
+    description: 'Выбери урок, чтобы ещё раз потренироваться.', action: 'Выбрать урок',
+  });
+  const practiceIds = [...new Set([...recent, ...(chapter ? [chapter.id] : [])])];
+  const examples = practiceIds.flatMap(id => byId.get(id)?.examples ?? []);
+  return {
+    steps, route, nextId, skipId: offered?.id ?? topicTalk?.id ?? (pendingTalk ? last : undefined),
+    minutes: dailyMinuteTarget(snapshot.preferences), elapsed: activeMinutes(snapshot, +now),
+    examples, wordIds: [...new Set([...wordIds, ...recent.slice(0, 3).flatMap(lessonWordIds)])], vocabularyId: practiceIds[0],
+  };
+}

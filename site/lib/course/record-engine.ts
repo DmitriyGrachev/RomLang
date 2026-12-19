@@ -4,6 +4,7 @@ import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
+import {dialoguePayload} from './dialogue-ids.ts';
 import {followsExpiredTimer, MAX_CLOCK_SKEW} from './learning-event.ts';
 import {GRADING_RULES} from './grading-rules.ts';
 import {hasPhraseHelp,recordPhraseExposure,scheduleWordPractice,wordReviewKey} from './word-memory.ts';
@@ -181,11 +182,29 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
   break;
  }
  case 'note':q={wordId:knownWord(p.wordId,c,s),text:text(p.text,5000)};break;
+ case 'dialogue':
+  q = dialoguePayload(p);
+  break;
  case 'preference':{
+  if (p.route !== undefined || p.dailyMinutes !== undefined) {
+   const allowed = ['minutes', 'level', 'dailyTarget', 'route', 'dailyMinutes', 'courseVersion'];
+   if (Object.keys(p).some(key => !allowed.includes(key))) throw new Error('Лишние данные в настройках');
+   if (p.level !== undefined && typeof p.level !== 'string') throw new Error('Неизвестный уровень');
+  }
   if(p.minutes!==undefined&&![60,75,90].includes(Number(p.minutes)))throw new Error('Некорректное время');
   if(p.level!==undefined&&!['A1','A2','B1','B2'].includes(String(p.level)))throw new Error('Неизвестный уровень');
   if(p.dailyTarget!==undefined&&((typeof p.dailyTarget!=='number'&&typeof p.dailyTarget!=='string')||![5,10,15].includes(Number(p.dailyTarget))))throw new Error('Выбери дневную цель: 5, 10 или 15 заданий');
   q={...(p.minutes!==undefined?{minutes:Number(p.minutes)}:{}),...(p.level!==undefined?{level:p.level}:{}),...(p.dailyTarget!==undefined?{dailyTarget:Number(p.dailyTarget)}:{})};
+  if (p.route !== undefined) {
+   if (p.route !== 'fast' && p.route !== 'full') throw new Error('Выбери быстрый путь или весь курс');
+   q.route = p.route;
+  }
+  if (p.dailyMinutes !== undefined) {
+   if (typeof p.dailyMinutes !== 'number' || ![5, 10, 20, 30].includes(p.dailyMinutes)) {
+    throw new Error('Выбери 5, 10, 20 или 30 минут в день');
+   }
+   q.dailyMinutes = p.dailyMinutes;
+  }
   break;
  }
  case 'mission':{
@@ -302,6 +321,16 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
   break;
  }
  case 'note':s.notes[String(p.wordId)]=String(p.text);break;
+ case 'dialogue': {
+  const entry = dialoguePayload(p);
+  s.dialogues ??= {};
+  const previous = s.dialogues[entry.dialogueId];
+  // Pending events may predate the server snapshot. Journal order breaks ties.
+  if (!previous || Date.parse(previous.at) <= Date.parse(e.at)) {
+   s.dialogues[entry.dialogueId] = {...entry, at: e.at};
+  }
+  break;
+ }
  case 'preference':s.preferences={...s.preferences,...p} as Snapshot['preferences'];break;
  case 'mission':{if(Number(p.good)===0)break;const id=String(p.missionId)+'.'+p.variant;if(!s.missions[id])s.xp+=15;s.missions[id]={at:e.at,good:Number(p.good),total:Number(p.total),variant:Number(p.variant),mode:String(p.mode||'independent'),assisted:p.assisted===true};break;}
  case 'realLife':s.realLife[String(p.missionId)]=String(p.text);break;

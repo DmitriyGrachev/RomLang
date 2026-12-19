@@ -35,6 +35,8 @@ export type LessonDraft = {
   hint: boolean;
   languageHelp: boolean;
   retryAssisted?: boolean;
+  textOnly?: true;
+  skipped?: true;
   report?: string;
   reportContext?: ReportContext;
   reportEvent?: LearningEvent;
@@ -95,13 +97,22 @@ export function prepareLessonReport(draft: LessonDraft, chapterId: string, step:
 // of another (`la` / `la mare`) cannot hide the full spelling. Word banks are short, so this stays cheap.
 function spellWithTokens(tokens: readonly string[], rest: string, used: ReadonlySet<number>): number[] | null {
   if (!rest) return [];
+  const tried = new Set<string>();
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
     if (used.has(index) || !token || (rest !== token && !rest.startsWith(token + ' '))) continue;
+    if (tried.has(token)) continue;
+    tried.add(token);
     const tail = spellWithTokens(tokens, rest.slice(token.length).trimStart(), new Set([...used, index]));
     if (tail) return [index, ...tail];
   }
   return null;
+}
+
+export function lessonTokens(step: PracticeStep) {
+  const view = step.presentation;
+  const tokens = view?.as === 'tiles' ? [...view.tokens, ...(view.extra ?? [])] : step.exercise.tokens;
+  return tokens && orderedOptions(tokens, step.id);
 }
 
 /**
@@ -114,8 +125,8 @@ export function lessonAnswerSelection(step: PracticeStep, answer: string): numbe
     const choice = step.choices.indexOf(answer);
     return choice === -1 ? null : [choice];
   }
-  if (step.exercise.tokens) {
-    const tokens = orderedOptions(step.exercise.tokens, step.id);
+  const tokens = lessonTokens(step);
+  if (tokens) {
     const selected = spellWithTokens(tokens, answer, new Set());
     // Only a selection that rebuilds the stored text exactly (spacing included) is a valid draft.
     return selected && selected.map(index => tokens[index]).join(' ') === answer ? selected : null;
@@ -128,7 +139,7 @@ export function lessonAnswerSelection(step: PracticeStep, answer: string): numbe
 export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence): LessonDraft {
   const answer = receipt.answer ?? '';
   const selected = lessonAnswerSelection(step, answer);
-  // An answer the current options cannot spell is not restored: the draft must stay a valid selection.
+  if (!selected && step.presentation) return {...emptyLessonDraft, answer, retryAssisted: true, textOnly: true};
   if (!selected) return {...emptyLessonDraft, retryAssisted: true};
   return {...emptyLessonDraft, answer, selected, retryAssisted: true};
 }
@@ -138,7 +149,10 @@ function storageKey(scope: string | null, chapterId: string, hash: string, lengt
 }
 
 export function lessonStorageKey(accountScope: string | null, chapterId: string, bundle: object) {
-  const content = JSON.stringify(bundle);
+  // Only the top-level display overlay can change independently of the checkpoint.
+  const identity: {presentation?: unknown} = {...bundle};
+  delete identity.presentation;
+  const content = JSON.stringify(identity);
   let hash = 2166136261;
   for (let i = 0; i < content.length; i++) hash = Math.imul(hash ^ content.charCodeAt(i), 16777619);
   const fingerprint = (hash >>> 0).toString(16);
@@ -233,13 +247,16 @@ function validReportEvent(event: unknown, chapterId: string, step: PracticeStep,
 
 function validDraft(draft: unknown, step: LessonStep | undefined): draft is LessonDraft {
   if (!record(draft) || Object.keys(draft).some(key =>
-    !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted'].includes(key))
+    !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted', 'textOnly', 'skipped'].includes(key))
+    || (draft.skipped !== undefined && (draft.skipped !== true || draft.retryAssisted !== true))
     || typeof draft.answer !== 'string' || draft.answer.length > 4000
     || !Array.isArray(draft.selected) || new Set(draft.selected).size !== draft.selected.length
     || typeof draft.hint !== 'boolean' || typeof draft.languageHelp !== 'boolean'
     || (draft.retryAssisted !== undefined && typeof draft.retryAssisted !== 'boolean')) return false;
   if (step?.kind !== 'practice') return !draft.answer && !draft.selected.length && !draft.hint && !draft.languageHelp && !draft.retryAssisted;
-  const options = step.choices ?? (step.exercise.tokens && orderedOptions(step.exercise.tokens, step.id)) ?? [];
+  if (draft.textOnly !== undefined) return draft.textOnly === true && !draft.selected.length
+    && !step.exercise.choices && !step.exercise.tokens;
+  const options = step.choices ?? lessonTokens(step) ?? [];
   if (!options.length) return !draft.selected.length;
   return (!step.choices || draft.selected.length <= 1)
     && draft.selected.every(index => Number.isInteger(index) && index >= 0 && index < options.length)
@@ -266,6 +283,18 @@ function recoveredDraft(draft: unknown, step: PracticeStep, chapterId: string): 
       if (validReportEvent(reportEvent, chapterId, step, lessonReportText(reportContext.answer, report))) {
         question.reportEvent = reportEvent;
       }
+    }
+  }
+  // Overlay indices are not stable across deliveries. The answer text is authoritative.
+  if (!step.exercise.choices && !step.exercise.tokens && typeof attempt.answer === 'string'
+      && attempt.answer.length <= 4000 && Array.isArray(attempt.selected)
+      && step.presentation) {
+    const positions = attempt.answer ? lessonAnswerSelection(step, attempt.answer) : [];
+    if (!positions || attempt.textOnly === true) {
+      attempt.textOnly = true;
+      attempt.selected = [];
+    } else if (!validDraft(attempt, step)) {
+      attempt.selected = positions;
     }
   }
   if (validDraft(attempt, step)) {
@@ -448,7 +477,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     if (!conflict && matchesLessonReceipt(receipt, chapterId, step)) {
       attempts.set(step.id, receipt);
       if (queued) unconfirmedAttempts.add(step.id);
-      if (!queued && isVisibleLessonStep(step) && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim()) {
+      if (!queued && isVisibleLessonStep(step) && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim() && !drafts[step.id].textOnly) {
         if (drafts === saved.drafts) drafts = {...drafts};
         delete drafts[step.id];
       }

@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+import test from 'node:test';
+import type {ContentIndex, TodayProjection} from '../lib/course/content-client.ts';
+import type {StudyEvidence} from '../lib/course/deep-types.ts';
+import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
+import {emptySnapshot} from '../lib/course/record-engine.ts';
+import {scheduleWordPractice} from '../lib/course/word-memory.ts';
+
+const ids = Array.from({length: 16}, (_, index) => 'w' + index);
+const catalog = {wordIds: new Set(ids)};
+const fixtures = new Map([
+  ['./lesson-members.json', {a: ['a1', 'explanation'], b: ['b1']}],
+  ['../../content/lesson-words.json', {a: [...ids.slice(0, 8), 'w0'], b: ['w1', 'missing', ...ids.slice(8)]}],
+]);
+// Keep the queue tests independent of the current selection of lesson words.
+const hooks = registerHooks({
+  resolve(specifier, context, next) {
+    const data = context.parentURL?.endsWith('/lesson-words.ts') && fixtures.get(specifier);
+    if (!data) return next(specifier, context);
+    return {url: 'data:application/json,' + encodeURIComponent(JSON.stringify(data)), shortCircuit: true};
+  },
+});
+const {lessonWordIds, completedLesson, learnedWordIds} = await import('../lib/course/lesson-words.ts');
+hooks.deregister();
+const {lessonWordSchedules} = await import('../lib/course/phrase-schedules.ts');
+const {wordSource, reviewWordIds} = await import('../lib/course/review-queue.ts');
+
+const at = '2026-03-29T20:59:59.999Z';
+const now = Date.parse(at) + 1;
+function attempt(exerciseId: string, patch: Partial<StudyEvidence> = {}): StudyEvidence {
+  return {
+    id: exerciseId, exerciseId, chapterId: 'a', chapterVersion: DEEP_VERSION, at,
+    action: 'attempt', mode: 'practice', assisted: false, skill: 'grammar', ...patch,
+  };
+}
+
+function history() {
+  const snapshot = emptySnapshot();
+  snapshot.study = [attempt('a1'), attempt('explanation'), attempt('b1', {chapterId: 'b'})];
+  return snapshot;
+}
+
+test('main practice needs every member including explanations, independent of grade', () => {
+  const snapshot = emptySnapshot();
+  snapshot.study = [attempt('a1'), attempt('a1'), ...[
+    {mode: 'control'}, {mode: 'retention'}, {chapterVersion: 'old'}, {chapterId: 'b'},
+    {at: 'invalid'}, {action: 'help'}, {studyIntent: 'review'}, {intent: 'training'},
+  ].map(patch => attempt('explanation', patch as Partial<StudyEvidence>))];
+  assert.equal(completedLesson(snapshot, 'a'), false);
+  assert.equal(completedLesson(snapshot, 'constructor'), false);
+  assert.deepEqual(lessonWordIds('toString'), []);
+  snapshot.study.push(attempt('explanation', {assisted: true, status: 'pending'}));
+  assert.equal(completedLesson(snapshot, 'a'), true);
+  assert.deepEqual(learnedWordIds(snapshot), ids.slice(0, 8));
+});
+
+test('first completion, local midnight after both clock changes, no mutation', () => {
+  for (const midnight of ['2026-03-29T21:00:00Z', '2026-10-25T22:00:00Z']) {
+    const start = Date.parse(midnight);
+    const snapshot = emptySnapshot();
+    snapshot.study = [attempt('a1', {at: midnight}), ...['a1', 'explanation'].map(id =>
+      attempt(id, {at: new Date(start - 1).toISOString()}))];
+    const before = structuredClone(snapshot);
+    assert.deepEqual(lessonWordSchedules(snapshot, catalog, start - 1), {items: [], nextDue: start});
+    assert.equal(wordSource.items(snapshot, start, catalog).length, 8);
+    assert.deepEqual(snapshot, before);
+  }
+});
+
+test('ten unique new cards across reloads, retries and skipped days', () => {
+  const snapshot = history();
+  const due = () => wordSource.items(snapshot, now, catalog);
+  assert.deepEqual(reviewWordIds(due()), ids.slice(0, 10));
+  const today = new Date(now).toISOString();
+  for (const wordId of ids.slice(0, 10)) {
+    const correct = wordId !== 'w0';
+    snapshot.wordAttempts[wordId] = [{wordId, mode: 'recognition', at: today, correct,
+      spelling: false, canonical: '', answer: '', assisted: false, source: 'self'}];
+    snapshot.wordReviews[wordId + ':recognition'] = scheduleWordPractice(undefined, correct, false, today);
+  }
+  assert.deepEqual(reviewWordIds(due()), ['w0']);
+  const tomorrow = now + 86_400_000;
+  assert.equal(lessonWordSchedules(snapshot, catalog, now).nextDue, tomorrow);
+  assert.deepEqual(lessonWordSchedules(snapshot, catalog, tomorrow).items.map(x => x.id), ids.slice(10));
+  assert.equal(lessonWordSchedules(history(), catalog, tomorrow + 86_400_000).items.length, 10);
+});
+
+test('manual schedules keep their direction, due date and priority', () => {
+  const snapshot = history();
+  snapshot.wordReviews['w0:recall'] = scheduleWordPractice(undefined, true, false, at);
+  snapshot.wordReviews['w1:recognition'] = scheduleWordPractice(undefined, false, false, at);
+  snapshot.wordReviews['w1:recall'] = scheduleWordPractice(undefined, false, false, at);
+  const items = wordSource.items(snapshot, now, catalog);
+  assert.equal(items.length, 12);
+  assert.equal(items.some(item => item.refId === 'w0'), false);
+  assert.equal(items.filter(item => item.reason === 'failed-recently').length, 2);
+  assert.equal(reviewWordIds(items).length, 11);
+});
+
+test('Today and Review share the same IDs, count and next refresh time', async () => {
+  const {reviewQueueData} = await import('../lib/course/view-data/review.ts');
+  const input = {
+    snapshot: history(), chapters: new Map(),
+    index: {lessonExercises: {}, fragmentOwners: {exerciseBundles: {}}} as ContentIndex,
+    projection: {chapters: [], wordIds: ids} as unknown as TodayProjection,
+  };
+  const before = reviewQueueData({...input, now: now - 1});
+  assert.equal(before.nextDue, now);
+  assert.equal(before.breakdown.word, 0);
+  const after = reviewQueueData({...input, now});
+  assert.deepEqual(reviewWordIds(after.dueItems), ids.slice(0, 10));
+  assert.equal(after.breakdown.word, 10);
+  assert.equal(after.nextDue, now + 86_400_000);
+});

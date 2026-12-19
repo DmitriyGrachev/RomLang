@@ -1,4 +1,4 @@
-import {phraseSchedules} from './phrase-schedules.ts';
+import {lessonWordSchedules, phraseSchedules} from './phrase-schedules.ts';
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
 import {isRetiredExercise} from './learner-path.ts';
@@ -21,6 +21,7 @@ export type LegacyReviewCatalog = {
 // Queue selection uses full chapters to choose recovery exercises.
 export type ReviewCatalog = {
   wordIds: ReadonlySet<string>;
+  lessonSchedule?: ReturnType<typeof lessonWordSchedules>;
   studyChapters?: ReadonlyMap<string, DeepChapter>;
   legacy?: LegacyReviewCatalog;
 };
@@ -65,12 +66,18 @@ function cardReason(state: WordReviewState): ReviewItem['reason'] {
   return state.lastIndependentCheck?.correct === false ? 'failed-recently' : 'due';
 }
 
+export function reviewWordIds(items: readonly ReviewItem[]): string[] {
+  return [...new Set(items.filter(item => item.kind === 'word').map(item => item.refId))];
+}
+
 export const wordSource: ReviewSource = {
   kind: 'word',
   items(snapshot, now, catalog) {
     const phrases = phraseSchedules(snapshot, catalog).flatMap(({id, key, mode, state, due}) =>
       dueItem('word', id, due, now, mode === 'recall' ? 20 : 10, state ? cardReason(state) : 'due', key));
-    return phrases.concat(Object.entries(snapshot.wordReviews).flatMap(([key, state]) => {
+    const lessons = catalog.lessonSchedule ?? lessonWordSchedules(snapshot, catalog, now);
+    const fresh = lessons.items.flatMap(({id, key, due}) => dueItem('word', id, due, now, 10, 'due', key));
+    return phrases.concat(fresh, Object.entries(snapshot.wordReviews).flatMap(([key, state]) => {
       if (key.startsWith('phrase.A0.')) return [];
       const separator = key.lastIndexOf(':');
       const id = key.slice(0, separator);

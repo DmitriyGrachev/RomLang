@@ -5,6 +5,8 @@ import { loadDictionary, loadIndex, loadToday } from '../../lib/course/content-c
 import { LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, lexiconLookupKey, type LexLevel, type LexTheme } from '../../lib/course/lexicon.ts';
 import type { Level } from '../../lib/course/types.ts';
 import { dictionaryInCatalogOrder } from '../../lib/course/word-lookup.ts';
+import { learnedWordIds } from '../../lib/course/lesson-words.ts';
+import { personalFirst } from '../../lib/course/word-tap.ts';
 import { wordReviewKey } from '../../lib/course/word-memory.ts';
 import {
   collectDictionaryRows, dictionaryChapter, dictionaryDateTime, dictionaryDeadlines,
@@ -23,9 +25,11 @@ import { SayButton } from '../ds/SayButton.tsx';
 import './dictionary.css';
 
 const pageSize = 100;
-const filters: Record<DictionaryFilter, string> = {
-  all: 'Все',
-  saved: 'Сохранённые',
+type Filter = DictionaryFilter | 'learned';
+const filters: Record<Filter, string> = {
+  saved: 'Мои слова',
+  learned: 'Из пройденных уроков',
+  all: 'Все слова',
   custom: 'Мои карточки',
   due: 'К повторению',
 };
@@ -50,7 +54,7 @@ function useContent<T>(load: (() => Promise<T>) | undefined, revision: number) {
 
 type Props = { learning: Learning; navigate: Navigate; initialId?: string };
 
-export default function DictionaryPage({ learning, navigate, initialId }: Props) {
+export function DictionaryPage({ learning, navigate, initialId }: Props) {
   const { customCards, savedWords, wordReviews } = learning.snapshot;
   const [retry, setRetry] = useState<Partial<Record<Level, number>>>({});
   const [chapterRevision, setChapterRevision] = useState(0);
@@ -58,7 +62,7 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
   const [theme, setTheme] = useState<LexTheme>();
   const [topicChoice, setTopicChoice] = useState<string>();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<DictionaryFilter>('all');
+  const [filter, setFilter] = useState<Filter>('all');
   const [limit, setLimit] = useState(pageSize);
   const [selectedId, setSelectedId] = useState(initialId);
   const [now, setNow] = useState(Date.now);
@@ -95,12 +99,16 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
     return topics.filter(topic => topic.id === moduleId || ids.has(topic.id));
   }, [level, moduleId, topics, words]);
   const rows = useMemo(() => collectDictionaryRows(words, customCards), [words, customCards]);
-  const filtered = useMemo(() => filterDictionaryRows(rows, { savedWords, wordReviews }, {
-    query, filter, moduleId: customOnly ? undefined : moduleId,
-  }, now), [rows, savedWords, wordReviews, query, filter, moduleId, customOnly, now]);
-  const { matches: results, levels, themes } = useMemo(() =>
+  const learned = useMemo(() => learnedWordIds(learning.snapshot), [learning.snapshot]);
+  const personal = useMemo(() => new Set([...savedWords, ...learned]), [savedWords, learned]);
+  const included = useMemo(() => filter === 'learned' ? learned : [...personal], [filter, learned, personal]);
+  const filtered = useMemo(() => filterDictionaryRows(rows, { savedWords: included, wordReviews }, {
+    query, filter: filter === 'learned' ? 'saved' : filter, moduleId: customOnly ? undefined : moduleId,
+  }, now), [rows, included, wordReviews, query, filter, moduleId, customOnly, now]);
+  const { matches, levels, themes } = useMemo(() =>
     dictionaryFacets(filtered, level === 'all' || customOnly ? undefined : level, customOnly ? undefined : theme),
   [filtered, level, theme, customOnly]);
+  const results = useMemo(() => personalFirst(matches, personal), [matches, personal]);
   const selected = rows.find(row => row.id === selectedId);
   const failedLevels = customOnly ? [] : dictionaryLevels.filter(level => shards[level]?.failed);
   const loading = !customOnly && dictionaryLevels.some(level => !shards[level]);
@@ -151,7 +159,7 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
         </label>
       </div>}
       <div className="rl-dictionary-options" role="group" aria-label="Фильтр словаря">
-        {(Object.keys(filters) as DictionaryFilter[]).map(item => <Button key={item}
+        {(Object.keys(filters) as Filter[]).map(item => <Button key={item}
           aria-pressed={item === filter} onClick={() => {
             setFilter(item);
             setLimit(pageSize);
@@ -162,12 +170,12 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
         <Button onClick={() => { setTopicChoice(''); setLimit(pageSize); }}>Сбросить подборку</Button>
       </div>}
       {!customOnly && (levelTopics.length > 0 || moduleOption) && <label className="rl-dictionary-options">
-        Модуль
+        Раздел курса
         <select className="rl-ds-input" value={moduleOption ?? ''} onChange={event => {
           setTopicChoice(event.target.value);
           setLimit(pageSize);
         }}>
-          <option value="">Все модули</option>
+          <option value="">Все разделы</option>
           {moduleOption && !levelTopics.some(topic => topic.id === moduleOption) && <option value={moduleOption}>{moduleOption}</option>}
           {levelTopics.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
         </select>
@@ -194,7 +202,7 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
                   onClick={() => setSelectedId(row.id)}><RomanianText>{row.word}</RomanianText></Button>
                 <span onClick={event => event.stopPropagation()}><SayButton text={row.word} label={`Послушать: ${row.word}`} /></span>
               </div></td>
-              <td>{row.ru}</td>
+              <td>{row.ru}{personal.has(row.id) && <div><small>{savedWords.includes(row.id) ? 'В моих словах' : 'Из урока'}</small></div>}</td>
               <td title={tooltip}>{dictionaryDueLabel(due.earliest, now)}</td>
             </tr>;
           })}</tbody>
@@ -280,3 +288,5 @@ function WordDetail({ word, learning, navigate, chapterId, retryChapter }: Omit<
     {retryChapter && <Button variant="secondary" onClick={retryChapter}>Повторить загрузку данных главы</Button>}
   </div>;
 }
+
+export default DictionaryPage;
