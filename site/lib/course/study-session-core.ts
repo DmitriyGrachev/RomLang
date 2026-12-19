@@ -438,28 +438,34 @@ export function readStoredStudySession(storage: StorageReader, accountScope: str
   return candidate ? restoreStudySession(candidate.raw, accountScope, history, {...options, now}) : null;
 }
 
-/** Before replacing the single active slot, park an optional chapter under its
- * own account key. This also covers a pre-upgrade round never opened manually. */
+function hasMistakeArchive(round: StudySessionState) {
+  // До первого восстановления снятые задания ещё находятся в самой очереди.
+  return round.route.source === 'mistakes'
+    && (!!round.retiredInputs?.length || round.items.some(item => isRetiredExercise(item.exerciseId)));
+}
+
+/** Перед заменой активного подхода сохраняем факультатив или разбор со снятыми заданиями. */
 export function saveStoredStudySession(storage: Pick<Storage, 'getItem' | 'setItem'>, round: StudySessionState, now = Date.now()) {
   const key = studySessionStorageKey(round.accountScope);
   if (!key) return;
   const prior = storedRound(storage, round.accountScope, now);
-  if (prior && isOptionalChapter(prior.saved.route.source) && prior.saved.route.source !== round.route.source) {
+  if (prior && prior.saved.route.source !== round.route.source
+    && (isOptionalChapter(prior.saved.route.source) || hasMistakeArchive(prior.saved))) {
     storage.setItem(key + ':' + prior.saved.route.source, prior.raw);
   }
   storage.setItem(key, JSON.stringify(round));
 }
 
-/** Only explicit chapter navigation consults the parked slot. Today uses the active slot. */
-export function readOptionalStudySession(storage: StorageReader, accountScope: string | null, chapterId: string,
+/** Только при явном входе в тему или «Мои ошибки». «Сегодня» читает активный подход. */
+export function readOptionalStudySession(storage: StorageReader, accountScope: string | null, source: string,
   history: readonly StudyEvidence[], options: Options) {
   const key = studySessionStorageKey(accountScope);
-  if (!key || !isOptionalChapter(chapterId)) return null;
+  if (!key || !(isOptionalChapter(source) || source === 'mistakes')) return null;
   try {
     const active = storedRound(storage, accountScope, options.now);
-    const raw = active?.saved.route.source === chapterId ? active.raw : storage.getItem(key + ':' + chapterId);
+    const raw = active?.saved.route.source === source ? active.raw : storage.getItem(key + ':' + source);
     const round = restoreStudySession(raw, accountScope, history, options);
-    return round?.route.source === chapterId ? round : null;
+    return round?.route.source === source ? round : null;
   } catch {
     return null;
   }
@@ -474,15 +480,17 @@ export function openStudySession(id: string | undefined, history: readonly Study
   if (saved?.items.some(item => isRetiredExercise(item.exerciseId))) {
     saved = restoreStudySession(saved, accountScope, history, options);
   }
-  if (storage && optional && saved?.route.source !== requested.source) {
+  if (storage && (optional || requested?.source === 'mistakes') && saved?.route.source !== requested.source) {
     saved = readOptionalStudySession(storage, accountScope, requested.source, history, options);
   } else if (storage && !saved) {
     saved = readStoredStudySession(storage, accountScope, history, options);
   }
-  if (!id && saved && (isOptionalChapter(saved.route.source) || saved.items.some(item => isOptionalChapter(item.chapterId)))) {
+  if (!id && saved && (isOptionalChapter(saved.route.source) || hasMistakeArchive(saved)
+    || saved.items.some(item => isOptionalChapter(item.chapterId)))) {
     saved = null;
   }
-  if (saved && (!id || saved.route.id === requested?.id || (optional && saved.route.source === requested.source))) {
+  if (saved && (!id || saved.route.id === requested?.id
+    || ((optional || hasMistakeArchive(saved)) && saved.route.source === requested?.source))) {
     return {route: saved.route, round: saved, resumed: true};
   }
   return {route: requested, round: requested && startStudySession(requested, history, accountScope, options), resumed: false};

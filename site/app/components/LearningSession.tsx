@@ -306,6 +306,19 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     <div className="session-actions"><button className="button green" onClick={() => navigate(route.source === 'mistakes' ? 'today' : 'deep', route.source === 'mistakes' ? undefined : route.source + '~study')}>{route.source === 'mistakes' ? 'К плану на сегодня' : 'Открыть тему'}<ArrowRight size={18}/></button><button className="text-button" onClick={() => navigate('route')}>Весь курс</button></div>
   </section>;
 
+  if (route.source === 'mistakes' && !round.items.length) {
+    return <section className="learning-session session-empty">
+      <h1 ref={resultHeadingRef} tabIndex={-1}>Все задания этого разбора сняты</h1>
+      {sessionArchive(round)}
+      {storageWarning && <p role="status">После обновления страницы архив может быть недоступен.</p>}
+      <div className="session-actions">
+        {selectStudyMistakes(history).length > 0 &&
+          <button className="button green" onClick={() => startFresh(route.size)}>Разобрать другие ошибки</button>}
+        <button className="text-button" onClick={() => navigate('today')}>К плану на сегодня</button>
+      </div>
+    </section>;
+  }
+
   if (round.phase === 'complete') {
     const canRepeat = route.source !== 'mistakes' || selectStudyMistakes(history).length > 0;
     const firstErrors = round.attempts.filter(answer => answer.pass === 'first' && (answer.status === 'incorrect' || answer.status === 'spelling')).length;
