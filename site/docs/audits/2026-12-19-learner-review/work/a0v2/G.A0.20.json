@@ -30,14 +30,14 @@
       "key": "meaning",
       "title": "Ответь на звонок",
       "body": [
-        "Apel pierdut — пропущенный вызов. Телефон снова звонит. La revedere! — До свидания!"
+        "Apel pierdut — пропущенный вызов. E cineva la telefon? — Кто-нибудь на линии? La revedere! — До свидания!"
       ]
     },
     {
       "key": "formation",
       "title": "Попроси написать",
       "body": [
-        "В îmi и în начальный звук одинаковый. Vă sun eu în cinci minute. — Я вам перезвоню через пять минут."
+        "В îmi и în начальный звук одинаковый. Mă auziți bine? — Вы меня хорошо слышите? Vă sun eu în cinci minute. — Я вам перезвоню через пять минут."
       ]
     },
     {
@@ -51,7 +51,7 @@
       "key": "contrasts",
       "title": "Ответь курьеру",
       "body": [
-        "Курьер предлагает написать. Da, vă rog. — Да, пожалуйста. Am semnal — есть сигнал. Acum — сейчас, deloc — совсем. Poza — фото, adresa — адрес, numărul de telefon — номер телефона."
+        "Курьер проверяет связь. Vă scriu? — Вам написать? Da, vă rog. — Да, пожалуйста. Am semnal — есть сигнал. Acum — сейчас, deloc — совсем. Poza — фото, adresa — адрес, numărul de telefon — номер телефона."
       ]
     }
   ],
@@ -182,12 +182,12 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Apel pierdut. Снова звонок. Как откликнешься?",
+      "prompt": "Apel pierdut. Ответь собеседнику.",
       "answers": [
         "Alo?"
       ],
-      "hint": "Начни разговор.",
-      "explanation": "После пропущенного вызова на звонок отвечают Alo.",
+      "hint": "Он проверяет, есть ли кто-то на линии.",
+      "explanation": "Словом Alo ты даёшь понять, что на связи.",
       "audio": "E cineva la telefon?",
       "choices": [
         "Alo?",
@@ -290,7 +290,7 @@
       "answers": [
         "Я получил сообщение."
       ],
-      "hint": "Что пришло на телефон?",
+      "hint": "Улови, что произошло после звонка.",
       "explanation": "Am primit значит, что сообщение уже получено.",
       "audio": "Am primit mesajul.",
       "choices": [
@@ -327,7 +327,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Apel de la curier. Скажи «Я вас плохо слышу».",
+      "prompt": "Apel de la curier. Ответь на «вы» полной фразой с отрицанием.",
       "answers": [
         "Nu vă aud bine.",
         "Nu prea vă aud.",
@@ -341,11 +341,17 @@
         "Nu vă aud bine, îmi puteți trimite un mesaj?",
         "Nu vă aud bine. Puteți să-mi trimiteți un mesaj?",
         "Nu vă aud bine, puteți să-mi trimiteți un mesaj?",
-        "Nu vă aud bine. Scrieți-mi un mesaj, vă rog."
+        "Nu vă aud bine. Scrieți-mi un mesaj, vă rog.",
+        "Nu, nu vă aud bine.",
+        "Nu. Nu vă aud bine.",
+        "Nu, nu prea vă aud.",
+        "Nu, nu vă aud prea bine.",
+        "Nu vă aud.",
+        "Nu, nu vă aud."
       ],
-      "hint": "Обратись к курьеру на «вы».",
+      "hint": "Скажи, что плохо слышишь собеседника.",
       "explanation": "Nu vă aud bine объясняет проблему со связью.",
-      "audio": "Bună ziua! Sunt curierul.",
+      "audio": "Bună ziua! Mă auziți bine?",
       "acceptMissingMarks": true
     },
     {
@@ -355,12 +361,17 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Mesaj pe telefon. Ответь «Да, пожалуйста».",
+      "prompt": "Mesaj pe telefon. Вежливо прими предложение.",
       "answers": [
         "Da, vă rog.",
-        "Da, vă rog frumos."
+        "Da, vă rog frumos.",
+        "Da, pe WhatsApp, vă rog.",
+        "Pe WhatsApp, vă rog.",
+        "Da, mulțumesc.",
+        "Da, vă rog. Mulțumesc!",
+        "Da, vă rog, mulțumesc!"
       ],
-      "hint": "Вежливо согласись.",
+      "hint": "Ответь «да» и добавь «пожалуйста».",
       "explanation": "Da подтверждает выбор, vă rog выражает вежливость.",
       "audio": "Vă scriu pe WhatsApp?",
       "acceptMissingMarks": true
@@ -372,11 +383,11 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "După un nou apel. Теперь слышно хорошо. Ответь.",
+      "prompt": "După un nou apel. Ответь утвердительно.",
       "answers": [
         "Acum vă aud bine."
       ],
-      "hint": "Связь восстановилась.",
+      "hint": "Собеседник проверяет, слышишь ли ты его.",
       "explanation": "Acum значит «сейчас», bine подтверждает хорошую слышимость.",
       "audio": "Mă auziți acum?",
       "choices": [
@@ -440,7 +451,10 @@
         "Scrieți-mi adresa, vă rog.",
         "Puteți să îmi scrieți adresa?",
         "Îmi puteți scrie adresa, vă rog?",
-        "Îmi puteți trimite adresa, vă rog?"
+        "Îmi puteți trimite adresa, vă rog?",
+        "Vă rog să-mi scrieți adresa.",
+        "Vă rog să îmi scrieți adresa.",
+        "Îmi scrieți adresa, vă rog?"
       ],
       "hint": "Уточни, что написать.",
       "explanation": "Adresa обозначает адрес, а îmi значит «мне».",
@@ -487,7 +501,10 @@
         "Îmi puteți scrie un număr de telefon?",
         "Îmi puteți trimite un număr de telefon?",
         "Îmi puteți scrie un număr de contact?",
-        "Îmi puteți trimite un număr de contact?"
+        "Îmi puteți trimite un număr de contact?",
+        "Vă rog să-mi scrieți numărul de telefon.",
+        "Vă rog să îmi scrieți numărul de telefon.",
+        "Îmi scrieți numărul de telefon, vă rog?"
       ],
       "hint": "Уточни, что тебе нужно.",
       "explanation": "Numărul de telefon указывает, какие данные ты просишь.",
@@ -611,7 +628,7 @@
         "explanation": "Nu vă aud bine означает «Я вас плохо слышу»."
       },
       {
-        "prompt": "Какое приложение предложил курьер?",
+        "prompt": "Какое приложение предложил звонящий?",
         "answers": [
           "WhatsApp",
           "pe WhatsApp"

@@ -30,7 +30,7 @@
       "key": "meaning",
       "title": "Обратись в домоуправление",
       "body": [
-        "Întreținerea — плата за содержание дома и коммунальные услуги. Factura de apă — счёт за воду."
+        "Întreținerea — плата за содержание дома и коммунальные услуги. Factura de apă — счёт за воду. Ați venit să dați indexul? — Вы пришли передать показания счётчика?"
       ]
     },
     {
@@ -188,13 +188,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La ghișeu. Тебе нужно передать показания счётчика воды. Ответь.",
+      "prompt": "La administrație. Подтверди, зачем пришёл.",
       "answers": [
         "Trebuie să dau indexul la apă."
       ],
-      "hint": "Речь о счётчике.",
+      "hint": "О чём спросил сотрудник?",
       "explanation": "Indexul la apă обозначает показания счётчика воды.",
-      "audio": "Cu ce vă pot ajuta?",
+      "audio": "Ați venit să dați indexul la apă?",
       "choices": [
         "Unde se plătește întreținerea?",
         "Trebuie să dau indexul la apă."
@@ -286,7 +286,7 @@
       "answers": [
         "Я потерял ключи."
       ],
-      "hint": "Слушай последнее слово.",
+      "hint": "Улови и действие, и предмет.",
       "explanation": "Am pierdut означает потерю, а cheile — ключи.",
       "audio": "Am pierdut cheile.",
       "choices": [
@@ -324,7 +324,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Lift defect • B. Назови подъезд администратору.",
+      "prompt": "Lift defect • B. Ответь на вопрос администратора.",
       "answers": [
         "La scara B.",
         "Scara B.",
@@ -347,13 +347,15 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Chatul blocului. Скажи «Спасибо вам за помощь».",
+      "prompt": "Chatul blocului. Вежливо поблагодари за помощь.",
       "answers": [
         "Vă mulțumesc pentru ajutor.",
         "Vă mulțumesc mult pentru ajutor!",
-        "Vă mulțumesc frumos pentru ajutor."
+        "Vă mulțumesc frumos pentru ajutor.",
+        "Mulțumesc pentru ajutor.",
+        "Mulțumesc mult pentru ajutor!"
       ],
-      "hint": "Обратись на «вы».",
+      "hint": "Обратись на «вы» и назови причину благодарности.",
       "explanation": "Pentru ajutor уточняет, за что ты благодаришь.",
       "audio": "Sun acum.",
       "acceptMissingMarks": true
@@ -365,13 +367,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La intrare. Объясни, что домофон сломан.",
+      "prompt": "La intrare. Подтверди догадку соседа.",
       "answers": [
         "Interfonul nu merge."
       ],
-      "hint": "Устройство не работает.",
+      "hint": "Услышал отрицание? Сохрани его в ответе.",
       "explanation": "Nu merge сообщает о поломке домофона.",
-      "audio": "De ce nu răspundeți la interfon?",
+      "audio": "Nu merge interfonul?",
       "choices": [
         "Interfonul merge.",
         "Interfonul nu merge."
@@ -432,12 +434,13 @@
         "Unde achit factura de apă?",
         "Unde pot achita factura de apă?",
         "Unde să plătesc factura de apă?",
-        "Unde plătesc factura?",
         "Unde plătesc apa?",
         "Unde pot să achit factura de apă?",
         "Unde trebuie să plătesc factura de apă?",
         "Unde pot plăti pentru apă?",
-        "Unde pot să plătesc pentru apă?"
+        "Unde pot să plătesc pentru apă?",
+        "Unde pot plăti apa?",
+        "Unde pot să plătesc apa?"
       ],
       "hint": "Уточни место оплаты.",
       "explanation": "Unde спрашивает о месте, plătesc значит «я оплачиваю».",
@@ -574,7 +577,7 @@
     ]
   },
   "listening": {
-    "title": "Лифт и горячая вода",
+    "title": "Два разговора жильцов",
     "script": "Dan: Bună ziua! Liftul nu merge.\nAna: Bună ziua! La ce scară?\nDan: La scara B.\nAna: Sun acum.\nDan: Vă mulțumesc pentru ajutor.",
     "transferScript": "Ion: Nu avem apă caldă.\nMara: La ce scară?\nIon: La scara A. Când vine administratorul?\nMara: Vine azi la trei.",
     "questions": [

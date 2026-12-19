@@ -197,11 +197,11 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La metrou. Сейчас три. Ответь.",
+      "prompt": "La metrou. На часах три. Ответь прохожему.",
       "answers": [
         "E ora trei."
       ],
-      "hint": "Назови время.",
+      "hint": "Он спрашивает, который час.",
       "explanation": "В E ora trei число обозначает час.",
       "audio": "Cât e ceasul?",
       "choices": [
@@ -330,7 +330,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Invitație de la Ana. Согласись и уточни час.",
+      "prompt": "Invitație de la Ana. Согласись и уточни время.",
       "answers": [
         "Da. La ce oră?",
         "Da, la ce oră?",
@@ -339,7 +339,7 @@
         "Da, bine. La ce oră?",
         "Da! La ce oră?"
       ],
-      "hint": "Подтверди встречу.",
+      "hint": "День уже известен. Спроси о часе.",
       "explanation": "Da подтверждает встречу, la ce oră уточняет время.",
       "audio": "Ne vedem mâine?",
       "acceptMissingMarks": true
@@ -351,15 +351,18 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Ora întâlnirii. Скажи «Хорошо, до завтра!»",
+      "prompt": "Ora întâlnirii. Согласись и попрощайся, назвав день встречи.",
       "answers": [
         "Bine, pe mâine!",
         "Bine. Pe mâine!",
-        "Bine! Pe mâine!"
+        "Bine! Pe mâine!",
+        "Da, pe mâine!",
+        "De acord, pe mâine!",
+        "Bine, la zece. Pe mâine!"
       ],
-      "hint": "Вы увидитесь завтра.",
+      "hint": "Начни со слова «хорошо».",
       "explanation": "Pe mâine подходит для встречи на следующий день.",
-      "audio": "La zece.",
+      "audio": "La zece. Ne vedem mâine!",
       "acceptMissingMarks": true
     },
     {
@@ -369,13 +372,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "În gară. Сейчас пять. Ответь прохожему.",
+      "prompt": "În gară. Подтверди время, которое назвал прохожий.",
       "answers": [
         "E ora cinci."
       ],
-      "hint": "Назови текущий час.",
+      "hint": "Прислушайся к числу в вопросе.",
       "explanation": "Cinci обозначает пять, а ora уточняет час.",
-      "audio": "Cât e ora?",
+      "audio": "E cinci?",
       "choices": [
         "E ora patru.",
         "E ora zece.",
@@ -622,7 +625,8 @@
         "answers": [
           "trei și jumătate",
           "E trei și jumătate.",
-          "ora trei și jumătate"
+          "ora trei și jumătate",
+          "E ora trei și jumătate."
         ],
         "format": "short",
         "explanation": "К трём часам прибавь полчаса."

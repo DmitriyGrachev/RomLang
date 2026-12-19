@@ -31,7 +31,7 @@
         "key": "meaning",
         "title": "Как встретить соседа",
         "body": [
-          "Утром скажи Bună dimineața! Днём — Bună ziua! В гостинице можно услышать Bine ați venit! — «Добро пожаловать!»"
+          "Утром скажи Bună dimineața! Днём — Bună ziua! Bine ați venit! — «Добро пожаловать!» Poftiți la… — «Приглашаем на…» Micul dejun — завтрак, prânz — обед."
         ]
       },
       {
@@ -52,7 +52,7 @@
         "key": "contrasts",
         "title": "Как обратиться к соседу",
         "body": [
-          "Сосед Дан придержал дверь лифта. Поздоровайся и поблагодари его. При просьбе к соседу на «вы» добавь Vă rog, к другу — Te rog."
+          "Сосед Дан придержал дверь лифта. Поздоровайся и поблагодари его. Имя отдели запятой, как в Bună, Dan! При просьбе к соседу на «вы» добавь Vă rog, к другу — Te rog."
         ]
       }
     ],
@@ -281,13 +281,13 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Hotel • Recepție • Ora 14. Поздоровайся.",
+        "prompt": "La restaurantul hotelului. Поздоровайся в ответ.",
         "answers": [
           "Bună ziua!"
         ],
-        "explanation": "Днём у стойки уместно вежливое Bună ziua!",
-        "hint": "Сейчас два часа дня.",
-        "audio": "Bine ați venit!",
+        "explanation": "Тебя приглашают на обед. Днём говорят Bună ziua!",
+        "hint": "На завтрак зовут или на обед?",
+        "audio": "Bine ați venit! Poftiți la prânz!",
         "choices": [
           "Bună dimineața!",
           "Bună ziua!"
@@ -320,7 +320,7 @@
         "mode": "practice",
         "template": "T4",
         "kind": "choice",
-        "prompt": "Mesaj de la Ana. Ответь подруге «Привет!»",
+        "prompt": "Mesaj de la o prietenă. Ответь подруге «Привет!»",
         "answers": [
           "Bună!"
         ],
@@ -410,7 +410,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "La lift • Dan. Поздоровайся днём и поблагодари соседа.",
+        "prompt": "La lift • Dan. Ответь тем же приветствием и поблагодари.",
         "answers": [
           "Bună ziua! Mulțumesc!",
           "Bună ziua! Mersi!",
@@ -447,13 +447,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Brutărie • Maria • Ora 8. Поздоровайся по имени.",
+        "prompt": "La brutărie • Maria. Поздоровайся по имени.",
         "answers": [
           "Bună dimineața, Maria!"
         ],
-        "explanation": "В восемь утра продавца приветствуют словами Bună dimineața!",
-        "hint": "Время завтрака.",
-        "audio": "Poftiți!",
+        "explanation": "Мария зовёт на завтрак. Утром говорят Bună dimineața!",
+        "hint": "На завтрак зовут или на ужин?",
+        "audio": "Poftiți la micul dejun!",
         "choices": [
           "Bună seara, Maria!",
           "Bună dimineața, Maria!",
@@ -730,7 +730,7 @@
         "key": "contrasts",
         "title": "Как уточнить слово",
         "body": [
-          "Кассир предлагает пакет. Попроси повторить вопрос. Незнакомое слово поставь после Ce înseamnă. Nu в ответе значит «нет»."
+          "Ты не расслышал вопрос кассира. Попроси повторить. Незнакомое слово поставь после Ce înseamnă. Nu в ответе значит «нет». Știți…? — «Знаете…?»"
         ]
       }
     ],
@@ -959,11 +959,11 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Birou de informații. Скажи, что не понимаешь.",
+        "prompt": "Birou de informații. Ответь на вопрос.",
         "answers": [
           "Nu înțeleg."
         ],
-        "explanation": "Если объяснение непонятно, скажи Nu înțeleg.",
+        "explanation": "На E clar? можно ответить Nu înțeleg, если объяснение непонятно.",
         "hint": "Тебя спрашивают, всё ли понятно.",
         "audio": "E clar?",
         "choices": [
@@ -1112,7 +1112,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "La supermarket • Casiera repetă. Спроси, что значит «pungă».",
+        "prompt": "La supermarket • Casiera repetă. Спроси, что значит последнее слово.",
         "answers": [
           "Ce înseamnă „pungă”?",
           "Ce înseamnă pungă?",
@@ -1121,7 +1121,7 @@
           "Ce înseamnă “pungă”?"
         ],
         "explanation": "После Ce înseamnă назови слово, которое осталось непонятным.",
-        "hint": "Уточни значение последнего слова.",
+        "hint": "Вслушайся в слово после o.",
         "audio": "Doriți o pungă?",
         "acceptMissingMarks": true
       },
@@ -1132,11 +1132,11 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Pe stradă • Lângă parc. Ответь, что не знаешь.",
+        "prompt": "Pe stradă • Lângă parc. Ответь на вопрос прохожего.",
         "answers": [
           "Nu știu."
         ],
-        "explanation": "Если не знаешь дорогу, скажи Nu știu.",
+        "explanation": "Прохожий спрашивает дорогу. Если не знаешь, скажи Nu știu.",
         "hint": "Тебя спрашивают, где вокзал.",
         "audio": "Știți unde e gara?",
         "choices": [
@@ -1237,7 +1237,7 @@
       }
     ],
     "listening": {
-      "title": "Попроси повторить",
+      "title": "Разговор на кассе",
       "script": "Ana: Doriți o pungă?\nDan: Scuzați-mă, nu înțeleg. Puteți să repetați?\nAna: Doriți o pungă?\nDan: Nu, mulțumesc!",
       "transferScript": "Ioana: Vorbiți engleză?\nPaul: Nu. Vorbiți rusă?\nIoana: Da.\nPaul: Ce înseamnă „pungă”?\nIoana: Nu știu.",
       "questions": [
@@ -1265,7 +1265,7 @@
           "explanation": "Puteți să repetați? — просьба повторить вопрос."
         },
         {
-          "prompt": "Взял ли покупатель пакет?",
+          "prompt": "Согласился ли покупатель?",
           "answers": [
             "Nu",
             "Nu, mulțumesc",
@@ -1416,7 +1416,7 @@
         "key": "meaning",
         "title": "Как ответить про карту",
         "body": [
-          "Card de fidelitate — карта магазина. Da, am. — «Да, есть». Nu am можно сократить до N-am."
+          "Card de fidelitate — карта лояльности. Cardul nostru — «наша карта», то есть карта этого магазина. Da, am. — «Да, есть». Nu am можно сократить до N-am. Nu am card. — «У меня нет карты»."
         ]
       },
       {
@@ -1430,7 +1430,7 @@
         "key": "usage",
         "title": "Как назвать способ оплаты",
         "body": [
-          "Cum plătiți? — «Как платите?» Plătesc în numerar. — «Плачу наличными». В разговоре вместо în numerar услышишь cash."
+          "Cum plătiți? — «Как платите?» Plătesc în numerar. — «Плачу́ наличными». В разговоре вместо în numerar услышишь cash."
         ]
       },
       {
@@ -1477,12 +1477,12 @@
           ],
           [
             "Plătesc cu cardul.",
-            "Плачу картой.",
+            "Плачу́ картой.",
             "Нейтрально"
           ],
           [
             "Plătesc în numerar.",
-            "Плачу наличными.",
+            "Плачу́ наличными.",
             "Нейтрально"
           ],
           [
@@ -1501,7 +1501,7 @@
             "Нейтрально"
           ]
         ],
-        "note": "При оплате картой скажи cu, наличными — în."
+        "note": "Картой — cu cardul, наличными — în numerar или разговорное cash."
       }
     ],
     "examples": [
@@ -1532,12 +1532,12 @@
       },
       {
         "ro": "Plătesc cu cardul.",
-        "ru": "Плачу картой.",
+        "ru": "Плачу́ картой.",
         "why": "Нейтрально. Cu cardul — картой."
       },
       {
         "ro": "Plătesc în numerar.",
-        "ru": "Плачу наличными.",
+        "ru": "Плачу́ наличными.",
         "why": "Нейтрально. În numerar — наличными."
       },
       {
@@ -1584,12 +1584,12 @@
       },
       {
         "ro": "Plătesc cu cardul.",
-        "ru": "Плачу картой.",
+        "ru": "Плачу́ картой.",
         "note": "Нейтрально"
       },
       {
         "ro": "Plătesc în numerar.",
-        "ru": "Плачу наличными.",
+        "ru": "Плачу́ наличными.",
         "note": "Нейтрально"
       },
       {
@@ -1612,12 +1612,12 @@
       {
         "left": {
           "ro": "Plătesc cu cardul.",
-          "ru": "Плачу картой.",
+          "ru": "Плачу́ картой.",
           "why": "Нейтрально. Cu cardul — картой."
         },
         "right": {
           "ro": "Plătesc în numerar.",
-          "ru": "Плачу наличными.",
+          "ru": "Плачу́ наличными.",
           "why": "Нейтрально. În numerar — наличными."
         },
         "why": "Cu cardul означает оплату картой, în numerar — наличными."
@@ -1651,7 +1651,7 @@
           "О карте лояльности"
         ],
         "explanation": "De fidelitate указывает на карту постоянного покупателя.",
-        "hint": "Какую карту упоминает кассир?",
+        "hint": "Прислушайся к концу вопроса.",
         "audio": "Aveți card de fidelitate?",
         "choices": [
           "О способе оплаты",
@@ -1666,12 +1666,12 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La casa de marcat. Ответь, что карты нет.",
+        "prompt": "La casa de marcat. Есть только банковская карта. Ответь кассиру.",
         "answers": [
           "Nu am."
         ],
-        "explanation": "Nu am означает, что карты у тебя нет.",
-        "hint": "Кассир спрашивает о карте магазина.",
+        "explanation": "Кассир спрашивает о карте магазина. Её нет, поэтому Nu am.",
+        "hint": "О какой карте спрашивает кассир?",
         "audio": "Aveți card de fidelitate?",
         "choices": [
           "Nu am.",
@@ -1831,7 +1831,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "La ieșirea din magazin. Ответь «Спасибо, и вам!»",
+        "prompt": "La ieșirea din magazin. Поблагодари и пожелай того же.",
         "answers": [
           "Mulțumesc, la fel!",
           "Mersi, la fel!"
@@ -1848,12 +1848,12 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La librărie. Ответь, что карты нет.",
+        "prompt": "La librărie. У тебя только карта аптеки. Ответь кассиру.",
         "answers": [
           "N-am card."
         ],
-        "explanation": "N-am card означает «У меня нет карты».",
-        "hint": "Это карта книжного магазина.",
+        "explanation": "Кассир спрашивает о карте книжного магазина. Подойдёт N-am card.",
+        "hint": "Cardul nostru значит «наша карта».",
         "audio": "Aveți cardul nostru?",
         "choices": [
           "N-am card.",
@@ -1869,7 +1869,7 @@
         "mode": "control",
         "template": "T5",
         "kind": "transform",
-        "prompt": "La piață • Vreți o pungă? Скажи «Да, спасибо».",
+        "prompt": "На рынке. Vreți o pungă? Скажи «Да, спасибо».",
         "answers": [
           "Da, mulțumesc.",
           "Da, mersi."
@@ -1901,7 +1901,7 @@
         "mode": "control",
         "template": "T5",
         "kind": "transform",
-        "prompt": "Taxi • Card sau numerar? Скажи «Наличными, спасибо».",
+        "prompt": "В такси. Card sau numerar? Скажи «Наличными, спасибо».",
         "answers": [
           "În numerar, mulțumesc.",
           "Numerar, mulțumesc.",
@@ -1921,7 +1921,7 @@
         "mode": "retention",
         "template": "T5",
         "kind": "transform",
-        "prompt": "Farmacie • Aveți card la noi? Скажи «У меня нет карты».",
+        "prompt": "В аптеке. Aveți card la noi? Скажи «У меня нет карты».",
         "answers": [
           "Nu am card.",
           "N-am card.",
@@ -1939,7 +1939,7 @@
         "mode": "retention",
         "template": "T5",
         "kind": "transform",
-        "prompt": "Cafenea • Cum doriți să plătiți? Скажи «Картой, пожалуйста».",
+        "prompt": "В кафе. Cum doriți să plătiți? Скажи «Картой, пожалуйста».",
         "answers": [
           "Cu cardul, vă rog.",
           "Vă rog, cu cardul."
@@ -2132,21 +2132,21 @@
         "key": "meaning",
         "title": "Как узнать цену",
         "body": [
-          "Цена товара — Cât costă? Сумма за всю покупку — Cât face? Можно добавить în total — «всего». За ответ скажи Mulțumesc! — «Спасибо!»"
+          "Цена товара — Cât costă? Сумма за всю покупку — Cât face? Можно добавить în total — «всего». Ce doriți? — «Что вы хотите?» За ответ скажи Mulțumesc! — «Спасибо!»"
         ]
       },
       {
         "key": "formation",
         "title": "Как произнести цену",
         "body": [
-          "В doi и lei на конце слышен короткий «й». От 2 до 19 перед lei нет de."
+          "В doi и lei на конце слышен короткий «й». От 2 до 19 перед lei нет de. Один пакет — o pungă. Когда речь о конкретном пакете, скажи punga."
         ]
       },
       {
         "key": "usage",
         "title": "Как прочитать ценник",
         "body": [
-          "2,50 lei / buc. — два лея пятьдесят баней за штуку. Полностью — doi lei și cincizeci de bani. Короче — doi lei cincizeci."
+          "2,50 lei / buc. — два лея пятьдесят баней за штуку. Полностью — doi lei și cincizeci de bani. Короче — doi lei cincizeci. Перед расчётом услышишь Mai doriți ceva? — «Ещё что-нибудь?»"
         ]
       },
       {
@@ -2362,12 +2362,12 @@
         "mode": "practice",
         "template": "T1",
         "kind": "choice",
-        "prompt": "Bon fiscal • Total de plată. О чём вопрос?",
+        "prompt": "La casa de marcat. Что спрашивает покупатель?",
         "answers": [
           "Сколько с меня?"
         ],
         "explanation": "Cât face означает «Сколько с меня?» при расчёте.",
-        "hint": "Кассир уже всё посчитал.",
+        "hint": "Прислушайся к последнему слову.",
         "audio": "Cât face?",
         "choices": [
           "Сколько с меня?",
@@ -2382,7 +2382,7 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La chioșc. Покажи на товар и спроси цену.",
+        "prompt": "La chioșc. Ценника нет. Ответь продавцу.",
         "answers": [
           "Cât costă?"
         ],
@@ -2440,15 +2440,20 @@
         "mode": "practice",
         "template": "T5",
         "kind": "transform",
-        "prompt": "Total de plată. Спроси «Сколько с меня?»",
+        "prompt": "La casă. Спроси «Сколько стоит пакет?»",
         "answers": [
-          "Cât face?",
-          "Cât am de plată?",
-          "Cât vă datorez?",
-          "Cât e de plată?"
+          "Cât costă punga?",
+          "Punga cât costă?",
+          "Cât e punga?",
+          "Cât face punga?",
+          "Cât este punga?",
+          "Cât costă o pungă?",
+          "Cât e o pungă?",
+          "Cât este o pungă?",
+          "Cât face o pungă?"
         ],
-        "explanation": "Чтобы узнать итог покупки, спроси Cât face?",
-        "hint": "Тебя интересует вся покупка.",
+        "explanation": "В вопросе о конкретном пакете pungă меняется на punga.",
+        "hint": "Тебя интересует цена одного пакета.",
         "acceptMissingMarks": true
       },
       {
@@ -2535,7 +2540,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "La chioșc • Două prețuri. Скажи «За десять леев, пожалуйста».",
+        "prompt": "La chioșc • Două prețuri. Выбери воду подешевле. Скажи, за сколько, и добавь «пожалуйста».",
         "answers": [
           "La zece lei, vă rog.",
           "Cea la zece lei, vă rog.",
@@ -2548,7 +2553,7 @@
           "De zece lei, vă rog."
         ],
         "explanation": "La zece lei значит «за десять леев».",
-        "hint": "Выбери более дешёвую воду.",
+        "hint": "Сравни цены. Как по-румынски сказать «за» перед ценой?",
         "audio": "Avem la zece și la doisprezece lei.",
         "acceptMissingMarks": true
       },
@@ -2836,7 +2841,7 @@
         "title": "Ответь на звонок",
         "body": [
           "Sunt curierul. — Я курьер. Днём ответь вежливым приветствием.",
-          "Comandă значит «заказ»."
+          "Comandă — заказ, pentru — для."
         ]
       },
       {
@@ -2844,7 +2849,7 @@
         "title": "Назови адрес",
         "body": [
           "В jos слышно «ж», в ușă — «ш».",
-          "Перед номером к apartament и etaj добавь -ul. Apartamentul zece, etajul doi. — Квартира десять, второй этаж.",
+          "Ce număr…? — Какой номер? Перед номером к apartament и etaj добавь -ul. Apartamentul zece, etajul doi. — Квартира десять, второй этаж.",
           "1 — unu, 2 — doi, 5 — cinci, 7 — șapte, 10 — zece."
         ]
       },
@@ -2861,7 +2866,8 @@
         "title": "Договорись о передаче",
         "body": [
           "Не расслышал? Nu înțeleg. Puteți să repetați? — Не понимаю. Можете повторить?",
-          "Coletul — посылка, comanda — заказ."
+          "Coletul — посылка, comanda — заказ.",
+          "Da — да. Nu — нет."
         ]
       }
     ],
@@ -3048,11 +3054,11 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Apel de la curier · Поздоровайся днём.",
+        "prompt": "Apel de la curier · Полдень. Ответь вежливо.",
         "answers": [
           "Bună ziua!"
         ],
-        "hint": "Начни разговор вежливо.",
+        "hint": "Послушай, как начинается звонок.",
         "explanation": "Bună ziua подходит для вежливого ответа днём.",
         "audio": "Alo? Sunt curierul.",
         "choices": [
@@ -3117,6 +3123,9 @@
           "La apartamentul zece, etajul doi.",
           "La apartamentul zece, la etajul doi.",
           "Apartamentul 10, etajul 2.",
+          "Apartamentul 10, la etajul 2.",
+          "La apartamentul 10, etajul 2.",
+          "La apartamentul 10, la etajul 2.",
           "Apartamentul 10 etajul 2.",
           "Apartamentul zece etajul doi."
         ],
@@ -3229,13 +3238,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La interfon · Назови квартиру номер пять.",
+        "prompt": "La interfon · Квартира 5, этаж 5. Ответь курьеру.",
         "answers": [
           "Apartamentul cinci."
         ],
-        "hint": "Нужен номер квартиры.",
-        "explanation": "Cinci означает пять, поэтому курьер наберёт нужный номер.",
-        "audio": "Ce număr formez la interfon?",
+        "hint": "Прислушайся к последнему слову.",
+        "explanation": "Курьер спрашивает номер квартиры. Скажи apartamentul и добавь cinci.",
+        "audio": "Ce număr are apartamentul?",
         "choices": [
           "Etajul cinci.",
           "Apartamentul doi.",
@@ -3257,9 +3266,14 @@
           "La apartamentul doi, etajul unu.",
           "La apartamentul doi, la etajul unu.",
           "Apartamentul 2, etajul 1.",
+          "Apartamentul 2, la etajul 1.",
+          "La apartamentul 2, etajul 1.",
+          "La apartamentul 2, la etajul 1.",
           "Apartamentul 2 etajul 1.",
           "Apartamentul doi etajul unu.",
           "Apartamentul doi, etajul întâi.",
+          "Apartamentul doi, la etajul întâi.",
+          "La apartamentul doi, etajul întâi.",
           "La apartamentul doi, la etajul întâi."
         ],
         "hint": "Уточни оба номера для грузчика.",
@@ -3317,6 +3331,9 @@
           "La apartamentul unu, etajul doi.",
           "La apartamentul unu, la etajul doi.",
           "Apartamentul 1, etajul 2.",
+          "Apartamentul 1, la etajul 2.",
+          "La apartamentul 1, etajul 2.",
+          "La apartamentul 1, la etajul 2.",
           "Apartamentul 1 etajul 2.",
           "Apartamentul unu etajul doi."
         ],
@@ -3350,23 +3367,19 @@
       "transferScript": "Mara: Am un colet pentru dumneavoastră. La ce apartament?\nIon: Apartamentul zece, etajul doi.\nMara: Unde las coletul?\nIon: Lăsați coletul la ușă, vă rog.",
       "questions": [
         {
-          "prompt": "Кто звонит?",
+          "prompt": "Каким словом начинается звонок?",
           "answers": [
-            "curierul",
-            "curier"
+            "Alo"
           ],
-          "explanation": "Курьер говорит Sunt curierul.",
+          "explanation": "Первое слово курьера — Alo, «Алло».",
           "format": "short"
         },
         {
-          "prompt": "Где стоит курьер?",
+          "prompt": "Какой вопрос задаёт получательница, когда не понимает курьера?",
           "answers": [
-            "la interfon",
-            "interfon",
-            "jos",
-            "jos, la interfon"
+            "Puteți să repetați?"
           ],
-          "explanation": "Он дважды говорит la interfon.",
+          "explanation": "После Nu înțeleg она просит повторить — Puteți să repetați?",
           "format": "short"
         },
         {
@@ -3524,7 +3537,8 @@
         "title": "Обменяйся именами",
         "body": [
           "Вместо Ana назови своё имя.",
-          "На «вы» можно также спросить Cum vă cheamă? — Как вас зовут?"
+          "На «вы» можно также спросить Cum vă cheamă? — Как вас зовут?",
+          "Îmi pare bine! — Приятно познакомиться!"
         ]
       },
       {
@@ -3532,7 +3546,7 @@
         "title": "Узнай вопрос на слух",
         "body": [
           "В cheamă сочетание ch звучит как «к». В vecinul и faceți буква c звучит примерно как «ч».",
-          "Te означает обращение на «ты»."
+          "Te означает обращение на «ты». Cum îl cheamă? — Как его зовут? Cum o cheamă? — Как её зовут? Poștașul — почтальон."
         ]
       },
       {
@@ -3540,7 +3554,8 @@
         "title": "Скажи, кто ты",
         "body": [
           "Сравни vecinul nou и vecina nouă. Форма «новый» зависит от рода.",
-          "Parter — этаж на уровне входа, кнопка P. Cobor la parter. — Спускаюсь на этаж у входа."
+          "Parter — этаж на уровне входа, кнопка P. Cobor la parter. — Спускаюсь на этаж у входа.",
+          "El e Dan. Ea e Ana, vecina nouă. — Это Дан. Это Ана, новая соседка."
         ]
       },
       {
@@ -3548,7 +3563,7 @@
         "title": "Назови свой этаж",
         "body": [
           "Произнеси начальный «й» в eu, el, ea, ei, ele. Так же начинаются e, este, ești, era.",
-          "Da — да. De la doi — со второго этажа. La etajul unu — на первом."
+          "Da — да. Stau la… — живу на… De la doi — со второго этажа. La etajul unu — на первом."
         ]
       }
     ],
@@ -3719,7 +3734,7 @@
         "answers": [
           "Своё имя"
         ],
-        "hint": "Улови имя в конце.",
+        "hint": "Прислушайся к последнему слову.",
         "explanation": "Mă cheamă означает «Меня зовут». Дальше соседка называет имя.",
         "audio": "Mă cheamă Ana.",
         "choices": [
@@ -3735,13 +3750,13 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La lift · Спроси имя на «вы».",
+        "prompt": "La lift · Ты представился. Продолжи знакомство.",
         "answers": [
           "Cum vă numiți?"
         ],
-        "hint": "Вы только познакомились.",
-        "explanation": "Vă показывает вежливое обращение к новому соседу.",
-        "audio": "Bună ziua! Locuiesc aici.",
+        "hint": "Чьего имени ты ещё не знаешь?",
+        "explanation": "Сосед рад знакомству. Спроси его имя вежливо — Cum vă numiți?",
+        "audio": "Îmi pare bine!",
         "choices": [
           "Cum vă numiți?",
           "Mă cheamă Ana.",
@@ -3870,7 +3885,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "În lift · Скажи, что живёшь на пятом этаже.",
+        "prompt": "În lift · Ты Dan, этаж 5. Ответь соседке.",
         "answers": [
           "Locuiesc la etajul cinci.",
           "Eu locuiesc la etajul cinci.",
@@ -3894,7 +3909,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Vecini noi · Тебя зовут Dan. Представься.",
+        "prompt": "Vecini noi · Ты Dan, этаж 5. Ответь соседке.",
         "answers": [
           "Mă cheamă Dan.",
           "Mă numesc Dan.",
@@ -3913,13 +3928,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Oficiu poștal · Спроси имя на «вы».",
+        "prompt": "Oficiu poștal · Узнай имя почтальона.",
         "answers": [
           "Cum vă cheamă?"
         ],
-        "hint": "Ты спрашиваешь самого собеседника.",
-        "explanation": "В вопросе Cum vă cheamă слово vă выражает вежливое обращение.",
-        "audio": "Bună ziua! Vă pot ajuta?",
+        "hint": "Кто сейчас говорит с тобой?",
+        "explanation": "Говорит сам почтальон. Обратись к нему на «вы» — vă.",
+        "audio": "Bună ziua! Sunt poștașul.",
         "choices": [
           "Cum vă cheamă?",
           "Cum îl cheamă?",
@@ -4075,7 +4090,7 @@
           "format": "short"
         },
         {
-          "prompt": "Куда спускается Мара?",
+          "prompt": "Куда спускается соседка?",
           "answers": [
             "parter",
             "la parter"
@@ -4197,7 +4212,8 @@
         "title": "Спроси дорогу",
         "body": [
           "Unde e…? значит «Где находится…?». Вместо e можно сказать este.",
-          "Gara — вокзал, intrarea la metrou — вход в метро."
+          "Gara — вокзал, intrarea la metrou — вход в метро.",
+          "Aici — здесь. Departe — далеко."
         ]
       },
       {
@@ -4213,14 +4229,15 @@
         "title": "Найди такси и назови место",
         "body": [
           "Ieșire — выход. Spre taxiuri — к стоянке такси.",
-          "Sunt la intrare. — Я у входа. После la назови место. Например, la parc — у парка."
+          "Sunt la intrare. — Я у входа. После la назови место. Например, la parc — у парка.",
+          "Ждёшь такси? Veniți la intrare, vă rog. — Подъедьте ко входу, пожалуйста."
         ]
       },
       {
         "key": "contrasts",
         "title": "Обсуди поездку с водителем",
         "body": [
-          "На дороге много машин. Спроси водителя о времени в пути.",
+          "Обсуди с водителем место высадки. Когда подъедете, попроси остановиться.",
           "Până la значит «до». Până la metrou — до метро."
         ]
       }
@@ -4398,13 +4415,13 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Informații turistice · Узнай, где метро.",
+        "prompt": "Birou de informații · Ищешь метро и остановку. Что ещё спросишь?",
         "answers": [
           "Unde e metroul?"
         ],
-        "hint": "Нужен вопрос о месте.",
-        "explanation": "Unde e metroul помогает найти метро в незнакомом месте.",
-        "audio": "Ce căutați?",
+        "hint": "Что тебе уже показали?",
+        "explanation": "Остановку уже показали. Осталось спросить Unde e metroul?",
+        "audio": "Stația de autobuz e aici.",
         "choices": [
           "Unde e stația de autobuz?",
           "Mulțumesc!",
@@ -4543,7 +4560,7 @@
           "Mă puteți lăsa la intrare?",
           "Puteți să mă lăsați la intrare?"
         ],
-        "hint": "Спроси водителя на «вы».",
+        "hint": "Обратись к водителю на «вы».",
         "explanation": "Mă lăsați позволяет попросить водителя высадить тебя.",
         "audio": "Bună ziua! Unde vă las?",
         "acceptMissingMarks": true
@@ -4566,7 +4583,7 @@
           "Da, aici, vă rog.",
           "Aici, vă rog."
         ],
-        "hint": "Обратись к водителю на «вы».",
+        "hint": "Укажи место и смягчи просьбу.",
         "explanation": "Opriți значит «остановитесь», а vă rog смягчает просьбу.",
         "audio": "Da, sigur. Aici e bine?",
         "acceptMissingMarks": true
@@ -4578,13 +4595,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Tramvaiul 1 · Спроси, едет ли трамвай к вокзалу.",
+        "prompt": "Tramvaiul 1 · Спроси, едет ли туда трамвай.",
         "answers": [
           "Tramvaiul merge la gară?"
         ],
-        "hint": "Уточни направление трамвая.",
-        "explanation": "Tramvaiul обозначает трамвай, а la gară указывает цель.",
-        "audio": "Tramvaiul pleacă imediat.",
+        "hint": "Какое место назвал прохожий?",
+        "explanation": "Gara — вокзал. Для направления к вокзалу скажи la gară.",
+        "audio": "Gara e departe.",
         "choices": [
           "Unde e tramvaiul?",
           "Tramvaiul merge la gară?",
@@ -4855,7 +4872,8 @@
         "title": "Попроси кофе или чай",
         "body": [
           "Băuturi calde — «Горячие напитки». К заказу добавь vă rog — «пожалуйста».",
-          "Două cafele — два кофе. Cu lapte — с молоком, fără lapte — без молока."
+          "Două cafele — два кофе. Cu lapte — с молоком, fără lapte — без молока.",
+          "Doriți…? — Хотите…? Avem… — У нас есть…"
         ]
       },
       {
@@ -4879,7 +4897,7 @@
         "title": "Заверши заказ",
         "body": [
           "Заверши заказ и спроси об оплате.",
-          "Наличными — numerar. Вместо Pot să plătesc можно сказать Pot plăti."
+          "Plătesc cu cardul. — Плачу́ картой. Наличными — numerar. Вместо Pot să plătesc можно сказать Pot plăti."
         ]
       }
     ],
@@ -5065,13 +5083,13 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La cafenea · Попроси кофе.",
+        "prompt": "La cafenea · Закажи этот напиток.",
         "answers": [
           "O cafea, vă rog."
         ],
-        "hint": "Назови напиток вежливо.",
-        "explanation": "Для одной чашки кофе перед cafea ставят o.",
-        "audio": "Bună ziua! Ce doriți?",
+        "hint": "Что предлагает бариста?",
+        "explanation": "Бариста предлагает кофе. Повтори o cafea и добавь vă rog.",
+        "audio": "Doriți o cafea?",
         "choices": [
           "Un ceai, vă rog.",
           "O cafea, vă rog.",
@@ -5210,7 +5228,8 @@
           "Nu, mulțumesc.",
           "Nu, vă mulțumesc.",
           "Nu, atât. Mulțumesc.",
-          "Atât. Mulțumesc."
+          "Atât. Mulțumesc.",
+          "Nu, mersi."
         ],
         "hint": "Откажись от добавки.",
         "explanation": "Atât означает «это всё». Можно отказаться словами Nu, mulțumesc.",
@@ -5224,7 +5243,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "La casă · Спроси, можно ли заплатить картой.",
+        "prompt": "Plata la casă · Спроси, можно ли расплатиться картой.",
         "answers": [
           "Pot să plătesc cu cardul?",
           "Pot plăti cu cardul?",
@@ -5245,13 +5264,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Meniu de mic dejun · Попроси кофе с молоком.",
+        "prompt": "Meniu de mic dejun · Попроси этот напиток с молоком.",
         "answers": [
           "O cafea cu lapte, vă rog."
         ],
-        "hint": "Выбери добавку к кофе.",
-        "explanation": "Cu lapte означает, что в кофе нужно добавить молоко.",
-        "audio": "Avem și lapte.",
+        "hint": "Послушай, какой напиток есть в меню.",
+        "explanation": "Предлагают кофе. Попроси его с молоком — cu lapte.",
+        "audio": "Avem cafea. Cu lapte sau fără?",
         "choices": [
           "Un ceai cu lapte, vă rog.",
           "O cafea cu lapte, vă rog.",
@@ -5381,11 +5400,11 @@
           "format": "short"
         },
         {
-          "prompt": "С какого слова начинается ответ на вопрос об оплате?",
+          "prompt": "С какого слова начинается последняя реплика сотрудника кафе?",
           "answers": [
             "Da"
           ],
-          "explanation": "Ион отвечает Da, sigur.",
+          "explanation": "В ответ на вопрос гостьи сотрудник говорит Da, sigur.",
           "format": "short"
         }
       ],
@@ -5400,7 +5419,7 @@
           "format": "short"
         },
         {
-          "prompt": "Кофе здесь или с собой?",
+          "prompt": "Гость выпьет напиток здесь или возьмёт с собой?",
           "answers": [
             "la pachet"
           ],
@@ -5695,11 +5714,11 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La metrou. Сейчас три. Ответь.",
+        "prompt": "La metrou. На часах три. Ответь прохожему.",
         "answers": [
           "E ora trei."
         ],
-        "hint": "Назови время.",
+        "hint": "Он спрашивает, который час.",
         "explanation": "В E ora trei число обозначает час.",
         "audio": "Cât e ceasul?",
         "choices": [
@@ -5828,7 +5847,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Invitație de la Ana. Согласись и уточни час.",
+        "prompt": "Invitație de la Ana. Согласись и уточни время.",
         "answers": [
           "Da. La ce oră?",
           "Da, la ce oră?",
@@ -5837,7 +5856,7 @@
           "Da, bine. La ce oră?",
           "Da! La ce oră?"
         ],
-        "hint": "Подтверди встречу.",
+        "hint": "День уже известен. Спроси о часе.",
         "explanation": "Da подтверждает встречу, la ce oră уточняет время.",
         "audio": "Ne vedem mâine?",
         "acceptMissingMarks": true
@@ -5849,15 +5868,18 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Ora întâlnirii. Скажи «Хорошо, до завтра!»",
+        "prompt": "Ora întâlnirii. Согласись и попрощайся, назвав день встречи.",
         "answers": [
           "Bine, pe mâine!",
           "Bine. Pe mâine!",
-          "Bine! Pe mâine!"
+          "Bine! Pe mâine!",
+          "Da, pe mâine!",
+          "De acord, pe mâine!",
+          "Bine, la zece. Pe mâine!"
         ],
-        "hint": "Вы увидитесь завтра.",
+        "hint": "Начни со слова «хорошо».",
         "explanation": "Pe mâine подходит для встречи на следующий день.",
-        "audio": "La zece.",
+        "audio": "La zece. Ne vedem mâine!",
         "acceptMissingMarks": true
       },
       {
@@ -5867,13 +5889,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "În gară. Сейчас пять. Ответь прохожему.",
+        "prompt": "În gară. Подтверди время, которое назвал прохожий.",
         "answers": [
           "E ora cinci."
         ],
-        "hint": "Назови текущий час.",
+        "hint": "Прислушайся к числу в вопросе.",
         "explanation": "Cinci обозначает пять, а ora уточняет час.",
-        "audio": "Cât e ora?",
+        "audio": "E cinci?",
         "choices": [
           "E ora patru.",
           "E ora zece.",
@@ -6120,7 +6142,8 @@
           "answers": [
             "trei și jumătate",
             "E trei și jumătate.",
-            "ora trei și jumătate"
+            "ora trei și jumătate",
+            "E ora trei și jumătate."
           ],
           "format": "short",
           "explanation": "К трём часам прибавь полчаса."
@@ -6237,7 +6260,7 @@
         "key": "meaning",
         "title": "Скажи, что болит",
         "body": [
-          "Ce vă doare? — Что у вас болит? После Mă doare назови часть тела с артиклем. Spatele — спина, dintele — зуб, piciorul — нога."
+          "Ce vă doare? — Что у вас болит? Vă doare…? — У вас болит…? Am o răceală. — У меня простуда. После Mă doare назови часть тела с артиклем. Spatele — спина, dintele — зуб, piciorul — нога."
         ]
       },
       {
@@ -6251,14 +6274,14 @@
         "key": "usage",
         "title": "Опиши самочувствие",
         "body": [
-          "Mă simt bine. — Я хорошо себя чувствую. Mă simt rău. — Мне плохо. Mai bine — лучше."
+          "Cum vă simțiți? — Как вы себя чувствуете? Mă simt bine. — Я хорошо себя чувствую. Mă simt rău. — Мне плохо. Mai bine — лучше, mai rău — хуже."
         ]
       },
       {
         "key": "contrasts",
         "title": "Ответь фармацевту",
         "body": [
-          "У тебя простуда и болит горло. Farmacie nonstop — круглосуточная аптека. Farmacia e deschisă. — Аптека открыта. Acum — сейчас, noaptea — ночью. Durerea de cap — головная боль."
+          "Ты в аптеке с простудой. Aveți întrebări? — Есть вопросы? Farmacie nonstop — круглосуточная аптека. Farmacia e deschisă. — Аптека открыта. Acum — сейчас, noaptea — ночью. Durerea de cap — головная боль."
         ]
       }
     ],
@@ -6399,13 +6422,13 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Am o răceală. Скажи врачу, что болит горло.",
+        "prompt": "Am o răceală. Подтверди догадку врача.",
         "answers": [
           "Mă doare gâtul."
         ],
-        "hint": "Больно глотать.",
+        "hint": "Какую часть тела назвал врач?",
         "explanation": "При простуде gâtul обычно означает именно горло.",
-        "audio": "Ce vă doare?",
+        "audio": "Vă doare gâtul?",
         "choices": [
           "Mă doare capul.",
           "Mă doare gâtul."
@@ -6497,7 +6520,7 @@
         "answers": [
           "До или после еды?"
         ],
-        "hint": "Улови слова о времени.",
+        "hint": "Какие два варианта ты слышишь?",
         "explanation": "După masă указывает на время после еды.",
         "audio": "Înainte sau după masă?",
         "choices": [
@@ -6533,7 +6556,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Am o răceală. Скажи «Мне плохо».",
+        "prompt": "La farmacie. Тебе плохо. Ответь полной фразой.",
         "answers": [
           "Mă simt rău.",
           "Nu mă simt bine.",
@@ -6541,7 +6564,7 @@
           "Îmi este rău.",
           "Nu mă simt prea bine."
         ],
-        "hint": "Опиши самочувствие.",
+        "hint": "Опиши самочувствие, не называя болезнь.",
         "explanation": "Rău после mă simt означает плохое самочувствие.",
         "audio": "Bună ziua! Cum vă simțiți?",
         "acceptMissingMarks": true
@@ -6553,22 +6576,21 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Mă doare gâtul. Узнай, есть ли средство без рецепта.",
+        "prompt": "Medicament pentru răceală. Спроси, до или после еды.",
         "answers": [
-          "Aveți ceva fără rețetă?",
-          "Aveți ceva și fără rețetă?",
-          "Există ceva fără rețetă?",
-          "Aveți ceva fără prescripție?",
-          "Aveți ceva fără rețetă, vă rog?",
-          "Mă doare gâtul. Aveți ceva fără rețetă?",
-          "Mă doare gâtul. Aveți ceva și fără rețetă?",
-          "Ceva fără rețetă, vă rog.",
-          "Aveți ceva pentru gât fără rețetă?",
-          "Aveți ceva pentru gât, fără rețetă?"
+          "Înainte sau după masă?",
+          "Înainte de masă sau după masă?",
+          "Înainte de masă sau după?",
+          "Înainte sau după ce mănânc?",
+          "Îl iau înainte sau după masă?",
+          "Se ia înainte sau după masă?",
+          "Trebuie să-l iau înainte sau după masă?",
+          "Da. Înainte sau după masă?",
+          "Da, înainte sau după masă?"
         ],
-        "hint": "Обратись на «вы».",
-        "explanation": "Fără rețetă уточняет, какое средство ты ищешь.",
-        "audio": "Cu ce vă pot ajuta?",
+        "hint": "Соедини два варианта словом «или».",
+        "explanation": "Înainte означает «до», а după — «после».",
+        "audio": "Aveți întrebări?",
         "acceptMissingMarks": true
       },
       {
@@ -6578,13 +6600,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La cabinet. Тебе лучше. Ответь врачу.",
+        "prompt": "La cabinet. Подтверди предположение врача.",
         "answers": [
           "Mă simt mai bine."
         ],
-        "hint": "Сравни со вчерашним днём.",
+        "hint": "Врач спрашивает об изменении самочувствия.",
         "explanation": "Mai bine указывает на улучшение самочувствия.",
-        "audio": "Cum vă simțiți acum?",
+        "audio": "Vă simțiți mai bine?",
         "choices": [
           "Mă simt mai rău.",
           "Mă simt mai bine."
@@ -6935,7 +6957,7 @@
         "key": "meaning",
         "title": "Обратись в домоуправление",
         "body": [
-          "Întreținerea — плата за содержание дома и коммунальные услуги. Factura de apă — счёт за воду."
+          "Întreținerea — плата за содержание дома и коммунальные услуги. Factura de apă — счёт за воду. Ați venit să dați indexul? — Вы пришли передать показания счётчика?"
         ]
       },
       {
@@ -7093,13 +7115,13 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La ghișeu. Тебе нужно передать показания счётчика воды. Ответь.",
+        "prompt": "La administrație. Подтверди, зачем пришёл.",
         "answers": [
           "Trebuie să dau indexul la apă."
         ],
-        "hint": "Речь о счётчике.",
+        "hint": "О чём спросил сотрудник?",
         "explanation": "Indexul la apă обозначает показания счётчика воды.",
-        "audio": "Cu ce vă pot ajuta?",
+        "audio": "Ați venit să dați indexul la apă?",
         "choices": [
           "Unde se plătește întreținerea?",
           "Trebuie să dau indexul la apă."
@@ -7191,7 +7213,7 @@
         "answers": [
           "Я потерял ключи."
         ],
-        "hint": "Слушай последнее слово.",
+        "hint": "Улови и действие, и предмет.",
         "explanation": "Am pierdut означает потерю, а cheile — ключи.",
         "audio": "Am pierdut cheile.",
         "choices": [
@@ -7229,7 +7251,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Lift defect • B. Назови подъезд администратору.",
+        "prompt": "Lift defect • B. Ответь на вопрос администратора.",
         "answers": [
           "La scara B.",
           "Scara B.",
@@ -7252,13 +7274,15 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Chatul blocului. Скажи «Спасибо вам за помощь».",
+        "prompt": "Chatul blocului. Вежливо поблагодари за помощь.",
         "answers": [
           "Vă mulțumesc pentru ajutor.",
           "Vă mulțumesc mult pentru ajutor!",
-          "Vă mulțumesc frumos pentru ajutor."
+          "Vă mulțumesc frumos pentru ajutor.",
+          "Mulțumesc pentru ajutor.",
+          "Mulțumesc mult pentru ajutor!"
         ],
-        "hint": "Обратись на «вы».",
+        "hint": "Обратись на «вы» и назови причину благодарности.",
         "explanation": "Pentru ajutor уточняет, за что ты благодаришь.",
         "audio": "Sun acum.",
         "acceptMissingMarks": true
@@ -7270,13 +7294,13 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "La intrare. Объясни, что домофон сломан.",
+        "prompt": "La intrare. Подтверди догадку соседа.",
         "answers": [
           "Interfonul nu merge."
         ],
-        "hint": "Устройство не работает.",
+        "hint": "Услышал отрицание? Сохрани его в ответе.",
         "explanation": "Nu merge сообщает о поломке домофона.",
-        "audio": "De ce nu răspundeți la interfon?",
+        "audio": "Nu merge interfonul?",
         "choices": [
           "Interfonul merge.",
           "Interfonul nu merge."
@@ -7337,12 +7361,13 @@
           "Unde achit factura de apă?",
           "Unde pot achita factura de apă?",
           "Unde să plătesc factura de apă?",
-          "Unde plătesc factura?",
           "Unde plătesc apa?",
           "Unde pot să achit factura de apă?",
           "Unde trebuie să plătesc factura de apă?",
           "Unde pot plăti pentru apă?",
-          "Unde pot să plătesc pentru apă?"
+          "Unde pot să plătesc pentru apă?",
+          "Unde pot plăti apa?",
+          "Unde pot să plătesc apa?"
         ],
         "hint": "Уточни место оплаты.",
         "explanation": "Unde спрашивает о месте, plătesc значит «я оплачиваю».",
@@ -7479,7 +7504,7 @@
       ]
     },
     "listening": {
-      "title": "Лифт и горячая вода",
+      "title": "Два разговора жильцов",
       "script": "Dan: Bună ziua! Liftul nu merge.\nAna: Bună ziua! La ce scară?\nDan: La scara B.\nAna: Sun acum.\nDan: Vă mulțumesc pentru ajutor.",
       "transferScript": "Ion: Nu avem apă caldă.\nMara: La ce scară?\nIon: La scara A. Când vine administratorul?\nMara: Vine azi la trei.",
       "questions": [
@@ -7643,14 +7668,14 @@
         "key": "meaning",
         "title": "Ответь на звонок",
         "body": [
-          "Apel pierdut — пропущенный вызов. Телефон снова звонит. La revedere! — До свидания!"
+          "Apel pierdut — пропущенный вызов. E cineva la telefon? — Кто-нибудь на линии? La revedere! — До свидания!"
         ]
       },
       {
         "key": "formation",
         "title": "Попроси написать",
         "body": [
-          "В îmi и în начальный звук одинаковый. Vă sun eu în cinci minute. — Я вам перезвоню через пять минут."
+          "В îmi и în начальный звук одинаковый. Mă auziți bine? — Вы меня хорошо слышите? Vă sun eu în cinci minute. — Я вам перезвоню через пять минут."
         ]
       },
       {
@@ -7664,7 +7689,7 @@
         "key": "contrasts",
         "title": "Ответь курьеру",
         "body": [
-          "Курьер предлагает написать. Da, vă rog. — Да, пожалуйста. Am semnal — есть сигнал. Acum — сейчас, deloc — совсем. Poza — фото, adresa — адрес, numărul de telefon — номер телефона."
+          "Курьер проверяет связь. Vă scriu? — Вам написать? Da, vă rog. — Да, пожалуйста. Am semnal — есть сигнал. Acum — сейчас, deloc — совсем. Poza — фото, adresa — адрес, numărul de telefon — номер телефона."
         ]
       }
     ],
@@ -7795,12 +7820,12 @@
         "mode": "practice",
         "template": "T2",
         "kind": "choice",
-        "prompt": "Apel pierdut. Снова звонок. Как откликнешься?",
+        "prompt": "Apel pierdut. Ответь собеседнику.",
         "answers": [
           "Alo?"
         ],
-        "hint": "Начни разговор.",
-        "explanation": "После пропущенного вызова на звонок отвечают Alo.",
+        "hint": "Он проверяет, есть ли кто-то на линии.",
+        "explanation": "Словом Alo ты даёшь понять, что на связи.",
         "audio": "E cineva la telefon?",
         "choices": [
           "Alo?",
@@ -7903,7 +7928,7 @@
         "answers": [
           "Я получил сообщение."
         ],
-        "hint": "Что пришло на телефон?",
+        "hint": "Улови, что произошло после звонка.",
         "explanation": "Am primit значит, что сообщение уже получено.",
         "audio": "Am primit mesajul.",
         "choices": [
@@ -7940,7 +7965,7 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Apel de la curier. Скажи «Я вас плохо слышу».",
+        "prompt": "Apel de la curier. Ответь на «вы» полной фразой с отрицанием.",
         "answers": [
           "Nu vă aud bine.",
           "Nu prea vă aud.",
@@ -7954,11 +7979,17 @@
           "Nu vă aud bine, îmi puteți trimite un mesaj?",
           "Nu vă aud bine. Puteți să-mi trimiteți un mesaj?",
           "Nu vă aud bine, puteți să-mi trimiteți un mesaj?",
-          "Nu vă aud bine. Scrieți-mi un mesaj, vă rog."
+          "Nu vă aud bine. Scrieți-mi un mesaj, vă rog.",
+          "Nu, nu vă aud bine.",
+          "Nu. Nu vă aud bine.",
+          "Nu, nu prea vă aud.",
+          "Nu, nu vă aud prea bine.",
+          "Nu vă aud.",
+          "Nu, nu vă aud."
         ],
-        "hint": "Обратись к курьеру на «вы».",
+        "hint": "Скажи, что плохо слышишь собеседника.",
         "explanation": "Nu vă aud bine объясняет проблему со связью.",
-        "audio": "Bună ziua! Sunt curierul.",
+        "audio": "Bună ziua! Mă auziți bine?",
         "acceptMissingMarks": true
       },
       {
@@ -7968,12 +7999,17 @@
         "mode": "practice",
         "template": "T7",
         "kind": "transform",
-        "prompt": "Mesaj pe telefon. Ответь «Да, пожалуйста».",
+        "prompt": "Mesaj pe telefon. Вежливо прими предложение.",
         "answers": [
           "Da, vă rog.",
-          "Da, vă rog frumos."
+          "Da, vă rog frumos.",
+          "Da, pe WhatsApp, vă rog.",
+          "Pe WhatsApp, vă rog.",
+          "Da, mulțumesc.",
+          "Da, vă rog. Mulțumesc!",
+          "Da, vă rog, mulțumesc!"
         ],
-        "hint": "Вежливо согласись.",
+        "hint": "Ответь «да» и добавь «пожалуйста».",
         "explanation": "Da подтверждает выбор, vă rog выражает вежливость.",
         "audio": "Vă scriu pe WhatsApp?",
         "acceptMissingMarks": true
@@ -7985,11 +8021,11 @@
         "mode": "control",
         "template": "T2",
         "kind": "choice",
-        "prompt": "După un nou apel. Теперь слышно хорошо. Ответь.",
+        "prompt": "După un nou apel. Ответь утвердительно.",
         "answers": [
           "Acum vă aud bine."
         ],
-        "hint": "Связь восстановилась.",
+        "hint": "Собеседник проверяет, слышишь ли ты его.",
         "explanation": "Acum значит «сейчас», bine подтверждает хорошую слышимость.",
         "audio": "Mă auziți acum?",
         "choices": [
@@ -8053,7 +8089,10 @@
           "Scrieți-mi adresa, vă rog.",
           "Puteți să îmi scrieți adresa?",
           "Îmi puteți scrie adresa, vă rog?",
-          "Îmi puteți trimite adresa, vă rog?"
+          "Îmi puteți trimite adresa, vă rog?",
+          "Vă rog să-mi scrieți adresa.",
+          "Vă rog să îmi scrieți adresa.",
+          "Îmi scrieți adresa, vă rog?"
         ],
         "hint": "Уточни, что написать.",
         "explanation": "Adresa обозначает адрес, а îmi значит «мне».",
@@ -8100,7 +8139,10 @@
           "Îmi puteți scrie un număr de telefon?",
           "Îmi puteți trimite un număr de telefon?",
           "Îmi puteți scrie un număr de contact?",
-          "Îmi puteți trimite un număr de contact?"
+          "Îmi puteți trimite un număr de contact?",
+          "Vă rog să-mi scrieți numărul de telefon.",
+          "Vă rog să îmi scrieți numărul de telefon.",
+          "Îmi scrieți numărul de telefon, vă rog?"
         ],
         "hint": "Уточни, что тебе нужно.",
         "explanation": "Numărul de telefon указывает, какие данные ты просишь.",
@@ -8224,7 +8266,7 @@
           "explanation": "Nu vă aud bine означает «Я вас плохо слышу»."
         },
         {
-          "prompt": "Какое приложение предложил курьер?",
+          "prompt": "Какое приложение предложил звонящий?",
           "answers": [
             "WhatsApp",
             "pe WhatsApp"

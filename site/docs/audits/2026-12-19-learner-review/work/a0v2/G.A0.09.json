@@ -30,7 +30,7 @@
       "key": "meaning",
       "title": "Как встретить соседа",
       "body": [
-        "Утром скажи Bună dimineața! Днём — Bună ziua! В гостинице можно услышать Bine ați venit! — «Добро пожаловать!»"
+        "Утром скажи Bună dimineața! Днём — Bună ziua! Bine ați venit! — «Добро пожаловать!» Poftiți la… — «Приглашаем на…» Micul dejun — завтрак, prânz — обед."
       ]
     },
     {
@@ -51,7 +51,7 @@
       "key": "contrasts",
       "title": "Как обратиться к соседу",
       "body": [
-        "Сосед Дан придержал дверь лифта. Поздоровайся и поблагодари его. При просьбе к соседу на «вы» добавь Vă rog, к другу — Te rog."
+        "Сосед Дан придержал дверь лифта. Поздоровайся и поблагодари его. Имя отдели запятой, как в Bună, Dan! При просьбе к соседу на «вы» добавь Vă rog, к другу — Te rog."
       ]
     }
   ],
@@ -280,13 +280,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Hotel • Recepție • Ora 14. Поздоровайся.",
+      "prompt": "La restaurantul hotelului. Поздоровайся в ответ.",
       "answers": [
         "Bună ziua!"
       ],
-      "explanation": "Днём у стойки уместно вежливое Bună ziua!",
-      "hint": "Сейчас два часа дня.",
-      "audio": "Bine ați venit!",
+      "explanation": "Тебя приглашают на обед. Днём говорят Bună ziua!",
+      "hint": "На завтрак зовут или на обед?",
+      "audio": "Bine ați venit! Poftiți la prânz!",
       "choices": [
         "Bună dimineața!",
         "Bună ziua!"
@@ -319,7 +319,7 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "Mesaj de la Ana. Ответь подруге «Привет!»",
+      "prompt": "Mesaj de la o prietenă. Ответь подруге «Привет!»",
       "answers": [
         "Bună!"
       ],
@@ -409,7 +409,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "La lift • Dan. Поздоровайся днём и поблагодари соседа.",
+      "prompt": "La lift • Dan. Ответь тем же приветствием и поблагодари.",
       "answers": [
         "Bună ziua! Mulțumesc!",
         "Bună ziua! Mersi!",
@@ -446,13 +446,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Brutărie • Maria • Ora 8. Поздоровайся по имени.",
+      "prompt": "La brutărie • Maria. Поздоровайся по имени.",
       "answers": [
         "Bună dimineața, Maria!"
       ],
-      "explanation": "В восемь утра продавца приветствуют словами Bună dimineața!",
-      "hint": "Время завтрака.",
-      "audio": "Poftiți!",
+      "explanation": "Мария зовёт на завтрак. Утром говорят Bună dimineața!",
+      "hint": "На завтрак зовут или на ужин?",
+      "audio": "Poftiți la micul dejun!",
       "choices": [
         "Bună seara, Maria!",
         "Bună dimineața, Maria!",

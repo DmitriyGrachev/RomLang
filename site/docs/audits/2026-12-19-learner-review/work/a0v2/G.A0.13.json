@@ -31,7 +31,7 @@
       "title": "Ответь на звонок",
       "body": [
         "Sunt curierul. — Я курьер. Днём ответь вежливым приветствием.",
-        "Comandă значит «заказ»."
+        "Comandă — заказ, pentru — для."
       ]
     },
     {
@@ -39,7 +39,7 @@
       "title": "Назови адрес",
       "body": [
         "В jos слышно «ж», в ușă — «ш».",
-        "Перед номером к apartament и etaj добавь -ul. Apartamentul zece, etajul doi. — Квартира десять, второй этаж.",
+        "Ce număr…? — Какой номер? Перед номером к apartament и etaj добавь -ul. Apartamentul zece, etajul doi. — Квартира десять, второй этаж.",
         "1 — unu, 2 — doi, 5 — cinci, 7 — șapte, 10 — zece."
       ]
     },
@@ -56,7 +56,8 @@
       "title": "Договорись о передаче",
       "body": [
         "Не расслышал? Nu înțeleg. Puteți să repetați? — Не понимаю. Можете повторить?",
-        "Coletul — посылка, comanda — заказ."
+        "Coletul — посылка, comanda — заказ.",
+        "Da — да. Nu — нет."
       ]
     }
   ],
@@ -243,11 +244,11 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Apel de la curier · Поздоровайся днём.",
+      "prompt": "Apel de la curier · Полдень. Ответь вежливо.",
       "answers": [
         "Bună ziua!"
       ],
-      "hint": "Начни разговор вежливо.",
+      "hint": "Послушай, как начинается звонок.",
       "explanation": "Bună ziua подходит для вежливого ответа днём.",
       "audio": "Alo? Sunt curierul.",
       "choices": [
@@ -312,6 +313,9 @@
         "La apartamentul zece, etajul doi.",
         "La apartamentul zece, la etajul doi.",
         "Apartamentul 10, etajul 2.",
+        "Apartamentul 10, la etajul 2.",
+        "La apartamentul 10, etajul 2.",
+        "La apartamentul 10, la etajul 2.",
         "Apartamentul 10 etajul 2.",
         "Apartamentul zece etajul doi."
       ],
@@ -424,13 +428,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La interfon · Назови квартиру номер пять.",
+      "prompt": "La interfon · Квартира 5, этаж 5. Ответь курьеру.",
       "answers": [
         "Apartamentul cinci."
       ],
-      "hint": "Нужен номер квартиры.",
-      "explanation": "Cinci означает пять, поэтому курьер наберёт нужный номер.",
-      "audio": "Ce număr formez la interfon?",
+      "hint": "Прислушайся к последнему слову.",
+      "explanation": "Курьер спрашивает номер квартиры. Скажи apartamentul и добавь cinci.",
+      "audio": "Ce număr are apartamentul?",
       "choices": [
         "Etajul cinci.",
         "Apartamentul doi.",
@@ -452,9 +456,14 @@
         "La apartamentul doi, etajul unu.",
         "La apartamentul doi, la etajul unu.",
         "Apartamentul 2, etajul 1.",
+        "Apartamentul 2, la etajul 1.",
+        "La apartamentul 2, etajul 1.",
+        "La apartamentul 2, la etajul 1.",
         "Apartamentul 2 etajul 1.",
         "Apartamentul doi etajul unu.",
         "Apartamentul doi, etajul întâi.",
+        "Apartamentul doi, la etajul întâi.",
+        "La apartamentul doi, etajul întâi.",
         "La apartamentul doi, la etajul întâi."
       ],
       "hint": "Уточни оба номера для грузчика.",
@@ -512,6 +521,9 @@
         "La apartamentul unu, etajul doi.",
         "La apartamentul unu, la etajul doi.",
         "Apartamentul 1, etajul 2.",
+        "Apartamentul 1, la etajul 2.",
+        "La apartamentul 1, etajul 2.",
+        "La apartamentul 1, la etajul 2.",
         "Apartamentul 1 etajul 2.",
         "Apartamentul unu etajul doi."
       ],
@@ -545,23 +557,19 @@
     "transferScript": "Mara: Am un colet pentru dumneavoastră. La ce apartament?\nIon: Apartamentul zece, etajul doi.\nMara: Unde las coletul?\nIon: Lăsați coletul la ușă, vă rog.",
     "questions": [
       {
-        "prompt": "Кто звонит?",
+        "prompt": "Каким словом начинается звонок?",
         "answers": [
-          "curierul",
-          "curier"
+          "Alo"
         ],
-        "explanation": "Курьер говорит Sunt curierul.",
+        "explanation": "Первое слово курьера — Alo, «Алло».",
         "format": "short"
       },
       {
-        "prompt": "Где стоит курьер?",
+        "prompt": "Какой вопрос задаёт получательница, когда не понимает курьера?",
         "answers": [
-          "la interfon",
-          "interfon",
-          "jos",
-          "jos, la interfon"
+          "Puteți să repetați?"
         ],
-        "explanation": "Он дважды говорит la interfon.",
+        "explanation": "После Nu înțeleg она просит повторить — Puteți să repetați?",
         "format": "short"
       },
       {
@@ -686,7 +694,7 @@
     "cefr"
   ],
   "recovery": [
-    "«Pentru ce apartament e pachetul?» Как назвать квартиру семь? [Apartamentul șapte.|La apartamentul șapte.|Apartamentul 7.|La apartamentul 7.]",
+    "«Pentru ce apartament e pachetul?» Как назвать квартиру семь? [Apartamentul șapte.|Pentru apartamentul șapte.|Apartamentul 7.|Pentru apartamentul 7.]",
     "«Deschideți poarta?» Как ответить «Да, открываю вам»? [Da, vă deschid.|Da, vă deschid acum.|Da, vă deschid poarta.]"
   ],
   "coverage": {

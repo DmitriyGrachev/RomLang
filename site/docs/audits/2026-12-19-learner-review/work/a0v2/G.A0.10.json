@@ -51,7 +51,7 @@
       "key": "contrasts",
       "title": "Как уточнить слово",
       "body": [
-        "Кассир предлагает пакет. Попроси повторить вопрос. Незнакомое слово поставь после Ce înseamnă. Nu в ответе значит «нет»."
+        "Ты не расслышал вопрос кассира. Попроси повторить. Незнакомое слово поставь после Ce înseamnă. Nu в ответе значит «нет». Știți…? — «Знаете…?»"
       ]
     }
   ],
@@ -280,11 +280,11 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Birou de informații. Скажи, что не понимаешь.",
+      "prompt": "Birou de informații. Ответь на вопрос.",
       "answers": [
         "Nu înțeleg."
       ],
-      "explanation": "Если объяснение непонятно, скажи Nu înțeleg.",
+      "explanation": "На E clar? можно ответить Nu înțeleg, если объяснение непонятно.",
       "hint": "Тебя спрашивают, всё ли понятно.",
       "audio": "E clar?",
       "choices": [
@@ -433,7 +433,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "La supermarket • Casiera repetă. Спроси, что значит «pungă».",
+      "prompt": "La supermarket • Casiera repetă. Спроси, что значит последнее слово.",
       "answers": [
         "Ce înseamnă „pungă”?",
         "Ce înseamnă pungă?",
@@ -442,7 +442,7 @@
         "Ce înseamnă “pungă”?"
       ],
       "explanation": "После Ce înseamnă назови слово, которое осталось непонятным.",
-      "hint": "Уточни значение последнего слова.",
+      "hint": "Вслушайся в слово после o.",
       "audio": "Doriți o pungă?",
       "acceptMissingMarks": true
     },
@@ -453,11 +453,11 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Pe stradă • Lângă parc. Ответь, что не знаешь.",
+      "prompt": "Pe stradă • Lângă parc. Ответь на вопрос прохожего.",
       "answers": [
         "Nu știu."
       ],
-      "explanation": "Если не знаешь дорогу, скажи Nu știu.",
+      "explanation": "Прохожий спрашивает дорогу. Если не знаешь, скажи Nu știu.",
       "hint": "Тебя спрашивают, где вокзал.",
       "audio": "Știți unde e gara?",
       "choices": [
@@ -558,7 +558,7 @@
     }
   ],
   "listening": {
-    "title": "Попроси повторить",
+    "title": "Разговор на кассе",
     "script": "Ana: Doriți o pungă?\nDan: Scuzați-mă, nu înțeleg. Puteți să repetați?\nAna: Doriți o pungă?\nDan: Nu, mulțumesc!",
     "transferScript": "Ioana: Vorbiți engleză?\nPaul: Nu. Vorbiți rusă?\nIoana: Da.\nPaul: Ce înseamnă „pungă”?\nIoana: Nu știu.",
     "questions": [
@@ -586,7 +586,7 @@
         "explanation": "Puteți să repetați? — просьба повторить вопрос."
       },
       {
-        "prompt": "Взял ли покупатель пакет?",
+        "prompt": "Согласился ли покупатель?",
         "answers": [
           "Nu",
           "Nu, mulțumesc",

@@ -31,7 +31,8 @@
       "title": "Обменяйся именами",
       "body": [
         "Вместо Ana назови своё имя.",
-        "На «вы» можно также спросить Cum vă cheamă? — Как вас зовут?"
+        "На «вы» можно также спросить Cum vă cheamă? — Как вас зовут?",
+        "Îmi pare bine! — Приятно познакомиться!"
       ]
     },
     {
@@ -39,7 +40,7 @@
       "title": "Узнай вопрос на слух",
       "body": [
         "В cheamă сочетание ch звучит как «к». В vecinul и faceți буква c звучит примерно как «ч».",
-        "Te означает обращение на «ты»."
+        "Te означает обращение на «ты». Cum îl cheamă? — Как его зовут? Cum o cheamă? — Как её зовут? Poștașul — почтальон."
       ]
     },
     {
@@ -47,7 +48,8 @@
       "title": "Скажи, кто ты",
       "body": [
         "Сравни vecinul nou и vecina nouă. Форма «новый» зависит от рода.",
-        "Parter — этаж на уровне входа, кнопка P. Cobor la parter. — Спускаюсь на этаж у входа."
+        "Parter — этаж на уровне входа, кнопка P. Cobor la parter. — Спускаюсь на этаж у входа.",
+        "El e Dan. Ea e Ana, vecina nouă. — Это Дан. Это Ана, новая соседка."
       ]
     },
     {
@@ -55,7 +57,7 @@
       "title": "Назови свой этаж",
       "body": [
         "Произнеси начальный «й» в eu, el, ea, ei, ele. Так же начинаются e, este, ești, era.",
-        "Da — да. De la doi — со второго этажа. La etajul unu — на первом."
+        "Da — да. Stau la… — живу на… De la doi — со второго этажа. La etajul unu — на первом."
       ]
     }
   ],
@@ -226,7 +228,7 @@
       "answers": [
         "Своё имя"
       ],
-      "hint": "Улови имя в конце.",
+      "hint": "Прислушайся к последнему слову.",
       "explanation": "Mă cheamă означает «Меня зовут». Дальше соседка называет имя.",
       "audio": "Mă cheamă Ana.",
       "choices": [
@@ -242,13 +244,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La lift · Спроси имя на «вы».",
+      "prompt": "La lift · Ты представился. Продолжи знакомство.",
       "answers": [
         "Cum vă numiți?"
       ],
-      "hint": "Вы только познакомились.",
-      "explanation": "Vă показывает вежливое обращение к новому соседу.",
-      "audio": "Bună ziua! Locuiesc aici.",
+      "hint": "Чьего имени ты ещё не знаешь?",
+      "explanation": "Сосед рад знакомству. Спроси его имя вежливо — Cum vă numiți?",
+      "audio": "Îmi pare bine!",
       "choices": [
         "Cum vă numiți?",
         "Mă cheamă Ana.",
@@ -377,7 +379,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "În lift · Скажи, что живёшь на пятом этаже.",
+      "prompt": "În lift · Ты Dan, этаж 5. Ответь соседке.",
       "answers": [
         "Locuiesc la etajul cinci.",
         "Eu locuiesc la etajul cinci.",
@@ -401,7 +403,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Vecini noi · Тебя зовут Dan. Представься.",
+      "prompt": "Vecini noi · Ты Dan, этаж 5. Ответь соседке.",
       "answers": [
         "Mă cheamă Dan.",
         "Mă numesc Dan.",
@@ -420,13 +422,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Oficiu poștal · Спроси имя на «вы».",
+      "prompt": "Oficiu poștal · Узнай имя почтальона.",
       "answers": [
         "Cum vă cheamă?"
       ],
-      "hint": "Ты спрашиваешь самого собеседника.",
-      "explanation": "В вопросе Cum vă cheamă слово vă выражает вежливое обращение.",
-      "audio": "Bună ziua! Vă pot ajuta?",
+      "hint": "Кто сейчас говорит с тобой?",
+      "explanation": "Говорит сам почтальон. Обратись к нему на «вы» — vă.",
+      "audio": "Bună ziua! Sunt poștașul.",
       "choices": [
         "Cum vă cheamă?",
         "Cum îl cheamă?",
@@ -582,7 +584,7 @@
         "format": "short"
       },
       {
-        "prompt": "Куда спускается Мара?",
+        "prompt": "Куда спускается соседка?",
         "answers": [
           "parter",
           "la parter"

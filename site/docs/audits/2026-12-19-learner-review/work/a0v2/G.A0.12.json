@@ -30,21 +30,21 @@
       "key": "meaning",
       "title": "Как узнать цену",
       "body": [
-        "Цена товара — Cât costă? Сумма за всю покупку — Cât face? Можно добавить în total — «всего». За ответ скажи Mulțumesc! — «Спасибо!»"
+        "Цена товара — Cât costă? Сумма за всю покупку — Cât face? Можно добавить în total — «всего». Ce doriți? — «Что вы хотите?» За ответ скажи Mulțumesc! — «Спасибо!»"
       ]
     },
     {
       "key": "formation",
       "title": "Как произнести цену",
       "body": [
-        "В doi и lei на конце слышен короткий «й». От 2 до 19 перед lei нет de."
+        "В doi и lei на конце слышен короткий «й». От 2 до 19 перед lei нет de. Один пакет — o pungă. Когда речь о конкретном пакете, скажи punga."
       ]
     },
     {
       "key": "usage",
       "title": "Как прочитать ценник",
       "body": [
-        "2,50 lei / buc. — два лея пятьдесят баней за штуку. Полностью — doi lei și cincizeci de bani. Короче — doi lei cincizeci."
+        "2,50 lei / buc. — два лея пятьдесят баней за штуку. Полностью — doi lei și cincizeci de bani. Короче — doi lei cincizeci. Перед расчётом услышишь Mai doriți ceva? — «Ещё что-нибудь?»"
       ]
     },
     {
@@ -260,12 +260,12 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "Bon fiscal • Total de plată. О чём вопрос?",
+      "prompt": "La casa de marcat. Что спрашивает покупатель?",
       "answers": [
         "Сколько с меня?"
       ],
       "explanation": "Cât face означает «Сколько с меня?» при расчёте.",
-      "hint": "Кассир уже всё посчитал.",
+      "hint": "Прислушайся к последнему слову.",
       "audio": "Cât face?",
       "choices": [
         "Сколько с меня?",
@@ -280,7 +280,7 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La chioșc. Покажи на товар и спроси цену.",
+      "prompt": "La chioșc. Ценника нет. Ответь продавцу.",
       "answers": [
         "Cât costă?"
       ],
@@ -338,15 +338,20 @@
       "mode": "practice",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Total de plată. Спроси «Сколько с меня?»",
+      "prompt": "La casă. Спроси «Сколько стоит пакет?»",
       "answers": [
-        "Cât face?",
-        "Cât am de plată?",
-        "Cât vă datorez?",
-        "Cât e de plată?"
+        "Cât costă punga?",
+        "Punga cât costă?",
+        "Cât e punga?",
+        "Cât face punga?",
+        "Cât este punga?",
+        "Cât costă o pungă?",
+        "Cât e o pungă?",
+        "Cât este o pungă?",
+        "Cât face o pungă?"
       ],
-      "explanation": "Чтобы узнать итог покупки, спроси Cât face?",
-      "hint": "Тебя интересует вся покупка.",
+      "explanation": "В вопросе о конкретном пакете pungă меняется на punga.",
+      "hint": "Тебя интересует цена одного пакета.",
       "acceptMissingMarks": true
     },
     {
@@ -433,7 +438,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "La chioșc • Două prețuri. Скажи «За десять леев, пожалуйста».",
+      "prompt": "La chioșc • Două prețuri. Выбери воду подешевле. Скажи, за сколько, и добавь «пожалуйста».",
       "answers": [
         "La zece lei, vă rog.",
         "Cea la zece lei, vă rog.",
@@ -446,7 +451,7 @@
         "De zece lei, vă rog."
       ],
       "explanation": "La zece lei значит «за десять леев».",
-      "hint": "Выбери более дешёвую воду.",
+      "hint": "Сравни цены. Как по-румынски сказать «за» перед ценой?",
       "audio": "Avem la zece și la doisprezece lei.",
       "acceptMissingMarks": true
     },

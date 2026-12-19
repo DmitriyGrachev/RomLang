@@ -31,7 +31,8 @@
       "title": "Попроси кофе или чай",
       "body": [
         "Băuturi calde — «Горячие напитки». К заказу добавь vă rog — «пожалуйста».",
-        "Două cafele — два кофе. Cu lapte — с молоком, fără lapte — без молока."
+        "Două cafele — два кофе. Cu lapte — с молоком, fără lapte — без молока.",
+        "Doriți…? — Хотите…? Avem… — У нас есть…"
       ]
     },
     {
@@ -55,7 +56,7 @@
       "title": "Заверши заказ",
       "body": [
         "Заверши заказ и спроси об оплате.",
-        "Наличными — numerar. Вместо Pot să plătesc можно сказать Pot plăti."
+        "Plătesc cu cardul. — Плачу́ картой. Наличными — numerar. Вместо Pot să plătesc можно сказать Pot plăti."
       ]
     }
   ],
@@ -241,13 +242,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La cafenea · Попроси кофе.",
+      "prompt": "La cafenea · Закажи этот напиток.",
       "answers": [
         "O cafea, vă rog."
       ],
-      "hint": "Назови напиток вежливо.",
-      "explanation": "Для одной чашки кофе перед cafea ставят o.",
-      "audio": "Bună ziua! Ce doriți?",
+      "hint": "Что предлагает бариста?",
+      "explanation": "Бариста предлагает кофе. Повтори o cafea и добавь vă rog.",
+      "audio": "Doriți o cafea?",
       "choices": [
         "Un ceai, vă rog.",
         "O cafea, vă rog.",
@@ -386,7 +387,8 @@
         "Nu, mulțumesc.",
         "Nu, vă mulțumesc.",
         "Nu, atât. Mulțumesc.",
-        "Atât. Mulțumesc."
+        "Atât. Mulțumesc.",
+        "Nu, mersi."
       ],
       "hint": "Откажись от добавки.",
       "explanation": "Atât означает «это всё». Можно отказаться словами Nu, mulțumesc.",
@@ -400,7 +402,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "La casă · Спроси, можно ли заплатить картой.",
+      "prompt": "Plata la casă · Спроси, можно ли расплатиться картой.",
       "answers": [
         "Pot să plătesc cu cardul?",
         "Pot plăti cu cardul?",
@@ -421,13 +423,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Meniu de mic dejun · Попроси кофе с молоком.",
+      "prompt": "Meniu de mic dejun · Попроси этот напиток с молоком.",
       "answers": [
         "O cafea cu lapte, vă rog."
       ],
-      "hint": "Выбери добавку к кофе.",
-      "explanation": "Cu lapte означает, что в кофе нужно добавить молоко.",
-      "audio": "Avem și lapte.",
+      "hint": "Послушай, какой напиток есть в меню.",
+      "explanation": "Предлагают кофе. Попроси его с молоком — cu lapte.",
+      "audio": "Avem cafea. Cu lapte sau fără?",
       "choices": [
         "Un ceai cu lapte, vă rog.",
         "O cafea cu lapte, vă rog.",
@@ -557,11 +559,11 @@
         "format": "short"
       },
       {
-        "prompt": "С какого слова начинается ответ на вопрос об оплате?",
+        "prompt": "С какого слова начинается последняя реплика сотрудника кафе?",
         "answers": [
           "Da"
         ],
-        "explanation": "Ион отвечает Da, sigur.",
+        "explanation": "В ответ на вопрос гостьи сотрудник говорит Da, sigur.",
         "format": "short"
       }
     ],
@@ -576,7 +578,7 @@
         "format": "short"
       },
       {
-        "prompt": "Кофе здесь или с собой?",
+        "prompt": "Гость выпьет напиток здесь или возьмёт с собой?",
         "answers": [
           "la pachet"
         ],

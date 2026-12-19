@@ -30,7 +30,7 @@
       "key": "meaning",
       "title": "Скажи, что болит",
       "body": [
-        "Ce vă doare? — Что у вас болит? После Mă doare назови часть тела с артиклем. Spatele — спина, dintele — зуб, piciorul — нога."
+        "Ce vă doare? — Что у вас болит? Vă doare…? — У вас болит…? Am o răceală. — У меня простуда. После Mă doare назови часть тела с артиклем. Spatele — спина, dintele — зуб, piciorul — нога."
       ]
     },
     {
@@ -44,14 +44,14 @@
       "key": "usage",
       "title": "Опиши самочувствие",
       "body": [
-        "Mă simt bine. — Я хорошо себя чувствую. Mă simt rău. — Мне плохо. Mai bine — лучше."
+        "Cum vă simțiți? — Как вы себя чувствуете? Mă simt bine. — Я хорошо себя чувствую. Mă simt rău. — Мне плохо. Mai bine — лучше, mai rău — хуже."
       ]
     },
     {
       "key": "contrasts",
       "title": "Ответь фармацевту",
       "body": [
-        "У тебя простуда и болит горло. Farmacie nonstop — круглосуточная аптека. Farmacia e deschisă. — Аптека открыта. Acum — сейчас, noaptea — ночью. Durerea de cap — головная боль."
+        "Ты в аптеке с простудой. Aveți întrebări? — Есть вопросы? Farmacie nonstop — круглосуточная аптека. Farmacia e deschisă. — Аптека открыта. Acum — сейчас, noaptea — ночью. Durerea de cap — головная боль."
       ]
     }
   ],
@@ -192,13 +192,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Am o răceală. Скажи врачу, что болит горло.",
+      "prompt": "Am o răceală. Подтверди догадку врача.",
       "answers": [
         "Mă doare gâtul."
       ],
-      "hint": "Больно глотать.",
+      "hint": "Какую часть тела назвал врач?",
       "explanation": "При простуде gâtul обычно означает именно горло.",
-      "audio": "Ce vă doare?",
+      "audio": "Vă doare gâtul?",
       "choices": [
         "Mă doare capul.",
         "Mă doare gâtul."
@@ -290,7 +290,7 @@
       "answers": [
         "До или после еды?"
       ],
-      "hint": "Улови слова о времени.",
+      "hint": "Какие два варианта ты слышишь?",
       "explanation": "După masă указывает на время после еды.",
       "audio": "Înainte sau după masă?",
       "choices": [
@@ -326,7 +326,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Am o răceală. Скажи «Мне плохо».",
+      "prompt": "La farmacie. Тебе плохо. Ответь полной фразой.",
       "answers": [
         "Mă simt rău.",
         "Nu mă simt bine.",
@@ -334,7 +334,7 @@
         "Îmi este rău.",
         "Nu mă simt prea bine."
       ],
-      "hint": "Опиши самочувствие.",
+      "hint": "Опиши самочувствие, не называя болезнь.",
       "explanation": "Rău после mă simt означает плохое самочувствие.",
       "audio": "Bună ziua! Cum vă simțiți?",
       "acceptMissingMarks": true
@@ -346,22 +346,21 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Mă doare gâtul. Узнай, есть ли средство без рецепта.",
+      "prompt": "Medicament pentru răceală. Спроси, до или после еды.",
       "answers": [
-        "Aveți ceva fără rețetă?",
-        "Aveți ceva și fără rețetă?",
-        "Există ceva fără rețetă?",
-        "Aveți ceva fără prescripție?",
-        "Aveți ceva fără rețetă, vă rog?",
-        "Mă doare gâtul. Aveți ceva fără rețetă?",
-        "Mă doare gâtul. Aveți ceva și fără rețetă?",
-        "Ceva fără rețetă, vă rog.",
-        "Aveți ceva pentru gât fără rețetă?",
-        "Aveți ceva pentru gât, fără rețetă?"
+        "Înainte sau după masă?",
+        "Înainte de masă sau după masă?",
+        "Înainte de masă sau după?",
+        "Înainte sau după ce mănânc?",
+        "Îl iau înainte sau după masă?",
+        "Se ia înainte sau după masă?",
+        "Trebuie să-l iau înainte sau după masă?",
+        "Da. Înainte sau după masă?",
+        "Da, înainte sau după masă?"
       ],
-      "hint": "Обратись на «вы».",
-      "explanation": "Fără rețetă уточняет, какое средство ты ищешь.",
-      "audio": "Cu ce vă pot ajuta?",
+      "hint": "Соедини два варианта словом «или».",
+      "explanation": "Înainte означает «до», а după — «после».",
+      "audio": "Aveți întrebări?",
       "acceptMissingMarks": true
     },
     {
@@ -371,13 +370,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La cabinet. Тебе лучше. Ответь врачу.",
+      "prompt": "La cabinet. Подтверди предположение врача.",
       "answers": [
         "Mă simt mai bine."
       ],
-      "hint": "Сравни со вчерашним днём.",
+      "hint": "Врач спрашивает об изменении самочувствия.",
       "explanation": "Mai bine указывает на улучшение самочувствия.",
-      "audio": "Cum vă simțiți acum?",
+      "audio": "Vă simțiți mai bine?",
       "choices": [
         "Mă simt mai rău.",
         "Mă simt mai bine."

@@ -30,7 +30,7 @@
       "key": "meaning",
       "title": "Как ответить про карту",
       "body": [
-        "Card de fidelitate — карта магазина. Da, am. — «Да, есть». Nu am можно сократить до N-am."
+        "Card de fidelitate — карта лояльности. Cardul nostru — «наша карта», то есть карта этого магазина. Da, am. — «Да, есть». Nu am можно сократить до N-am. Nu am card. — «У меня нет карты»."
       ]
     },
     {
@@ -44,7 +44,7 @@
       "key": "usage",
       "title": "Как назвать способ оплаты",
       "body": [
-        "Cum plătiți? — «Как платите?» Plătesc în numerar. — «Плачу наличными». В разговоре вместо în numerar услышишь cash."
+        "Cum plătiți? — «Как платите?» Plătesc în numerar. — «Плачу́ наличными». В разговоре вместо în numerar услышишь cash."
       ]
     },
     {
@@ -91,12 +91,12 @@
         ],
         [
           "Plătesc cu cardul.",
-          "Плачу картой.",
+          "Плачу́ картой.",
           "Нейтрально"
         ],
         [
           "Plătesc în numerar.",
-          "Плачу наличными.",
+          "Плачу́ наличными.",
           "Нейтрально"
         ],
         [
@@ -115,7 +115,7 @@
           "Нейтрально"
         ]
       ],
-      "note": "При оплате картой скажи cu, наличными — în."
+      "note": "Картой — cu cardul, наличными — în numerar или разговорное cash."
     }
   ],
   "examples": [
@@ -146,12 +146,12 @@
     },
     {
       "ro": "Plătesc cu cardul.",
-      "ru": "Плачу картой.",
+      "ru": "Плачу́ картой.",
       "why": "Нейтрально. Cu cardul — картой."
     },
     {
       "ro": "Plătesc în numerar.",
-      "ru": "Плачу наличными.",
+      "ru": "Плачу́ наличными.",
       "why": "Нейтрально. În numerar — наличными."
     },
     {
@@ -198,12 +198,12 @@
     },
     {
       "ro": "Plătesc cu cardul.",
-      "ru": "Плачу картой.",
+      "ru": "Плачу́ картой.",
       "note": "Нейтрально"
     },
     {
       "ro": "Plătesc în numerar.",
-      "ru": "Плачу наличными.",
+      "ru": "Плачу́ наличными.",
       "note": "Нейтрально"
     },
     {
@@ -226,12 +226,12 @@
     {
       "left": {
         "ro": "Plătesc cu cardul.",
-        "ru": "Плачу картой.",
+        "ru": "Плачу́ картой.",
         "why": "Нейтрально. Cu cardul — картой."
       },
       "right": {
         "ro": "Plătesc în numerar.",
-        "ru": "Плачу наличными.",
+        "ru": "Плачу́ наличными.",
         "why": "Нейтрально. În numerar — наличными."
       },
       "why": "Cu cardul означает оплату картой, în numerar — наличными."
@@ -265,7 +265,7 @@
         "О карте лояльности"
       ],
       "explanation": "De fidelitate указывает на карту постоянного покупателя.",
-      "hint": "Какую карту упоминает кассир?",
+      "hint": "Прислушайся к концу вопроса.",
       "audio": "Aveți card de fidelitate?",
       "choices": [
         "О способе оплаты",
@@ -280,12 +280,12 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La casa de marcat. Ответь, что карты нет.",
+      "prompt": "La casa de marcat. Есть только банковская карта. Ответь кассиру.",
       "answers": [
         "Nu am."
       ],
-      "explanation": "Nu am означает, что карты у тебя нет.",
-      "hint": "Кассир спрашивает о карте магазина.",
+      "explanation": "Кассир спрашивает о карте магазина. Её нет, поэтому Nu am.",
+      "hint": "О какой карте спрашивает кассир?",
       "audio": "Aveți card de fidelitate?",
       "choices": [
         "Nu am.",
@@ -445,7 +445,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "La ieșirea din magazin. Ответь «Спасибо, и вам!»",
+      "prompt": "La ieșirea din magazin. Поблагодари и пожелай того же.",
       "answers": [
         "Mulțumesc, la fel!",
         "Mersi, la fel!"
@@ -462,12 +462,12 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La librărie. Ответь, что карты нет.",
+      "prompt": "La librărie. У тебя только карта аптеки. Ответь кассиру.",
       "answers": [
         "N-am card."
       ],
-      "explanation": "N-am card означает «У меня нет карты».",
-      "hint": "Это карта книжного магазина.",
+      "explanation": "Кассир спрашивает о карте книжного магазина. Подойдёт N-am card.",
+      "hint": "Cardul nostru значит «наша карта».",
       "audio": "Aveți cardul nostru?",
       "choices": [
         "N-am card.",
@@ -483,7 +483,7 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "La piață • Vreți o pungă? Скажи «Да, спасибо».",
+      "prompt": "На рынке. Vreți o pungă? Скажи «Да, спасибо».",
       "answers": [
         "Da, mulțumesc.",
         "Da, mersi."
@@ -515,7 +515,7 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Taxi • Card sau numerar? Скажи «Наличными, спасибо».",
+      "prompt": "В такси. Card sau numerar? Скажи «Наличными, спасибо».",
       "answers": [
         "În numerar, mulțumesc.",
         "Numerar, mulțumesc.",
@@ -535,7 +535,7 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Farmacie • Aveți card la noi? Скажи «У меня нет карты».",
+      "prompt": "В аптеке. Aveți card la noi? Скажи «У меня нет карты».",
       "answers": [
         "Nu am card.",
         "N-am card.",
@@ -553,7 +553,7 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Cafenea • Cum doriți să plătiți? Скажи «Картой, пожалуйста».",
+      "prompt": "В кафе. Cum doriți să plătiți? Скажи «Картой, пожалуйста».",
       "answers": [
         "Cu cardul, vă rog.",
         "Vă rog, cu cardul."

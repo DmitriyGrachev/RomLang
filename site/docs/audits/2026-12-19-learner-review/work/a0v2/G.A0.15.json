@@ -31,7 +31,8 @@
       "title": "Спроси дорогу",
       "body": [
         "Unde e…? значит «Где находится…?». Вместо e можно сказать este.",
-        "Gara — вокзал, intrarea la metrou — вход в метро."
+        "Gara — вокзал, intrarea la metrou — вход в метро.",
+        "Aici — здесь. Departe — далеко."
       ]
     },
     {
@@ -47,14 +48,15 @@
       "title": "Найди такси и назови место",
       "body": [
         "Ieșire — выход. Spre taxiuri — к стоянке такси.",
-        "Sunt la intrare. — Я у входа. После la назови место. Например, la parc — у парка."
+        "Sunt la intrare. — Я у входа. После la назови место. Например, la parc — у парка.",
+        "Ждёшь такси? Veniți la intrare, vă rog. — Подъедьте ко входу, пожалуйста."
       ]
     },
     {
       "key": "contrasts",
       "title": "Обсуди поездку с водителем",
       "body": [
-        "На дороге много машин. Спроси водителя о времени в пути.",
+        "Обсуди с водителем место высадки. Когда подъедете, попроси остановиться.",
         "Până la значит «до». Până la metrou — до метро."
       ]
     }
@@ -232,13 +234,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Informații turistice · Узнай, где метро.",
+      "prompt": "Birou de informații · Ищешь метро и остановку. Что ещё спросишь?",
       "answers": [
         "Unde e metroul?"
       ],
-      "hint": "Нужен вопрос о месте.",
-      "explanation": "Unde e metroul помогает найти метро в незнакомом месте.",
-      "audio": "Ce căutați?",
+      "hint": "Что тебе уже показали?",
+      "explanation": "Остановку уже показали. Осталось спросить Unde e metroul?",
+      "audio": "Stația de autobuz e aici.",
       "choices": [
         "Unde e stația de autobuz?",
         "Mulțumesc!",
@@ -377,7 +379,7 @@
         "Mă puteți lăsa la intrare?",
         "Puteți să mă lăsați la intrare?"
       ],
-      "hint": "Спроси водителя на «вы».",
+      "hint": "Обратись к водителю на «вы».",
       "explanation": "Mă lăsați позволяет попросить водителя высадить тебя.",
       "audio": "Bună ziua! Unde vă las?",
       "acceptMissingMarks": true
@@ -400,7 +402,7 @@
         "Da, aici, vă rog.",
         "Aici, vă rog."
       ],
-      "hint": "Обратись к водителю на «вы».",
+      "hint": "Укажи место и смягчи просьбу.",
       "explanation": "Opriți значит «остановитесь», а vă rog смягчает просьбу.",
       "audio": "Da, sigur. Aici e bine?",
       "acceptMissingMarks": true
@@ -412,13 +414,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Tramvaiul 1 · Спроси, едет ли трамвай к вокзалу.",
+      "prompt": "Tramvaiul 1 · Спроси, едет ли туда трамвай.",
       "answers": [
         "Tramvaiul merge la gară?"
       ],
-      "hint": "Уточни направление трамвая.",
-      "explanation": "Tramvaiul обозначает трамвай, а la gară указывает цель.",
-      "audio": "Tramvaiul pleacă imediat.",
+      "hint": "Какое место назвал прохожий?",
+      "explanation": "Gara — вокзал. Для направления к вокзалу скажи la gară.",
+      "audio": "Gara e departe.",
       "choices": [
         "Unde e tramvaiul?",
         "Tramvaiul merge la gară?",
