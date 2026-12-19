@@ -221,7 +221,7 @@ export const nouns: GrammarArticle[] = [
     title: 'Пять падежей и их роли',
     chapterId: 'G.A2.01',
     summary: 'Начните с роли слова в предложении. Именительный и винительный часто совпадают по форме. Родительный и дательный тоже образуют пару.',
-    keywords: ['cazuri', 'nominativ', 'acuzativ', 'genitiv', 'dativ', 'vocativ', 'подлежащее', 'прямое дополнение'],
+    keywords: ['cazuri', 'nominativ', 'acuzativ', 'genitiv', 'dativ', 'vocativ', 'подлежащее', 'прямое дополнение', 'короткое местоимение'],
     tables: [
       {
         caption: 'Как рассказать о соседе и обратиться к нему',

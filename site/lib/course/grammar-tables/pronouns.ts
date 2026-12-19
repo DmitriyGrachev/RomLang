@@ -1,4 +1,4 @@
-import { grammar, ubb } from './sources.ts';
+import { doom, grammar, niciun, niciunul, nivelPrag, ubb } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const pronouns: GrammarArticle[] = [
@@ -61,7 +61,7 @@ export const pronouns: GrammarArticle[] = [
     title: 'Винительный падеж личных местоимений. Кого видят?',
     chapterId: 'G.B1.06',
     summary: 'Краткое местоимение при глаголе произносится без собственного ударения. Чтобы выделить человека, добавьте ударную форму с pe и сохраните краткое местоимение.',
-    keywords: ['acuzativ', 'аккузатив', 'прямое дополнение', 'кого', 'что', 'ударные', 'безударные', 'pe mine'],
+    keywords: ['acuzativ', 'аккузатив', 'прямое дополнение', 'кого', 'что', 'ударные', 'безударные', 'pe mine', 'клитика'],
     tables: [
       {
         caption: 'Прямое дополнение при a vedea — видеть',
@@ -215,7 +215,7 @@ export const pronouns: GrammarArticle[] = [
     title: 'Дублирование дополнения и роль pe',
     chapterId: 'G.B1.06',
     summary: 'При дублировании краткое местоимение и полная группа обозначают одного участника. Для имени человека в роли прямого дополнения используйте pe и краткое местоимение.',
-    keywords: ['дублирование', 'удвоение', 'прямое дополнение', 'адресат', 'pe cine', 'dublare', 'порядок слов'],
+    keywords: ['дублирование', 'удвоение', 'прямое дополнение', 'адресат', 'pe cine', 'dublare', 'порядок слов', 'клитика', 'короткое местоимение'],
     tables: [
       {
         caption: 'Когда при глаголе появляется краткая форма',
@@ -240,7 +240,7 @@ export const pronouns: GrammarArticle[] = [
     title: 'Одно краткое местоимение в составном прошедшем',
     chapterId: 'G.A2.09',
     summary: 'В perfect compus большинство кратких форм соединяется дефисом со вспомогательным глаголом. Женское o присоединяется к причастию справа.',
-    keywords: ['perfect compus', 'прошедшее время', 'винительный', 'возвратность', 'дефис', 's-a', 's-au'],
+    keywords: ['perfect compus', 'прошедшее время', 'винительный', 'возвратность', 'дефис', 's-a', 's-au', 'клитика'],
     tables: [
       {
         caption: 'Ана видит и Ана увидела',
@@ -303,7 +303,8 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-dative-se',
-    source: ubb('74', 'Mi se pare că'),
+    source: nivelPrag(331, '3.6.1.3.3 · порядок mi se → mi s-a в таблице a i se întâmpla. К этой же группе относится a i se părea (mi s-a părut).'),
+    additionalSources: [ubb('74', 'Настоящее время · Mi se pare că')],
     title: 'Дательный перед se в выражении «мне кажется»',
     chapterId: 'G.B1.35',
     summary: 'В обороте mi se pare дательная форма показывает, у кого возникло впечатление. В составном прошедшем se сокращается и соединяется с a.',
@@ -574,7 +575,11 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-indefinite-negative',
-    source: grammar('3.4.8'),
+    source: doom('scriere_compuse', '§ 4.1.7, II, п. 4 · слитное написание niciun и nicio'),
+    additionalSources: [
+      niciunul,
+      grammar('3.4.8.5.2 · только синтаксис отрицания с nu и конструкции с dintre. Написание в книге устарело.', 91),
+    ],
     title: 'Неопределённые и отрицательные местоимения',
     chapterId: 'G.A2.16',
     summary: 'Выберите слово для человека или для вещи. В полном отрицательном предложении с nimeni, nimic или nimănui сохраняйте nu при глаголе.',
@@ -672,7 +677,7 @@ export const pronouns: GrammarArticle[] = [
     title: 'Относительные местоимения care и pe care',
     chapterId: 'G.B1.05',
     summary: 'Восстановите простое предложение внутри уточнения. Если названный предмет сам действует, берите care. Если это прямое дополнение, ставьте pe care и повторяйте его кратким местоимением.',
-    keywords: ['pronume relativ', 'относительные', 'который', 'которого', 'дублирование', 'предлог', 'придаточное'],
+    keywords: ['pronume relativ', 'относительные', 'который', 'которого', 'дублирование', 'предлог', 'придаточное', 'клитика'],
     tables: [
       {
         caption: 'Какую роль играет слово в уточнении',
@@ -788,7 +793,11 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-indefinite-cases',
-    source: grammar('3.4.8.6'),
+    source: niciunul,
+    additionalSources: [
+      niciun,
+      grammar('3.4.8.6 · только синтаксис форм перед существительным и в самостоятельной позиции. Написание в книге устарело.', 92),
+    ],
     title: 'Кому-то, любому и никому. Формы в косвенных падежах',
     chapterId: 'G.B2.33',
     summary: 'При глаголе передачи ищите получателя, при существительном — владельца или автора. У них одна форма, например îi scriu cuiva — пишу кому-то и scrisoarea cuiva — чьё-то письмо.',
@@ -821,7 +830,11 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-plural-cases',
-    source: grammar('3.4.8.6, 3.5.1.5'),
+    source: niciunul,
+    additionalSources: [
+      grammar('3.4.8.6 · только синтаксис отрицательных форм множественного числа. Написание в книге устарело.', 92),
+      grammar('3.5.1.5 · только синтаксис câtorva и tuturor в родительном и дательном падежах', 101),
+    ],
     title: 'Одним, другим, всем и своим близким',
     chapterId: 'G.B2.33',
     summary: 'Если получателей несколько, выберите форму множественного числа. В сочетании с существительным та же форма показывает принадлежность, например părerea altora — мнение других.',

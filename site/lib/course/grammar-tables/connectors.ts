@@ -246,7 +246,11 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-analogy',
-    source: ubb('84', 'Corelative · cu cât … cu atât'),
+    source: grammar('4.2.4.1.2 · ca și cum и de parcă с condițional prezent для сравнения с одновременным действием', 154),
+    additionalSources: [
+      grammar('4.2.4.2.2 · ca și cum и de parcă с condițional perfect для сравнения с действием в прошлом', 156),
+      ubb('84', 'Парный оборот cu cât … cu atât'),
+    ],
     title: 'Как будто и чем… тем…',
     chapterId: 'G.B2.34',
     summary: 'Для воображаемого сравнения выберите время относительно наблюдаемого действия. Для двух связанных изменений используйте парный оборот cu cât … cu atât …',
