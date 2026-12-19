@@ -30,32 +30,32 @@
       "key": "meaning",
       "title": "Попроси кофе или чай",
       "body": [
-        "Назови напиток и добавь вежливое vă rog. Скажи O cafea, vă rog или Un ceai, vă rog.",
-        "В меню Băuturi calde означает «Горячие напитки». Два кофе — două cafele."
+        "Băuturi calde — «Горячие напитки». К заказу добавь vă rog — «пожалуйста».",
+        "Două cafele — два кофе. Cu lapte — с молоком, fără lapte — без молока."
       ]
     },
     {
       "key": "formation",
       "title": "Различи названия напитков",
       "body": [
-        "В ceai первый звук похож на «ч». В cafea в начале слышно «к», ударение падает на последний слог.",
-        "Для воды уточни свой выбор. Apă plată — без газа. Apă cu gaz — с газом."
+        "В ceai слышится «ч». В cafea первый звук «к», ударение на последнем слоге.",
+        "Apă plată — вода без газа, cu gaz — с газом. Cu lămâie — с лимоном."
       ]
     },
     {
       "key": "usage",
-      "title": "Спроси, можно ли так оплатить",
+      "title": "Выбери, где выпьешь кофе",
       "body": [
-        "У стойки сначала выбери pentru aici — «здесь» или la pachet — «с собой».",
-        "Для вопроса о разрешении добавь Pot să перед действием. Сравни Plătesc cu cardul и Pot să plătesc cu cardul?"
+        "Pentru aici, vă rog. — Здесь, пожалуйста. Rămân aici. — Останусь здесь. Pe terasă — на террасе.",
+        "Чтобы спросить разрешения, начни с Pot să. Plătesc значит «я плачу́»."
       ]
     },
     {
       "key": "contrasts",
       "title": "Заверши заказ",
       "body": [
-        "Бариста уточняет, хочешь ли ты ещё что-нибудь. Скажи Atât, mulțumesc, если заказ готов.",
-        "За столиком попроси счёт словами Nota, vă rog."
+        "Заверши заказ и спроси об оплате.",
+        "Наличными — numerar. Вместо Pot să plătesc можно сказать Pot plăti."
       ]
     }
   ],
@@ -221,17 +221,17 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Băuturi calde». Какой горячий напиток заказали?",
+      "prompt": "«Băuturi calde» · Назови раздел меню и заказ.",
       "answers": [
-        "Чай"
+        "Горячие напитки, чай"
       ],
-      "hint": "Послушай название напитка.",
-      "explanation": "Ceai означает чай из раздела горячих напитков.",
+      "hint": "Сопоставь заголовок с заказом.",
+      "explanation": "Băuturi calde означает «горячие напитки», а ceai значит «чай».",
       "audio": "Un ceai, vă rog.",
       "choices": [
-        "Кофе",
-        "Чай",
-        "Воду"
+        "Горячие напитки, кофе",
+        "Горячие напитки, чай",
+        "Холодные напитки, чай"
       ]
     },
     {
@@ -241,11 +241,11 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Bună ziua! Ce doriți?» Попроси кофе.",
+      "prompt": "La cafenea · Попроси кофе.",
       "answers": [
         "O cafea, vă rog."
       ],
-      "hint": "Добавь вежливую просьбу.",
+      "hint": "Назови напиток вежливо.",
       "explanation": "Для одной чашки кофе перед cafea ставят o.",
       "audio": "Bună ziua! Ce doriți?",
       "choices": [
@@ -288,7 +288,7 @@
       "answers": [
         "O apă cu gaz, vă rog."
       ],
-      "hint": "Выбери выражение со значением «с газом».",
+      "hint": "Вспомни, как сказать «с газом».",
       "explanation": "Cu gaz уточняет, что тебе нужна газированная вода.",
       "choices": [
         "O cafea, vă rog.",
@@ -321,7 +321,7 @@
       "mode": "practice",
       "template": "T6",
       "kind": "transform",
-      "prompt": "«Pentru aici sau la pachet?» Запиши ответ гостя.",
+      "prompt": "Comandă la bar · Запиши ответ гостя.",
       "answers": [
         "La pachet, vă rog."
       ],
@@ -337,15 +337,15 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Comanda e gata.» О чём спрашивает бариста?",
+      "prompt": "La tejghea · О чём спрашивает бариста?",
       "answers": [
         "Где будешь пить"
       ],
       "hint": "Послушай два варианта подачи.",
-      "explanation": "Pentru aici и la pachet предлагают выбрать, где пить.",
+      "explanation": "Pentru aici значит «здесь», la pachet — «с собой».",
       "audio": "Pentru aici sau la pachet?",
       "choices": [
-        "Чем заплатишь",
+        "Как заплатишь",
         "Что добавишь",
         "Где будешь пить"
       ]
@@ -357,18 +357,18 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "«Rămâneți aici?» Ответь, что берёшь заказ с собой.",
+      "prompt": "«Rămâneți aici?» Ответь «Здесь, пожалуйста».",
       "answers": [
-        "La pachet, vă rog."
+        "Pentru aici, vă rog."
       ],
-      "hint": "Ты уходишь с напитком.",
-      "explanation": "La pachet показывает, что напиток нужно упаковать с собой.",
+      "hint": "Ты остаёшься в кафе.",
+      "explanation": "Pentru aici означает, что гость остаётся в кафе.",
       "tokens": [
         "vă",
-        "pachet,",
+        "aici,",
         "rog.",
-        "nota",
-        "La"
+        "pachet",
+        "Pentru"
       ]
     },
     {
@@ -378,14 +378,18 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Mai doriți ceva?» Ответь, что это всё, и поблагодари.",
+      "prompt": "Comanda ta · Заверши заказ и поблагодари.",
       "answers": [
         "Atât, mulțumesc.",
         "Nu, atât, mulțumesc.",
-        "Atât, vă mulțumesc."
+        "Atât, vă mulțumesc.",
+        "Nu, mulțumesc.",
+        "Nu, vă mulțumesc.",
+        "Nu, atât. Mulțumesc.",
+        "Atât. Mulțumesc."
       ],
-      "hint": "Заверши заказ с благодарностью.",
-      "explanation": "Atât показывает, что заказ уже полный.",
+      "hint": "Откажись от добавки.",
+      "explanation": "Atât означает «это всё». Можно отказаться словами Nu, mulțumesc.",
       "audio": "Mai doriți ceva?",
       "acceptMissingMarks": true
     },
@@ -396,16 +400,17 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Cum doriți să plătiți?» Спроси, можно ли заплатить картой.",
+      "prompt": "La casă · Спроси, можно ли заплатить картой.",
       "answers": [
         "Pot să plătesc cu cardul?",
         "Pot plăti cu cardul?",
         "Se poate plăti cu cardul?",
         "Pot achita cu cardul?",
-        "Pot să achit cu cardul?"
+        "Pot să achit cu cardul?",
+        "Se poate cu cardul?"
       ],
-      "hint": "Спроси о возможности оплатить картой.",
-      "explanation": "Pot să plătesc и Pot plăti одинаково подходят для вопроса об оплате.",
+      "hint": "Начни с вопроса о разрешении.",
+      "explanation": "Спросить об оплате можно с Pot să plătesc или Pot plăti.",
       "audio": "Cum doriți să plătiți?",
       "acceptMissingMarks": true
     },
@@ -416,7 +421,7 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Avem și lapte.» Попроси кофе с молоком.",
+      "prompt": "Meniu de mic dejun · Попроси кофе с молоком.",
       "answers": [
         "O cafea cu lapte, vă rog."
       ],
@@ -426,7 +431,7 @@
       "choices": [
         "Un ceai cu lapte, vă rog.",
         "O cafea cu lapte, vă rog.",
-        "O cafea fără lapte, vă rog."
+        "O cafea fără lapte."
       ],
       "choicesInRomanian": true
     },
@@ -470,7 +475,7 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Acceptăm carduri.» Спроси, можно ли заплатить наличными (numerar).",
+      "prompt": "«Acceptăm carduri.» Спроси, можно ли заплатить наличными.",
       "answers": [
         "Pot să plătesc numerar?",
         "Pot plăti numerar?",
@@ -478,10 +483,15 @@
         "Pot să plătesc în numerar?",
         "Pot plăti în numerar?",
         "Pot să plătesc cash?",
-        "Pot plăti cash?"
+        "Pot plăti cash?",
+        "Se poate plăti în numerar?",
+        "Se poate plăti cash?",
+        "Se poate în numerar?",
+        "Se poate numerar?",
+        "Se poate cash?"
       ],
-      "hint": "Используй вопрос о разрешении.",
-      "explanation": "Numerar обозначает оплату наличными, о которой ты спрашиваешь.",
+      "hint": "Наличные можно назвать numerar или cash.",
+      "explanation": "Numerar значит «наличными». В разговоре подходит и cash.",
       "acceptMissingMarks": true
     },
     {
@@ -507,14 +517,15 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Luați comanda cu dumneavoastră?» Откажись и скажи, что останешься здесь.",
+      "prompt": "«Luați comanda cu dumneavoastră?» Ответь «Нет, я остаюсь здесь».",
       "answers": [
         "Nu, rămân aici.",
         "Nu, pentru aici.",
         "Nu, beau aici.",
         "Nu, aici, vă rog.",
-        "Nu, servesc aici.",
-        "Nu, mulțumesc. Rămân aici."
+        "Nu, mulțumesc. Rămân aici.",
+        "Nu, aici.",
+        "Nu, rămân aici, mulțumesc."
       ],
       "hint": "Начни с отказа.",
       "explanation": "Aici указывает, что ты останешься в кафе.",
@@ -527,7 +538,7 @@
     "transferScript": "Dan: Bună ziua! O cafea, vă rog.\nAna: Pentru aici sau la pachet?\nDan: La pachet, vă rog.\nAna: Mai doriți ceva?\nDan: Atât, mulțumesc.",
     "questions": [
       {
-        "prompt": "Что заказала Мара?",
+        "prompt": "Что заказали в кафе?",
         "answers": [
           "ceai",
           "un ceai"
@@ -536,7 +547,7 @@
         "format": "short"
       },
       {
-        "prompt": "Чем она хочет заплатить?",
+        "prompt": "Чем гостья хочет заплатить?",
         "answers": [
           "cu cardul",
           "cardul",
@@ -546,7 +557,7 @@
         "format": "short"
       },
       {
-        "prompt": "Каким словом Ион подтверждает согласие в начале ответа?",
+        "prompt": "С какого слова начинается ответ на вопрос об оплате?",
         "answers": [
           "Da"
         ],
@@ -556,7 +567,7 @@
     ],
     "transferQuestions": [
       {
-        "prompt": "Какой напиток заказал Дан?",
+        "prompt": "Какой напиток заказал гость?",
         "answers": [
           "cafea",
           "o cafea"
@@ -565,7 +576,7 @@
         "format": "short"
       },
       {
-        "prompt": "Как Дан заберёт кофе?",
+        "prompt": "Кофе здесь или с собой?",
         "answers": [
           "la pachet"
         ],
@@ -573,7 +584,7 @@
         "format": "short"
       },
       {
-        "prompt": "Какое слово значит «это всё»?",
+        "prompt": "Какое слово в ответе значит «это всё»?",
         "answers": [
           "atât"
         ],
@@ -611,7 +622,7 @@
       {
         "key": "accuracy",
         "label": "Точность",
-        "description": "Ты сохраняешь обращение на «вы»."
+        "description": "По вопросу понятно, что ты хочешь заплатить картой."
       }
     ]
   },
@@ -648,6 +659,11 @@
         "label": "Точность",
         "description": "Ты проверяешь окончания и знаки у румынских букв."
       }
+    ],
+    "transferPlan": [
+      "Поздоровайся.",
+      "Уточни, какую воду заказать.",
+      "Сообщи, как заплатишь."
     ]
   },
   "sourceIds": [
@@ -656,7 +672,7 @@
     "cefr"
   ],
   "recovery": [
-    "«Ce vă aduc?» Как попросить кофе и воду? [O cafea și o apă, vă rog.|O apă și o cafea, vă rog.]",
+    "«Cu lapte?» Как вежливо попросить кофе без молока? [O cafea fără lapte, vă rog.|Aș dori o cafea fără lapte, vă rog.|Fără lapte, vă rog.|Nu, fără lapte, vă rog.|Nu, mulțumesc. Fără lapte.]",
     "«Cum plătiți?» Как спросить, можно ли заплатить телефоном (telefonul)? [Pot plăti cu telefonul?|Pot să plătesc cu telefonul?|Se poate plăti cu telefonul?]"
   ],
   "coverage": {

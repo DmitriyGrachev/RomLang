@@ -1,6 +1,6 @@
 # G.A0.19 · Напиши администратору дома
 
-I6 · Волна 2 · База 2a77045. Программа [R6, разговор 11](../a0v2-syllabus.md) с правками от 19 декабря. Формат по SPEC-A0, SPEC-DATA и SPEC-THEORY.
+I6 · Правки V2 и V3 · База ac0bfcb. Программа [R6, разговор 11](../a0v2-syllabus.md) с правками от 19 декабря. Формат по SPEC-A0, SPEC-DATA и SPEC-THEORY.
 
 ## Материал
 
@@ -10,34 +10,36 @@ I6 · Волна 2 · База 2a77045. Программа [R6, разговор
 
 ## Цели и задания
 
-- **G.A0.19.o1** — Узнать и сообщить о проблеме в доме. Практика 03, 04, 06, 07, 09. Контроль 01 (intercom), 03 (electricity). Отсрочка 01. Резерв G.A0.19.o1.recovery.
-- **G.A0.19.o2** — Уточнить, что нужно сделать жильцу. Практика 01, 02, 05, 08, 10. Контроль 02 (pay-today), 04 (payment-place). Отсрочка 02. Резерв G.A0.19.o2.recovery.
+Вопрос о приходе администратора дан до ввода. Примеры 5–6 вводят потерю ключей и звонок в домоуправление. Короткий диктант готовит вопрос о подъезде. Жилец уже сообщил о поломке, поэтому в ответе достаточно места. Счётчик воды и содержание дома названы прямо.
+
+- **G.A0.19.o1** — Узнать и сообщить о проблеме в доме. Практика 03, 04, 06, 07, 09. Контроль 01 (T2, intercom), 02 (T5, electricity). Отсрочка 01 (T5, cold-water). Резерв G.A0.19.o1.recovery (T5).
+- **G.A0.19.o2** — Уточнить, что нужно сделать жильцу. Практика 01, 02, 05, 08, 10. Контроль 03 (T6, payment-deadline), 04 (T5, payment-place). Отсрочка 02 (T5, keys). Резерв G.A0.19.o2.recovery (T5).
 
 ## Допустимые варианты
 
-Ввод без диакритики обрабатывает acceptMissingMarks. В диктанте ключ совпадает с audio. Ниже перечислены варианты свободного ввода. В резерве они разделены знаком | в JSON.
+Диктант принимает услышанную форму. Для свободного ввода и двух резервов движок допускает пропуск диакритики. Варианты резерва перечислены в recovery через знак |.
 
-- G.A0.19.practice.05 — Când vine administratorul? / Administratorul când vine?
-- G.A0.19.practice.09 — La scara B. Liftul nu merge. / La scara B nu merge liftul. / Liftul nu merge la scara B. / La scara B, liftul nu merge.
-- G.A0.19.practice.10 — Vă mulțumesc pentru ajutor. / Vă mulțumesc mult pentru ajutor!
-- G.A0.19.control.02 — Trebuie să plătesc azi? / Trebuie să plătesc astăzi? / Azi trebuie să plătesc? / Trebuie să achit azi?
-- G.A0.19.control.04 — Unde pot plăti apa? / Unde pot să plătesc apa? / Unde pot plăti pentru apă? / Unde pot să plătesc pentru apă? / Unde pot achita factura de apă? / Unde pot plăti factura de apă? / Unde pot să plătesc factura de apă?
-- G.A0.19.retention.01 — Nu avem apă rece. / N-avem apă rece. / Noi nu avem apă rece. / Noi n-avem apă rece.
-- G.A0.19.retention.02 — Trebuie să vin acum? / Acum trebuie să vin? / Trebuie să vin chiar acum?
+- practice.05 — Când vine administratorul? / Administratorul când vine? / Când va veni administratorul? / Administratorul când va veni? / Când o să vină administratorul?
+- practice.09 — La scara B. / Scara B. / La scara B. Nu merge liftul. / La scara B. Liftul nu merge. / La scara B nu merge liftul. / Liftul nu merge la scara B. / La scara B, liftul nu merge. / La scara B, nu merge liftul.
+- practice.10 — Vă mulțumesc pentru ajutor. / Vă mulțumesc mult pentru ajutor! / Vă mulțumesc frumos pentru ajutor.
+- control.02 — Nu avem curent. / N-avem curent. / Noi nu avem curent. / Noi n-avem curent. / Nu este curent. / Nu e curent. / Nu avem curent electric. / N-avem curent electric.
+- control.04 — Unde plătesc factura de apă? / Unde se plătește factura de apă? / Unde pot plăti factura de apă? / Unde pot să plătesc factura de apă? / Unde achit factura de apă? / Unde pot achita factura de apă? / Unde să plătesc factura de apă? / Unde plătesc factura? / Unde plătesc apa? / Unde pot să achit factura de apă? / Unde trebuie să plătesc factura de apă? / Unde pot plăti pentru apă? / Unde pot să plătesc pentru apă?
+- retention.01 — Nu avem apă rece. / N-avem apă rece. / Noi nu avem apă rece. / Noi n-avem apă rece.
+- retention.02 — Trebuie să vin azi? / Trebuie să vin astăzi? / Azi trebuie să vin? / Astăzi trebuie să vin?
 
-## Проверка Node
+## Проверка по приложению D
 
-Команда из корня — node - с проверкой полей в памяти. Слова с дефисом считались одним словом. Доля латиницы рассчитана среди букв prompt двумя способами. Первая колонка долей латиницы усредняет проценты заданий, вторая объединяет тексты. Короткий ключ — первое решение длиной до слова без T1.
+Набор | Заданий | Звук | T3/T5/T7 | Короткие без T1 | Рус. сред. / макс. | Лат. сред. | Лат. общ. | Разбор сред. (мин.–макс.)
+---|---|---|---|---|---|---|---|---
+Практика | 10 | 60.0% | 50.0% | 0/8 | 4.2 / 7 | 36.5% | 33.4% | 7.3 (6–8)
+Все без резервов | 16 | 50.0% | 56.3% | 0/14 | 4.5 / 7 | 36.4% | 34.3% | 7.4 (6–10)
 
-Набор | Число | Звук | T3/T5/T7 | Короткие | Рус. сред. | Рус. макс. | Лат. сред. | Лат. общ. | Разбор сред. | Диапазон
----|---|---|---|---|---|---|---|---|---|---
-Практика | 10 | 60.0% | 50.0% | 0.0% | 4.1 | 6 | 43.8% | 42.2% | 7.8 | 7–10
-Все | 16 | 50.0% | 56.3% | 0.0% | 4.4 | 7 | 42.6% | 41.1% | 7.9 | 7–10
+Доли латиницы рассчитаны по буквам условия, сначала как среднее по заданиям, затем по объединённому тексту. В четырёх карточках по 14, 19, 21, 27 слов. Примеры идут группами 2 + 2 + 2 + 3, практика — 2 + 3 + 3 + 2. Всего 14 шагов. Запрещённых форматов B.3 нет.
 
-Проверено 9 пар примеров и переводов. Карточки по 13, 31, 25, 19 слов. Группы 2 + 3 + 3 + 2 дают 14 шагов с теорией. Практика T1–T7 по типам — 2, 1, 2, 1, 1, 1, 2. Звуковой выбор 3, текстовый 1. В обоих T7 нужен ввод полной реплики. Максимум слов в подсказке — 5.
+По подсчёту слов в заголовках и тексте карточек, примерах с переводами и пояснениями, условиях практики, вариантах выбора и разборах объём чтения сократился с 434 до 383 слов. По первым ключам требуется ввести 13 слов, до правок было 20.
 
-Четыре контроля, две отсрочки и два отдельных резерва. По две независимые семьи контроля на цель. По каждой цели есть открытый ответ. Диалоги по 5 и 4 реплик с тремя вопросами каждый. Запрещённых форматов B.3, соседних одинаковых ключей, видимых открытых ответов и повторов длинных примеров или четырёхсловных фрагментов карточек в проверках — 0. Обе сборки составимы с одной лишней плиткой.
+Временный скрипт Node.js проверил порядок показа, пары examples и vocabulary, T8 и T9, профиль, семьи, оба резерва, отсутствие утечек и стиль по валидатору из копии R5. Все проверки прошли. Проверка gradeDeepAnswer прошла для всех ключей, включая резервы (60), и для вариантов без диакритики (35). Первые ответы на шесть вопросов есть в речи без подписей. Целевой tsc --noEmit и 24 теста phrase-profile, phrase-grading и audit-practice прошли.
 
-## Что проверить при сведении
+## При сведении
 
-Сверить чтение буквы B как be в записи диалога. Не измерялись время до звука, длительность урока, отзыв и оценка владельца. Проверка экрана, звучания, независимая языковая проверка и официальные валидаторы остаются координатору.
+Проверить чтение B как «бе» в la scara B. Длительность урока, время до звука и оценку владельца не измеряли. Предпросмотр и полный прогон выполняет координатор.

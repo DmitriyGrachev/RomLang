@@ -5,7 +5,7 @@
   "sinceSchedulePolicy": 5,
   "strand": "Румынский для жизни в Бухаресте",
   "title": "Договорись о встрече",
-  "summary": "На остановке спроси про часы с помощью ceasul. В ответе после e услышишь час.",
+  "summary": "Узнай время и договорись о встрече.",
   "soundChapterId": "G.A0.03",
   "grammarChapterId": "G.A1.16",
   "prerequisites": [],
@@ -30,28 +30,28 @@
       "key": "meaning",
       "title": "Узнай время",
       "body": [
-        "На остановке спроси про часы с помощью ceasul. В ответе после e услышишь час."
+        "Cât e ora? — Который час? В E ora trei слышится «йе». Patru — четыре, cinci — пять, zece — десять."
       ]
     },
     {
       "key": "formation",
-      "title": "Услышь звук в названии дня",
+      "title": "Выбери день",
       "body": [
-        "В mâine и sâmbătă буква â звучит как î в Învăț. В jumătate и oră слышишь другой звук — ă."
+        "В mâine буква â звучит как î в Învăț. Ne vedem? — Увидимся? Azi sau mâine? — Сегодня или завтра?"
       ]
     },
     {
       "key": "usage",
-      "title": "Предложи час встречи",
+      "title": "Предложи время",
       "body": [
-        "Перед часом встречи поставь la. Сравни E ora trei. — Сейчас три. La trei. — В три."
+        "Перед часом встречи ставь la. Ne vedem mâine la zece. — Увидимся завтра в десять."
       ]
     },
     {
       "key": "contrasts",
-      "title": "Попрощайся до встречи",
+      "title": "Ответь Ане",
       "body": [
-        "Ана спрашивает, когда вы увидитесь. Сначала договорись о времени. Если встреча завтра, попрощайся словами Pe mâine!"
+        "Ответь Ане. Da. La ce oră? — Да. Во сколько? Bine, pe mâine! — Хорошо, до завтра!"
       ]
     }
   ],
@@ -66,10 +66,6 @@
         [
           "azi",
           "сегодня"
-        ],
-        [
-          "diseară",
-          "сегодня вечером"
         ],
         [
           "mâine",
@@ -95,52 +91,52 @@
     {
       "ro": "Cât e ceasul?",
       "ru": "Который час?",
-      "why": "Ceasul — часы. Так спрашивают текущее время."
+      "why": "Ceasul — часы."
     },
     {
       "ro": "E ora trei.",
       "ru": "Сейчас три часа.",
-      "why": "Ora можно произнести перед числом."
+      "why": "Ora можно опустить."
     },
     {
       "ro": "E trei și jumătate.",
       "ru": "Сейчас половина четвёртого.",
-      "why": "Jumătate добавляет полчаса к трём."
+      "why": "К трём прибавь полчаса."
     },
     {
       "ro": "La ce oră?",
       "ru": "Во сколько?",
-      "why": "La вводит время встречи."
-    },
-    {
-      "ro": "Azi sau mâine?",
-      "ru": "Сегодня или завтра?",
-      "why": "Sau даёт собеседнику выбор."
-    },
-    {
-      "ro": "Ne vedem mâine la zece.",
-      "ru": "Увидимся завтра в десять.",
-      "why": "Ne vedem подходит для договорённости."
+      "why": "Так уточняют час встречи."
     },
     {
       "ro": "Sunt liber sâmbătă.",
       "ru": "Я свободен в субботу.",
-      "why": "Мужчина говорит о себе liber."
+      "why": "Liber говорит мужчина."
     },
     {
       "ro": "Sunt liberă sâmbătă.",
       "ru": "Я свободна в субботу.",
-      "why": "Женщина говорит о себе liberă."
+      "why": "Liberă говорит женщина."
+    },
+    {
+      "ro": "Azi sau mâine?",
+      "ru": "Сегодня или завтра?",
+      "why": "Sau означает «или»."
+    },
+    {
+      "ro": "Ne vedem mâine la zece.",
+      "ru": "Увидимся завтра в десять.",
+      "why": "La ставь перед часом."
     },
     {
       "ro": "Pe curând!",
       "ru": "До скорого!",
-      "why": "Точная дата следующей встречи неизвестна."
+      "why": "Можно без точной даты."
     },
     {
       "ro": "Pe mâine!",
       "ru": "До завтра!",
-      "why": "Встреча уже назначена на завтра."
+      "why": "Вы увидитесь завтра."
     }
   ],
   "contrasts": [
@@ -148,14 +144,14 @@
       "left": {
         "ro": "Sunt liber sâmbătă.",
         "ru": "Я свободен в субботу.",
-        "why": "Мужчина говорит о себе liber."
+        "why": "Liber говорит мужчина."
       },
       "right": {
         "ro": "Sunt liberă sâmbătă.",
         "ru": "Я свободна в субботу.",
-        "why": "Женщина говорит о себе liberă."
+        "why": "Liberă говорит женщина."
       },
-      "why": "Последняя буква в liberă подсказывает, что говорит женщина."
+      "why": "В женской форме добавь ă."
     }
   ],
   "pitfalls": [
@@ -167,7 +163,7 @@
     {
       "wrong": "E trei jumătate.",
       "right": "E trei și jumătate.",
-      "why": "Половину часа добавляем с помощью și."
+      "why": "К часам добавь полчаса с помощью și."
     }
   ],
   "selfExplanation": [
@@ -181,12 +177,12 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "La stația de autobuz. Что спросили?",
+      "prompt": "La stație. Что спросили?",
       "answers": [
         "Который час?"
       ],
-      "hint": "Речь о часах или автобусе?",
-      "explanation": "Cât e ceasul? спрашивают, чтобы узнать текущее время.",
+      "hint": "Слушай последнее слово.",
+      "explanation": "Ceasul указывает на вопрос о времени.",
       "audio": "Cât e ceasul?",
       "choices": [
         "Когда автобус?",
@@ -201,17 +197,16 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La metrou. Сейчас три. Ответь прохожему.",
+      "prompt": "La metrou. Сейчас три. Ответь.",
       "answers": [
         "E ora trei."
       ],
-      "hint": "Сейчас три часа.",
-      "explanation": "E ora trei сообщает, сколько времени сейчас.",
+      "hint": "Назови время.",
+      "explanation": "В E ora trei число обозначает час.",
       "audio": "Cât e ceasul?",
       "choices": [
         "E ora trei.",
-        "Pe mâine!",
-        "Bună ziua!"
+        "Cât e ora?"
       ],
       "choicesInRomanian": true
     },
@@ -226,8 +221,8 @@
       "answers": [
         "E trei și jumătate."
       ],
-      "hint": "К трём прибавь половину часа.",
-      "explanation": "Trei și jumătate означает три с половиной часа.",
+      "hint": "Прибавь полчаса к трём.",
+      "explanation": "Trei și jumătate на часах означает 3:30.",
       "tokens": [
         "jumătate.",
         "la",
@@ -243,12 +238,12 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "Ne vedem sâmbătă? Уточни час.",
+      "prompt": "Ne vedem azi? Уточни время встречи.",
       "answers": [
         "La ce oră?"
       ],
-      "hint": "День уже известен.",
-      "explanation": "La ce oră? уточняет время уже назначенной встречи.",
+      "hint": "День известен.",
+      "explanation": "La ce oră уточняет именно час встречи.",
       "choices": [
         "Cât e ceasul?",
         "Azi sau mâine?",
@@ -265,10 +260,11 @@
       "kind": "transform",
       "prompt": "Ne vedem la zece? Спроси «Сегодня или завтра?»",
       "answers": [
-        "Azi sau mâine?"
+        "Azi sau mâine?",
+        "Astăzi sau mâine?"
       ],
-      "hint": "Предложи два дня на выбор.",
-      "explanation": "Sau связывает два возможных дня в одном вопросе.",
+      "hint": "Предложи выбор.",
+      "explanation": "Sau соединяет два дня в одном вопросе.",
       "acceptMissingMarks": true
     },
     {
@@ -282,8 +278,8 @@
       "answers": [
         "Ne vedem mâine la zece."
       ],
-      "hint": "Прислушайся к названию дня и часу.",
-      "explanation": "La zece обозначает час встречи, mâine указывает день.",
+      "hint": "Улови день и час.",
+      "explanation": "La zece обозначает время встречи, mâine — день.",
       "audio": "Ne vedem mâine la zece.",
       "acceptMissingMarks": true
     },
@@ -298,8 +294,8 @@
       "answers": [
         "Я свободна в субботу."
       ],
-      "hint": "Прислушайся к дню недели.",
-      "explanation": "Sâmbătă означает субботу, а liberă говорит о свободном времени.",
+      "hint": "Слушай название дня.",
+      "explanation": "Liberă значит «свободна», а sâmbătă указывает на субботу.",
       "audio": "Sunt liberă sâmbătă.",
       "choices": [
         "Я свободна завтра.",
@@ -319,7 +315,7 @@
         "Sunt liber sâmbătă."
       ],
       "hint": "Дан говорит о себе.",
-      "explanation": "Дан выбирает liber, потому что говорит о себе в мужском роде.",
+      "explanation": "Дан выбирает мужскую форму прилагательного liber.",
       "tokens": [
         "sâmbătă.",
         "liberă",
@@ -334,14 +330,17 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Ana propune o întâlnire. Согласись и уточни час.",
+      "prompt": "Invitație de la Ana. Согласись и уточни час.",
       "answers": [
         "Da. La ce oră?",
         "Da, la ce oră?",
-        "Bine. La ce oră?"
+        "Bine. La ce oră?",
+        "Bine, la ce oră?",
+        "Da, bine. La ce oră?",
+        "Da! La ce oră?"
       ],
-      "hint": "Сначала подтверди встречу.",
-      "explanation": "Da подтверждает встречу, а la ce oră уточняет час.",
+      "hint": "Подтверди встречу.",
+      "explanation": "Da подтверждает встречу, la ce oră уточняет время.",
       "audio": "Ne vedem mâine?",
       "acceptMissingMarks": true
     },
@@ -352,13 +351,14 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Ana confirmă ora. Скажи «Хорошо, до завтра!»",
+      "prompt": "Ora întâlnirii. Скажи «Хорошо, до завтра!»",
       "answers": [
         "Bine, pe mâine!",
-        "Bine. Pe mâine!"
+        "Bine. Pe mâine!",
+        "Bine! Pe mâine!"
       ],
-      "hint": "Вы увидитесь на следующий день.",
-      "explanation": "Pe mâine подходит, потому что встреча уже завтра.",
+      "hint": "Вы увидитесь завтра.",
+      "explanation": "Pe mâine подходит для встречи на следующий день.",
       "audio": "La zece.",
       "acceptMissingMarks": true
     },
@@ -369,71 +369,74 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "În gară, lângă ceas. Сейчас шесть. Ответь.",
+      "prompt": "În gară. Сейчас пять. Ответь прохожему.",
       "answers": [
-        "E ora șase."
+        "E ora cinci."
       ],
-      "hint": "Собеседнику нужно текущее время.",
-      "explanation": "Șase означает шесть, а ora указывает на час.",
+      "hint": "Назови текущий час.",
+      "explanation": "Cinci обозначает пять, а ora уточняет час.",
       "audio": "Cât e ora?",
       "choices": [
-        "E ora șase.",
-        "E ora șapte.",
-        "E ora nouă."
+        "E ora patru.",
+        "E ora zece.",
+        "E ora cinci."
       ],
       "choicesInRomanian": true
     },
     {
       "id": "G.A0.17.control.02",
-      "objectiveId": "G.A0.17.o2",
-      "familyId": "G.A0.17.cinema",
+      "objectiveId": "G.A0.17.o1",
+      "familyId": "G.A0.17.cinema-clock",
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Cinema • azi • 18:00. Предложи встретиться сегодня в шесть.",
+      "prompt": "La cinema. Cât e ora? Ответь «Сейчас половина пятого».",
       "answers": [
-        "Ne vedem azi la șase?",
-        "Ne vedem astăzi la șase?",
-        "Ne vedem la șase azi?",
-        "Ne întâlnim azi la șase?"
+        "E patru și jumătate.",
+        "Este patru și jumătate.",
+        "E ora patru și jumătate.",
+        "Este ora patru și jumătate.",
+        "Patru și jumătate.",
+        "Ora patru și jumătate."
       ],
-      "hint": "Укажи день и час.",
-      "explanation": "Azi задаёт день, la șase — время встречи у кинотеатра.",
+      "hint": "Прибавь полчаса к четырём.",
+      "explanation": "Patru și jumătate на часах означает 4:30.",
       "acceptMissingMarks": true
     },
     {
       "id": "G.A0.17.control.03",
-      "objectiveId": "G.A0.17.o1",
-      "familyId": "G.A0.17.radio",
+      "objectiveId": "G.A0.17.o2",
+      "familyId": "G.A0.17.meeting-message",
       "mode": "control",
       "template": "T6",
       "kind": "transform",
-      "prompt": "Radio București. Запиши объявление на слух.",
+      "prompt": "Mesaj de la Dan. Запиши на слух.",
       "answers": [
-        "Este ora opt."
+        "Ne vedem azi la cinci."
       ],
-      "hint": "Диктор сообщает точное время.",
-      "explanation": "Este ora opt сообщает, что сейчас восемь часов.",
-      "audio": "Este ora opt.",
+      "hint": "Улови день и время.",
+      "explanation": "Azi значит «сегодня», la cinci указывает время встречи.",
+      "audio": "Ne vedem azi la cinci.",
       "acceptMissingMarks": true
     },
     {
       "id": "G.A0.17.control.04",
       "objectiveId": "G.A0.17.o2",
-      "familyId": "G.A0.17.free-evening",
+      "familyId": "G.A0.17.free-today",
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Mara, mergem la film? Ответь за Мару «Я свободна сегодня вечером».",
+      "prompt": "Mara, mergem la film? Скажи за Мару «Я свободна сегодня».",
       "answers": [
-        "Sunt liberă în seara asta.",
-        "În seara asta sunt liberă.",
-        "Eu sunt liberă în seara asta.",
-        "Sunt liberă diseară.",
-        "Diseară sunt liberă."
+        "Sunt liberă azi.",
+        "Sunt liberă astăzi.",
+        "Azi sunt liberă.",
+        "Astăzi sunt liberă.",
+        "Eu sunt liberă azi.",
+        "Eu sunt liberă astăzi."
       ],
-      "hint": "Мара говорит от своего лица.",
-      "explanation": "Мара выбирает liberă, а diseară указывает на сегодняшний вечер.",
+      "hint": "Мара говорит о себе.",
+      "explanation": "Для Мары нужна женская форма liberă.",
       "acceptMissingMarks": true
     },
     {
@@ -443,15 +446,19 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "La muzeu. Cât e ora? Сейчас половина шестого. Ответь.",
+      "prompt": "La muzeu. Cât e ora? Ответь «Сейчас четыре часа».",
       "answers": [
-        "E cinci și jumătate.",
-        "Este cinci și jumătate.",
-        "E ora cinci și jumătate.",
-        "Este ora cinci și jumătate."
+        "E ora patru.",
+        "Este ora patru.",
+        "E patru.",
+        "Este patru.",
+        "Ora patru.",
+        "Patru.",
+        "Acum e ora patru.",
+        "Acum este ora patru."
       ],
-      "hint": "После полного часа добавь ещё полчаса.",
-      "explanation": "Și jumătate добавляет тридцать минут к пяти часам.",
+      "hint": "Назови текущий час.",
+      "explanation": "В ответе о времени patru означает «четыре».",
       "acceptMissingMarks": true
     },
     {
@@ -461,21 +468,23 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "În parc, când ne întâlnim? Предложи завтра в восемь.",
+      "prompt": "Când ne vedem în parc? Предложи завтра в три.",
       "answers": [
-        "Mâine la opt.",
-        "Ne vedem mâine la opt.",
-        "Ne întâlnim mâine la opt.",
-        "La opt mâine."
+        "Mâine la trei.",
+        "Ne vedem mâine la trei.",
+        "Ne întâlnim mâine la trei.",
+        "La trei mâine.",
+        "Ne vedem la trei mâine.",
+        "Ne întâlnim la trei mâine."
       ],
-      "hint": "Назови и день, и час.",
-      "explanation": "Mâine la opt задаёт точное время прогулки.",
+      "hint": "Укажи день и час.",
+      "explanation": "Mâine la trei задаёт день и время прогулки.",
       "acceptMissingMarks": true
     }
   ],
   "writing": {
-    "prompt": "Напиши другу в чат, когда ты свободен или свободна. Предложи час встречи.",
-    "transferPrompt": "Пригласи подругу к метро в другой день. Спроси, во сколько ей удобно.",
+    "prompt": "Напиши другу, в какой день ты свободен или свободна. Предложи время встречи.",
+    "transferPrompt": "Предложи подруге встретиться завтра у метро. Спроси, во сколько.",
     "targetWords": [
       5,
       24
@@ -506,10 +515,37 @@
         "label": "Точность",
         "description": "Перед часом есть la."
       }
+    ],
+    "transferPlan": [
+      "Предложи встречу завтра.",
+      "Назови место.",
+      "Уточни время."
+    ],
+    "transferRubric": [
+      {
+        "key": "task",
+        "label": "Содержание",
+        "description": "Встреча назначена на завтра."
+      },
+      {
+        "key": "organisation",
+        "label": "Порядок",
+        "description": "После предложения идёт вопрос."
+      },
+      {
+        "key": "range",
+        "label": "Выражения",
+        "description": "Место встречи — у метро."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "В вопросе о времени есть la."
+      }
     ]
   },
   "speaking": {
-    "prompt": "Ты договариваешься с Аной о встрече завтра в десять. Предложи время.",
+    "prompt": "Предложи Ане встретиться завтра в десять.",
     "model": "Ne vedem mâine la zece.",
     "followUps": [
       "Azi sau mâine?",
@@ -540,52 +576,56 @@
     ]
   },
   "listening": {
-    "title": "Встреча завтра и прогулка сегодня",
+    "title": "Две встречи",
     "script": "Ana: Ne vedem mâine?\nDan: Da. La ce oră?\nAna: La zece.\nDan: Bine, pe mâine!",
     "transferScript": "Mara: Cât e ceasul?\nIon: E trei și jumătate.\nMara: Ne vedem azi la cinci?\nIon: Da, la metrou.",
     "questions": [
       {
-        "prompt": "Кто предложил встречу?",
+        "prompt": "Каким словом собеседник сразу соглашается?",
         "answers": [
-          "Ana"
+          "Da"
         ],
         "format": "short",
-        "explanation": "Ана первой предлагает увидеться на следующий день."
+        "explanation": "В ответ на предложение звучит Da."
       },
       {
-        "prompt": "Когда увидятся друзья? Назови день.",
+        "prompt": "На какой день договорились?",
         "answers": [
           "mâine"
         ],
         "format": "short",
-        "explanation": "Ана предлагает завтра, и Дан соглашается."
+        "explanation": "Слово mâine значит «завтра»."
       },
       {
-        "prompt": "Во сколько они встретятся?",
+        "prompt": "Во сколько встретятся?",
         "answers": [
           "la zece",
           "zece"
         ],
         "format": "short",
-        "explanation": "Ана называет время встречи словами La zece."
+        "explanation": "La zece означает «в десять»."
       }
     ],
     "transferQuestions": [
       {
-        "prompt": "Кто спрашивает время?",
+        "prompt": "Во сколько предлагают встретиться сегодня?",
         "answers": [
-          "Mara"
+          "la cinci",
+          "cinci",
+          "azi la cinci"
         ],
         "format": "short",
-        "explanation": "Мара начинает разговор с вопроса о времени."
+        "explanation": "В предложении о встрече звучит la cinci."
       },
       {
-        "prompt": "Который час по словам Иона?",
+        "prompt": "Который час в начале разговора?",
         "answers": [
-          "trei și jumătate"
+          "trei și jumătate",
+          "E trei și jumătate.",
+          "ora trei și jumătate"
         ],
         "format": "short",
-        "explanation": "Ион добавляет к трём ещё полчаса."
+        "explanation": "К трём часам прибавь полчаса."
       },
       {
         "prompt": "Где встретятся друзья?",
@@ -594,7 +634,7 @@
           "metrou"
         ],
         "format": "short",
-        "explanation": "Ион предлагает встретиться у метро."
+        "explanation": "В конце слышно la metrou — у метро."
       }
     ]
   },
@@ -624,16 +664,6 @@
       "note": "нейтр."
     },
     {
-      "ro": "Azi sau mâine?",
-      "ru": "Сегодня или завтра?",
-      "note": "нейтр."
-    },
-    {
-      "ro": "Ne vedem mâine la zece.",
-      "ru": "Увидимся завтра в десять.",
-      "note": "нейтр."
-    },
-    {
       "ro": "Sunt liber sâmbătă.",
       "ru": "Я свободен в субботу.",
       "note": "нейтр., говорит мужчина"
@@ -642,6 +672,16 @@
       "ro": "Sunt liberă sâmbătă.",
       "ru": "Я свободна в субботу.",
       "note": "нейтр., говорит женщина"
+    },
+    {
+      "ro": "Azi sau mâine?",
+      "ru": "Сегодня или завтра?",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Ne vedem mâine la zece.",
+      "ru": "Увидимся завтра в десять.",
+      "note": "нейтр."
     },
     {
       "ro": "Pe curând!",
@@ -667,8 +707,8 @@
     }
   ],
   "recovery": [
-    "La cafenea. Cât e ora? Сейчас семь. Что ответишь? [E ora șapte.|Este ora șapte.|E șapte.]",
-    "La bibliotecă. Când vii? Как скажешь «Сегодня в четыре»? [Azi la patru.|Astăzi la patru.|La patru azi.]"
+    "La cafenea. Cât e ora? Как скажешь «Сейчас десять»? [E ora zece.|Este ora zece.|E zece.|Este zece.|Ora zece.|Zece.]",
+    "La bibliotecă. Când ne vedem? Как скажешь «Сегодня в четыре»? [Azi la patru.|Astăzi la patru.|La patru azi.]"
   ],
   "coverage": {
     "G.A0.17.o1": {
@@ -684,18 +724,18 @@
     },
     "G.A0.17.o2": {
       "section": "usage",
-      "example": "Ne vedem mâine la zece.",
-      "genre": "Приглашение в чате",
+      "example": "Sunt liberă sâmbătă.",
+      "genre": "Договорённость о встрече",
       "source": {
         "title": "dexonline · oră",
         "url": "https://dexonline.ro/definitie/oră",
         "note": "Обозначение часа в сочетании с la."
       },
-      "transferPrompt": "Предложи встретиться после занятий в семь."
+      "transferPrompt": "Сообщи подруге, что свободна сегодня."
     }
   },
   "mission": {
-    "action": "Напиши знакомому, когда вы увидитесь завтра.",
+    "action": "Напиши знакомому о встрече завтра в десять.",
     "ro": "Ne vedem mâine la zece.",
     "ru": "Увидимся завтра в десять."
   }

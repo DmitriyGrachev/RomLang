@@ -1,6 +1,6 @@
 # G.A0.18 · Объясни, что болит
 
-I6 · Волна 2 · База 2a77045. Программа [R6, разговор 10](../a0v2-syllabus.md) с правками от 19 декабря. Формат по SPEC-A0, SPEC-DATA и SPEC-THEORY.
+I6 · Правки V2 и V3 · База ac0bfcb. Программа [R6, разговор 10](../a0v2-syllabus.md) с правками от 19 декабря. Формат по SPEC-A0, SPEC-DATA и SPEC-THEORY.
 
 ## Материал
 
@@ -10,33 +10,36 @@ I6 · Волна 2 · База 2a77045. Программа [R6, разговор
 
 ## Цели и задания
 
-- **G.A0.18.o1** — Описать самочувствие и сказать, что болит. Практика 01, 02, 03, 08, 09. Контроль 01 (better), 03 (back). Отсрочка 01. Резерв G.A0.18.o1.recovery.
-- **G.A0.18.o2** — Понять вывеску аптеки и уточнить условия покупки. Практика 04, 05, 06, 07, 10. Контроль 02 (open-night), 04 (prescription-needed). Отсрочка 02. Резерв G.A0.18.o2.recovery.
+Перед вводом показан вопрос о покупке без рецепта. В răceală слог cea звучит примерно как «ча». Самочувствие объяснено до сборки, время еды входит в третью пару примеров. Посетитель сам сообщает о простуде. В конце диалога достаточно одного вопроса. Вывеска проверяется в контроле 04. Советов по лечению нет.
+
+- **G.A0.18.o1** — Описать самочувствие и сказать, что болит. Практика 01, 02, 03, 08, 09. Контроль 01 (T2, better), 02 (T5, back). Отсрочка 01 (T5, dentist). Резерв G.A0.18.o1.recovery (T5).
+- **G.A0.18.o2** — Понять вывеску и уточнить условия покупки в аптеке. Практика 04, 05, 06, 07, 10. Контроль 03 (T6, pharmacy-message), 04 (T5, open-night). Отсрочка 02 (T5, for-head). Резерв G.A0.18.o2.recovery (T5).
 
 ## Допустимые варианты
 
-Ввод без диакритики обрабатывает acceptMissingMarks. В диктанте ключ совпадает с audio. Ниже перечислены варианты свободного ввода. В резерве они разделены знаком | в JSON.
+Диктант принимает услышанную форму. Для свободного ввода и двух резервов движок допускает пропуск диакритики. Варианты резерва перечислены в recovery через знак |.
 
-- G.A0.18.practice.05 — Aveți ceva fără rețetă? / Aveți ceva și fără rețetă?
-- G.A0.18.practice.10 — Mă doare gâtul. Aveți ceva fără rețetă? / Mă doare gâtul. Aveți ceva și fără rețetă?
-- G.A0.18.control.02 — Farmacia e deschisă și noaptea. / Farmacia este deschisă și noaptea. / E deschisă și noaptea. / Este deschisă și noaptea. / Farmacia e deschisă noaptea. / Farmacia este deschisă noaptea.
-- G.A0.18.control.04 — Trebuie rețetă? / E nevoie de rețetă? / Este nevoie de rețetă? / Am nevoie de rețetă? / Îmi trebuie rețetă? / Trebuie o rețetă?
-- G.A0.18.retention.01 — Mă doare dintele. / Mă doare un dinte.
-- G.A0.18.retention.02 — Ceva pentru durerea de cap, vă rog. / Aveți ceva pentru durerea de cap? / Aveți ceva pentru dureri de cap? / Ceva pentru dureri de cap, vă rog. / Ceva pentru durerea de cap. / Am nevoie de ceva pentru durerea de cap. / Am nevoie de ceva pentru dureri de cap. / Ceva pentru dureri de cap.
+- practice.05 — Aveți ceva fără rețetă? / Aveți ceva și fără rețetă? / Există ceva fără rețetă? / Aveți ceva fără prescripție? / Aveți ceva fără rețetă, vă rog?
+- practice.09 — Mă simt rău. / Nu mă simt bine. / Mi-e rău. / Îmi este rău. / Nu mă simt prea bine.
+- practice.10 — Aveți ceva fără rețetă? / Aveți ceva și fără rețetă? / Există ceva fără rețetă? / Aveți ceva fără prescripție? / Aveți ceva fără rețetă, vă rog? / Mă doare gâtul. Aveți ceva fără rețetă? / Mă doare gâtul. Aveți ceva și fără rețetă? / Ceva fără rețetă, vă rog. / Aveți ceva pentru gât fără rețetă? / Aveți ceva pentru gât, fără rețetă?
+- control.02 — Mă doare spatele. / Mă doare spatele acum. / Mă doare la spate.
+- control.04 — Farmacia e deschisă nonstop. / Farmacia este deschisă nonstop. / E deschisă nonstop. / Este deschisă nonstop. / Farmacia e deschisă și noaptea. / Farmacia este deschisă și noaptea. / E deschisă și noaptea. / Este deschisă și noaptea. / Farmacia e deschisă noaptea. / Farmacia este deschisă noaptea. / E deschisă noaptea. / Este deschisă noaptea. / Farmacia e deschisă zi și noapte. / Farmacia este deschisă zi și noapte. / Farmacia este deschisă și pe timp de noapte. / E deschisă zi și noapte. / Este deschisă zi și noapte.
+- retention.01 — Mă doare dintele. / Mă doare un dinte.
+- retention.02 — Aveți ceva pentru durerea de cap? / Ceva pentru durerea de cap, vă rog. / Aveți ceva pentru dureri de cap? / Ceva pentru dureri de cap, vă rog. / Ceva pentru durerea de cap. / Am nevoie de ceva pentru durerea de cap. / Am nevoie de ceva pentru dureri de cap. / Ceva pentru dureri de cap. / Aveți ceva pentru durere de cap? / Ceva pentru durere de cap, vă rog. / Am nevoie de ceva pentru durere de cap. / Ceva pentru durere de cap. / Aveți ceva pentru durerea de cap, vă rog?
 
-## Проверка Node
+## Проверка по приложению D
 
-Команда из корня — node - с проверкой полей в памяти. Слова с дефисом считались одним словом. Доля латиницы рассчитана среди букв prompt двумя способами. Первая колонка долей латиницы усредняет проценты заданий, вторая объединяет тексты. Короткий ключ — первое решение длиной до слова без T1.
+Набор | Заданий | Звук | T3/T5/T7 | Короткие без T1 | Рус. сред. / макс. | Лат. сред. | Лат. общ. | Разбор сред. (мин.–макс.)
+---|---|---|---|---|---|---|---|---
+Практика | 10 | 60.0% | 50.0% | 0/8 | 4.1 / 6 | 38.1% | 36.3% | 6.9 (6–8)
+Все без резервов | 16 | 50.0% | 56.3% | 0/14 | 4.5 / 7 | 39.5% | 38.1% | 7.3 (6–9)
 
-Набор | Число | Звук | T3/T5/T7 | Короткие | Рус. сред. | Рус. макс. | Лат. сред. | Лат. общ. | Разбор сред. | Диапазон
----|---|---|---|---|---|---|---|---|---|---
-Практика | 10 | 60.0% | 50.0% | 0.0% | 4.9 | 11 | 37.8% | 35.9% | 7.6 | 6–9
-Все | 16 | 50.0% | 56.3% | 0.0% | 4.9 | 11 | 37.9% | 36.3% | 7.6 | 6–9
+Доли латиницы рассчитаны по буквам условия, сначала как среднее по заданиям, затем по объединённому тексту. В четырёх карточках по 21, 25, 15, 24 слов. Примеры идут группами 2 + 2 + 2 + 3, практика — 2 + 3 + 3 + 2. Всего 14 шагов. Запрещённых форматов B.3 нет.
 
-Проверено 9 пар примеров и переводов. Карточки по 19, 23, 23, 15 слов. Группы 2 + 3 + 3 + 2 дают 14 шагов с теорией. Практика T1–T7 по типам — 2, 1, 2, 1, 1, 1, 2. Звуковой выбор 3, текстовый 1. В обоих T7 нужен ввод полной реплики. Максимум слов в подсказке — 6.
+По подсчёту слов в заголовках и тексте карточек, примерах с переводами и пояснениями, условиях практики, вариантах выбора и разборах объём чтения сократился с 412 до 368 слов. По первым ключам требуется ввести 16 слов, до правок было 19.
 
-Четыре контроля, две отсрочки и два отдельных резерва. По две независимые семьи контроля на цель. По каждой цели есть открытый ответ. Диалоги по 4 и 5 реплик с тремя вопросами каждый. Запрещённых форматов B.3, соседних одинаковых ключей, видимых открытых ответов и повторов длинных примеров или четырёхсловных фрагментов карточек в проверках — 0. Обе сборки составимы с одной лишней плиткой.
+Временный скрипт Node.js проверил порядок показа, пары examples и vocabulary, T8 и T9, профиль, семьи, оба резерва, отсутствие утечек и стиль по валидатору из копии R5. Все проверки прошли. Проверка gradeDeepAnswer прошла для всех ключей, включая резервы (77), и для вариантов без диакритики (62). Первые ответы на шесть вопросов есть в речи без подписей. Целевой tsc --noEmit и 24 теста phrase-profile, phrase-grading и audit-practice прошли.
 
-## Что проверить при сведении
+## При сведении
 
-Проверить, хватает ли подсказок в таблице для объяснения вывески. Советов по лечению нет. Не измерялись время до звука, длительность урока, отзыв и оценка владельца. Проверка экрана, звучания, независимая языковая проверка и официальные валидаторы остаются координатору.
+Проверить произношение cea в răceală и ț в rețetă. Длительность урока, время до звука и оценку владельца не измеряли. Предпросмотр и полный прогон выполняет координатор.

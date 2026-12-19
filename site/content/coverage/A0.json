@@ -1,4 +1,268 @@
 {
+  "G.A0.09.o1": {
+    "section": "meaning",
+    "example": "Bună ziua!",
+    "genre": "Встреча у подъезда",
+    "source": {
+      "title": "dexonline · zi",
+      "url": "https://dexonline.ro/definitie/zi",
+      "note": "Значение и написание слова zi в реплике."
+    },
+    "transferPrompt": "У подъезда полдень. Как поприветствуешь нового соседа?"
+  },
+  "G.A0.09.o2": {
+    "section": "contrasts",
+    "example": "Cu plăcere!",
+    "genre": "Переписка с другом",
+    "source": {
+      "title": "dexonline · plăcere",
+      "url": "https://dexonline.ro/definitie/pl%C4%83cere",
+      "note": "Значение и написание слова plăcere в реплике."
+    },
+    "transferPrompt": "Друг благодарит за фотографию. Ответь ему по имени."
+  },
+  "G.A0.10.o1": {
+    "section": "meaning",
+    "example": "Nu înțeleg.",
+    "genre": "Разговор у стойки",
+    "source": {
+      "title": "dexonline · înțelege",
+      "url": "https://dexonline.ro/definitie/%C3%AEn%C8%9Belege",
+      "note": "Значение и написание слова înțelege в реплике."
+    },
+    "transferPrompt": "Администратор объяснил дорогу. Скажи, что не понимаешь объяснение."
+  },
+  "G.A0.10.o2": {
+    "section": "contrasts",
+    "example": "Ce înseamnă „pungă”?",
+    "genre": "Объявление",
+    "source": {
+      "title": "dexonline · însemna",
+      "url": "https://dexonline.ro/definitie/%C3%AEnsemna",
+      "note": "Значение и написание слова însemna в реплике."
+    },
+    "transferPrompt": "На двери написано Închis. Узнай у прохожего значение этого слова."
+  },
+  "G.A0.11.o1": {
+    "section": "formation",
+    "example": "Da, una, vă rog.",
+    "genre": "Покупка в булочной",
+    "source": {
+      "title": "dexonline · pungă",
+      "url": "https://dexonline.ro/definitie/pung%C4%83",
+      "note": "Значение и написание слова pungă в реплике."
+    },
+    "transferPrompt": "Тебе предлагают пакет для хлеба. Попроси один."
+  },
+  "G.A0.11.o2": {
+    "section": "contrasts",
+    "example": "Plătesc în numerar.",
+    "genre": "Оплата доставки",
+    "source": {
+      "title": "dexonline · numerar",
+      "url": "https://dexonline.ro/definitie/numerar",
+      "note": "Значение и написание слова numerar в реплике."
+    },
+    "transferPrompt": "Курьер спрашивает про оплату. Скажи, что заплатишь наличными."
+  },
+  "G.A0.12.o1": {
+    "section": "meaning",
+    "example": "Cât costă?",
+    "genre": "Вопрос у витрины",
+    "source": {
+      "title": "dexonline · costa",
+      "url": "https://dexonline.ro/definitie/costa",
+      "note": "Значение и написание слова costa в реплике."
+    },
+    "transferPrompt": "На витрине лежит булочка без ценника. Спроси продавца о цене."
+  },
+  "G.A0.12.o2": {
+    "section": "contrasts",
+    "example": "Douăzeci de lei.",
+    "genre": "Меню кафе",
+    "source": {
+      "title": "dexonline · leu",
+      "url": "https://dexonline.ro/definitie/leu",
+      "note": "Значение и написание слова leu в реплике."
+    },
+    "transferPrompt": "Передай другу цену обеда в двадцать леев."
+  },
+  "G.A0.13.o1": {
+    "section": "usage",
+    "example": "Apartamentul zece, etajul doi.",
+    "genre": "Звонок курьера",
+    "source": {
+      "title": "dexonline · apartament",
+      "url": "https://dexonline.ro/definitie/apartament",
+      "note": "Значение и формы слова apartament в разговоре."
+    },
+    "transferPrompt": "Сообщи сборщику мебели номер квартиры и этаж по табличке у лифта."
+  },
+  "G.A0.13.o2": {
+    "section": "contrasts",
+    "example": "Cobor acum.",
+    "genre": "Сообщение получателя",
+    "source": {
+      "title": "dexonline · coborî",
+      "url": "https://dexonline.ro/definitie/coborî",
+      "note": "Значение и формы слова coborî в разговоре."
+    },
+    "transferPrompt": "Скажи водителю, что спустишься к машине прямо сейчас."
+  },
+  "G.A0.14.o1": {
+    "section": "meaning",
+    "example": "Cum vă numiți?",
+    "genre": "Знакомство у лифта",
+    "source": {
+      "title": "dexonline · numi",
+      "url": "https://dexonline.ro/definitie/numi",
+      "note": "Значение и формы слова numi в разговоре."
+    },
+    "transferPrompt": "Узнай имя нового администратора дома при первой встрече."
+  },
+  "G.A0.14.o2": {
+    "section": "usage",
+    "example": "Sunt vecina nouă.",
+    "genre": "Чат жильцов",
+    "source": {
+      "title": "dexonline · vecin",
+      "url": "https://dexonline.ro/definitie/vecin",
+      "note": "Значение и формы слова vecin в разговоре."
+    },
+    "transferPrompt": "Представь новую соседку Иоану в чате своего подъезда."
+  },
+  "G.A0.15.o1": {
+    "section": "formation",
+    "example": "La ce stație cobor?",
+    "genre": "Разговор в автобусе",
+    "source": {
+      "title": "dexonline · stație",
+      "url": "https://dexonline.ro/definitie/stație",
+      "note": "Значение и формы слова stație в разговоре."
+    },
+    "transferPrompt": "Узнай у пассажира, где выйти по дороге в парк."
+  },
+  "G.A0.15.o2": {
+    "section": "usage",
+    "example": "Mă lăsați la intrare?",
+    "genre": "Поездка в такси",
+    "source": {
+      "title": "dexonline · intrare",
+      "url": "https://dexonline.ro/definitie/intrare",
+      "note": "Значение и формы слова intrare в разговоре."
+    },
+    "transferPrompt": "Попроси водителя высадить тебя у входа в гостиницу."
+  },
+  "G.A0.16.o1": {
+    "section": "meaning",
+    "example": "Un ceai, vă rog.",
+    "genre": "Заказ у стойки",
+    "source": {
+      "title": "dexonline · ceai",
+      "url": "https://dexonline.ro/definitie/ceai",
+      "note": "Значение и формы слова ceai в разговоре."
+    },
+    "transferPrompt": "Попроси у официанта чай для себя и воду без газа для друга."
+  },
+  "G.A0.16.o2": {
+    "section": "contrasts",
+    "example": "Pot să plătesc cu cardul?",
+    "genre": "Оплата в кафе",
+    "source": {
+      "title": "dexonline · plăti",
+      "url": "https://dexonline.ro/definitie/plăti",
+      "note": "Значение и формы слова plăti в разговоре."
+    },
+    "transferPrompt": "Спроси в кондитерской, можно ли заплатить за два заказа вместе."
+  },
+  "G.A0.17.o1": {
+    "section": "meaning",
+    "example": "Cât e ceasul?",
+    "genre": "Вопрос прохожему",
+    "source": {
+      "title": "dexonline · ceas",
+      "url": "https://dexonline.ro/definitie/ceas",
+      "note": "Значение «время» в вопросе о часах."
+    },
+    "transferPrompt": "Узнай у соседа, который сейчас час."
+  },
+  "G.A0.17.o2": {
+    "section": "usage",
+    "example": "Sunt liberă sâmbătă.",
+    "genre": "Договорённость о встрече",
+    "source": {
+      "title": "dexonline · oră",
+      "url": "https://dexonline.ro/definitie/oră",
+      "note": "Обозначение часа в сочетании с la."
+    },
+    "transferPrompt": "Сообщи подруге, что свободна сегодня."
+  },
+  "G.A0.18.o1": {
+    "section": "meaning",
+    "example": "Mă doare gâtul.",
+    "genre": "Жалоба при простуде",
+    "source": {
+      "title": "dexonline · durea",
+      "url": "https://dexonline.ro/definitie/durea",
+      "note": "Значение боли и форма doare."
+    },
+    "transferPrompt": "Скажи врачу, что после прогулки болит спина."
+  },
+  "G.A0.18.o2": {
+    "section": "contrasts",
+    "example": "Aveți ceva fără rețetă?",
+    "genre": "Вопрос у стойки",
+    "source": {
+      "title": "dexonline · rețetă",
+      "url": "https://dexonline.ro/definitie/rețetă",
+      "note": "Рецепт как документ от врача."
+    },
+    "transferPrompt": "Уточни у фармацевта, можно ли купить средство без рецепта."
+  },
+  "G.A0.19.o1": {
+    "section": "formation",
+    "example": "Liftul nu merge.",
+    "genre": "Сообщение о поломке",
+    "source": {
+      "title": "dexonline · merge",
+      "url": "https://dexonline.ro/definitie/merge",
+      "note": "Значение «работать» для устройства."
+    },
+    "transferPrompt": "Сообщи соседу о сломанном домофоне у второго входа."
+  },
+  "G.A0.19.o2": {
+    "section": "usage",
+    "example": "Trebuie să sun la administrație?",
+    "genre": "Вопрос жильца",
+    "source": {
+      "title": "dexonline · trebui",
+      "url": "https://dexonline.ro/definitie/trebui",
+      "note": "Необходимость действия в конструкции с să."
+    },
+    "transferPrompt": "Узнай, нужно ли сегодня передать показания счётчика воды."
+  },
+  "G.A0.20.o1": {
+    "section": "formation",
+    "example": "Nu vă aud bine.",
+    "genre": "Телефонный разговор",
+    "source": {
+      "title": "dexonline · auzi",
+      "url": "https://dexonline.ro/definitie/auzi",
+      "note": "Слуховое восприятие и форма aud."
+    },
+    "transferPrompt": "Объясни, что в тоннеле плохо слышишь звонящего."
+  },
+  "G.A0.20.o2": {
+    "section": "usage",
+    "example": "Am primit mesajul.",
+    "genre": "Ответ в чате",
+    "source": {
+      "title": "dexonline · primi",
+      "url": "https://dexonline.ro/definitie/primi",
+      "note": "Получение сообщения или документа."
+    },
+    "transferPrompt": "Подтверди получение номера квартиры от хозяина."
+  },
   "G.A0.01.o1": {
     "section": "formation",
     "example": "Ana are o carte.",

@@ -5,7 +5,7 @@
   "sinceSchedulePolicy": 5,
   "strand": "Румынский для жизни в Бухаресте",
   "title": "Спроси цену и пойми сумму",
-  "summary": "Cât costă? — Сколько стоит? Спроси цену в киоске и проверь сумму по ценнику.",
+  "summary": "Cât costă? — Сколько стоит? Узнай цену в киоске.",
   "soundChapterId": "G.A0.06",
   "grammarChapterId": "G.A1.15",
   "prerequisites": [],
@@ -30,28 +30,28 @@
       "key": "meaning",
       "title": "Как узнать цену",
       "body": [
-        "Покажи на товар и спроси Cât costă? Когда продавец сложил покупки, узнай итог коротким разговорным вопросом Cât face?"
+        "Цена товара — Cât costă? Сумма за всю покупку — Cât face? Можно добавить în total — «всего». За ответ скажи Mulțumesc! — «Спасибо!»"
       ]
     },
     {
       "key": "formation",
-      "title": "Как произнести два лея",
+      "title": "Как произнести цену",
       "body": [
-        "В doi и lei на конце слышен короткий звук, похожий на «й». Сравни цену в один лей и в два лея."
+        "В doi и lei на конце слышен короткий «й». От 2 до 19 перед lei нет de."
       ]
     },
     {
       "key": "usage",
       "title": "Как прочитать ценник",
       "body": [
-        "В записи 2,50 lei / buc. указана цена за штуку. После леев называют бани. Полностью сумма звучит doi lei și cincizeci de bani. В разговоре часто опускают și и название мелких денег."
+        "2,50 lei / buc. — два лея пятьдесят баней за штуку. Полностью — doi lei și cincizeci de bani. Короче — doi lei cincizeci."
       ]
     },
     {
       "key": "contrasts",
-      "title": "Как проверить сумму в киоске",
+      "title": "Как спросить о товаре",
       "body": [
-        "Продавец называет итог. Один лей — un leu. От двух до девятнадцати ставь lei после числа без de. От двадцати до девяноста девяти перед lei добавь de. Чтобы выбрать товар за эту цену, поставь la перед суммой."
+        "После Cât costă уточни товар. Вода — apă → apa, сок — suc → sucul. Кофе — cafea → cafeaua, молоко — lapte → laptele. В киоске два вида воды. La zece lei — «за десять леев», vă rog — «пожалуйста»."
       ]
     }
   ],
@@ -97,12 +97,12 @@
         [
           "Unsprezece lei.",
           "Одиннадцать леев.",
-          "Нейтрально, на слух"
+          "Нейтрально"
         ],
         [
           "Doisprezece lei.",
           "Двенадцать леев.",
-          "Нейтрально, на слух"
+          "Нейтрально"
         ],
         [
           "Douăzeci de lei.",
@@ -115,59 +115,59 @@
           "На «вы»"
         ]
       ],
-      "note": "После doisprezece сразу идёт lei, а после douăzeci нужно de."
+      "note": "От 2 до 19 ставь lei сразу после числа. От 20 до 99 добавь de."
     }
   ],
   "examples": [
     {
       "ro": "Cât costă?",
       "ru": "Сколько стоит?",
-      "why": "Нейтрально. Покажи продавцу товар без ценника."
+      "why": "Нейтрально. Покажи на товар."
     },
     {
       "ro": "Cât face?",
       "ru": "Сколько с меня?",
-      "why": "разг., об итоге. Так можно уточнить итог покупки."
+      "why": "Разговорное, об итоге покупки."
     },
     {
       "ro": "Un leu.",
       "ru": "Один лей.",
-      "why": "Нейтрально. Единственное число валюты — leu."
+      "why": "Нейтрально. Один лей — leu."
     },
     {
       "ro": "Doi lei.",
       "ru": "Два лея.",
-      "why": "Нейтрально. С двумя леями нужна форма doi."
+      "why": "Нейтрально. От 2 до 19 — lei без de."
     },
     {
       "ro": "Doi lei cincizeci.",
       "ru": "Два лея пятьдесят баней.",
-      "why": "разг., на слух. Последнее число обозначает бани."
+      "why": "Разговорное. Cincizeci — пятьдесят."
     },
     {
       "ro": "Costă zece lei.",
       "ru": "Стоит десять леев.",
-      "why": "Нейтрально. Zece называет сумму в десять леев."
+      "why": "Нейтрально. Zece — десять."
     },
     {
       "ro": "Unsprezece lei.",
       "ru": "Одиннадцать леев.",
-      "why": "Нейтрально, на слух. Послушай начало числа одиннадцать."
+      "why": "Нейтрально. Слышно начало un-."
     },
     {
       "ro": "Doisprezece lei.",
       "ru": "Двенадцать леев.",
-      "why": "Нейтрально, на слух. В начале числа двенадцать слышно doi."
+      "why": "Нейтрально. В начале слышится doi."
     },
     {
       "ro": "Douăzeci de lei.",
       "ru": "Двадцать леев.",
-      "why": "Нейтрально. После двадцати перед lei ставь de."
+      "why": "Нейтрально. От 20 до 99 перед lei ставь de."
     },
     {
       "ro": "Două pungi, vă rog.",
       "ru": "Два пакета, пожалуйста.",
-      "why": "На «вы». С существительным pungi нужна форма două."
+      "why": "На «вы». Два пакета — două pungi."
     }
   ],
   "vocabulary": [
@@ -204,12 +204,12 @@
     {
       "ro": "Unsprezece lei.",
       "ru": "Одиннадцать леев.",
-      "note": "Нейтрально, на слух"
+      "note": "Нейтрально"
     },
     {
       "ro": "Doisprezece lei.",
       "ru": "Двенадцать леев.",
-      "note": "Нейтрально, на слух"
+      "note": "Нейтрально"
     },
     {
       "ro": "Douăzeci de lei.",
@@ -227,12 +227,12 @@
       "left": {
         "ro": "Doisprezece lei.",
         "ru": "Двенадцать леев.",
-        "why": "Нейтрально, на слух. В начале числа двенадцать слышно doi."
+        "why": "Нейтрально. В начале слышится doi."
       },
       "right": {
         "ro": "Douăzeci de lei.",
         "ru": "Двадцать леев.",
-        "why": "Нейтрально. После двадцати перед lei ставь de."
+        "why": "Нейтрально. От 20 до 99 перед lei ставь de."
       },
       "why": "После doisprezece сразу идёт lei, а после douăzeci нужно de."
     }
@@ -250,7 +250,7 @@
     }
   ],
   "selfExplanation": [
-    "В какой из сумм перед lei услышишь de, в двенадцати или двадцати леях?"
+    "Где перед lei нужно de — в 12 или 20 леях?"
   ],
   "exercises": [
     {
@@ -260,11 +260,11 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "Bon fiscal • Total de plată. Что спрашивает клиент?",
+      "prompt": "Bon fiscal • Total de plată. О чём вопрос?",
       "answers": [
         "Сколько с меня?"
       ],
-      "explanation": "Cât face спрашивают об итоговой сумме за покупки.",
+      "explanation": "Cât face означает «Сколько с меня?» при расчёте.",
       "hint": "Кассир уже всё посчитал.",
       "audio": "Cât face?",
       "choices": [
@@ -280,17 +280,16 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Ana: Ce doriți? Покажи на товар и спроси цену.",
+      "prompt": "La chioșc. Покажи на товар и спроси цену.",
       "answers": [
         "Cât costă?"
       ],
-      "explanation": "Cât costă помогает узнать цену выбранной вещи.",
-      "hint": "Ты ещё выбираешь товар.",
+      "explanation": "О цене выбранного товара спроси Cât costă?",
+      "hint": "Тебя интересует цена товара до покупки.",
       "audio": "Ce doriți?",
       "choices": [
-        "Nu știu.",
         "Cât costă?",
-        "Cu plăcere!"
+        "Mulțumesc!"
       ],
       "choicesInRomanian": true
     },
@@ -301,12 +300,12 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "Apă minerală • 2 lei. Назови цену.",
+      "prompt": "Apă minerală — 2 lei. Назови цену.",
       "answers": [
         "Doi lei."
       ],
-      "explanation": "Для двух леев нужна форма doi с коротким конечным звуком.",
-      "hint": "Вспомни звучание пары слов.",
+      "explanation": "В doi lei оба слова заканчиваются на «й».",
+      "hint": "Вспомни, как звучит число два.",
       "tokens": [
         "lei.",
         "Un",
@@ -320,16 +319,15 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "Pungă mică • 1 leu. Как прочтёшь цену?",
+      "prompt": "Pungă mică — 1 leu. Назови покупателю цену пакета.",
       "answers": [
         "Un leu."
       ],
-      "explanation": "Для одного лея у валюты форма leu.",
-      "hint": "Пакет стоит ровно один лей.",
+      "explanation": "Когда лей один, скажи Un leu.",
+      "hint": "Покупатель берёт один маленький пакет.",
       "choices": [
-        "Un leu.",
         "Doi lei.",
-        "Zece lei."
+        "Un leu."
       ],
       "choicesInRomanian": true
     },
@@ -340,13 +338,14 @@
       "mode": "practice",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Total de plată. Спроси по-разговорному «Сколько с меня?»",
+      "prompt": "Total de plată. Спроси «Сколько с меня?»",
       "answers": [
         "Cât face?",
         "Cât am de plată?",
-        "Cât vă datorez?"
+        "Cât vă datorez?",
+        "Cât e de plată?"
       ],
-      "explanation": "Когда покупки сложены, Cât face уточняет итог.",
+      "explanation": "Чтобы узнать итог покупки, спроси Cât face?",
       "hint": "Тебя интересует вся покупка.",
       "acceptMissingMarks": true
     },
@@ -361,8 +360,8 @@
       "answers": [
         "Costă zece lei."
       ],
-      "explanation": "После zece сразу называют валюту, потому что сумма меньше двадцати.",
-      "hint": "Услышь и действие, и сумму.",
+      "explanation": "Costă zece lei означает «Стоит десять леев».",
+      "hint": "Продавец называет цену целой фразой.",
       "audio": "Costă zece lei.",
       "acceptMissingMarks": true
     },
@@ -373,17 +372,17 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "Suc de mere • 2,50 lei / buc. За что названа цена?",
+      "prompt": "Suc de mere • Preț pe bucată. Какую цену слышишь?",
       "answers": [
-        "За одну штуку"
+        "Два лея пятьдесят баней"
       ],
-      "explanation": "Сокращение buc. от bucată указывает цену за штуку.",
-      "hint": "Сверь услышанное с концом ценника.",
+      "explanation": "Doi lei означает два лея, cincizeci добавляет ещё пятьдесят баней.",
+      "hint": "Послушай числа до и после названия валюты.",
       "audio": "Doi lei cincizeci.",
       "choices": [
-        "За одну штуку",
-        "За весь ящик",
-        "За один литр"
+        "Два лея пять баней",
+        "Два лея пятьдесят баней",
+        "Два лея пятнадцать баней"
       ]
     },
     {
@@ -393,17 +392,18 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "Apă plată • 2,50 lei. Назови цену коротко, как в киоске.",
+      "prompt": "Apă plată — 2,50 lei / buc. • 10 lei / set. Назови коротко цену бутылки.",
       "answers": [
         "Doi lei cincizeci."
       ],
-      "explanation": "В коротком ответе после lei остаётся только число баней.",
-      "hint": "После леев назови ещё пятьдесят.",
+      "explanation": "Buc. означает «штука». За бутылку просят doi lei cincizeci.",
+      "hint": "Buc. указывает цену за штуку.",
       "tokens": [
         "cincizeci.",
         "lei",
-        "Un",
-        "Doi"
+        "Zece",
+        "Doi",
+        "lei."
       ]
     },
     {
@@ -413,14 +413,16 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Paul: Ce vă dau? Спроси «Сколько стоит вода?»",
+      "prompt": "La chioșc • Apă plată. Спроси «Сколько стоит вода?»",
       "answers": [
         "Cât costă apa?",
         "Apa cât costă?",
-        "Cât e apa?"
+        "Cât e apa?",
+        "Cât face apa?",
+        "Cât este apa?"
       ],
-      "explanation": "Apa называет воду, цену которой ты уточняешь.",
-      "hint": "На ценнике apă, про эту воду говорят apa.",
+      "explanation": "В вопросе о конкретной воде apă меняется на apa.",
+      "hint": "Спроси о товаре, который видишь.",
       "audio": "Ce vă dau?",
       "acceptMissingMarks": true
     },
@@ -431,16 +433,20 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Paul: Avem la zece și la doisprezece lei. Попроси воду за десять, добавь «пожалуйста».",
+      "prompt": "La chioșc • Două prețuri. Скажи «За десять леев, пожалуйста».",
       "answers": [
         "La zece lei, vă rog.",
         "Cea la zece lei, vă rog.",
         "Apă la zece lei, vă rog.",
         "La zece, vă rog.",
-        "Vă rog, la zece lei."
+        "Vă rog, la zece lei.",
+        "Cea de zece lei, vă rog.",
+        "Apa de zece lei, vă rog.",
+        "Cea de zece, vă rog.",
+        "De zece lei, vă rog."
       ],
-      "explanation": "La перед ценой помогает выбрать воду за нужную сумму.",
-      "hint": "Выбери первый вариант продавца.",
+      "explanation": "La zece lei значит «за десять леев».",
+      "hint": "Выбери более дешёвую воду.",
       "audio": "Avem la zece și la doisprezece lei.",
       "acceptMissingMarks": true
     },
@@ -451,17 +457,17 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Brutărie • Mai doriți ceva? Покупки собраны. Спроси итог.",
+      "prompt": "La brutărie. Узнай итог покупки.",
       "answers": [
         "Cât face în total?"
       ],
-      "explanation": "În total уточняет, что нужна сумма за все покупки.",
+      "explanation": "În total уточняет, что нужна общая сумма.",
       "hint": "Хочешь узнать, сколько с тебя.",
       "audio": "Mai doriți ceva?",
       "choices": [
-        "Aveți pâine?",
+        "Un leu?",
         "Cât face în total?",
-        "Doriți pâine?"
+        "Mulțumesc!"
       ],
       "choicesInRomanian": true
     },
@@ -472,15 +478,16 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Suc de mere • Ultima sticlă. Спроси «Сколько стоит сок?»",
+      "prompt": "Suc de mere. Спроси «Сколько стоит сок?»",
       "answers": [
         "Cât costă sucul?",
         "Sucul cât costă?",
         "Cât e sucul?",
-        "Cât face sucul?"
+        "Cât face sucul?",
+        "Cât este sucul?"
       ],
       "explanation": "Для вопроса об этом соке используй форму sucul.",
-      "hint": "Про этот сок говорят sucul.",
+      "hint": "Речь о конкретном соке.",
       "acceptMissingMarks": true
     },
     {
@@ -494,7 +501,7 @@
       "answers": [
         "Zece lei."
       ],
-      "explanation": "При десяти леях название валюты идёт сразу после числа.",
+      "explanation": "Zece lei пишется без de, ведь десять меньше двадцати.",
       "hint": "Вслушайся в название валюты.",
       "audio": "Zece lei.",
       "acceptMissingMarks": true
@@ -506,12 +513,12 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Meniu • Supă de legume • 11 lei. Скажи «Стоит одиннадцать леев».",
+      "prompt": "Meniu • Supă de legume — 11 lei. Скажи «Стоит одиннадцать леев».",
       "answers": [
         "Costă unsprezece lei."
       ],
-      "explanation": "Одиннадцать меньше двадцати, поэтому после unsprezece сразу идёт lei.",
-      "hint": "Начни с действия.",
+      "explanation": "После unsprezece сразу идёт lei, ведь цена меньше двадцати.",
+      "hint": "Назови стоимость супа целой фразой.",
       "acceptMissingMarks": true
     },
     {
@@ -521,15 +528,16 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Cafea la pachet • Preț nou. Спроси «Сколько стоит кофе?»",
+      "prompt": "Cafea la pachet. Спроси «Сколько стоит кофе?»",
       "answers": [
         "Cât costă cafeaua?",
         "Cafeaua cât costă?",
         "Cât e cafeaua?",
-        "Cât face cafeaua?"
+        "Cât face cafeaua?",
+        "Cât este cafeaua?"
       ],
       "explanation": "В вопросе о выбранном кофе используй форму cafeaua.",
-      "hint": "Про этот кофе говорят cafeaua.",
+      "hint": "Спроси о кофе на вынос.",
       "acceptMissingMarks": true
     },
     {
@@ -539,12 +547,12 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Oficiul poștal • Plic mare • 12 lei. Скажи «Стоит двенадцать леев».",
+      "prompt": "Oficiul poștal • Plic mare — 12 lei. Скажи «Стоит двенадцать леев».",
       "answers": [
         "Costă doisprezece lei."
       ],
       "explanation": "Для цены в леях выбирай мужскую форму doisprezece.",
-      "hint": "Начни с действия и назови валюту.",
+      "hint": "Назови стоимость конверта целой фразой.",
       "acceptMissingMarks": true
     }
   ],
@@ -554,61 +562,69 @@
     "transferScript": "Mara: Două pungi, vă rog.\nPaul: Poftiți!\nMara: Cât face?\nPaul: Douăzeci de lei.\nMara: Mulțumesc!",
     "questions": [
       {
-        "prompt": "Кто спрашивает цену?",
+        "prompt": "Как покупатель спрашивает цену?",
         "answers": [
-          "Dan"
+          "Cât costă"
         ],
         "format": "short",
-        "explanation": "Дан начинает с вопроса о цене."
+        "explanation": "Сначала звучит вопрос Cât costă?"
       },
       {
         "prompt": "Сколько баней сверх двух леев?",
         "answers": [
+          "Cincizeci",
+          "cincizeci de bani",
           "пятьдесят",
-          "cincizeci",
           "50"
         ],
         "format": "short",
         "explanation": "После lei слышно cincizeci."
       },
       {
-        "prompt": "Что просит сделать Дан?",
+        "prompt": "Что просит сделать покупатель?",
         "answers": [
-          "повторить",
-          "repetați"
+          "Să repete",
+          "să repete prețul",
+          "repetați",
+          "Puteți să repetați",
+          "a repeta",
+          "повторить"
         ],
         "format": "short",
-        "explanation": "Дан просит ещё раз назвать цену."
+        "explanation": "Puteți să repetați? — просьба повторить цену."
       }
     ],
     "transferQuestions": [
       {
-        "prompt": "Сколько пакетов просит Мара?",
+        "prompt": "Сколько пакетов просит покупательница?",
         "answers": [
+          "Două",
+          "două pungi",
+          "Două pungi, vă rog",
           "два",
-          "două",
           "2"
         ],
         "format": "short",
-        "explanation": "Мара начинает с Două pungi."
+        "explanation": "В начале слышно Două pungi."
       },
       {
-        "prompt": "Кто называет итог?",
+        "prompt": "Как покупательница спрашивает об итоге?",
         "answers": [
-          "Paul"
+          "Cât face"
         ],
         "format": "short",
-        "explanation": "Паул отвечает на вопрос об итоге."
+        "explanation": "Перед суммой звучит Cât face?"
       },
       {
         "prompt": "Сколько леев нужно заплатить?",
         "answers": [
+          "Douăzeci",
+          "douăzeci de lei",
           "двадцать",
-          "douăzeci",
           "20"
         ],
         "format": "short",
-        "explanation": "Паул называет двадцать леев."
+        "explanation": "Продавец называет двадцать леев."
       }
     ],
     "pace": "slow",
@@ -620,7 +636,7 @@
     "followUps": [
       "Покупатель просит повторить. Скажи медленнее.",
       "Теперь назови цену в один лей.",
-      "Поменяйтесь ролями. Спроси об итоге."
+      "Теперь ты покупатель. Спроси об итоге."
     ],
     "rubric": [
       {
@@ -636,12 +652,12 @@
       {
         "key": "clarity",
         "label": "Звучание",
-        "description": "В doi и lei на конце слышен короткий звук, похожий на «й». Сравни цену в один лей и в два лея."
+        "description": "В конце lei слышен короткий «й»."
       },
       {
         "key": "accuracy",
         "label": "Точность",
-        "description": "Обращение подходит к ситуации."
+        "description": "Перед lei после douăzeci есть de."
       }
     ]
   },
@@ -685,7 +701,7 @@
     "ubb-a1a2"
   ],
   "recovery": [
-    "La piață • Lapte proaspăt. Как спросить «Сколько стоит молоко»? [Cât costă laptele?|Laptele cât costă?|Cât e laptele?]",
+    "La piață • Lapte proaspăt. Как спросить «Сколько стоит молоко?» [Cât costă laptele?|Laptele cât costă?|Cât e laptele?|Cât face laptele?|Cât este laptele?]",
     "Papetărie • Caiet • 1 leu. Как сказать «Стоит один лей»? [Costă un leu.]"
   ],
   "coverage": {

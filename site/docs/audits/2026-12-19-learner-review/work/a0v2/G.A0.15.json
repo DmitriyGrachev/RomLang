@@ -30,32 +30,32 @@
       "key": "meaning",
       "title": "Спроси дорогу",
       "body": [
-        "Начни с Unde e — «Где находится?». Для остановки добавь stația de autobuz, для метро — metroul.",
-        "Вместо короткого e можно сказать este."
+        "Unde e…? значит «Где находится…?». Вместо e можно сказать este.",
+        "Gara — вокзал, intrarea la metrou — вход в метро."
       ]
     },
     {
       "key": "formation",
       "title": "Услышь название остановки",
       "body": [
-        "В stație и Opriți буква ț звучит близко к «ц». В вопросе Unde e metroul? короткое e звучит как «йе».",
-        "Спроси La ce stație cobor?, если нужно узнать, где выходить."
+        "В stație и Opriți буква ț звучит как «ц». В Unde e metroul? глагол e звучит как «йе».",
+        "После la скажи metrou вместо metroul. Merge la metrou? — Идёт к метро?"
       ]
     },
     {
       "key": "usage",
-      "title": "Проверь маршрут и назови место",
+      "title": "Найди такси и назови место",
       "body": [
-        "После merge la назови цель поездки. Сравни Merge la gară? и Merge la metrou?",
-        "В такси уточни точку остановки словами aici — «здесь» или la intrare — «у входа»."
+        "Ieșire — выход. Spre taxiuri — к стоянке такси.",
+        "Sunt la intrare. — Я у входа. После la назови место. Например, la parc — у парка."
       ]
     },
     {
       "key": "contrasts",
       "title": "Обсуди поездку с водителем",
       "body": [
-        "Водитель предупреждает о пробке. Спроси Cât durează? Так ты узнаешь длительность поездки.",
-        "Если задерживаешься, после Întârzii назови время опоздания."
+        "На дороге много машин. Спроси водителя о времени в пути.",
+        "Până la значит «до». Până la metrou — до метро."
       ]
     }
   ],
@@ -201,7 +201,8 @@
     }
   ],
   "selfExplanation": [
-    "Как ты уточнишь, идёт ли автобус к метро?"
+    "Как ты уточнишь, идёт ли автобус к метро?",
+    "Куда ведёт указатель Ieșire?"
   ],
   "exercises": [
     {
@@ -211,7 +212,7 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Bună ziua! Mă puteți ajuta?» Что ищет прохожий?",
+      "prompt": "«Mă puteți ajuta?» Что ищет прохожий?",
       "answers": [
         "Автобусную остановку"
       ],
@@ -231,13 +232,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Ce căutați? Vă pot ajuta?» Спроси, где метро.",
+      "prompt": "Informații turistice · Узнай, где метро.",
       "answers": [
         "Unde e metroul?"
       ],
       "hint": "Нужен вопрос о месте.",
       "explanation": "Unde e metroul помогает найти метро в незнакомом месте.",
-      "audio": "Ce căutați? Vă pot ajuta?",
+      "audio": "Ce căutați?",
       "choices": [
         "Unde e stația de autobuz?",
         "Mulțumesc!",
@@ -274,7 +275,7 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "«Da, merge la gară.» Узнай, на какой остановке выйти.",
+      "prompt": "«Da, merge la gară.» Узнай, где выйти.",
       "answers": [
         "La ce stație cobor?"
       ],
@@ -294,12 +295,14 @@
       "mode": "practice",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Autobuzul pleacă acum.» Спроси коротко, идёт ли он к метро.",
+      "prompt": "«Autobuzul pleacă.» Спроси, идёт ли он к метро.",
       "answers": [
         "Merge la metrou?",
         "Autobuzul merge la metrou?",
         "Autobuzul ăsta merge la metrou?",
-        "Merge până la metrou?"
+        "Merge până la metrou?",
+        "Acest autobuz merge la metrou?",
+        "Merge autobuzul la metrou?"
       ],
       "hint": "Назови цель движения.",
       "explanation": "После merge la поставь metrou как цель поездки.",
@@ -328,13 +331,13 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Ieșire spre taxiuri». Куда ведёт указатель? Послушай прохожего.",
+      "prompt": "«Ieșire» · Куда направляет прохожий?",
       "answers": [
         "К стоянке такси"
       ],
-      "hint": "Сверь надпись со словами прохожего.",
-      "explanation": "Ieșire означает выход, а spre taxiuri задаёт направление.",
-      "audio": "Pe aici ieșiți la taxiuri.",
+      "hint": "Прислушайся к названию транспорта.",
+      "explanation": "Ieșire означает выход, а spre taxiuri указывает путь к такси.",
+      "audio": "Pe aici, spre taxiuri.",
       "choices": [
         "На платформу",
         "К стоянке такси",
@@ -368,13 +371,13 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Bună ziua! Unde vă las?» Спроси, высадит ли водитель у входа.",
+      "prompt": "În taxi · Спроси, высадят ли тебя у входа.",
       "answers": [
         "Mă lăsați la intrare?",
         "Mă puteți lăsa la intrare?",
         "Puteți să mă lăsați la intrare?"
       ],
-      "hint": "Задай вопрос о высадке.",
+      "hint": "Спроси водителя на «вы».",
       "explanation": "Mă lăsați позволяет попросить водителя высадить тебя.",
       "audio": "Bună ziua! Unde vă las?",
       "acceptMissingMarks": true
@@ -386,14 +389,19 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Da, sigur. Aici e bine?» Вежливо попроси остановиться здесь.",
+      "prompt": "La destinație · Попроси остановиться здесь. Добавь «пожалуйста».",
       "answers": [
         "Opriți aici, vă rog.",
         "Vă rog să opriți aici.",
-        "Opriți aici, vă rog frumos."
+        "Opriți aici, vă rog frumos.",
+        "Da, opriți aici, vă rog.",
+        "Da, vă rog să opriți aici.",
+        "Da. Opriți aici, vă rog.",
+        "Da, aici, vă rog.",
+        "Aici, vă rog."
       ],
       "hint": "Обратись к водителю на «вы».",
-      "explanation": "Opriți обращено к водителю, а vă rog смягчает просьбу.",
+      "explanation": "Opriți значит «остановитесь», а vă rog смягчает просьбу.",
       "audio": "Da, sigur. Aici e bine?",
       "acceptMissingMarks": true
     },
@@ -404,7 +412,7 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Tramvaiul pleacă imediat.» Спроси, идёт ли он к вокзалу.",
+      "prompt": "Tramvaiul 1 · Спроси, едет ли трамвай к вокзалу.",
       "answers": [
         "Tramvaiul merge la gară?"
       ],
@@ -425,7 +433,7 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Căutați ceva?» Узнай, где вокзал.",
+      "prompt": "«Vă pot ajuta?» Узнай, где вокзал.",
       "answers": [
         "Unde e gara?",
         "Unde este gara?"
@@ -457,14 +465,17 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«E trafic mare.» Спроси, сколько займёт поездка до метро.",
+      "prompt": "«E trafic mare.» Спроси, сколько ехать до метро.",
       "answers": [
         "Cât durează până la metrou?",
         "Cât facem până la metrou?",
-        "Cât durează drumul până la metrou?"
+        "Cât durează drumul până la metrou?",
+        "Cât durează călătoria până la metrou?",
+        "Cât timp durează până la metrou?",
+        "Cât timp facem până la metrou?"
       ],
-      "hint": "Добавь конечную точку к вопросу о времени.",
-      "explanation": "Până la metrou ограничивает поездку нужным отрезком пути.",
+      "hint": "Укажи конечную точку поездки.",
+      "explanation": "Până la metrou значит «до метро».",
       "acceptMissingMarks": true
     },
     {
@@ -492,7 +503,7 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Am ajuns. Unde vă las?» Спроси, высадят ли тебя у ворот (poartă).",
+      "prompt": "«Unde vă las?» Спроси, высадят ли тебя у ворот (poartă).",
       "answers": [
         "Mă lăsați la poartă?",
         "Mă puteți lăsa la poartă?",
@@ -506,10 +517,10 @@
   "listening": {
     "title": "Уточни путь и место остановки",
     "script": "Ion: Bună ziua! Unde vă las?\nAna: Mă lăsați la intrare?\nIon: Da, sigur. Aici e bine?\nAna: Opriți aici, vă rog.\nIon: Am oprit.\nAna: Mulțumesc!",
-    "transferScript": "Dan: Autobuzul ăsta merge la gară?\nMara: Da, dar e aglomerat.\nDan: Cât durează?\nMara: Zece minute.\nDan: La ce stație cobor?\nMara: La Gara de Nord.",
+    "transferScript": "Dan: Autobuzul ăsta merge la gară?\nMara: Da.\nDan: Cât durează?\nMara: Zece minute.\nDan: La ce stație cobor?\nMara: La Gara de Nord.",
     "questions": [
       {
-        "prompt": "Где Ана хочет выйти?",
+        "prompt": "Где пассажирка хочет выйти?",
         "answers": [
           "la intrare",
           "intrare"
@@ -518,7 +529,7 @@
         "format": "short"
       },
       {
-        "prompt": "Каким словом Ана указывает место рядом?",
+        "prompt": "Какое слово в просьбе значит «здесь»?",
         "answers": [
           "aici"
         ],
@@ -526,7 +537,7 @@
         "format": "short"
       },
       {
-        "prompt": "Как Ана благодарит водителя?",
+        "prompt": "Каким словом пассажирка благодарит водителя?",
         "answers": [
           "Mulțumesc"
         ],
@@ -536,14 +547,13 @@
     ],
     "transferQuestions": [
       {
-        "prompt": "Куда едет Дан?",
+        "prompt": "О каком транспорте спрашивает пассажир?",
         "answers": [
-          "la gară",
-          "gară",
-          "Gara de Nord",
-          "la Gara de Nord"
+          "autobuzul",
+          "autobuz",
+          "autobuzul ăsta"
         ],
-        "explanation": "Дан спрашивает про автобус к вокзалу.",
+        "explanation": "В начале вопроса слышно Autobuzul ăsta.",
         "format": "short"
       },
       {
@@ -601,8 +611,8 @@
     ]
   },
   "writing": {
-    "prompt": "Напиши другу в чат, что на дороге много машин и ты опоздаешь на десять минут.",
-    "transferPrompt": "Напиши водителю, что ты у метро, и попроси подъехать ко входу.",
+    "prompt": "Напиши другу в чат, что на дороге много машин. Предупреди об опоздании на десять минут.",
+    "transferPrompt": "Напиши водителю, что ты у метро. Попроси подъехать ко входу.",
     "targetWords": [
       6,
       20
@@ -633,6 +643,11 @@
         "label": "Точность",
         "description": "Ты проверяешь окончания и знаки у румынских букв."
       }
+    ],
+    "transferPlan": [
+      "Поздоровайся.",
+      "Укажи, где ты ждёшь.",
+      "Попроси подъехать ко входу."
     ]
   },
   "sourceIds": [

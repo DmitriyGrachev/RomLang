@@ -1,4 +1,52 @@
 {
+  "G.A0.09": [
+    "Hotel Central • Mircea • Ora 7. Как сказать «Доброе утро, Мирча»? [Bună dimineața, Mircea!]",
+    "Elena — Mersi pentru flori! Как ответить «Пожалуйста, Елена»? [Cu plăcere, Elena!]"
+  ],
+  "G.A0.10": [
+    "Înțelegi mesajul? Как сказать другу «Извини, не понимаю»? [Scuză-mă, nu înțeleg.|Scuze, nu înțeleg.|Scuză-mă! Nu înțeleg.|Scuze! Nu înțeleg.]",
+    "Aici e ieșirea. Как спросить, что значит ieșirea? [Ce înseamnă „ieșirea”?|Ce înseamnă ieșirea?|Ce înseamnă \"ieșirea\"?|Ce înseamnă «ieșirea»?|Ce înseamnă “ieșirea”?]"
+  ],
+  "G.A0.11": [
+    "Magazin de haine • Doriți și o pungă? Как отказаться и поблагодарить? [Nu, mulțumesc.|Nu, mersi.]",
+    "La chioșc • Cum plătiți? Как сказать «Наличными, пожалуйста»? [În numerar, vă rog.|Numerar, vă rog.|Cash, vă rog.]"
+  ],
+  "G.A0.12": [
+    "La piață • Lapte proaspăt. Как спросить «Сколько стоит молоко?» [Cât costă laptele?|Laptele cât costă?|Cât e laptele?|Cât face laptele?|Cât este laptele?]",
+    "Papetărie • Caiet • 1 leu. Как сказать «Стоит один лей»? [Costă un leu.]"
+  ],
+  "G.A0.13": [
+    "«Pentru ce apartament e pachetul?» Как назвать квартиру семь? [Apartamentul șapte.|La apartamentul șapte.|Apartamentul 7.|La apartamentul 7.]",
+    "«Deschideți poarta?» Как ответить «Да, открываю вам»? [Da, vă deschid.|Da, vă deschid acum.|Da, vă deschid poarta.]"
+  ],
+  "G.A0.14": [
+    "«Bine ați venit! Numele?» Как представиться именем Sorin? [Mă numesc Sorin.|Mă cheamă Sorin.|Sunt Sorin.|Eu sunt Sorin.]",
+    "«La ce etaj stați?» Как сказать, что живёшь на первом этаже? [Locuiesc la etajul unu.|Stau la etajul unu.|Locuiesc la primul etaj.|Stau la primul etaj.|La primul etaj.|La etajul unu.|La etajul întâi.|Locuiesc la etajul întâi.|Stau la etajul întâi.]"
+  ],
+  "G.A0.15": [
+    "«Căutați ceva?» Как спросить, где остановка трамвая (tramvai)? [Unde e stația de tramvai?|Unde este stația de tramvai?]",
+    "«Oprim aici?» Как попросить остановиться у метро? [Opriți la metrou, vă rog.|Vă rog să opriți la metrou.|La metrou, vă rog.]"
+  ],
+  "G.A0.16": [
+    "«Cu lapte?» Как вежливо попросить кофе без молока? [O cafea fără lapte, vă rog.|Aș dori o cafea fără lapte, vă rog.|Fără lapte, vă rog.|Nu, fără lapte, vă rog.|Nu, mulțumesc. Fără lapte.]",
+    "«Cum plătiți?» Как спросить, можно ли заплатить телефоном (telefonul)? [Pot plăti cu telefonul?|Pot să plătesc cu telefonul?|Se poate plăti cu telefonul?]"
+  ],
+  "G.A0.17": [
+    "La cafenea. Cât e ora? Как скажешь «Сейчас десять»? [E ora zece.|Este ora zece.|E zece.|Este zece.|Ora zece.|Zece.]",
+    "La bibliotecă. Când ne vedem? Как скажешь «Сегодня в четыре»? [Azi la patru.|Astăzi la patru.|La patru azi.]"
+  ],
+  "G.A0.18": [
+    "După plimbare. Ce te doare? Как скажешь, что болит нога? [Mă doare piciorul.]",
+    "La telefon. Как спросишь, открыта ли сейчас аптека? [Farmacia e deschisă acum?|Farmacia este deschisă acum?|E deschisă farmacia acum?|Este deschisă farmacia acum?|E deschisă acum farmacia?|Este deschisă acum farmacia?|E deschis acum?|Este deschis acum?|Aveți deschis acum?|Sunteți deschiși acum?|E deschisă acum?|Este deschisă acum?]"
+  ],
+  "G.A0.19": [
+    "La etajul trei. Как скажешь, что свет не работает? [Lumina nu merge.|Nu merge lumina.|Nu funcționează lumina.|Lumina nu funcționează.]",
+    "Biroul e închis. Как спросишь, нужно ли позвонить завтра? [Trebuie să sun mâine?|Mâine trebuie să sun?]"
+  ],
+  "G.A0.20": [
+    "În lift. Как скажешь «Я вас сейчас не слышу»? [Acum nu vă aud.|Nu vă aud acum.|Nu vă aud momentan.]",
+    "V-am trimis adresa. Как подтвердишь, что получил адрес? [Am primit adresa.|Da, am primit adresa.|Da. Am primit adresa.]"
+  ],
   "G.A0.01": [
     "Раздели слитую надпись на три слова. Raduesteafară → [Radu este afară].",
     "На табличке «Elenadeschideușa» («Елена открывает дверь») пропали пробелы. Отделите имя от действия и впишите только имя. [Elena]",

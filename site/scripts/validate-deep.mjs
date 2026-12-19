@@ -2,8 +2,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {checkGrid, checkPhraseProfile} from './validate-phrase-profile.mjs';
 import {checkAuthoredPool} from './validate-profile-pools.mjs';
 const load=path=>JSON.parse(readFileSync(path,'utf8'));
-// При атомарной вставке G.A0.09–20 переключить только expected.A0 с 8 на 20.
-const expected={A0:8,A1:26,A2:35,B1:35,B2:40};
+const expected={A0:20,A1:26,A2:35,B1:35,B2:40};
 const errors=[],warnings=[];const chapters=[];const totals={};
 const ensure=(ok,message)=>{if(!ok)errors.push(message)};
 const words=s=>(s.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[]).length;

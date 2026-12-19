@@ -30,8 +30,8 @@
       "key": "meaning",
       "title": "Обменяйся именами",
       "body": [
-        "Mă cheamă Ana. Вместо Ana подставь своё имя.",
-        "С незнакомым взрослым начни на «вы». Cum vă numiți?"
+        "Вместо Ana назови своё имя.",
+        "На «вы» можно также спросить Cum vă cheamă? — Как вас зовут?"
       ]
     },
     {
@@ -39,23 +39,23 @@
       "title": "Узнай вопрос на слух",
       "body": [
         "В cheamă сочетание ch звучит как «к». В vecinul и faceți буква c звучит примерно как «ч».",
-        "На «ты» спроси Cum te cheamă? После знакомства скажи Îmi pare bine!"
+        "Te означает обращение на «ты»."
       ]
     },
     {
       "key": "usage",
       "title": "Скажи, кто ты",
       "body": [
-        "Форма слова «новый» зависит от рода существительного. Мужчина говорит vecinul nou, женщина — vecina nouă.",
-        "Сравни две реплики соседей у лифта."
+        "Сравни vecinul nou и vecina nouă. Форма «новый» зависит от рода.",
+        "Parter — этаж на уровне входа, кнопка P. Cobor la parter. — Спускаюсь на этаж у входа."
       ]
     },
     {
       "key": "contrasts",
-      "title": "Продолжи разговор у лифта",
+      "title": "Назови свой этаж",
       "body": [
-        "Сосед называет этаж. Назови свой и спроси о делах.",
-        "В eu, el, ea, ei, ele и формах e, este, ești, era слышен начальный «й». Сравни Eu sunt Ana и El e Dan."
+        "Произнеси начальный «й» в eu, el, ea, ei, ele. Так же начинаются e, este, ești, era.",
+        "Da — да. De la doi — со второго этажа. La etajul unu — на первом."
       ]
     }
   ],
@@ -108,7 +108,7 @@
     {
       "ro": "Sunt vecina nouă.",
       "ru": "Я новая соседка.",
-      "why": "Nouă согласуется со словом vecina."
+      "why": "В vecina nouă слово nouă значит «новая»."
     },
     {
       "ro": "Locuiesc la etajul cinci.",
@@ -211,7 +211,8 @@
     }
   ],
   "selfExplanation": [
-    "Как ты спросишь имя у взрослого соседа при первой встрече?"
+    "Как ты спросишь имя у взрослого соседа при первой встрече?",
+    "Куда ты попадёшь, нажав в лифте кнопку P?"
   ],
   "exercises": [
     {
@@ -221,12 +222,12 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Bună ziua! Locuiesc aici.» Что сообщает соседка?",
+      "prompt": "«Bună ziua!» Что сообщает соседка?",
       "answers": [
         "Своё имя"
       ],
       "hint": "Улови имя в конце.",
-      "explanation": "После Mă cheamă соседка называет себя по имени.",
+      "explanation": "Mă cheamă означает «Меня зовут». Дальше соседка называет имя.",
       "audio": "Mă cheamă Ana.",
       "choices": [
         "Свой этаж",
@@ -241,17 +242,17 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Bună ziua! Sunt vecinul nou.» Спроси имя на «вы».",
+      "prompt": "La lift · Спроси имя на «вы».",
       "answers": [
         "Cum vă numiți?"
       ],
       "hint": "Вы только познакомились.",
       "explanation": "Vă показывает вежливое обращение к новому соседу.",
-      "audio": "Bună ziua! Sunt vecinul nou.",
+      "audio": "Bună ziua! Locuiesc aici.",
       "choices": [
         "Cum vă numiți?",
         "Mă cheamă Ana.",
-        "Bună seara!"
+        "Bună ziua!"
       ],
       "choicesInRomanian": true
     },
@@ -262,7 +263,7 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "«Bună! Sunt fratele lui Dan.» Узнай имя брата Дана на «ты».",
+      "prompt": "«Bună! Sunt fratele lui Dan.» Спроси имя на «ты».",
       "answers": [
         "Cum te cheamă?"
       ],
@@ -282,7 +283,7 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "«Bună ziua! Eu sunt Maria.» Вырази радость при знакомстве.",
+      "prompt": "«Eu sunt Maria.» Ответь «Приятно познакомиться!»",
       "answers": [
         "Îmi pare bine!"
       ],
@@ -336,12 +337,12 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "В лифте «P — parter». Куда едет соседка?",
+      "prompt": "În lift · Куда едет соседка?",
       "answers": [
         "На уровень входа"
       ],
-      "hint": "Сопоставь слово с кнопкой лифта.",
-      "explanation": "Parter обозначает этаж на уровне входа в дом.",
+      "hint": "Вспомни обозначение на кнопке лифта.",
+      "explanation": "Parter означает этаж у входа. В лифте это кнопка P.",
       "audio": "Cobor la parter.",
       "choices": [
         "На пятый этаж",
@@ -376,16 +377,21 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Eu locuiesc la etajul doi. Dumneavoastră?» Ты живёшь на пятом этаже.",
+      "prompt": "În lift · Скажи, что живёшь на пятом этаже.",
       "answers": [
         "Locuiesc la etajul cinci.",
         "Eu locuiesc la etajul cinci.",
         "Stau la etajul cinci.",
-        "Eu stau la etajul cinci."
+        "Eu stau la etajul cinci.",
+        "La etajul cinci.",
+        "La cinci.",
+        "Locuiesc la cinci.",
+        "Stau la cinci.",
+        "La etajul 5."
       ],
-      "hint": "Назови свой этаж с глаголом «живу».",
-      "explanation": "После la etajul поставь cinci для пятого этажа.",
-      "audio": "Eu locuiesc la etajul doi. Dumneavoastră?",
+      "hint": "Назови свой этаж.",
+      "explanation": "Cinci после etajul указывает на пятый этаж.",
+      "audio": "Eu stau la parter. Dumneavoastră?",
       "acceptMissingMarks": true
     },
     {
@@ -395,15 +401,15 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Mă cheamă Ana. Pe dumneavoastră?» Представься именем Дан.",
+      "prompt": "Vecini noi · Тебя зовут Dan. Представься.",
       "answers": [
         "Mă cheamă Dan.",
         "Mă numesc Dan.",
         "Sunt Dan.",
         "Eu sunt Dan."
       ],
-      "hint": "Соседка спросила твоё имя.",
-      "explanation": "В ответе Mă cheamă Dan ты называешь своё имя.",
+      "hint": "Назови себя в ответ.",
+      "explanation": "После Mă cheamă назови своё имя, здесь Dan.",
       "audio": "Mă cheamă Ana. Pe dumneavoastră?",
       "acceptMissingMarks": true
     },
@@ -414,13 +420,13 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Sunt de la poștă.» Спроси имя почтальона на «вы».",
+      "prompt": "Oficiu poștal · Спроси имя на «вы».",
       "answers": [
         "Cum vă cheamă?"
       ],
-      "hint": "Вы разговариваете впервые.",
+      "hint": "Ты спрашиваешь самого собеседника.",
       "explanation": "В вопросе Cum vă cheamă слово vă выражает вежливое обращение.",
-      "audio": "Sunt de la poștă.",
+      "audio": "Bună ziua! Vă pot ajuta?",
       "choices": [
         "Cum vă cheamă?",
         "Cum îl cheamă?",
@@ -435,7 +441,7 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Bun venit la club! Cine sunteți?» Представься именем Ион.",
+      "prompt": "«Bun venit la club!» Тебя зовут Ion. Представься.",
       "answers": [
         "Mă cheamă Ion.",
         "Mă numesc Ion.",
@@ -453,13 +459,13 @@
       "mode": "control",
       "template": "T6",
       "kind": "transform",
-      "prompt": "«Cine sunteți?» Запиши ответ соседки.",
+      "prompt": "«Cine e la ușă?» Запиши ответ соседки.",
       "answers": [
-        "Eu sunt vecina de la doi."
+        "Sunt vecina de la doi."
       ],
       "hint": "Послушай, как она уточняет этаж.",
       "explanation": "De la doi указывает, что соседка живёт на втором этаже.",
-      "audio": "Eu sunt vecina de la doi.",
+      "audio": "Sunt vecina de la doi.",
       "acceptMissingMarks": true
     },
     {
@@ -469,14 +475,18 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Unde locuiți?» Скажи управдому, что живёшь на втором этаже.",
+      "prompt": "«Unde locuiți?» Скажи «Я живу на втором этаже».",
       "answers": [
         "Locuiesc la etajul doi.",
         "Stau la etajul doi.",
         "Eu locuiesc la etajul doi.",
-        "Eu stau la etajul doi."
+        "Eu stau la etajul doi.",
+        "Locuiesc la doi.",
+        "Stau la doi.",
+        "Eu locuiesc la doi.",
+        "Eu stau la doi."
       ],
-      "hint": "Используй глагол «живу».",
+      "hint": "Ответь с глаголом «живу».",
       "explanation": "Doi после etajul указывает на второй этаж.",
       "acceptMissingMarks": true
     },
@@ -487,7 +497,7 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Bună seara! Aveți rezervare?» Подтверди и представься именем Елена.",
+      "prompt": "«Aveți rezervare?» Ты Elena. Подтверди бронь и представься.",
       "answers": [
         "Da, sunt Elena.",
         "Da, mă cheamă Elena.",
@@ -509,43 +519,47 @@
       "answers": [
         "Da, sunt vecinul de la cinci.",
         "Da, sunt vecinul de la etajul cinci.",
-        "Da, eu sunt vecinul de la cinci."
+        "Da, eu sunt vecinul de la cinci.",
+        "Da, eu sunt vecinul de la etajul cinci."
       ],
-      "hint": "Говорит мужчина. Начни с согласия.",
+      "hint": "Начни с согласия. Говорит мужчина.",
       "explanation": "Vecinul указывает на мужчину, а de la cinci уточняет этаж.",
       "acceptMissingMarks": true
     }
   ],
   "listening": {
     "title": "Представься соседу",
-    "script": "Ana: Bună ziua! Sunt vecina nouă.\nDan: Bună ziua! Eu locuiesc la etajul doi. Dumneavoastră?\nAna: Locuiesc la etajul cinci.\nAna: Mă cheamă Ana. Pe dumneavoastră?\nDan: Mă cheamă Dan.\nAna: Îmi pare bine!",
+    "script": "Dan: Bună ziua! Sunt vecinul nou.\nAna: Bună ziua! Eu stau la parter. Dumneavoastră?\nDan: Locuiesc la etajul cinci.\nAna: Mă cheamă Ana. Pe dumneavoastră?\nDan: Mă cheamă Dan.\nAna: Îmi pare bine!",
     "transferScript": "Ion: Bună seara! Sunt vecinul nou.\nMara: Îmi pare bine! Mă numesc Mara.\nIon: Eu sunt Ion. Urcați?\nMara: Nu, cobor la parter.\nIon: O seară bună!",
     "questions": [
       {
-        "prompt": "Кто недавно въехал?",
-        "answers": [
-          "vecina",
-          "Ana",
-          "vecina nouă"
-        ],
-        "explanation": "Она говорит Sunt vecina nouă.",
-        "format": "short"
-      },
-      {
-        "prompt": "На каком этаже живёт Ана?",
-        "answers": [
-          "cinci",
-          "5"
-        ],
-        "explanation": "Ана называет etajul cinci.",
-        "format": "short"
-      },
-      {
-        "prompt": "Как зовут мужчину?",
+        "prompt": "Как зовут нового соседа?",
         "answers": [
           "Dan"
         ],
-        "explanation": "Мужчина представляется словами Mă cheamă Dan.",
+        "explanation": "Он представляется словами Mă cheamă Dan.",
+        "format": "short"
+      },
+      {
+        "prompt": "На каком этаже живёт новый сосед?",
+        "answers": [
+          "cinci",
+          "5",
+          "la etajul cinci",
+          "etajul cinci",
+          "la cinci",
+          "la etajul 5"
+        ],
+        "explanation": "Дан называет etajul cinci.",
+        "format": "short"
+      },
+      {
+        "prompt": "На каком этаже живёт соседка?",
+        "answers": [
+          "la parter",
+          "parter"
+        ],
+        "explanation": "Соседка говорит Eu stau la parter.",
         "format": "short"
       }
     ],
@@ -553,13 +567,14 @@
       {
         "prompt": "Как зовут соседку?",
         "answers": [
-          "Mara"
+          "Mara",
+          "Mă numesc Mara"
         ],
         "explanation": "Она называет имя после Mă numesc.",
         "format": "short"
       },
       {
-        "prompt": "Как зовут нового соседа?",
+        "prompt": "Как зовут её собеседника?",
         "answers": [
           "Ion"
         ],
@@ -606,7 +621,7 @@
       {
         "key": "accuracy",
         "label": "Точность",
-        "description": "Ты сохраняешь обращение на «вы»."
+        "description": "Форма «новая» согласуется со словом «соседка»."
       }
     ]
   },
@@ -643,6 +658,11 @@
         "label": "Точность",
         "description": "Ты проверяешь окончания и знаки у румынских букв."
       }
+    ],
+    "transferPlan": [
+      "Поздоровайся.",
+      "Назови обоих жильцов.",
+      "Уточни, кто из них недавно въехал."
     ]
   },
   "sourceIds": [
@@ -651,8 +671,8 @@
     "cefr"
   ],
   "recovery": [
-    "«Bine ați venit! Numele?» Как представиться именем Сорин? [Mă numesc Sorin.|Mă cheamă Sorin.|Sunt Sorin.]",
-    "«Locuiți aici?» Как сказать, что живёшь на первом этаже? [Locuiesc la etajul unu.|Stau la etajul unu.|Locuiesc la primul etaj.]"
+    "«Bine ați venit! Numele?» Как представиться именем Sorin? [Mă numesc Sorin.|Mă cheamă Sorin.|Sunt Sorin.|Eu sunt Sorin.]",
+    "«La ce etaj stați?» Как сказать, что живёшь на первом этаже? [Locuiesc la etajul unu.|Stau la etajul unu.|Locuiesc la primul etaj.|Stau la primul etaj.|La primul etaj.|La etajul unu.|La etajul întâi.|Locuiesc la etajul întâi.|Stau la etajul întâi.]"
   ],
   "coverage": {
     "G.A0.14.o1": {
@@ -679,7 +699,7 @@
     }
   },
   "mission": {
-    "action": "При знакомстве с соседом вырази радость от встречи.",
+    "action": "Скажи новому соседу, что рад знакомству.",
     "ro": "Îmi pare bine!",
     "ru": "Приятно познакомиться!"
   }

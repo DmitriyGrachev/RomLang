@@ -5,7 +5,7 @@
   "sinceSchedulePolicy": 5,
   "strand": "Румынский для жизни в Бухаресте",
   "title": "Попроси повторить",
-  "summary": "Scuzați-mă! — Извините! Если вопрос прозвучал слишком быстро, останови разговор и переспроси.",
+  "summary": "Scuzați-mă! — Извините! Переспроси, если не расслышишь вопрос.",
   "soundChapterId": "G.A0.03",
   "grammarChapterId": "G.A1.03",
   "prerequisites": [],
@@ -30,28 +30,28 @@
       "key": "meaning",
       "title": "Как вежливо переспросить",
       "body": [
-        "Скажи Scuzați-mă, чтобы вежливо привлечь внимание. Затем объясни, что не понимаешь собеседника."
+        "На «вы» скажи Scuzați-mă! Другу — Scuză-mă! или Scuze! («Извини!»). E clar? — «Понятно?»"
       ]
     },
     {
       "key": "formation",
-      "title": "Как услышать просьбу",
+      "title": "Как попросить повторить",
       "body": [
-        "В repetați и vorbiți буква ț звучит примерно как русское «ц». Прислушайся к концу обоих слов. На кнопке Repetă — «Повтори» на «ты»."
+        "В repetați и vorbiți буква ț звучит как «ц». На кнопке Repetă — «Повтори». Încă o dată — «ещё раз», vă rog — «пожалуйста»."
       ]
     },
     {
       "key": "usage",
       "title": "Как сказать «не понимаю»",
       "body": [
-        "Поставь nu перед действием. Сравни vorbesc — «говорю» и nu vorbesc — «не говорю». В начале înțeleg и învăț слышится звук, близкий к русскому «ы»."
+        "Поставь nu перед глаголом. Сравни vorbesc — «говорю» и nu vorbesc — «не говорю». Начальное î в înțeleg и învăț похоже на «ы»."
       ]
     },
     {
       "key": "contrasts",
-      "title": "Как переспросить на кассе",
+      "title": "Как уточнить слово",
       "body": [
-        "Кассир предлагает пакет. Если мешает незнакомое слово, спроси о его значении. Если мешает язык, узнай, говорит ли кассир по-русски или по-английски."
+        "Кассир предлагает пакет. Попроси повторить вопрос. Незнакомое слово поставь после Ce înseamnă. Nu в ответе значит «нет»."
       ]
     }
   ],
@@ -115,59 +115,59 @@
           "Нейтрально"
         ]
       ],
-      "note": "С repetați ты просишь повторить слова, с mai rar — замедлить речь."
+      "note": "Repetați — о повторе, mai rar — о скорости речи."
     }
   ],
   "examples": [
     {
       "ro": "Scuzați-mă!",
       "ru": "Извините!",
-      "why": "На «вы». Так можно вежливо прервать собеседника."
+      "why": "На «вы», чтобы привлечь внимание."
     },
     {
       "ro": "Nu înțeleg.",
       "ru": "Я не понимаю.",
-      "why": "Нейтрально. Nu отрицает понимание."
+      "why": "Нейтрально. Înțeleg — «понимаю»."
     },
     {
       "ro": "Puteți să repetați?",
       "ru": "Можете повторить?",
-      "why": "На «вы». Ты хочешь услышать те же слова ещё раз."
+      "why": "На «вы». Можно и Puteți repeta?"
     },
     {
       "ro": "Vorbiți mai rar, vă rog.",
       "ru": "Говорите помедленнее, пожалуйста.",
-      "why": "На «вы». Mai rar означает «медленнее»."
+      "why": "На «вы». Mai rar — «медленнее»."
     },
     {
       "ro": "Nu vorbesc bine românește.",
       "ru": "Я плохо говорю по-румынски.",
-      "why": "Нейтрально. Так можно объяснить, почему трудно ответить."
+      "why": "Нейтрально. Bine — «хорошо»."
     },
     {
       "ro": "Învăț română.",
       "ru": "Я учу румынский.",
-      "why": "Нейтрально. Învăț означает «учу»."
+      "why": "Нейтрально. Învăț — «учу»."
     },
     {
       "ro": "Vorbiți engleză?",
       "ru": "Вы говорите по-английски?",
-      "why": "На «вы». Уточни, можно ли перейти на английский."
+      "why": "На «вы». Engleză — английский."
     },
     {
       "ro": "Vorbiți rusă?",
       "ru": "Вы говорите по-русски?",
-      "why": "На «вы». Уточни, можно ли перейти на русский."
+      "why": "На «вы». Rusă — русский."
     },
     {
       "ro": "Ce înseamnă „pungă”?",
       "ru": "Что значит «pungă»?",
-      "why": "Нейтрально. Поставь незнакомое слово в конце вопроса."
+      "why": "Нейтрально. Pungă — пакет."
     },
     {
       "ro": "Nu știu.",
       "ru": "Не знаю.",
-      "why": "Нейтрально. Так отвечают, если нужных сведений нет."
+      "why": "Нейтрально. Știu — «знаю»."
     }
   ],
   "vocabulary": [
@@ -227,12 +227,12 @@
       "left": {
         "ro": "Puteți să repetați?",
         "ru": "Можете повторить?",
-        "why": "На «вы». Ты хочешь услышать те же слова ещё раз."
+        "why": "На «вы». Можно и Puteți repeta?"
       },
       "right": {
         "ro": "Vorbiți mai rar, vă rog.",
         "ru": "Говорите помедленнее, пожалуйста.",
-        "why": "На «вы». Mai rar означает «медленнее»."
+        "why": "На «вы». Mai rar — «медленнее»."
       },
       "why": "С repetați ты просишь повторить слова, с mai rar — замедлить речь."
     }
@@ -250,7 +250,7 @@
     }
   ],
   "selfExplanation": [
-    "Как попросишь говорить медленнее, если уже второй раз не успеваешь за собеседником?"
+    "Как попросишь говорить медленнее?"
   ],
   "exercises": [
     {
@@ -260,12 +260,12 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "La recepție • Informații. Что сообщает гость?",
+      "prompt": "La recepție. Что говорит гость?",
       "answers": [
         "Я не понимаю."
       ],
-      "explanation": "Nu перед înțeleg показывает, что смысл ускользнул.",
-      "hint": "Гость объясняет свою трудность.",
+      "explanation": "Nu înțeleg значит «Я не понимаю». Слово nu отрицает действие.",
+      "hint": "Вслушайся в начало фразы.",
       "audio": "Nu înțeleg.",
       "choices": [
         "Я понимаю.",
@@ -280,16 +280,15 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Ana: E clar? Скажи, что не понимаешь.",
+      "prompt": "Birou de informații. Скажи, что не понимаешь.",
       "answers": [
         "Nu înțeleg."
       ],
-      "explanation": "На вопрос о ясности Nu înțeleg сообщает о затруднении.",
-      "hint": "Ана спрашивает, всё ли понятно.",
+      "explanation": "Если объяснение непонятно, скажи Nu înțeleg.",
+      "hint": "Тебя спрашивают, всё ли понятно.",
       "audio": "E clar?",
       "choices": [
         "Scuzați-mă!",
-        "Bună ziua!",
         "Nu înțeleg."
       ],
       "choicesInRomanian": true
@@ -301,12 +300,12 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "Repetă. Как попросишь незнакомца сделать то же самое?",
+      "prompt": "Кнопка «Repetă». Как попросишь о том же на «вы»?",
       "answers": [
         "Puteți să repetați?"
       ],
-      "explanation": "Кнопка предлагает повтор, а puteți обращено к собеседнику на «вы».",
-      "hint": "Вспомни действие кнопки.",
+      "explanation": "Repetă значит «повтори». На «вы» спроси Puteți să repetați?",
+      "hint": "Вспомни, что произойдёт при нажатии.",
       "choices": [
         "Nu înțeleg.",
         "Puteți să repetați?",
@@ -321,11 +320,11 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "Dan: Mergeți la dreapta. Попроси говорить медленнее.",
+      "prompt": "Mergeți la dreapta. Попроси говорить помедленнее.",
       "answers": [
         "Vorbiți mai rar, vă rog."
       ],
-      "explanation": "Mai rar в просьбе о речи означает «медленнее».",
+      "explanation": "В просьбе говорить медленнее используй mai rar.",
       "hint": "Тебе мешает скорость речи.",
       "tokens": [
         "rar,",
@@ -343,12 +342,12 @@
       "mode": "practice",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Ana: Prima ușă pe stânga. Спроси «Можете повторить?»",
+      "prompt": "Prima ușă pe stânga. Спроси «Можете повторить?»",
       "answers": [
         "Puteți să repetați?",
         "Puteți repeta?"
       ],
-      "explanation": "После puteți перед формой repetați нужно поставить să.",
+      "explanation": "После puteți подходит и să repetați, и repeta.",
       "hint": "Хочешь услышать те же слова.",
       "acceptMissingMarks": true
     },
@@ -363,7 +362,7 @@
       "answers": [
         "Învăț română."
       ],
-      "explanation": "Învăț говорит о процессе изучения языка.",
+      "explanation": "Învăț română означает, что ты учишь румынский.",
       "hint": "Послушай начало первого слова.",
       "audio": "Învăț română.",
       "acceptMissingMarks": true
@@ -379,8 +378,8 @@
       "answers": [
         "Я плохо говорю по-румынски."
       ],
-      "explanation": "Nu перед vorbesc отрицает хорошее владение разговорной речью.",
-      "hint": "Обрати внимание на оценку навыка.",
+      "explanation": "Nu vorbesc bine значит «я плохо говорю».",
+      "hint": "Как новичок оценивает свой румынский?",
       "audio": "Nu vorbesc bine românește.",
       "choices": [
         "Я говорю по-русски.",
@@ -395,11 +394,11 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "Paul: Aveți bilet? Скажи «Извините, не понимаю».",
+      "prompt": "Aveți bilet? Скажи «Извините, не понимаю».",
       "answers": [
         "Scuzați-mă, nu înțeleg."
       ],
-      "explanation": "Вежливое Scuzați-mă смягчает сообщение о непонимании.",
+      "explanation": "Scuzați-mă помогает вежливо прервать собеседника и переспросить.",
       "hint": "Начни с извинения.",
       "tokens": [
         "înțeleg.",
@@ -415,7 +414,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Ana: Doriți o pungă? Спроси «Можете повторить, пожалуйста?»",
+      "prompt": "La casa de marcat. Спроси «Можете повторить, пожалуйста?»",
       "answers": [
         "Puteți să repetați, vă rog?",
         "Vă rog, puteți să repetați?",
@@ -434,13 +433,16 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Ana: Doriți o pungă? Спроси, что значит «pungă».",
+      "prompt": "La supermarket • Casiera repetă. Спроси, что значит «pungă».",
       "answers": [
         "Ce înseamnă „pungă”?",
-        "Ce înseamnă pungă?"
+        "Ce înseamnă pungă?",
+        "Ce înseamnă \"pungă\"?",
+        "Ce înseamnă «pungă»?",
+        "Ce înseamnă “pungă”?"
       ],
       "explanation": "После Ce înseamnă назови слово, которое осталось непонятным.",
-      "hint": "Теперь ты расслышал слово про пакет.",
+      "hint": "Уточни значение последнего слова.",
       "audio": "Doriți o pungă?",
       "acceptMissingMarks": true
     },
@@ -451,12 +453,12 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Radu: Știți unde e gara? Ты не знаешь. Ответь.",
+      "prompt": "Pe stradă • Lângă parc. Ответь, что не знаешь.",
       "answers": [
         "Nu știu."
       ],
-      "explanation": "Nu știu сообщает, что у тебя нет ответа.",
-      "hint": "Вопрос о дороге к вокзалу.",
+      "explanation": "Если не знаешь дорогу, скажи Nu știu.",
+      "hint": "Тебя спрашивают, где вокзал.",
       "audio": "Știți unde e gara?",
       "choices": [
         "Învăț română.",
@@ -472,12 +474,13 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Ghid: E clar acum? Скажи «Нет, не понимаю».",
+      "prompt": "E clar acum? Ответь гиду «Нет, не понимаю».",
       "answers": [
         "Nu, nu înțeleg.",
-        "Nu, eu nu înțeleg."
+        "Nu, eu nu înțeleg.",
+        "Nu. Nu înțeleg."
       ],
-      "explanation": "Первое nu отвечает гиду, второе отрицает действие.",
+      "explanation": "Первое nu значит «нет», второе — «не».",
       "hint": "Сначала ответь на вопрос гида.",
       "acceptMissingMarks": true
     },
@@ -488,13 +491,13 @@
       "mode": "control",
       "template": "T6",
       "kind": "transform",
-      "prompt": "Irina: Alo, mă auziți? Запиши просьбу собеседника.",
+      "prompt": "La telefon • Informații. Запиши просьбу.",
       "answers": [
-        "Mai rar, vă rog!"
+        "Scuzați-mă, mai rar, vă rog!"
       ],
-      "explanation": "По телефону mai rar просит снизить скорость речи.",
+      "explanation": "Mai rar означает, что собеседник просит говорить медленнее.",
       "hint": "Слушай просьбу до конца.",
-      "audio": "Mai rar, vă rog!",
+      "audio": "Scuzați-mă, mai rar, vă rog!",
       "acceptMissingMarks": true
     },
     {
@@ -506,10 +509,13 @@
       "kind": "transform",
       "prompt": "La intrare • Acces interzis. Спроси, что значит «acces».",
       "answers": [
+        "Ce înseamnă „acces”?",
         "Ce înseamnă acces?",
-        "Ce înseamnă „acces”?"
+        "Ce înseamnă \"acces\"?",
+        "Ce înseamnă «acces»?",
+        "Ce înseamnă “acces”?"
       ],
-      "explanation": "После вопроса о значении идёт непонятное слово acces.",
+      "explanation": "После Ce înseamnă поставь непонятное слово acces.",
       "hint": "Тебя интересует первое слово надписи.",
       "acceptMissingMarks": true
     },
@@ -520,11 +526,14 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Elena: Știți numărul autobuzului? Ответь «Извините, не знаю».",
+      "prompt": "Știți numărul autobuzului? Ответь «Извините, не знаю».",
       "answers": [
         "Scuzați-mă, nu știu.",
         "Scuzați, nu știu.",
-        "Scuzați-mă, eu nu știu."
+        "Scuzați-mă, eu nu știu.",
+        "Scuzați-mă! Nu știu.",
+        "Scuzați-mă. Nu știu.",
+        "Scuzați! Nu știu."
       ],
       "explanation": "Nu știu подходит, когда тебе неизвестен номер автобуса.",
       "hint": "Вежливо признай, что ответа нет.",
@@ -537,13 +546,13 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Casa de bilete • Tarif redus. Скажи «Повторите, пожалуйста».",
+      "prompt": "Casa de bilete. Скажи «Ещё раз, пожалуйста».",
       "answers": [
-        "Repetați, vă rog.",
-        "Vă rog, repetați.",
-        "Repetați, vă rog frumos."
+        "Încă o dată, vă rog.",
+        "Vă rog, încă o dată.",
+        "Încă o dată, vă rog frumos."
       ],
-      "explanation": "Вежливое обращение к кассиру передаёт сочетание vă rog.",
+      "explanation": "Încă o dată значит «ещё раз», vă rog смягчает просьбу.",
       "hint": "Ты не расслышал цену билета.",
       "acceptMissingMarks": true
     }
@@ -554,59 +563,72 @@
     "transferScript": "Ioana: Vorbiți engleză?\nPaul: Nu. Vorbiți rusă?\nIoana: Da.\nPaul: Ce înseamnă „pungă”?\nIoana: Nu știu.",
     "questions": [
       {
-        "prompt": "Кто задаёт вопрос о пакете?",
+        "prompt": "Что предлагают на кассе?",
         "answers": [
-          "Ana"
+          "O pungă",
+          "pungă",
+          "пакет"
         ],
         "format": "short",
-        "explanation": "Ана дважды предлагает пакет."
+        "explanation": "В вопросе дважды звучит o pungă."
       },
       {
-        "prompt": "Что просит сделать Дан?",
+        "prompt": "Что просит сделать покупатель?",
         "answers": [
-          "повторить",
-          "repetați"
+          "Să repete",
+          "să repete întrebarea",
+          "repetați",
+          "Puteți să repetați",
+          "a repeta",
+          "повторить"
         ],
         "format": "short",
-        "explanation": "Дан просит повторить вопрос."
+        "explanation": "Puteți să repetați? — просьба повторить вопрос."
       },
       {
-        "prompt": "Взял ли Дан пакет?",
+        "prompt": "Взял ли покупатель пакет?",
         "answers": [
-          "нет",
-          "nu"
+          "Nu",
+          "Nu, mulțumesc",
+          "нет"
         ],
         "format": "short",
-        "explanation": "В конце Дан вежливо отказывается."
+        "explanation": "В конце слышно Nu, mulțumesc!"
       }
     ],
     "transferQuestions": [
       {
         "prompt": "Какой язык упомянут первым?",
         "answers": [
-          "английский",
-          "engleză"
+          "Engleză",
+          "engleza",
+          "limba engleză",
+          "английский"
         ],
         "format": "short",
-        "explanation": "Иоана спрашивает про английский."
+        "explanation": "Первый вопрос — Vorbiți engleză?"
       },
       {
-        "prompt": "На каком языке Иоана согласна говорить?",
+        "prompt": "Каким языком владеет собеседница?",
         "answers": [
+          "Rusă",
+          "rusa",
+          "în rusă",
+          "rusește",
+          "limba rusă",
           "русский",
-          "на русском",
-          "rusă"
+          "на русском"
         ],
         "format": "short",
-        "explanation": "Иоана отвечает Da на вопрос о русском."
+        "explanation": "На вопрос Vorbiți rusă? она отвечает Da."
       },
       {
-        "prompt": "Какое слово непонятно Паулу?",
+        "prompt": "Значение какого слова спрашивают?",
         "answers": [
-          "pungă"
+          "Pungă"
         ],
         "format": "short",
-        "explanation": "Паул спрашивает значение pungă."
+        "explanation": "В вопросе после înseamnă слышно pungă."
       }
     ],
     "pace": "slow",
@@ -634,7 +656,7 @@
       {
         "key": "clarity",
         "label": "Звучание",
-        "description": "В repetați и vorbiți буква ț звучит примерно как русское «ц». Прислушайся к концу обоих слов. На кнопке Repetă — «Повтори» на «ты»."
+        "description": "В repetați отчётливо слышно ț."
       },
       {
         "key": "accuracy",
@@ -683,8 +705,8 @@
     "ubb-a1a2"
   ],
   "recovery": [
-    "Paul: Înțelegi mesajul? Как сказать другу «Извини, не понимаю»? [Scuze, nu înțeleg.|Scuză-mă, nu înțeleg.]",
-    "Mara: Aici e ieșirea. Как спросить, что значит ieșirea? [Ce înseamnă ieșirea?|Ce înseamnă „ieșirea”?]"
+    "Înțelegi mesajul? Как сказать другу «Извини, не понимаю»? [Scuză-mă, nu înțeleg.|Scuze, nu înțeleg.|Scuză-mă! Nu înțeleg.|Scuze! Nu înțeleg.]",
+    "Aici e ieșirea. Как спросить, что значит ieșirea? [Ce înseamnă „ieșirea”?|Ce înseamnă ieșirea?|Ce înseamnă \"ieșirea\"?|Ce înseamnă «ieșirea»?|Ce înseamnă “ieșirea”?]"
   ],
   "coverage": {
     "G.A0.10.o1": {

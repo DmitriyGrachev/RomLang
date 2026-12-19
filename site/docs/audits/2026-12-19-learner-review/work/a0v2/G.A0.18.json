@@ -5,7 +5,7 @@
   "sinceSchedulePolicy": 5,
   "strand": "Румынский для жизни в Бухаресте",
   "title": "Объясни, что болит",
-  "summary": "На вопрос Ce vă doare? скажи Mă doare и назови одну часть тела с артиклем. Сравни capul и gâtul.",
+  "summary": "Скажи, что болит, и задай вопрос в аптеке.",
   "soundChapterId": "G.A0.04",
   "grammarChapterId": "G.A1.23",
   "prerequisites": [],
@@ -21,37 +21,37 @@
     },
     {
       "id": "G.A0.18.o2",
-      "label": "Понять вывеску аптеки и уточнить условия покупки",
+      "label": "Понять вывеску и уточнить условия покупки в аптеке",
       "skill": "writing"
     }
   ],
   "sections": [
     {
       "key": "meaning",
-      "title": "Назови место боли",
+      "title": "Скажи, что болит",
       "body": [
-        "На вопрос Ce vă doare? скажи Mă doare и назови одну часть тела с артиклем. Сравни capul и gâtul."
+        "Ce vă doare? — Что у вас болит? После Mă doare назови часть тела с артиклем. Spatele — спина, dintele — зуб, piciorul — нога."
       ]
     },
     {
       "key": "formation",
-      "title": "Различи два звука",
+      "title": "Сравни звуки",
       "body": [
-        "В răceală сочетание ce звучит примерно как русское «че». В rețetă буква ț близка к «ц». Послушай также ă в burtă и răceală."
+        "В ră-cea-lă слог cea звучит примерно как «ча». В rețetă буква ț близка к «ц». Aveți ceva fără rețetă? — У вас есть что-нибудь без рецепта?"
       ]
     },
     {
       "key": "usage",
-      "title": "Спроси в аптеке",
+      "title": "Опиши самочувствие",
       "body": [
-        "На вывеске Farmacie nonstop слово nonstop значит «круглосуточно». У стойки уточни, нужен ли рецепт. Для вопроса о частоте пригодится pe zi — «в день»."
+        "Mă simt bine. — Я хорошо себя чувствую. Mă simt rău. — Мне плохо. Mai bine — лучше."
       ]
     },
     {
       "key": "contrasts",
-      "title": "Объясни, как ты себя чувствуешь",
+      "title": "Ответь фармацевту",
       "body": [
-        "Фармацевт спрашивает, чем помочь. Опиши самочувствие словами bine или rău. Если болит горло, упомяни простуду."
+        "У тебя простуда и болит горло. Farmacie nonstop — круглосуточная аптека. Farmacia e deschisă. — Аптека открыта. Acum — сейчас, noaptea — ночью. Durerea de cap — головная боль."
       ]
     }
   ],
@@ -64,106 +64,74 @@
       ],
       "rows": [
         [
-          "rețetă",
-          "рецепт"
+          "cu rețetă",
+          "по рецепту"
         ],
         [
-          "cu",
-          "с"
+          "fără rețetă",
+          "без рецепта"
         ],
         [
-          "fără",
-          "без"
-        ],
-        [
-          "pentru",
-          "для, от"
-        ],
-        [
-          "spatele",
-          "спина"
-        ],
-        [
-          "dintele",
-          "зуб"
-        ],
-        [
-          "mai bine",
-          "лучше"
-        ],
-        [
-          "piciorul",
-          "нога"
+          "pentru răceală",
+          "от простуды"
         ],
         [
           "durerea de cap",
           "головная боль"
         ],
         [
-          "farmacia",
-          "аптека"
-        ],
-        [
-          "deschisă",
-          "открыта"
-        ],
-        [
-          "noaptea",
-          "ночью"
-        ],
-        [
-          "trebuie",
-          "нужно"
+          "nonstop",
+          "круглосуточно"
         ]
       ],
-      "note": "В вопросе о боли используй название части тела целиком."
+      "note": "В аптеке обращайся к собеседнику на «вы»."
     }
   ],
   "examples": [
     {
       "ro": "Mă doare capul.",
       "ru": "У меня болит голова.",
-      "why": "Capul — голова. Так отвечают на вопрос о боли."
+      "why": "Capul — голова."
     },
     {
       "ro": "Mă doare gâtul.",
       "ru": "У меня болит горло.",
-      "why": "При простуде gâtul обычно означает горло. В другом контексте это может быть шея."
+      "why": "При простуде gâtul — горло. Ещё так называют шею."
     },
     {
       "ro": "Mă doare burta.",
       "ru": "У меня болит живот.",
-      "why": "Burta — разговорное название живота."
+      "why": "Burta — живот в разговорной речи."
     },
     {
       "ro": "Am nevoie de ceva pentru răceală.",
       "ru": "Мне нужно что-нибудь от простуды.",
-      "why": "Pentru răceală уточняет, что у тебя простуда."
-    },
-    {
-      "ro": "Aveți ceva fără rețetă?",
-      "ru": "У вас есть что-нибудь без рецепта?",
-      "why": "Fără означает «без». Aveți подходит для обращения на «вы»."
+      "why": "Pentru răceală значит «от простуды»."
     },
     {
       "ro": "De câte ori pe zi?",
       "ru": "Сколько раз в день?",
-      "why": "Pe zi задаёт период — один день."
+      "why": "Pe zi значит «в день»."
     },
     {
       "ro": "Înainte sau după masă?",
       "ru": "До или после еды?",
-      "why": "După masă значит «после еды»."
+      "why": "După masă — после еды."
+    },
+    {
+      "ro": "Aveți ceva fără rețetă?",
+      "ru": "У вас есть что-нибудь без рецепта?",
+      "why": "Fără значит «без»."
     },
     {
       "ro": "Mă simt bine.",
       "ru": "Я хорошо себя чувствую.",
-      "why": "Bine сообщает о хорошем самочувствии."
+      "why": "Bine значит «хорошо»."
     },
     {
       "ro": "Mă simt rău.",
       "ru": "Мне плохо.",
-      "why": "Rău показывает, что тебе плохо."
+      "why": "Rău значит «плохо»."
     }
   ],
   "contrasts": [
@@ -171,14 +139,14 @@
       "left": {
         "ro": "Mă simt bine.",
         "ru": "Я хорошо себя чувствую.",
-        "why": "Bine сообщает о хорошем самочувствии."
+        "why": "Bine значит «хорошо»."
       },
       "right": {
         "ro": "Mă simt rău.",
         "ru": "Мне плохо.",
-        "why": "Rău показывает, что тебе плохо."
+        "why": "Rău значит «плохо»."
       },
-      "why": "Одно слово меняет оценку самочувствия с хорошей на плохую."
+      "why": "Bine и rău передают противоположные ощущения."
     }
   ],
   "pitfalls": [
@@ -208,8 +176,8 @@
       "answers": [
         "Голова"
       ],
-      "hint": "Слушай название части тела.",
-      "explanation": "Capul означает голову, поэтому речь о головной боли.",
+      "hint": "Улови последнее слово.",
+      "explanation": "Capul указывает на боль в голове.",
       "audio": "Mă doare capul.",
       "choices": [
         "Голова",
@@ -224,17 +192,16 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "Am o răceală. Ответь про горло.",
+      "prompt": "Am o răceală. Скажи врачу, что болит горло.",
       "answers": [
         "Mă doare gâtul."
       ],
-      "hint": "Ты простудился и тебе больно глотать.",
-      "explanation": "При простуде gâtul обычно означает горло, которое болит.",
+      "hint": "Больно глотать.",
+      "explanation": "При простуде gâtul обычно означает именно горло.",
       "audio": "Ce vă doare?",
       "choices": [
         "Mă doare capul.",
-        "Mă doare gâtul.",
-        "Bună ziua!"
+        "Mă doare gâtul."
       ],
       "choicesInRomanian": true
     },
@@ -245,12 +212,12 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "Ce te doare? Скажи другу про боль в животе.",
+      "prompt": "Ce te doare? Скажи про боль в животе.",
       "answers": [
         "Mă doare burta."
       ],
-      "hint": "С другом можно говорить разговорно.",
-      "explanation": "Burta — разговорное слово для живота, который болит.",
+      "hint": "Живот назови по-разговорному.",
+      "explanation": "Burta в разговорной речи означает «живот».",
       "tokens": [
         "burta.",
         "capul.",
@@ -265,16 +232,15 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "Bună ziua! Cu ce vă pot ajuta? Попроси что-нибудь от простуды.",
+      "prompt": "Cu ce vă pot ajuta? Попроси средство от простуды.",
       "answers": [
         "Am nevoie de ceva pentru răceală."
       ],
-      "hint": "Уточни, от чего тебе что-то нужно.",
-      "explanation": "Pentru răceală уточняет причину обращения в аптеку.",
+      "hint": "Уточни, от чего.",
+      "explanation": "Pentru răceală уточняет, от чего нужно средство.",
       "choices": [
         "Am nevoie de ceva pentru răceală.",
-        "Mă doare burta.",
-        "Mulțumesc mult!"
+        "Mă doare burta."
       ],
       "choicesInRomanian": true
     },
@@ -285,13 +251,16 @@
       "mode": "practice",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Nu am rețetă. Спроси, есть ли что-нибудь без рецепта.",
+      "prompt": "La farmacie. Спроси «Есть что-нибудь без рецепта?»",
       "answers": [
         "Aveți ceva fără rețetă?",
-        "Aveți ceva și fără rețetă?"
+        "Aveți ceva și fără rețetă?",
+        "Există ceva fără rețetă?",
+        "Aveți ceva fără prescripție?",
+        "Aveți ceva fără rețetă, vă rog?"
       ],
-      "hint": "Обратись к фармацевту на «вы».",
-      "explanation": "Fără rețetă значит «без рецепта», а aveți звучит вежливо.",
+      "hint": "Обратись на «вы».",
+      "explanation": "Fără rețetă значит «без рецепта», aveți выражает вежливость.",
       "acceptMissingMarks": true
     },
     {
@@ -306,7 +275,7 @@
         "De câte ori pe zi?"
       ],
       "hint": "Слушай вопрос о частоте.",
-      "explanation": "Pe zi означает «в день» и уточняет период.",
+      "explanation": "Pe zi в вопросе означает «в день».",
       "audio": "De câte ori pe zi?",
       "acceptMissingMarks": true
     },
@@ -317,11 +286,11 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "Farmacie nonstop. Что уточняет покупатель?",
+      "prompt": "La tejghea. О чём вопрос?",
       "answers": [
         "До или после еды?"
       ],
-      "hint": "Слушай слова о времени.",
+      "hint": "Улови слова о времени.",
       "explanation": "După masă указывает на время после еды.",
       "audio": "Înainte sau după masă?",
       "choices": [
@@ -337,12 +306,12 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "Cum te simți acum? Скажи, что чувствуешь себя хорошо.",
+      "prompt": "Cum te simți? Ответь «Я хорошо себя чувствую».",
       "answers": [
         "Mă simt bine."
       ],
-      "hint": "Тебе уже лучше.",
-      "explanation": "Bine показывает, что сейчас самочувствие хорошее.",
+      "hint": "Выбери слово со смыслом «хорошо».",
+      "explanation": "Bine после mă simt означает хорошее самочувствие.",
       "tokens": [
         "bine.",
         "rău.",
@@ -357,30 +326,42 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "La farmacie. Скажи, что тебе плохо.",
+      "prompt": "Am o răceală. Скажи «Мне плохо».",
       "answers": [
-        "Mă simt rău."
+        "Mă simt rău.",
+        "Nu mă simt bine.",
+        "Mi-e rău.",
+        "Îmi este rău.",
+        "Nu mă simt prea bine."
       ],
-      "hint": "Опиши общее самочувствие.",
-      "explanation": "Rău после mă simt передаёт плохое самочувствие.",
-      "audio": "Bună ziua! Cu ce vă pot ajuta?",
+      "hint": "Опиши самочувствие.",
+      "explanation": "Rău после mă simt означает плохое самочувствие.",
+      "audio": "Bună ziua! Cum vă simțiți?",
       "acceptMissingMarks": true
     },
     {
       "id": "G.A0.18.practice.10",
       "objectiveId": "G.A0.18.o2",
-      "familyId": "G.A0.18.throat-request",
+      "familyId": "G.A0.18.pharmacy-dialogue",
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "Ai o răceală. Скажи про боль в горле и спроси о средстве без рецепта.",
+      "prompt": "Mă doare gâtul. Узнай, есть ли средство без рецепта.",
       "answers": [
+        "Aveți ceva fără rețetă?",
+        "Aveți ceva și fără rețetă?",
+        "Există ceva fără rețetă?",
+        "Aveți ceva fără prescripție?",
+        "Aveți ceva fără rețetă, vă rog?",
         "Mă doare gâtul. Aveți ceva fără rețetă?",
-        "Mă doare gâtul. Aveți ceva și fără rețetă?"
+        "Mă doare gâtul. Aveți ceva și fără rețetă?",
+        "Ceva fără rețetă, vă rog.",
+        "Aveți ceva pentru gât fără rețetă?",
+        "Aveți ceva pentru gât, fără rețetă?"
       ],
-      "hint": "Назови симптом и вежливо задай вопрос.",
-      "explanation": "Gâtul уточняет место боли, а fără rețetă — условие покупки.",
-      "audio": "Ce vă doare?",
+      "hint": "Обратись на «вы».",
+      "explanation": "Fără rețetă уточняет, какое средство ты ищешь.",
+      "audio": "Cu ce vă pot ajuta?",
       "acceptMissingMarks": true
     },
     {
@@ -390,74 +371,81 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "La cabinet. Тебе уже лучше. Ответь врачу.",
+      "prompt": "La cabinet. Тебе лучше. Ответь врачу.",
       "answers": [
-        "Acum mă simt mai bine."
+        "Mă simt mai bine."
       ],
-      "hint": "Сравни самочувствие сейчас и утром.",
-      "explanation": "Mai bine значит «лучше» и указывает на улучшение самочувствия.",
+      "hint": "Сравни со вчерашним днём.",
+      "explanation": "Mai bine указывает на улучшение самочувствия.",
       "audio": "Cum vă simțiți acum?",
       "choices": [
         "Mă simt mai rău.",
-        "Acum mă simt mai bine.",
-        "Mă simt la fel."
+        "Mă simt mai bine."
       ],
       "choicesInRomanian": true
     },
     {
       "id": "G.A0.18.control.02",
-      "objectiveId": "G.A0.18.o2",
-      "familyId": "G.A0.18.open-night",
+      "objectiveId": "G.A0.18.o1",
+      "familyId": "G.A0.18.back",
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Farmacie nonstop. Объясни другу, что аптека открыта и ночью.",
+      "prompt": "După sport. Ce vă doare? Ответь «У меня болит спина».",
       "answers": [
-        "Farmacia e deschisă și noaptea.",
-        "Farmacia este deschisă și noaptea.",
-        "E deschisă și noaptea.",
-        "Este deschisă și noaptea.",
-        "Farmacia e deschisă noaptea.",
-        "Farmacia este deschisă noaptea."
+        "Mă doare spatele.",
+        "Mă doare spatele acum.",
+        "Mă doare la spate."
       ],
-      "hint": "Подумай, какие часы охватывает круглосуточный режим.",
-      "explanation": "Nonstop включает ночь, поэтому подходит și noaptea.",
+      "hint": "Назови часть тела.",
+      "explanation": "Spatele после mă doare указывает на боль в спине.",
       "acceptMissingMarks": true
     },
     {
       "id": "G.A0.18.control.03",
-      "objectiveId": "G.A0.18.o1",
-      "familyId": "G.A0.18.back",
+      "objectiveId": "G.A0.18.o2",
+      "familyId": "G.A0.18.pharmacy-message",
       "mode": "control",
       "template": "T6",
       "kind": "transform",
-      "prompt": "Mesaj de la tata. Запиши на слух.",
+      "prompt": "La tejgheaua farmaciei. Запиши на слух.",
       "answers": [
-        "Mă doare spatele."
+        "Am nevoie de ceva fără rețetă."
       ],
-      "hint": "Прислушайся к последнему слову.",
-      "explanation": "Spatele называет спину, которая болит у папы.",
-      "audio": "Mă doare spatele.",
+      "hint": "Улови условие покупки.",
+      "explanation": "Fără rețetă значит, что покупатель просит средство без рецепта.",
+      "audio": "Am nevoie de ceva fără rețetă.",
       "acceptMissingMarks": true
     },
     {
       "id": "G.A0.18.control.04",
       "objectiveId": "G.A0.18.o2",
-      "familyId": "G.A0.18.prescription-needed",
+      "familyId": "G.A0.18.open-night",
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "La ghișeu. Спроси «Нужен рецепт?»",
+      "prompt": "Farmacie nonstop. Скажи другу, что аптека открыта и ночью.",
       "answers": [
-        "Trebuie rețetă?",
-        "E nevoie de rețetă?",
-        "Este nevoie de rețetă?",
-        "Am nevoie de rețetă?",
-        "Îmi trebuie rețetă?",
-        "Trebuie o rețetă?"
+        "Farmacia e deschisă nonstop.",
+        "Farmacia este deschisă nonstop.",
+        "E deschisă nonstop.",
+        "Este deschisă nonstop.",
+        "Farmacia e deschisă și noaptea.",
+        "Farmacia este deschisă și noaptea.",
+        "E deschisă și noaptea.",
+        "Este deschisă și noaptea.",
+        "Farmacia e deschisă noaptea.",
+        "Farmacia este deschisă noaptea.",
+        "E deschisă noaptea.",
+        "Este deschisă noaptea.",
+        "Farmacia e deschisă zi și noapte.",
+        "Farmacia este deschisă zi și noapte.",
+        "Farmacia este deschisă și pe timp de noapte.",
+        "E deschisă zi și noapte.",
+        "Este deschisă zi și noapte."
       ],
-      "hint": "Уточни, нужен ли документ от врача.",
-      "explanation": "Trebuie выражает необходимость, а rețetă называет нужный документ.",
+      "hint": "Подумай о часах работы.",
+      "explanation": "Nonstop означает, что аптека открыта и ночью.",
       "acceptMissingMarks": true
     },
     {
@@ -467,13 +455,13 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "La dentist. Unde vă doare? Скажи, что болит зуб.",
+      "prompt": "La dentist. Ce vă doare? Скажи «У меня болит зуб».",
       "answers": [
         "Mă doare dintele.",
         "Mă doare un dinte."
       ],
-      "hint": "Речь об одном зубе.",
-      "explanation": "Dintele называет один зуб, поэтому подходит doare.",
+      "hint": "Назови один зуб.",
+      "explanation": "Dintele обозначает один зуб, поэтому подходит doare.",
       "acceptMissingMarks": true
     },
     {
@@ -483,25 +471,30 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Ce vă trebuie? Попроси что-нибудь от головной боли со словом pentru.",
+      "prompt": "La farmacie. Попроси что-нибудь от головной боли со словом pentru.",
       "answers": [
-        "Ceva pentru durerea de cap, vă rog.",
         "Aveți ceva pentru durerea de cap?",
+        "Ceva pentru durerea de cap, vă rog.",
         "Aveți ceva pentru dureri de cap?",
         "Ceva pentru dureri de cap, vă rog.",
         "Ceva pentru durerea de cap.",
         "Am nevoie de ceva pentru durerea de cap.",
         "Am nevoie de ceva pentru dureri de cap.",
-        "Ceva pentru dureri de cap."
+        "Ceva pentru dureri de cap.",
+        "Aveți ceva pentru durere de cap?",
+        "Ceva pentru durere de cap, vă rog.",
+        "Am nevoie de ceva pentru durere de cap.",
+        "Ceva pentru durere de cap.",
+        "Aveți ceva pentru durerea de cap, vă rog?"
       ],
-      "hint": "Уточни причину просьбы.",
-      "explanation": "Pentru вводит причину обращения — durerea de cap.",
+      "hint": "Уточни, от чего средство.",
+      "explanation": "После pentru назови причину обращения — durerea de cap.",
       "acceptMissingMarks": true
     }
   ],
   "writing": {
-    "prompt": "Напиши в чат аптеки, что у тебя простуда и болит горло. Спроси про рецепт.",
-    "transferPrompt": "Напиши в другую аптеку о головной боли. Уточни, открыта ли аптека ночью.",
+    "prompt": "Напиши в аптеку о простуде и боли в горле. Спроси про покупку без рецепта.",
+    "transferPrompt": "Напиши в аптеку о головной боли. Спроси, открыто ли сейчас.",
     "targetWords": [
       5,
       24
@@ -532,10 +525,15 @@
         "label": "Точность",
         "description": "У названия части тела есть артикль."
       }
+    ],
+    "transferPlan": [
+      "Поздоровайся.",
+      "Скажи, что болит голова.",
+      "Спроси про часы работы."
     ]
   },
   "speaking": {
-    "prompt": "Ты в аптеке без рецепта. Узнай, есть ли что-нибудь без него.",
+    "prompt": "Спроси в аптеке, есть ли что-нибудь без рецепта.",
     "model": "Aveți ceva fără rețetă?",
     "followUps": [
       "Cum vă simțiți?",
@@ -567,59 +565,70 @@
   },
   "listening": {
     "title": "Два посетителя аптеки",
-    "script": "Ana: Bună ziua! Cu ce vă pot ajuta?\nIon: Mă simt rău.\nAna: Ce vă doare?\nIon: Mă doare gâtul. Aveți ceva fără rețetă?",
+    "script": "Ana: Bună ziua! Cum vă simțiți?\nIon: Am o răceală. Mă simt rău. Mă doare gâtul.\nAna: Cu ce vă pot ajuta?\nIon: Aveți ceva fără rețetă?",
     "transferScript": "Dan: Bună ziua! Am nevoie de ceva pentru răceală.\nMara: Ce vă doare?\nDan: Mă doare capul.\nMara: Aveți rețetă?\nDan: Nu, nu am.",
     "questions": [
       {
-        "prompt": "Кто пришёл за помощью?",
+        "prompt": "О какой болезни говорит посетитель?",
         "answers": [
-          "Ion"
+          "răceală",
+          "o răceală",
+          "Am o răceală."
         ],
         "format": "short",
-        "explanation": "Ион рассказывает Ане о своём самочувствии."
+        "explanation": "Răceală означает «простуда»."
       },
       {
-        "prompt": "Как Ион себя чувствует?",
+        "prompt": "Как посетитель себя чувствует?",
         "answers": [
-          "rău"
+          "rău",
+          "Mă simt rău."
         ],
         "format": "short",
-        "explanation": "Ион говорит, что ему сейчас плохо."
+        "explanation": "Он говорит Mă simt rău — «Мне плохо»."
       },
       {
-        "prompt": "Что болит при простуде?",
+        "prompt": "Что у него болит?",
         "answers": [
-          "gâtul"
+          "gâtul",
+          "Mă doare gâtul.",
+          "gât"
         ],
         "format": "short",
-        "explanation": "Ион называет горло в ответ на вопрос Аны."
+        "explanation": "При простуде gâtul здесь значит «горло»."
       }
     ],
     "transferQuestions": [
       {
-        "prompt": "Кто задаёт вопросы?",
+        "prompt": "Есть ли у покупателя рецепт?",
         "answers": [
-          "Mara"
+          "Nu",
+          "Nu am.",
+          "N-am.",
+          "Nu, nu am.",
+          "Nu, n-am."
         ],
         "format": "short",
-        "explanation": "Мара спрашивает о боли и рецепте."
+        "explanation": "В конце покупатель отвечает Nu, nu am."
       },
       {
-        "prompt": "От чего Дан просит средство?",
+        "prompt": "От чего покупатель просит средство?",
         "answers": [
           "răceală",
           "pentru răceală"
         ],
         "format": "short",
-        "explanation": "Дан упоминает простуду в первой реплике."
+        "explanation": "В начале звучит pentru răceală — «от простуды»."
       },
       {
         "prompt": "Что у него болит?",
         "answers": [
-          "capul"
+          "capul",
+          "Mă doare capul.",
+          "cap"
         ],
         "format": "short",
-        "explanation": "Дан говорит о боли в голове."
+        "explanation": "Capul означает «голова»."
       }
     ]
   },
@@ -649,11 +658,6 @@
       "note": "нейтр."
     },
     {
-      "ro": "Aveți ceva fără rețetă?",
-      "ru": "У вас есть что-нибудь без рецепта?",
-      "note": "на «вы»"
-    },
-    {
       "ro": "De câte ori pe zi?",
       "ru": "Сколько раз в день?",
       "note": "нейтр."
@@ -662,6 +666,11 @@
       "ro": "Înainte sau după masă?",
       "ru": "До или после еды?",
       "note": "нейтр."
+    },
+    {
+      "ro": "Aveți ceva fără rețetă?",
+      "ru": "У вас есть что-нибудь без рецепта?",
+      "note": "на «вы»"
     },
     {
       "ro": "Mă simt bine.",
@@ -687,8 +696,8 @@
     }
   ],
   "recovery": [
-    "După sport. Ce te doare? Как скажешь, что болит нога? [Mă doare piciorul.]",
-    "La intrare. Как спросишь, открыто ли сейчас? [E deschis acum?|Este deschis acum?|Aveți deschis acum?|Sunteți deschiși acum?]"
+    "După plimbare. Ce te doare? Как скажешь, что болит нога? [Mă doare piciorul.]",
+    "La telefon. Как спросишь, открыта ли сейчас аптека? [Farmacia e deschisă acum?|Farmacia este deschisă acum?|E deschisă farmacia acum?|Este deschisă farmacia acum?|E deschisă acum farmacia?|Este deschisă acum farmacia?|E deschis acum?|Este deschis acum?|Aveți deschis acum?|Sunteți deschiși acum?|E deschisă acum?|Este deschisă acum?]"
   ],
   "coverage": {
     "G.A0.18.o1": {
@@ -703,7 +712,7 @@
       "transferPrompt": "Скажи врачу, что после прогулки болит спина."
     },
     "G.A0.18.o2": {
-      "section": "usage",
+      "section": "contrasts",
       "example": "Aveți ceva fără rețetă?",
       "genre": "Вопрос у стойки",
       "source": {
@@ -715,7 +724,7 @@
     }
   },
   "mission": {
-    "action": "Найди аптеку по вывеске и проговори вопрос фармацевту.",
+    "action": "Найди вывеску аптеки. Произнеси вопрос о покупке без рецепта.",
     "ro": "Aveți ceva fără rețetă?",
     "ru": "У вас есть что-нибудь без рецепта?"
   }

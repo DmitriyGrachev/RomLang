@@ -30,32 +30,33 @@
       "key": "meaning",
       "title": "Ответь на звонок",
       "body": [
-        "Bună ziua! Так можно начать разговор по телефону.",
-        "В словах Am o comandă pentru dumneavoastră узнай comandă — «заказ»."
+        "Sunt curierul. — Я курьер. Днём ответь вежливым приветствием.",
+        "Comandă значит «заказ»."
       ]
     },
     {
       "key": "formation",
-      "title": "Расслышь, где курьер",
+      "title": "Назови адрес",
       "body": [
-        "В jos буква j звучит примерно как «ж». В ușă слышится «ш».",
-        "Сравни Sunt jos и La ce apartament? Курьер сообщает, где он, и спрашивает номер квартиры."
+        "В jos слышно «ж», в ușă — «ш».",
+        "Перед номером к apartament и etaj добавь -ul. Apartamentul zece, etajul doi. — Квартира десять, второй этаж.",
+        "1 — unu, 2 — doi, 5 — cinci, 7 — șapte, 10 — zece."
       ]
     },
     {
       "key": "usage",
-      "title": "Назови квартиру и этаж",
+      "title": "Открой дверь и проверь доставку",
       "body": [
-        "У конкретного предмета в конце названия может появиться -ul. Сравни apartament → apartamentul и colet → coletul.",
-        "Назови этаж по табличке. Если уже открываешь дверь, скажи Vă deschid. Для оплаты картой скажи Plătesc cu cardul."
+        "Этаж назови по табличке. Plătesc cu cardul. — Плачу́ картой.",
+        "Comandă livrată — «Заказ доставлен». Am primit comanda. — Я получил заказ."
       ]
     },
     {
       "key": "contrasts",
       "title": "Договорись о передаче",
       "body": [
-        "Курьер спрашивает, кто подойдёт к двери. Cobor acum означает, что ты спустишься сам.",
-        "Если удобнее получить заказ наверху, уточни место словами la ușă."
+        "Не расслышал? Nu înțeleg. Puteți să repetați? — Не понимаю. Можете повторить?",
+        "Coletul — посылка, comanda — заказ."
       ]
     }
   ],
@@ -122,13 +123,13 @@
     },
     {
       "ro": "Am plătit deja.",
-      "ru": "Я уже заплатил(а).",
-      "why": "Deja означает, что оплата уже прошла."
+      "ru": "Я уже заплатил.",
+      "why": "Deja значит «уже»."
     },
     {
       "ro": "Plătesc cu cardul.",
-      "ru": "Плачу картой.",
-      "why": "Cu cardul называет способ оплаты."
+      "ru": "Плачу́ картой.",
+      "why": "Cu cardul означает «картой»."
     }
   ],
   "vocabulary": [
@@ -174,12 +175,12 @@
     },
     {
       "ro": "Am plătit deja.",
-      "ru": "Я уже заплатил(а).",
+      "ru": "Я уже заплатил.",
       "note": "Нейтрально."
     },
     {
       "ro": "Plătesc cu cardul.",
-      "ru": "Плачу картой.",
+      "ru": "Плачу́ картой.",
       "note": "Нейтрально."
     }
   ],
@@ -211,7 +212,8 @@
     }
   ],
   "selfExplanation": [
-    "Что ты скажешь, если сам идёшь за заказом?"
+    "Что ты скажешь, если сам идёшь за заказом?",
+    "Что значит статус Comandă livrată?"
   ],
   "exercises": [
     {
@@ -221,11 +223,11 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Bună ziua! Sunt curierul.» Что он привёз?",
+      "prompt": "«Sunt curierul.» Что привёз курьер?",
       "answers": [
         "Заказ"
       ],
-      "hint": "Прислушайся к названию доставки.",
+      "hint": "Послушай, что у курьера.",
       "explanation": "Comandă означает заказ, который курьер привёз для тебя.",
       "audio": "Am o comandă pentru dumneavoastră.",
       "choices": [
@@ -241,13 +243,13 @@
       "mode": "practice",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Bună ziua! Am o comandă.» Поздоровайся.",
+      "prompt": "Apel de la curier · Поздоровайся днём.",
       "answers": [
         "Bună ziua!"
       ],
-      "hint": "Ответь на дневное приветствие.",
+      "hint": "Начни разговор вежливо.",
       "explanation": "Bună ziua подходит для вежливого ответа днём.",
-      "audio": "Bună ziua! Am o comandă.",
+      "audio": "Alo? Sunt curierul.",
       "choices": [
         "Mulțumesc!",
         "La revedere!",
@@ -262,11 +264,11 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "«Unde sunteți?» Ты курьер внизу у домофона.",
+      "prompt": "«Unde sunteți?» Ты внизу у домофона.",
       "answers": [
         "Sunt jos, la interfon."
       ],
-      "hint": "Назови место у входа.",
+      "hint": "Сначала скажи, что ты внизу.",
       "explanation": "Jos означает «внизу», а la interfon уточняет место встречи.",
       "tokens": [
         "la",
@@ -283,11 +285,11 @@
       "mode": "practice",
       "template": "T4",
       "kind": "choice",
-      "prompt": "«Sunt la intrare.» Спроси, в какую квартиру.",
+      "prompt": "La intrare · Ты курьер. Уточни номер квартиры.",
       "answers": [
         "La ce apartament?"
       ],
-      "hint": "Нужен вопрос о номере.",
+      "hint": "Спроси, куда доставить заказ.",
       "explanation": "La ce apartament спрашивают, чтобы узнать номер квартиры.",
       "choices": [
         "Sunt jos, la interfon.",
@@ -303,14 +305,18 @@
       "mode": "practice",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«La ce apartament? La ce etaj?» Квартира десять, второй этаж.",
+      "prompt": "«La ce apartament? La ce etaj?» Квартира 10, этаж 2.",
       "answers": [
         "Apartamentul zece, etajul doi.",
         "Apartamentul zece, la etajul doi.",
-        "La apartamentul zece, etajul doi."
+        "La apartamentul zece, etajul doi.",
+        "La apartamentul zece, la etajul doi.",
+        "Apartamentul 10, etajul 2.",
+        "Apartamentul 10 etajul 2.",
+        "Apartamentul zece etajul doi."
       ],
       "hint": "Начни с квартиры.",
-      "explanation": "После apartamentul назови десять, после etajul — два.",
+      "explanation": "Zece означает десять, а doi указывает второй этаж.",
       "acceptMissingMarks": true
     },
     {
@@ -320,7 +326,7 @@
       "mode": "practice",
       "template": "T6",
       "kind": "transform",
-      "prompt": "«Bună ziua! Sunt la interfon.» Запиши ответ жильца.",
+      "prompt": "«Sunt la interfon.» Запиши ответ жильца.",
       "answers": [
         "Vă deschid."
       ],
@@ -336,13 +342,13 @@
       "mode": "practice",
       "template": "T1",
       "kind": "choice",
-      "prompt": "«Comandă livrată». Послушай клиента. Что означает статус?",
+      "prompt": "Istoricul comenzilor · Что подтвердил клиент?",
       "answers": [
         "Заказ доставлен"
       ],
-      "hint": "Посмотри, завершилась ли доставка.",
-      "explanation": "Livrată означает, что курьер уже передал заказ.",
-      "audio": "Am primit comanda. Mulțumesc!",
+      "hint": "Что произошло с заказом?",
+      "explanation": "Am primit значит «я получил». Comandă livrată — «Заказ доставлен».",
+      "audio": "Am primit comanda.",
       "choices": [
         "Курьер выехал",
         "Заказ отменён",
@@ -356,11 +362,11 @@
       "mode": "practice",
       "template": "T3",
       "kind": "transform",
-      "prompt": "«Sunt la ușă. Cum plătiți?» Скажи, что платишь картой.",
+      "prompt": "«Cum plătiți?» Ответь, что платишь картой.",
       "answers": [
         "Plătesc cu cardul."
       ],
-      "hint": "Вспомни способ оплаты на кассе.",
+      "hint": "Назови способ оплаты.",
       "explanation": "Cu cardul означает оплату картой при получении.",
       "tokens": [
         "cu",
@@ -376,13 +382,21 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Sunt jos, la interfon.» Скажи, что не понимаешь, и вежливо попроси повторить.",
+      "prompt": "Interfon · Скажи, что не понимаешь. Вежливо попроси повторить.",
       "answers": [
         "Nu înțeleg. Puteți să repetați?",
-        "Nu înțeleg. Puteți repeta?"
+        "Nu înțeleg. Puteți repeta?",
+        "Nu înțeleg. Puteți să repetați, vă rog?",
+        "Nu înțeleg. Puteți repeta, vă rog?",
+        "Nu înțeleg, puteți să repetați?",
+        "Nu înțeleg, puteți repeta?",
+        "Nu înțeleg. Repetați, vă rog.",
+        "Nu înțeleg. Mai spuneți o dată, vă rog.",
+        "Nu înțeleg, puteți să repetați, vă rog?",
+        "Nu înțeleg, puteți repeta, vă rog?"
       ],
-      "hint": "Скажи о затруднении и задай вопрос.",
-      "explanation": "Puteți делает просьбу повторить вежливой при разговоре с незнакомцем.",
+      "hint": "После объяснения задай вежливый вопрос.",
+      "explanation": "С Puteți просьба повторить звучит вежливо.",
       "audio": "Sunt jos, la interfon.",
       "acceptMissingMarks": true
     },
@@ -393,7 +407,7 @@
       "mode": "practice",
       "template": "T7",
       "kind": "transform",
-      "prompt": "«Sunt la interfon.» Скажи, что сейчас спустишься.",
+      "prompt": "La intrare · Скажи, что сейчас спустишься.",
       "answers": [
         "Cobor acum.",
         "Acum cobor."
@@ -410,7 +424,7 @@
       "mode": "control",
       "template": "T2",
       "kind": "choice",
-      "prompt": "«Ce număr formez la interfon?» Квартира пять.",
+      "prompt": "La interfon · Назови квартиру номер пять.",
       "answers": [
         "Apartamentul cinci."
       ],
@@ -431,11 +445,17 @@
       "mode": "control",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Vin cu mobila. Unde urc?» Квартира два, этаж один.",
+      "prompt": "«Vin cu mobila.» Квартира 2, этаж 1.",
       "answers": [
         "Apartamentul doi, etajul unu.",
         "Apartamentul doi, la etajul unu.",
-        "La apartamentul doi, etajul unu."
+        "La apartamentul doi, etajul unu.",
+        "La apartamentul doi, la etajul unu.",
+        "Apartamentul 2, etajul 1.",
+        "Apartamentul 2 etajul 1.",
+        "Apartamentul doi etajul unu.",
+        "Apartamentul doi, etajul întâi.",
+        "La apartamentul doi, la etajul întâi."
       ],
       "hint": "Уточни оба номера для грузчика.",
       "explanation": "Doi относится к квартире, а unu указывает этаж.",
@@ -468,9 +488,13 @@
       "answers": [
         "Lăsați comanda la ușă, vă rog.",
         "Vă rog să lăsați comanda la ușă.",
-        "La ușă, vă rog."
+        "La ușă, vă rog.",
+        "Lăsați comanda la ușă.",
+        "Lăsați la ușă, vă rog.",
+        "Vă rog, lăsați comanda la ușă.",
+        "La ușă."
       ],
-      "hint": "Уточни место и добавь «пожалуйста».",
+      "hint": "Уточни место получения.",
       "explanation": "Comanda означает конкретный заказ, а la ușă указывает место.",
       "acceptMissingMarks": true
     },
@@ -481,11 +505,15 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Sunt instalatorul. Unde vin?» Квартира один, этаж два.",
+      "prompt": "«Sunt instalatorul.» Квартира 1, этаж 2.",
       "answers": [
         "Apartamentul unu, etajul doi.",
+        "Apartamentul unu, la etajul doi.",
         "La apartamentul unu, etajul doi.",
-        "Apartamentul unu, la etajul doi."
+        "La apartamentul unu, la etajul doi.",
+        "Apartamentul 1, etajul 2.",
+        "Apartamentul 1 etajul 2.",
+        "Apartamentul unu etajul doi."
       ],
       "hint": "Сначала назови квартиру мастеру.",
       "explanation": "Unu называет квартиру, а doi обозначает второй этаж.",
@@ -498,21 +526,23 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "«Urc cu pizza?» Откажись и скажи, что сейчас спустишься.",
+      "prompt": "«Urc cu pizza?» Ответь «Нет, сейчас спущусь».",
       "answers": [
         "Nu, cobor acum.",
         "Nu, acum cobor.",
-        "Nu, mulțumesc. Cobor acum."
+        "Nu, mulțumesc. Cobor acum.",
+        "Nu, mulțumesc. Acum cobor.",
+        "Nu. Cobor acum."
       ],
       "hint": "Начни с отказа.",
-      "explanation": "Nu отменяет подъём курьера, ведь ты сам спустишься.",
+      "explanation": "Nu значит «нет», а cobor указывает движение вниз.",
       "acceptMissingMarks": true
     }
   ],
   "listening": {
     "title": "Ответь курьеру у домофона",
     "script": "Dan: Alo, bună ziua! Sunt curierul.\nAna: Bună ziua!\nDan: Sunt jos, la interfon.\nAna: Nu înțeleg. Puteți să repetați?\nDan: Sunt la interfon.\nAna: Cobor acum.",
-    "transferScript": "Mara: Am o comandă pentru dumneavoastră. La ce apartament?\nIon: Apartamentul zece, etajul doi.\nMara: Unde las coletul?\nIon: Lăsați coletul la ușă, vă rog.",
+    "transferScript": "Mara: Am un colet pentru dumneavoastră. La ce apartament?\nIon: Apartamentul zece, etajul doi.\nMara: Unde las coletul?\nIon: Lăsați coletul la ușă, vă rog.",
     "questions": [
       {
         "prompt": "Кто звонит?",
@@ -520,20 +550,22 @@
           "curierul",
           "curier"
         ],
-        "explanation": "Dan представляется словами Sunt curierul.",
+        "explanation": "Курьер говорит Sunt curierul.",
         "format": "short"
       },
       {
-        "prompt": "У чего стоит Дан?",
+        "prompt": "Где стоит курьер?",
         "answers": [
           "la interfon",
-          "interfon"
+          "interfon",
+          "jos",
+          "jos, la interfon"
         ],
         "explanation": "Он дважды говорит la interfon.",
         "format": "short"
       },
       {
-        "prompt": "Когда Ана спустится?",
+        "prompt": "Когда спустятся за заказом?",
         "answers": [
           "acum"
         ],
@@ -546,7 +578,9 @@
         "prompt": "Какая квартира?",
         "answers": [
           "zece",
-          "10"
+          "10",
+          "apartamentul zece",
+          "apartamentul 10"
         ],
         "explanation": "После apartamentul слышно zece.",
         "format": "short"
@@ -555,7 +589,9 @@
         "prompt": "Какой этаж?",
         "answers": [
           "doi",
-          "2"
+          "2",
+          "etajul doi",
+          "etajul 2"
         ],
         "explanation": "За словом etajul следует doi.",
         "format": "short"
@@ -600,13 +636,13 @@
       {
         "key": "accuracy",
         "label": "Точность",
-        "description": "Ты сохраняешь обращение на «вы»."
+        "description": "Ты говоришь о себе и уточняешь, когда спустишься."
       }
     ]
   },
   "writing": {
     "prompt": "Напиши курьеру в чат номер квартиры и этаж.",
-    "transferPrompt": "Напиши в чат магазина, что уже заплатил и сам спустишься.",
+    "transferPrompt": "Напиши курьеру, что заказ уже оплачен и ты сейчас спустишься.",
     "targetWords": [
       6,
       20
@@ -637,6 +673,11 @@
         "label": "Точность",
         "description": "Ты проверяешь окончания и знаки у румынских букв."
       }
+    ],
+    "transferPlan": [
+      "Поздоровайся.",
+      "Сообщи об оплате.",
+      "Скажи, что сейчас спустишься."
     ]
   },
   "sourceIds": [
@@ -645,8 +686,8 @@
     "cefr"
   ],
   "recovery": [
-    "«Aduc pachetul. La ce număr?» Как назвать квартиру семь? [Apartamentul șapte.]",
-    "«Unde pun florile?» Как попросить оставить цветы у двери? [La ușă, vă rog.|Lăsați florile la ușă, vă rog.]"
+    "«Pentru ce apartament e pachetul?» Как назвать квартиру семь? [Apartamentul șapte.|La apartamentul șapte.|Apartamentul 7.|La apartamentul 7.]",
+    "«Deschideți poarta?» Как ответить «Да, открываю вам»? [Da, vă deschid.|Da, vă deschid acum.|Da, vă deschid poarta.]"
   ],
   "coverage": {
     "G.A0.13.o1": {
@@ -658,7 +699,7 @@
         "url": "https://dexonline.ro/definitie/apartament",
         "note": "Значение и формы слова apartament в разговоре."
       },
-      "transferPrompt": "Объясни сборщику мебели, что квартира восемь на третьем этаже."
+      "transferPrompt": "Сообщи сборщику мебели номер квартиры и этаж по табличке у лифта."
     },
     "G.A0.13.o2": {
       "section": "contrasts",
@@ -669,11 +710,11 @@
         "url": "https://dexonline.ro/definitie/coborî",
         "note": "Значение и формы слова coborî в разговоре."
       },
-      "transferPrompt": "Сообщи водителю, что спустишься через пять минут."
+      "transferPrompt": "Скажи водителю, что спустишься к машине прямо сейчас."
     }
   },
   "mission": {
-    "action": "При ожидаемой доставке скажи курьеру, что сам спустишься.",
+    "action": "Если забираешь заказ внизу, скажи курьеру, что сейчас спустишься.",
     "ro": "Cobor acum.",
     "ru": "Сейчас спущусь."
   }
