@@ -1340,6 +1340,42 @@
     "chapterTitle": "Поздоровайся и поблагодари"
   },
   {
+    "word": "restaurantul",
+    "ru": "ресторан",
+    "note": "Существительное среднего рода restaurant с определённым артиклем -ul. La restaurantul hotelului — в ресторане отеля.",
+    "source": "A0: curated word/form",
+    "lemma": "restaurant",
+    "chapterId": "G.A1.06",
+    "chapterTitle": "Определённый артикль: cartea, omul, scaunele"
+  },
+  {
+    "word": "hotelului",
+    "ru": "отеля",
+    "note": "Здесь hotelului — форма слова hotel с определённым артиклем в родительном падеже единственного числа. Restaurantul hotelului — ресторан отеля.",
+    "source": "A0: curated word/form",
+    "lemma": "hotel",
+    "chapterId": "G.A2.05",
+    "chapterTitle": "Genitiv и dativ существительного"
+  },
+  {
+    "word": "micul",
+    "ru": "маленький",
+    "note": "Прилагательное mic стоит перед существительным dejun, поэтому определённый артикль -ul присоединяется к mic. Всё сочетание micul dejun означает «завтрак».",
+    "source": "A0: curated word/form",
+    "lemma": "mic",
+    "chapterId": "G.A1.07",
+    "chapterTitle": "Прилагательные и согласование"
+  },
+  {
+    "word": "dejun",
+    "ru": "в сочетании micul dejun — завтрак; отдельно — обед",
+    "note": "Существительное среднего рода. Poftiți la micul dejun! — Приглашаем вас на завтрак!",
+    "source": "A0: curated word/form",
+    "lemma": "dejun",
+    "chapterId": "G.A0.09",
+    "chapterTitle": "Поздоровайся и поблагодари"
+  },
+  {
     "word": "concert",
     "ru": "концерт",
     "note": "Существительное среднего рода. La concert — на концерте или на концерт.",
