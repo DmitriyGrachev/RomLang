@@ -1,6 +1,6 @@
 'use client';
 
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ContentLoadError, loadSearch } from '../../lib/course/content-client.ts';
 import { connectionMessage } from '../../lib/course/learning-transport.ts';
 import { loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath, type PathAction, type PathSection, type PathReturn, type PathSearchResult } from '../../lib/course/view-data/path.ts';
@@ -10,10 +10,36 @@ import type { Learning } from '../components/useLearning';
 import { ChapterTitle, PathLevel } from './path-level.tsx';
 import { Button } from '../ds/Button.tsx';
 import { replacePathReturn } from '../shell/routing.ts';
+import { useModal } from '../ds/useModal.ts';
 import './path.css';
 import './path-route.css';
 
-const ChapterReading = lazy(async () => ({ default: (await import('./lesson-reading.tsx')).ChapterReading }));
+const loadReader = () => import('./lesson-reading.tsx');
+
+export function PathReading({ load = loadReader, ...props }: {
+  load?: typeof loadReader;
+  id: string;
+  navigate: Navigate;
+  chapterTitles: ReadonlyMap<string, string>;
+  onClose: () => void;
+}) {
+  const reader = usePathContent(load);
+  const dialog = useModal(!reader.value);
+  const returnLabel = 'Вернуться к пути';
+  if (reader.value) return <reader.value.ChapterReading {...props} returnLabel={returnLabel} />;
+  return <dialog ref={dialog} className="rl-ds rl-path-error" aria-label="Полное объяснение"
+    style={{margin: 'auto', padding: '1rem', background: 'var(--rl-ds-surface)', color: 'var(--rl-ds-ink)'}}
+    onCancel={event => {
+      event.preventDefault();
+      props.onClose();
+    }}>
+    <Button onClick={props.onClose}>{returnLabel}</Button>
+    {'error' in reader ? <>
+      <p role="alert">Не удалось открыть объяснение.</p>
+      <Button onClick={reader.retry}>Повторить загрузку</Button>
+    </> : <p role="status">Открываем объяснение…</p>}
+  </dialog>;
+}
 
 export function withReading(section: PathSection): PathSection {
   const title = 'Читать объяснение';
@@ -153,11 +179,9 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
 
   if (!level) return <p>Главы пока недоступны.</p>;
   return <>
-    {reading && <Suspense fallback={<p role="status">Открываем объяснение…</p>}>
-      <ChapterReading id={reading} navigate={navigate} returnLabel="Вернуться к пути"
-        chapterTitles={new Map(index.deep.map(item => [item.id, item.title]))}
-        onClose={() => setReading(undefined)} />
-    </Suspense>}
+    {reading && <PathReading id={reading} navigate={navigate}
+      chapterTitles={new Map(index.deep.map(item => [item.id, item.title]))}
+      onClose={() => setReading(undefined)} />}
     <div className="rl-path-search" role="search">
       <label htmlFor="rl-path-query">Поиск по курсу</label>
       <input className="rl-ds-input" id="rl-path-query" type="search" value={query} maxLength={200}

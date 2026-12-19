@@ -168,6 +168,10 @@ test('Reference fetches on focus or input, retries, opens a section and filters 
   assert.equal(calls.filter(path => path === textbook).length, 3);
 
   const loaded = render();
+  const searchHtml = renderToStaticMarkup(loaded);
+  assert.match(searchHtml, /role="search" aria-label="Поиск по учебнику"/);
+  assert.match(searchHtml, /aria-describedby="rl-reference-search-status"/);
+  assert.match(searchHtml, /id="rl-reference-search-status" role="status" aria-atomic="true"/);
   const resultList = elements(loaded).find(node => node.props['aria-label'] === 'Результаты поиска')!;
   const chapterLink = elements(resultList).find(node => node.type === 'a')!;
   assert.equal(chapterLink.props.href, '?page=reference&id=G.A2.09%7Etextbook-formation');
@@ -183,6 +187,12 @@ test('Reference fetches on focus or input, retries, opens a section and filters 
   reading.props.onClose();
   assert.equal(elements(render()).find(node => node.props.onClose), undefined);
   assert.ok(elements(render()).some(node => node.props.href === chapterLink.props.href));
+  const queryInput = elements(render()).find(node => node.props.type === 'search')!;
+  assert.match(renderToStaticMarkup(queryInput), /value="te-am sunat"/);
+  queryInput.props.onChange!({ target: { value: 'zzzqqq' } });
+  assert.match(renderToStaticMarkup(render()), /Совпадений нет/);
+  queryInput.props.onChange!({ target: { value: '' } });
+  assert.doesNotMatch(renderToStaticMarkup(render()), /Совпадений нет|Результаты поиска/);
   await t.test('Reference shows housing suggestions at all levels and A1', () => {
     const changeQuery = elements(loaded).find(node => node.props.type === 'search')!.props.onChange!;
     const changeLevel = elements(loaded).find(node => node.type === 'select')!.props.onChange!;
@@ -226,6 +236,11 @@ test('Из Сегодня карта открывается сразу, из с�
     render().find(node => node.props.children === title)!.props.onClick!();
     const dialog = render().find(node => node.props.title === title);
     assert.ok(dialog?.props.onClose);
+    if (title === 'Как устроена грамматика') {
+      const guide = renderToStaticMarkup(dialog.props.children);
+      assert.match(guide, /<article class="grammar-system">/);
+      assert.match(guide, /Поменяй участника и сравни форму/);
+    }
     dialog.props.onClose();
     assert.ok(!render().some(node => node.props.onClose));
   }

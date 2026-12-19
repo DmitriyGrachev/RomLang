@@ -15,7 +15,8 @@ import { Panel } from '../ds/Panel.tsx';
 import { ChapterReading, ReadingDialog } from './lesson-reading.tsx';
 import { LessonExample, ReadingContents } from './lesson-article.tsx';
 import { textbookAnchor } from '../../lib/course/textbook.ts';
-import { GrammarGuide, MixedText, referenceLink } from './reference-text.tsx';
+import GrammarSystemGuide from '../components/GrammarSystemGuide.tsx';
+import { MixedText, referenceLink } from './reference-text.tsx';
 import './reference.css';
 
 const loadMaterials = async () => {
@@ -125,7 +126,7 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
     {guide && <ReadingDialog title={guide === 'romanian-map' ? 'Карта румынского' : 'Как устроена грамматика'}
       returnLabel="Вернуться в справочник" onClose={closeReader}>
       {guide === 'grammar-guide'
-        ? <GrammarGuide navigate={(page, id) => page === 'deep' && id ? setReading(id) : navigate(page, id)} />
+        ? <GrammarSystemGuide embedded navigate={(page, id) => page === 'deep' && id ? setReading(id) : navigate(page, id)} />
         : map.failed ? <LoadError message="Не удалось загрузить карту." retry={map.retry} />
           : map.value ? <RomanianMap topics={map.value} read={setReading} />
             : <p role="status">Загружаем карту…</p>}
@@ -133,11 +134,11 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
     {reading && <ChapterReading id={reading} navigate={navigate} chapterTitles={materials.value?.titles}
       returnLabel={guide === 'romanian-map' ? 'Вернуться к карте' : guide ? 'Вернуться к обзору' : 'Вернуться в справочник'}
       onClose={closeReader} />}
-    <div role="search" className="rl-reference-search">
+    <div role="search" aria-label="Поиск по учебнику" className="rl-reference-search">
       <div className="rl-reference-fields">
         <label>
           Поиск по учебнику
-          <input className="rl-ds-input" type="search" value={query} maxLength={200}
+          <input className="rl-ds-input" type="search" aria-describedby="rl-reference-search-status" value={query} maxLength={200}
             placeholder="Например, te-am или согласование"
             onFocus={() => setSearchStarted(true)}
             onChange={event => {
@@ -154,7 +155,7 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
           </select>
         </label>
       </div>
-      <p role="status" aria-atomic="true" className="rl-reference-meta">
+      <p id="rl-reference-search-status" role="status" aria-atomic="true" className="rl-reference-meta">
         {searchStarted && !search.failed && (search.value
           ? searching && (resultCount
             ? russianCount(resultCount, ['результат', 'результата', 'результатов'])
