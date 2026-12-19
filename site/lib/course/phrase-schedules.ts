@@ -43,6 +43,7 @@ export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog) {
   return [...first].flatMap(([id, start]) => (['recognition', 'recall'] as const).map(mode => {
     const key = wordReviewKey(id, mode);
     const state = snapshot.wordReviews[key];
-    return {id, key, mode, state, due: state?.due ?? new Date(start).toISOString()};
+    const due = state && Date.parse(state.due) >= start ? state.due : new Date(start).toISOString();
+    return {id, key, mode, state, due};
   }));
 }
