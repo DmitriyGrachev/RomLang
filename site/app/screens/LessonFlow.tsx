@@ -19,6 +19,7 @@ import type {Learning} from '../components/useLearning';
 import {Button} from '../ds/Button.tsx';
 import {AnswerDetail} from '../components/AnswerDetail.tsx';
 import {ChoiceOptions} from '../ds/ChoiceOptions.tsx';
+import {LessonMission} from './today/MissionCard.tsx';
 import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio} from './lesson-audio.tsx';
@@ -641,6 +642,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           </div>
           <AudioRecorder scopeId={chapter.id}/>
         </section>}
+        {isPhrase && confirmed && <LessonMission chapterId={chapter.id}/>}
         {isPhrase && confirmed && navigate && <>
           {soundChapterId && <Button onClick={() => go('learn', soundChapterId)}>Подробнее о звуках</Button>}
           {grammarChapterId && <Button onClick={() => go('learn', grammarChapterId)}>Продолжить изучение правила</Button>}

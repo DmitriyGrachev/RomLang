@@ -8,6 +8,7 @@ const site = new URL('../../', import.meta.url);
 const jsx = new Set([
   'screens/TodayPage.tsx',
   'screens/today/Constellation.tsx',
+  'screens/today/MissionCard.tsx',
   'screens/today/WordChips.tsx',
   'screens/ReviewPage.tsx',
   'screens/LessonFlow.tsx',
@@ -28,7 +29,7 @@ const jsx = new Set([
   'components/StudyDiagnostic.tsx',
 ].map(path => new URL(path, app).href));
 const css = new Set([
-  'ds/tokens.css', 'screens/today.css', 'screens/lesson.css', 'screens/path.css', 'screens/path-route.css',
+  'ds/tokens.css', 'screens/today.css', 'screens/today/mission.css', 'screens/lesson.css', 'screens/path.css', 'screens/path-route.css',
   'screens/progress.css', 'screens/review.css', 'screens/lesson-reading.css',
 ].map(path => new URL(path, app).href));
 

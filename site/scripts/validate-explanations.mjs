@@ -60,10 +60,11 @@ const chapters = LEVELS.flatMap((level) => {
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
 });
 for (const chapter of chapters) {
-  if (chapter.profile !== 'phrase') continue;
+  const phrase = chapter.profile === 'phrase';
   for (const exercise of chapter.exercises) {
-    for (const code of explanationIssues(exercise, true)) {
-      const problem = code === 'length' ? 'нужно 6–20 слов' : 'не найдена форма ответа или причина';
+    if (!phrase && (exercise.sinceSchedulePolicy ?? 1) < 5) continue;
+    for (const code of explanationIssues(exercise, phrase)) {
+      const problem = code === 'length' ? (phrase ? 'нужно 6–20 слов' : 'нужно 6–25 слов') : 'не найдена форма ответа или причина';
       console.error(`ERROR ${exercise.id}: разбор — ${problem}`);
       process.exitCode = 1;
     }

@@ -106,7 +106,7 @@ test('Enter не передаётся уроку, Escape закрывает то
 test('Чтение в Пути сохраняет урок и отдельную строку текстов', () => {
   const chapter = {id: 'G.A1.01'} as PathChapter;
   const rows = ['lesson', 'reading'].map(key => ({key, title: key, actions: []}));
-  const section: PathSection = {id: 'first', level: 'A1', title: '', entries: [{chapter, rows}], end: []};
+  const section: PathSection = {id: 'first', optional: false, level: 'A1', title: '', entries: [{chapter, rows}], end: []};
   const result = withReading(section).entries[0].rows;
   assert.deepEqual(result.map(row => row.key), ['lesson', 'explanation', 'reading']);
   assert.deepEqual(result[1].actions, [{title: 'Читать объяснение', page: 'reading', id: chapter.id}]);

@@ -214,6 +214,10 @@ export function computeChapterMetrics(chapter, coverage = { uncovered: [], nowhe
   // All exercises (incl. kind 'explain') form the denominator of the template shares, as in the audit (81% = 508/620 in A2);
   // coverage below skips 'explain' (no answer key).
   const exercises = chapter.exercises ?? [];
+  // The legacy floor measures the original prose. Short additions are checked
+  // per exercise for length and specificity, not rewarded for extra words.
+  const legacy = exercises.filter(e => (e.sinceSchedulePolicy ?? 1) < 5);
+  const measured = legacy.length ? legacy : exercises;
   return {
     ...(chapter.profile === 'phrase' ? { profile: 'phrase' } : {}),
     exercises: exercises.length,
@@ -227,7 +231,7 @@ export function computeChapterMetrics(chapter, coverage = { uncovered: [], nowhe
     templatedExplanationCount: duplicateCount(exercises.map(maskExplanation)),
     templatedHintShare: round(duplicateShare(exercises.map(maskHint))),
     templatedHintCount: duplicateCount(exercises.map(maskHint)),
-    meanExplanationWords: round(mean(exercises.map((e) => words(e.explanation))), 2),
+    meanExplanationWords: round(mean(measured.map((e) => words(e.explanation))), 2),
     uncoveredExercises: coverage.uncovered.length,
     uncoveredNowhere: coverage.nowhere.length,
     uncoveredIds: [...coverage.uncovered],

@@ -19,12 +19,14 @@ import { ProgressSegments } from '../ds/ProgressSegments.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
 import { SayButton } from '../ds/SayButton.tsx';
 import { referenceLink } from './reference-text.tsx';
+import { MissionCard } from './today/MissionCard.tsx';
 import { Constellation } from './today/Constellation.tsx';
 import { WordChips } from './today/WordChips.tsx';
 import '../ds/tokens.css';
 import './today.css';
 
-export function TodayPageContent({ data, navigate, retryReview, backupReminder, vocabulary }: {
+export function TodayPageContent({ data, navigate, retryReview, backupReminder, vocabulary, mission }: {
+  mission?: React.ReactNode;
   data: TodayData; navigate: Navigate; retryReview?: () => void; backupReminder?: boolean;
   /** Vocabulary of the current (or previous) chapter; the words of the day are picked from it. */
   vocabulary?: readonly VocabularyWord[];
@@ -100,7 +102,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
               </Button>
               {firstLesson && <nav className="rl-today-links" aria-label="С чего начать">
                 <a {...referenceLink(navigate, 'diagnostic')}>Уже учил румынский</a>
-                <a {...referenceLink(navigate, 'reference')}>Карта румынского</a>
+                <a {...referenceLink(navigate, 'reference', 'romanian-map')}>Карта румынского</a>
               </nav>}
             </Panel>
           )}
@@ -142,6 +144,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
               ))}
             </ol>
           </Panel>}
+          {mission}
           {!firstLesson && extra && <Panel>
             <h2>Дополнительно · {extra.title}</h2>
             <p>{extra.detail}</p>
@@ -270,6 +273,7 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   }, [vocabularyKey]);
   if (data && loaded && 'content' in loaded) {
     return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} backupReminder={backupReminder}
+      mission={<MissionCard snapshot={snapshot} accountScope={accountScope} date={data.date}/>}
       vocabulary={vocabulary?.ids === vocabularyKey ? vocabulary.words : undefined} />;
   }
 
