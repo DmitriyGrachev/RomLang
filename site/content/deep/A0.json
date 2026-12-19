@@ -1566,7 +1566,7 @@
       {
         "ro": "Da, una, vă rog.",
         "ru": "Да, один, пожалуйста.",
-        "note": "На «вы»"
+        "note": "На «вы», в ответ на предложение пакета"
       },
       {
         "ro": "Nu, mulțumesc.",
@@ -4459,7 +4459,8 @@
         "kind": "transform",
         "prompt": "«Acesta e autobuzul.» Спроси, идёт ли этот автобус к вокзалу.",
         "answers": [
-          "Autobuzul ăsta merge la gară?"
+          "Autobuzul ăsta merge la gară?",
+          "Merge autobuzul ăsta la gară?"
         ],
         "hint": "Укажи именно на этот автобус.",
         "explanation": "La gară обозначает направление к вокзалу.",
@@ -4467,9 +4468,10 @@
           "la",
           "merge",
           "gară?",
-          "unde",
+          "Merge",
           "ăsta",
-          "Autobuzul"
+          "Autobuzul",
+          "autobuzul"
         ]
       },
       {
@@ -5127,7 +5129,8 @@
         "kind": "transform",
         "prompt": "«Ce fel de apă doriți?» Попроси воду без газа.",
         "answers": [
-          "O apă plată, vă rog."
+          "O apă plată, vă rog.",
+          "Apă plată, vă rog."
         ],
         "hint": "Вспомни, как уточнить вид воды.",
         "explanation": "Plată указывает на воду без газа.",
@@ -5135,7 +5138,7 @@
           "vă",
           "plată,",
           "rog.",
-          "ceai",
+          "Apă",
           "apă",
           "O"
         ]
@@ -6824,7 +6827,10 @@
           "answers": [
             "răceală",
             "o răceală",
-            "Am o răceală."
+            "Am o răceală.",
+            "Are o răceală.",
+            "Este răcit.",
+            "E răcit."
           ],
           "format": "short",
           "explanation": "Răceală означает «простуда»."
@@ -6833,7 +6839,9 @@
           "prompt": "Как посетитель себя чувствует?",
           "answers": [
             "rău",
-            "Mă simt rău."
+            "Mă simt rău.",
+            "Se simte rău.",
+            "Nu se simte bine."
           ],
           "format": "short",
           "explanation": "Он говорит Mă simt rău — «Мне плохо»."
@@ -6843,7 +6851,8 @@
           "answers": [
             "gâtul",
             "Mă doare gâtul.",
-            "gât"
+            "gât",
+            "Îl doare gâtul."
           ],
           "format": "short",
           "explanation": "При простуде gâtul здесь значит «горло»."
@@ -6857,7 +6866,11 @@
             "Nu am.",
             "N-am.",
             "Nu, nu am.",
-            "Nu, n-am."
+            "Nu, n-am.",
+            "Nu are.",
+            "N-are.",
+            "Nu, nu are.",
+            "Nu, n-are."
           ],
           "format": "short",
           "explanation": "В конце покупатель отвечает Nu, nu am."
@@ -6876,7 +6889,8 @@
           "answers": [
             "capul",
             "Mă doare capul.",
-            "cap"
+            "cap",
+            "Îl doare capul."
           ],
           "format": "short",
           "explanation": "Capul означает «голова»."
@@ -7864,16 +7878,18 @@
         "kind": "transform",
         "prompt": "Mă auziți bine? Скажи «Я вас плохо слышу».",
         "answers": [
-          "Nu vă aud bine."
+          "Nu vă aud bine.",
+          "Eu nu vă aud bine."
         ],
-        "hint": "Начни с отрицания.",
+        "hint": "Поставь отрицание перед vă aud.",
         "explanation": "Nu перед vă aud указывает на плохую слышимость.",
         "tokens": [
           "bine.",
-          "eu",
+          "Eu",
           "aud",
           "vă",
-          "Nu"
+          "Nu",
+          "nu"
         ]
       },
       {
@@ -8278,7 +8294,9 @@
           "answers": [
             "curierul",
             "curier",
-            "Sunt curierul."
+            "Sunt curierul.",
+            "Este curierul.",
+            "E curierul."
           ],
           "format": "short",
           "explanation": "После приветствия слышно Sunt curierul."
@@ -8317,7 +8335,9 @@
             "mesajul",
             "un mesaj",
             "mesaj",
-            "Am primit mesajul."
+            "Am primit mesajul.",
+            "A primit mesajul.",
+            "A primit un mesaj."
           ],
           "format": "short",
           "explanation": "Он подтверждает получение словами Am primit mesajul."
@@ -8327,7 +8347,9 @@
           "answers": [
             "cinci",
             "cinci minute",
-            "în cinci minute"
+            "în cinci minute",
+            "Va suna în cinci minute.",
+            "Sună în cinci minute."
           ],
           "format": "short",
           "explanation": "В ответ звучит în cinci minute — «через пять минут»."

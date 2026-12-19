@@ -221,5 +221,5 @@ export const choiceA0Dialogs: AnswerNote[] = [
   ['G.A0.20.practice.07', 'Я пропустил звонок.', 'Я получил сообщение.', 'meaning',
     'Пропущенный звонок — apel pierdut. Ты слышишь Am primit mesajul — «Я получил сообщение».'],
   ['G.A0.20.control.01', 'Am primit poza.', 'Acum vă aud bine.', 'meaning',
-    'Am primit poza значит «Я получил фото». Тебя спрашивают, хорошо ли слышно собеседника.'],
+    'Am primit poza значит «Я получил фото». Собеседник спрашивает, слышишь ли ты его сейчас. Acum значит «сейчас».'],
 ];

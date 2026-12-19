@@ -572,7 +572,10 @@
         "answers": [
           "răceală",
           "o răceală",
-          "Am o răceală."
+          "Am o răceală.",
+          "Are o răceală.",
+          "Este răcit.",
+          "E răcit."
         ],
         "format": "short",
         "explanation": "Răceală означает «простуда»."
@@ -581,7 +584,9 @@
         "prompt": "Как посетитель себя чувствует?",
         "answers": [
           "rău",
-          "Mă simt rău."
+          "Mă simt rău.",
+          "Se simte rău.",
+          "Nu se simte bine."
         ],
         "format": "short",
         "explanation": "Он говорит Mă simt rău — «Мне плохо»."
@@ -591,7 +596,8 @@
         "answers": [
           "gâtul",
           "Mă doare gâtul.",
-          "gât"
+          "gât",
+          "Îl doare gâtul."
         ],
         "format": "short",
         "explanation": "При простуде gâtul здесь значит «горло»."
@@ -605,7 +611,11 @@
           "Nu am.",
           "N-am.",
           "Nu, nu am.",
-          "Nu, n-am."
+          "Nu, n-am.",
+          "Nu are.",
+          "N-are.",
+          "Nu, nu are.",
+          "Nu, n-are."
         ],
         "format": "short",
         "explanation": "В конце покупатель отвечает Nu, nu am."
@@ -624,7 +634,8 @@
         "answers": [
           "capul",
           "Mă doare capul.",
-          "cap"
+          "cap",
+          "Îl doare capul."
         ],
         "format": "short",
         "explanation": "Capul означает «голова»."

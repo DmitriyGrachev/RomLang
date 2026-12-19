@@ -204,16 +204,18 @@
       "kind": "transform",
       "prompt": "Mă auziți bine? Скажи «Я вас плохо слышу».",
       "answers": [
-        "Nu vă aud bine."
+        "Nu vă aud bine.",
+        "Eu nu vă aud bine."
       ],
-      "hint": "Начни с отрицания.",
+      "hint": "Поставь отрицание перед vă aud.",
       "explanation": "Nu перед vă aud указывает на плохую слышимость.",
       "tokens": [
         "bine.",
-        "eu",
+        "Eu",
         "aud",
         "vă",
-        "Nu"
+        "Nu",
+        "nu"
       ]
     },
     {
@@ -618,7 +620,9 @@
         "answers": [
           "curierul",
           "curier",
-          "Sunt curierul."
+          "Sunt curierul.",
+          "Este curierul.",
+          "E curierul."
         ],
         "format": "short",
         "explanation": "После приветствия слышно Sunt curierul."
@@ -657,7 +661,9 @@
           "mesajul",
           "un mesaj",
           "mesaj",
-          "Am primit mesajul."
+          "Am primit mesajul.",
+          "A primit mesajul.",
+          "A primit un mesaj."
         ],
         "format": "short",
         "explanation": "Он подтверждает получение словами Am primit mesajul."
@@ -667,7 +673,9 @@
         "answers": [
           "cinci",
           "cinci minute",
-          "în cinci minute"
+          "în cinci minute",
+          "Va suna în cinci minute.",
+          "Sună în cinci minute."
         ],
         "format": "short",
         "explanation": "В ответ звучит în cinci minute — «через пять минут»."

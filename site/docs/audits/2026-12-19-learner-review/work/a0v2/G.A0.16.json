@@ -265,7 +265,8 @@
       "kind": "transform",
       "prompt": "«Ce fel de apă doriți?» Попроси воду без газа.",
       "answers": [
-        "O apă plată, vă rog."
+        "O apă plată, vă rog.",
+        "Apă plată, vă rog."
       ],
       "hint": "Вспомни, как уточнить вид воды.",
       "explanation": "Plată указывает на воду без газа.",
@@ -273,7 +274,7 @@
         "vă",
         "plată,",
         "rog.",
-        "ceai",
+        "Apă",
         "apă",
         "O"
       ]

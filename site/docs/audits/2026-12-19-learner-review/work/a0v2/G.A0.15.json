@@ -257,7 +257,8 @@
       "kind": "transform",
       "prompt": "«Acesta e autobuzul.» Спроси, идёт ли этот автобус к вокзалу.",
       "answers": [
-        "Autobuzul ăsta merge la gară?"
+        "Autobuzul ăsta merge la gară?",
+        "Merge autobuzul ăsta la gară?"
       ],
       "hint": "Укажи именно на этот автобус.",
       "explanation": "La gară обозначает направление к вокзалу.",
@@ -265,9 +266,10 @@
         "la",
         "merge",
         "gară?",
-        "unde",
+        "Merge",
         "ăsta",
-        "Autobuzul"
+        "Autobuzul",
+        "autobuzul"
       ]
     },
     {
