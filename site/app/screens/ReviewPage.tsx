@@ -329,7 +329,8 @@ function useReviewProgress(
       guestEvents = [...guestEvents, ...writes];
       onGuestEvents(guestEvents);
     }
-    setWriteError('');
+    // Concurrent receipts may also report a failed write on a previous card.
+    if (expected === previous.portion) setWriteError('');
     return true;
   }
 
