@@ -52,3 +52,7 @@
 
 # Claude Code agent worktrees
 /.claude/worktrees/
+
+# Private course references and local source material
+/books/
+/site/.sources/
