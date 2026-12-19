@@ -2753,12 +2753,30 @@ test('LessonFlow hides empty language help where PracticeRun has no help', async
   flow.unmount();
 });
 
+// Membership from 2a77045 (content/romanian-glossary.json). Keep the actual entries
+// under test even when new dialogue forms are inserted anywhere in the glossary.
+const stage11Words = new Set(`
+  țară student mulțumesc aici cheie cafea carte masă telefon copil nou nevoie mâine an zi stradă parc pâine ceai
+  măr cuvânt dimineața seara eu tu el ea noi voi ei ele sunt ești este e suntem sunteți am ai are avem aveți au
+  citi citesc citești citește citim citiți nu da bună bun ziua acolo acasă o un Ana Paul Irina Dan Maria Ștefan
+  România București apoi afară și în cu pe la de fără lângă iar a doi două trei cinci șase șapte toți amândoi
+  alte prima primul numără arată caută scrie spune spun merge merg vine vin ia reîncepe repetă închide întreabă
+  învață răspunde verifică desenează cere ară ce cei caiet caietul curs cuvântul cuvinte cuvintele litera litere
+  nor numele pagină profesoara tablă geantă mărul pomi pom pâinea hotel hotelul job joc joi mere numărul sare sud
+  taxi cer chitară chitara cină ciorbă creioane cărți gel gheață ghete ghid ghidul ghiocel girafă copii copiii
+  copilul desenul nesilabic silabică studenți studenții transport vocală școală casă normal rar ajutor corectare
+  exemple exemplele fișe fișele greșeală pronunțare reluare scriere scrierea sens încercare
+`.trim().split(/\s+/u));
+const stage11Glossary = romanianGlossary.filter(entry => stage11Words.has(entry.word));
+
 test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, including retired prompts', () => {
   const phraseIds = new Set(deepChapters.filter(chapter => chapter.profile === 'phrase').map(chapter => chapter.id));
   assert.equal(phraseIds.size, 12);
+  assert.equal(stage11Glossary.length, 181);
+  assert.deepEqual(new Set(stage11Glossary.map(entry => entry.word)), stage11Words);
   // Both sources add matches even in older chapters. Reconstruct the old
   // vocabulary for this snapshot only, then exercise the full index below.
-  const previous = createGlossaryMatcher(romanianGlossary, {
+  const previous = createGlossaryMatcher(stage11Glossary, {
     words: languageIndex.words,
     phrases: languageIndex.phrases.filter(entry =>
       entry.source !== 'content/lexicon/phrases/A0.json' && !phraseIds.has(entry.scope ?? '')),
@@ -2787,9 +2805,13 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
 
 test('all practice help triggers match PracticeRun and the panel shows authored phrases and word notes', async () => {
   const matcher = await loadLessonLanguage();
+  const beforeDialogueWords = createGlossaryMatcher(stage11Glossary, languageIndex);
+  const dialogueWords = new Set(romanianGlossary.filter(entry => !stage11Words.has(entry.word)).map(entry => entry.word));
   let total = 0;
   let retired = 0;
-  let authored = 0;
+  let originalAuthored = 0;
+  let phraseChapterAuthored = 0;
+  let newlyCovered = 0;
   let empty = 0;
   for (const chapter of deepChapters) {
     for (const exercise of chapter.exercises.filter(exercise => exercise.mode === 'practice')) {
@@ -2806,6 +2828,15 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
         texts, chapterId: chapter.id, translation, onHelp: navigate, matcher,
       }));
       const legacyOffersHelp = legacyMarkup.includes('<summary>Слова и перевод задания</summary>');
+      assert.equal(legacyOffersHelp, Boolean(translation || legacy.phrases.length || legacy.words.length), id);
+      if (!translation && !legacy.phrases.length) {
+        const previous = beforeDialogueWords.visibleLanguageSupport(texts, chapter.id);
+        if (previous.words.length) assert.ok(legacyOffersHelp, id);
+        else if (legacyOffersHelp) {
+          assert.ok(legacy.words.some(({entry}) => dialogueWords.has(entry.word)), id);
+          newlyCovered++;
+        }
+      }
       if (!legacyOffersHelp) empty++;
 
       storage();
@@ -2830,7 +2861,19 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
         const note = definitions[position][1].match(/<p class="ro-lookup-note">([\s\S]*?)<\/p>/)?.[1];
         assert.equal(note, entry.note ? escaped(entry.note) : undefined, `${id} · ${legacy.words[position].surface}`);
       }
-      if (legacy.phrases.length) authored++;
+      if (legacy.phrases.length) {
+        if (chapter.profile === 'phrase') phraseChapterAuthored++;
+        else originalAuthored++;
+      }
+      if (id === 'G.A0.18.practice.10') {
+        // The pharmacy rewrite replaced the only prompt that lost a phrase match since 7072179.
+        const oldPrompt = 'Mă doare gâtul. Узнай, есть ли средство без рецепта.';
+        assert.deepEqual(visibleLanguageSupport([oldPrompt], chapter.id).phrases,
+          [{ro: 'Mă doare gâtul.', ru: 'У меня болит горло.'}], id);
+        assert.match(prompt, /^Medicament pentru răceală\./u);
+        assert.deepEqual(legacy.phrases, [], id);
+        assert.ok(legacy.words.some(({surface}) => surface === 'răceală'), id);
+      }
       if (legacyOffersHelp) {
         press(tree, 'Слова и перевод задания');
         const helps = run.sent.filter(event => event.payload.action === 'help');
@@ -2850,8 +2893,9 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   }
   assert.equal(total, 2425);
   assert.equal(retired, 71);
-  assert.equal(empty, 239);
-  assert.equal(authored, 793);
+  assert.equal(empty, 239 - newlyCovered);
+  assert.equal(originalAuthored, 746);
+  assert.equal(phraseChapterAuthored, 46);
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
