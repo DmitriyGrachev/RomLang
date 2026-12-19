@@ -34,6 +34,7 @@ test('all live A1 tasks have brief feedback and show the reason in full', () => 
       assert.ok(hint > 0 && hint <= 12, item.id);
       assert.ok(explanation >= 6 && explanation <= 20, item.id);
       for (const [pattern] of BANNED) {
+        assert.ok(pattern instanceof RegExp);
         for (const text of [item.prompt, item.hint ?? '', item.explanation]) {
           assert.doesNotMatch(text, pattern, item.id);
         }

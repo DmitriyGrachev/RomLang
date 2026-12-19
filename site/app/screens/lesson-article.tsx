@@ -32,7 +32,7 @@ export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boo
   const Heading = nested ? 'h5' : 'h2';
   return <>
     <Heading>{title}</Heading>
-    {table && <div className="rl-lesson-table" tabIndex={0} role="region" aria-label={title}>
+    {table && <div className="rl-lesson-table rl-lesson-brief-table" tabIndex={0} role="region" aria-label={title}>
       <table>
         <thead><tr>
           {table.headers.map((header, index) => <th key={index} scope="col">{header}</th>)}
@@ -146,7 +146,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
         .map(visual => <TheoryVisualFigure key={visual.id} visual={visual} />)}
       {chapter.forms.map((form, index) => <section key={index}>
         <h4 {...anchor(forms[index].key)}>{form.title}</h4>
-        <div className="rl-lesson-table" tabIndex={0} role="region" aria-label={form.title}>
+        <div className={chapter.brief ? "rl-lesson-table rl-lesson-brief-table" : "rl-lesson-table"} tabIndex={0} role="region" aria-label={form.title}>
           <table>
             <thead><tr>{form.headers.map((header, position) => <th key={position} scope="col">{header}</th>)}</tr></thead>
             <tbody>{form.rows.map((row, position) => <tr key={position}>

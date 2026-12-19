@@ -238,6 +238,10 @@
 .rl-lesson-table table { min-width: 100%; border-collapse: collapse; }
 .rl-lesson-table th { color: var(--rl-ds-ink-2); font-weight: 600; white-space: nowrap; }
 .rl-lesson-table tr:last-child td { border-bottom: 0; }
+.rl-lesson-brief-table td { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 480px) {
+  .rl-lesson-brief-table :is(td, th) { padding-inline: .375rem; }
+}
 /* Обычная зона нажатия 44px вылезает за строку таблицы и даёт лишнюю прокрутку. */
 .rl-lesson-table .rl-ds-say.rl-ds-button::before { inset: -6px; }
 
@@ -264,6 +268,7 @@
 
 /* The feedback sheet floats at the bottom in the exercise column's width. */
 .rl-ds-lesson .rl-ds-feedback-inner { max-width: 720px; }
+.rl-ds-lesson .rl-ds-feedback-copy { flex-grow: 1; }
 
 .rl-lesson-selfcheck-note {
   font-size: .8125rem;
