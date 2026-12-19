@@ -1,0 +1,724 @@
+{
+  "id": "G.A0.11",
+  "level": "A0",
+  "profile": "phrase",
+  "sinceSchedulePolicy": 5,
+  "strand": "Румынский для жизни в Бухаресте",
+  "title": "Ответь на кассе",
+  "summary": "Aveți card de fidelitate? — У вас есть карта лояльности? Ответь кассиру и выбери, как заплатишь.",
+  "soundChapterId": "G.A0.03",
+  "grammarChapterId": "G.A1.05",
+  "prerequisites": [],
+  "legacyLessonIds": [
+    "A1.21"
+  ],
+  "academyIds": [],
+  "objectives": [
+    {
+      "id": "G.A0.11.o1",
+      "label": "Ответить на вопрос о карте магазина или пакете",
+      "skill": "listening"
+    },
+    {
+      "id": "G.A0.11.o2",
+      "label": "Назвать способ оплаты и закончить покупку",
+      "skill": "speaking"
+    }
+  ],
+  "sections": [
+    {
+      "key": "meaning",
+      "title": "Как узнать карту магазина",
+      "body": [
+        "Слова de fidelitate подсказывают, что кассир спрашивает о скидках. Если карты нет, ответь Nu am. В разговоре часто слышно N-am."
+      ]
+    },
+    {
+      "key": "formation",
+      "title": "Как услышать слово «пакет»",
+      "body": [
+        "В конце pungă слышен короткий расслабленный звук ă, как в bună. Послушай вопрос кассира и ответ покупателя."
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "Как выбрать оплату",
+      "body": [
+        "После plătesc скажи cu cardul для карты. Если платишь наличными, добавь în numerar."
+      ]
+    },
+    {
+      "key": "contrasts",
+      "title": "Как ответить кассиру",
+      "body": [
+        "Кассир предлагает пакет. Слово pungă женского рода. Перед ним «один» звучит как o. Когда предмет уже назван, вместо o pungă скажи una."
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "title": "Ответь на кассе",
+      "headers": [
+        "Реплика",
+        "По-русски",
+        "Обращение и ситуация"
+      ],
+      "rows": [
+        [
+          "Aveți card de fidelitate?",
+          "У вас есть карта лояльности?",
+          "На «вы», на слух"
+        ],
+        [
+          "Nu am.",
+          "У меня нет.",
+          "Нейтрально"
+        ],
+        [
+          "Doriți o pungă?",
+          "Вам пакет?",
+          "На «вы», на слух"
+        ],
+        [
+          "Da, una, vă rog.",
+          "Да, один, пожалуйста.",
+          "На «вы»"
+        ],
+        [
+          "Nu, mulțumesc.",
+          "Нет, спасибо.",
+          "Нейтрально"
+        ],
+        [
+          "Plătesc cu cardul.",
+          "Плачу картой.",
+          "Нейтрально"
+        ],
+        [
+          "Plătesc în numerar.",
+          "Плачу наличными.",
+          "Нейтрально"
+        ],
+        [
+          "Doriți bonul?",
+          "Вам чек?",
+          "На «вы», на слух"
+        ],
+        [
+          "O zi bună!",
+          "Хорошего дня!",
+          "Нейтрально, на слух"
+        ],
+        [
+          "Mulțumesc, la fel!",
+          "Спасибо, и вам!",
+          "Нейтрально"
+        ]
+      ],
+      "note": "Cu cardul означает оплату картой, în numerar — наличными."
+    }
+  ],
+  "examples": [
+    {
+      "ro": "Aveți card de fidelitate?",
+      "ru": "У вас есть карта лояльности?",
+      "why": "На «вы», на слух. Это вопрос о карте магазина."
+    },
+    {
+      "ro": "Nu am.",
+      "ru": "У меня нет.",
+      "why": "Нейтрально. Из вопроса уже ясно, чего нет."
+    },
+    {
+      "ro": "Doriți o pungă?",
+      "ru": "Вам пакет?",
+      "why": "На «вы», на слух. Кассир предлагает пакет для покупок."
+    },
+    {
+      "ro": "Da, una, vă rog.",
+      "ru": "Да, один, пожалуйста.",
+      "why": "На «вы». Una заменяет название пакета."
+    },
+    {
+      "ro": "Nu, mulțumesc.",
+      "ru": "Нет, спасибо.",
+      "why": "Нейтрально. Благодарность смягчает отказ."
+    },
+    {
+      "ro": "Plătesc cu cardul.",
+      "ru": "Плачу картой.",
+      "why": "Нейтрально. Речь о банковской карте."
+    },
+    {
+      "ro": "Plătesc în numerar.",
+      "ru": "Плачу наличными.",
+      "why": "Нейтрально. Так платят купюрами или монетами."
+    },
+    {
+      "ro": "Doriți bonul?",
+      "ru": "Вам чек?",
+      "why": "На «вы», на слух. После оплаты кассир предлагает чек."
+    },
+    {
+      "ro": "O zi bună!",
+      "ru": "Хорошего дня!",
+      "why": "Нейтрально, на слух. Так прощаются днём."
+    },
+    {
+      "ro": "Mulțumesc, la fel!",
+      "ru": "Спасибо, и вам!",
+      "why": "Нейтрально. La fel возвращает доброе пожелание."
+    }
+  ],
+  "vocabulary": [
+    {
+      "ro": "Aveți card de fidelitate?",
+      "ru": "У вас есть карта лояльности?",
+      "note": "На «вы», на слух"
+    },
+    {
+      "ro": "Nu am.",
+      "ru": "У меня нет.",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Doriți o pungă?",
+      "ru": "Вам пакет?",
+      "note": "На «вы», на слух"
+    },
+    {
+      "ro": "Da, una, vă rog.",
+      "ru": "Да, один, пожалуйста.",
+      "note": "На «вы»"
+    },
+    {
+      "ro": "Nu, mulțumesc.",
+      "ru": "Нет, спасибо.",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Plătesc cu cardul.",
+      "ru": "Плачу картой.",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Plătesc în numerar.",
+      "ru": "Плачу наличными.",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Doriți bonul?",
+      "ru": "Вам чек?",
+      "note": "На «вы», на слух"
+    },
+    {
+      "ro": "O zi bună!",
+      "ru": "Хорошего дня!",
+      "note": "Нейтрально, на слух"
+    },
+    {
+      "ro": "Mulțumesc, la fel!",
+      "ru": "Спасибо, и вам!",
+      "note": "Нейтрально"
+    }
+  ],
+  "contrasts": [
+    {
+      "left": {
+        "ro": "Plătesc cu cardul.",
+        "ru": "Плачу картой.",
+        "why": "Нейтрально. Речь о банковской карте."
+      },
+      "right": {
+        "ro": "Plătesc în numerar.",
+        "ru": "Плачу наличными.",
+        "why": "Нейтрально. Так платят купюрами или монетами."
+      },
+      "why": "Cu cardul означает оплату картой, în numerar — наличными."
+    }
+  ],
+  "pitfalls": [
+    {
+      "wrong": "Da, unu, vă rog.",
+      "right": "Da, una, vă rog.",
+      "why": "Вместо существительного pungă нужна женская форма una."
+    },
+    {
+      "wrong": "Plătesc în cardul.",
+      "right": "Plătesc cu cardul.",
+      "why": "Перед cardul при оплате ставь cu."
+    }
+  ],
+  "selfExplanation": [
+    "Как отличишь вопрос о карте магазина от вопроса об оплате?"
+  ],
+  "exercises": [
+    {
+      "id": "G.A0.11.practice.01",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.loyalty",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "Supermarket • Casa rapidă. О чём вопрос?",
+      "answers": [
+        "О карте лояльности"
+      ],
+      "explanation": "De fidelitate указывает на карту постоянного покупателя.",
+      "hint": "Кассир ещё сканирует покупки.",
+      "audio": "Aveți card de fidelitate?",
+      "choices": [
+        "О способе оплаты",
+        "О пакете",
+        "О карте лояльности"
+      ]
+    },
+    {
+      "id": "G.A0.11.practice.02",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.no-card",
+      "mode": "practice",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "Ana: Aveți card de fidelitate? Карты нет.",
+      "answers": [
+        "Nu am."
+      ],
+      "explanation": "Nu am сообщает, что у тебя нет карты.",
+      "hint": "Ответь про наличие карты.",
+      "audio": "Aveți card de fidelitate?",
+      "choices": [
+        "Nu am.",
+        "Bună ziua!",
+        "Cu plăcere!"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.11.practice.03",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.one",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Dan: Doriți o pungă? Скажи «Да, один, пожалуйста».",
+      "answers": [
+        "Da, una, vă rog."
+      ],
+      "explanation": "Una заменяет уже названный пакет в ответе кассиру.",
+      "hint": "Кассир уже назвал предмет.",
+      "tokens": [
+        "vă",
+        "una,",
+        "rog.",
+        "Da,",
+        "unu,"
+      ]
+    },
+    {
+      "id": "G.A0.11.practice.04",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.ask",
+      "mode": "practice",
+      "template": "T4",
+      "kind": "choice",
+      "prompt": "Client: Bună ziua! Предложи пакет на «вы».",
+      "answers": [
+        "Doriți o pungă?"
+      ],
+      "explanation": "Doriți подходит для вежливого вопроса незнакомому покупателю.",
+      "hint": "Ты за кассой.",
+      "choices": [
+        "Vrei o pungă?",
+        "Aveți card de fidelitate?",
+        "Doriți o pungă?"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.11.practice.05",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.possession",
+      "mode": "practice",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Mara: Aveți cardul magazinului? Скажи «У меня нет».",
+      "answers": [
+        "Nu am.",
+        "N-am.",
+        "Eu nu am.",
+        "Eu n-am."
+      ],
+      "explanation": "Короткое N-am передаёт тот же смысл, что Nu am.",
+      "hint": "Кассир спрашивает о карте магазина.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.practice.06",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.bank",
+      "mode": "practice",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Dan: Cum plătiți? Запиши ответ покупателя.",
+      "answers": [
+        "Plătesc cu cardul."
+      ],
+      "explanation": "После plătesc сочетание cu cardul указывает на банковскую карту.",
+      "hint": "Вслушайся в способ оплаты.",
+      "audio": "Plătesc cu cardul.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.practice.07",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.cash",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "Casa de marcat • Plată. Как платит клиент?",
+      "answers": [
+        "Наличными деньгами"
+      ],
+      "explanation": "În numerar означает оплату купюрами или монетами.",
+      "hint": "Прислушайся к последнему слову.",
+      "audio": "Plătesc în numerar.",
+      "choices": [
+        "Банковской картой",
+        "Подарочным купоном",
+        "Наличными деньгами"
+      ]
+    },
+    {
+      "id": "G.A0.11.practice.08",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.decline",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Ana: Doriți o pungă? Вежливо откажись от пакета.",
+      "answers": [
+        "Nu, mulțumesc."
+      ],
+      "explanation": "После отказа nu благодарность делает ответ вежливее.",
+      "hint": "Поблагодари за предложение.",
+      "tokens": [
+        "mulțumesc.",
+        "Da,",
+        "Nu,"
+      ]
+    },
+    {
+      "id": "G.A0.11.practice.09",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.bag-pay",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Ana: Doriți o pungă? Попроси один пакет и скажи, что платишь наличными.",
+      "answers": [
+        "Da, una, vă rog. Plătesc în numerar.",
+        "O pungă, vă rog. Plătesc în numerar.",
+        "Una, vă rog. Plătesc în numerar.",
+        "Da, o pungă, vă rog. Plătesc în numerar.",
+        "Da, una, vă rog. Plătesc cash."
+      ],
+      "explanation": "Una указывает на один пакет из тех, что предложила кассир.",
+      "hint": "Сначала ответь про пакет, затем про оплату.",
+      "audio": "Doriți o pungă?",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.practice.10",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.good-day",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Ana: O zi bună! Поблагодари и пожелай того же.",
+      "answers": [
+        "Mulțumesc, la fel!",
+        "Mersi, la fel!"
+      ],
+      "explanation": "La fel возвращает кассиру пожелание хорошего дня.",
+      "hint": "Скажи «и вам» после спасибо.",
+      "audio": "O zi bună!",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.control.01",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.loyalty-kiosk",
+      "mode": "control",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "Librărie • Aveți cardul nostru? Скажи, что карты нет.",
+      "answers": [
+        "N-am card."
+      ],
+      "explanation": "N-am перед card сообщает об отсутствии карты покупателя.",
+      "hint": "У тебя нет карты книжного магазина.",
+      "audio": "Aveți cardul nostru?",
+      "choices": [
+        "N-am card.",
+        "Da, am.",
+        "Cu plăcere!"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.11.control.02",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.market",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Piață • Vreți o pungă? Скажи «Пакет, пожалуйста». Назови предмет.",
+      "answers": [
+        "O pungă, vă rog.",
+        "Vă rog, o pungă.",
+        "Da, o pungă, vă rog.",
+        "O pungă, vă rog frumos."
+      ],
+      "explanation": "Перед названием одного пакета нужна форма o.",
+      "hint": "Обратись к продавцу на «вы».",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.control.03",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.flowers",
+      "mode": "control",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Florărie • Cum achitați? Запиши ответ.",
+      "answers": [
+        "Cu cardul, mulțumesc."
+      ],
+      "explanation": "Cu cardul указывает, чем покупатель оплатит цветы.",
+      "hint": "Дослушай ответ до конца.",
+      "audio": "Cu cardul, mulțumesc.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.control.04",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.taxi",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Taxi • Card sau numerar? Скажи «Наличными, спасибо».",
+      "answers": [
+        "În numerar, mulțumesc.",
+        "Numerar, mulțumesc.",
+        "Cash, mulțumesc.",
+        "În numerar, mersi."
+      ],
+      "explanation": "Слово numerar означает наличные деньги при оплате поездки.",
+      "hint": "Речь о купюрах и монетах.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.retention.01",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.pharmacy",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Farmacie • Aveți card la noi? Скажи «У меня нет карты».",
+      "answers": [
+        "Nu am card.",
+        "N-am card.",
+        "Eu nu am card.",
+        "Eu n-am card."
+      ],
+      "explanation": "Перед card подходят обе формы отрицания наличия, полная и краткая.",
+      "hint": "Назови отсутствующий предмет.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.11.retention.02",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.cafe",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Cafenea • Cum doriți să plătiți? Скажи «Картой, пожалуйста».",
+      "answers": [
+        "Cu cardul, vă rog.",
+        "Vă rog, cu cardul."
+      ],
+      "explanation": "В просьбе о способе оплаты cu указывает на карту.",
+      "hint": "Платишь без наличных.",
+      "acceptMissingMarks": true
+    }
+  ],
+  "listening": {
+    "title": "Ответь на кассе",
+    "script": "Ana: Aveți card de fidelitate?\nDan: Nu am.\nAna: Doriți o pungă?\nDan: Da, una, vă rog. Plătesc cu cardul.\nAna: Doriți bonul?\nDan: Nu, mulțumesc.",
+    "transferScript": "Paul: Cum plătiți?\nMara: Plătesc în numerar.\nPaul: Doriți bonul?\nMara: Da, vă rog.\nPaul: O zi bună!\nMara: Mulțumesc, la fel!",
+    "questions": [
+      {
+        "prompt": "Есть ли у Дана карта лояльности?",
+        "answers": [
+          "нет",
+          "nu"
+        ],
+        "format": "short",
+        "explanation": "На первый вопрос Дан отвечает Nu am."
+      },
+      {
+        "prompt": "Сколько пакетов просит Дан?",
+        "answers": [
+          "один",
+          "una",
+          "один пакет"
+        ],
+        "format": "short",
+        "explanation": "Дан просит один пакет словом una."
+      },
+      {
+        "prompt": "Чем он платит?",
+        "answers": [
+          "картой",
+          "cu cardul"
+        ],
+        "format": "short",
+        "explanation": "Дан говорит Plătesc cu cardul."
+      }
+    ],
+    "transferQuestions": [
+      {
+        "prompt": "Как платит Мара?",
+        "answers": [
+          "наличными",
+          "în numerar"
+        ],
+        "format": "short",
+        "explanation": "Мара выбирает оплату в numerar."
+      },
+      {
+        "prompt": "Нужен ли ей чек?",
+        "answers": [
+          "да",
+          "da"
+        ],
+        "format": "short",
+        "explanation": "На вопрос о чеке Мара отвечает Da."
+      },
+      {
+        "prompt": "Кто первым желает хорошего дня?",
+        "answers": [
+          "Paul"
+        ],
+        "format": "short",
+        "explanation": "Паул говорит O zi bună!"
+      }
+    ],
+    "pace": "slow",
+    "transferPace": "normal"
+  },
+  "speaking": {
+    "prompt": "Ты у кассы. Скажи, что платишь картой.",
+    "model": "Plătesc cu cardul.",
+    "followUps": [
+      "Ответь, есть ли карта магазина.",
+      "Попроси пакет.",
+      "Ответь на пожелание хорошего дня."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Назвать способ оплаты и закончить покупку."
+      },
+      {
+        "key": "interaction",
+        "label": "Ответ",
+        "description": "Ответ подходит к последней реплике собеседника."
+      },
+      {
+        "key": "clarity",
+        "label": "Звучание",
+        "description": "В конце pungă слышен короткий расслабленный звук ă, как в bună. Послушай вопрос кассира и ответ покупателя."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Обращение подходит к ситуации."
+      }
+    ]
+  },
+  "writing": {
+    "prompt": "Напиши продавцу в чат. Попроси пакет и сообщи об оплате картой.",
+    "transferPrompt": "Напиши в магазин о заказе. Откажись от пакета и выбери наличные.",
+    "targetWords": [
+      3,
+      16
+    ],
+    "plan": [
+      "Поздоровайся с продавцом.",
+      "Уточни, нужен ли пакет.",
+      "Добавь фразу о способе оплаты."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Смысл",
+        "description": "Уточни, нужен ли пакет."
+      },
+      {
+        "key": "organisation",
+        "label": "Порядок",
+        "description": "Собеседнику понятно, с чего начинается разговор."
+      },
+      {
+        "key": "range",
+        "label": "Фразы",
+        "description": "Добавь фразу о способе оплаты."
+      },
+      {
+        "key": "accuracy",
+        "label": "Письмо",
+        "description": "Проверь знаки над буквами и под ними."
+      }
+    ]
+  },
+  "sourceIds": [
+    "doom",
+    "ubb-a1a2"
+  ],
+  "recovery": [
+    "Magazin de haine • Doriți și o pungă? Как отказаться и поблагодарить? [Nu, mulțumesc.|Nu, mersi.]",
+    "La chioșc • Cum plătiți? Как сказать «Наличными, пожалуйста»? [În numerar, vă rog.|Numerar, vă rog.|Cash, vă rog.]"
+  ],
+  "coverage": {
+    "G.A0.11.o1": {
+      "section": "formation",
+      "example": "Da, una, vă rog.",
+      "genre": "Покупка в булочной",
+      "source": {
+        "title": "dexonline · pungă",
+        "url": "https://dexonline.ro/definitie/pung%C4%83",
+        "note": "Значение и написание слова pungă в реплике."
+      },
+      "transferPrompt": "Тебе предлагают пакет для хлеба. Попроси один."
+    },
+    "G.A0.11.o2": {
+      "section": "contrasts",
+      "example": "Plătesc în numerar.",
+      "genre": "Оплата доставки",
+      "source": {
+        "title": "dexonline · numerar",
+        "url": "https://dexonline.ro/definitie/numerar",
+        "note": "Значение и написание слова numerar в реплике."
+      },
+      "transferPrompt": "Курьер спрашивает про оплату. Скажи, что заплатишь наличными."
+    }
+  },
+  "mission": {
+    "action": "На кассе вежливо откажись от ненужного пакета.",
+    "ro": "Nu, mulțumesc.",
+    "ru": "Нет, спасибо."
+  }
+}

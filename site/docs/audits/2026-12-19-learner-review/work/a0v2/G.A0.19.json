@@ -1,0 +1,713 @@
+{
+  "id": "G.A0.19",
+  "level": "A0",
+  "profile": "phrase",
+  "sinceSchedulePolicy": 5,
+  "strand": "Румынский для жизни в Бухаресте",
+  "title": "Напиши администратору дома",
+  "summary": "У кассы спроси, где платить за дом. Для показаний воды пригодится слово indexul.",
+  "soundChapterId": "G.A0.05",
+  "grammarChapterId": "G.A1.18",
+  "prerequisites": [],
+  "legacyLessonIds": [
+    "A1.11"
+  ],
+  "academyIds": [],
+  "objectives": [
+    {
+      "id": "G.A0.19.o1",
+      "label": "Узнать и сообщить о проблеме в доме",
+      "skill": "listening"
+    },
+    {
+      "id": "G.A0.19.o2",
+      "label": "Уточнить, что нужно сделать жильцу",
+      "skill": "writing"
+    }
+  ],
+  "sections": [
+    {
+      "key": "meaning",
+      "title": "Уточни, как передать показания",
+      "body": [
+        "У кассы спроси, где платить за дом. Для показаний воды пригодится слово indexul."
+      ]
+    },
+    {
+      "key": "formation",
+      "title": "Прочитай сообщение о поломке",
+      "body": [
+        "В словах cheile и cheamă сочетание ch перед e звучит примерно как «к». В Lift defect слово defect значит «неисправен». Сравни ch с ce в La ce scară? — В каком подъезде?"
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "Скажи, что нужно сделать",
+      "body": [
+        "Для «мне нужно» соедини trebuie să с действием от своего лица. Сравни trebuie să dau — «мне нужно передать» и trebuie să sun — «мне нужно позвонить»."
+      ]
+    },
+    {
+      "key": "contrasts",
+      "title": "Ответь в чате дома",
+      "body": [
+        "Администратор уточняет подъезд. Скажи La scara B. — В подъезде B. Букву B произнеси be. В конце поблагодари за помощь."
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "title": "Что случилось в доме?",
+      "headers": [
+        "По-румынски",
+        "По-русски"
+      ],
+      "rows": [
+        [
+          "Lift defect",
+          "Лифт неисправен"
+        ],
+        [
+          "apă rece",
+          "холодная вода"
+        ],
+        [
+          "curent",
+          "электричество"
+        ],
+        [
+          "interfonul",
+          "домофон"
+        ],
+        [
+          "lumina",
+          "свет"
+        ],
+        [
+          "plătesc",
+          "я плачу"
+        ],
+        [
+          "pot plăti",
+          "я могу заплатить"
+        ],
+        [
+          "vin",
+          "я прихожу"
+        ],
+        [
+          "azi",
+          "сегодня"
+        ],
+        [
+          "acum",
+          "сейчас"
+        ]
+      ],
+      "note": "На доске объявлений часто встречается короткая надпись без глагола."
+    }
+  ],
+  "examples": [
+    {
+      "ro": "Unde se plătește întreținerea?",
+      "ru": "Где вносить плату за содержание дома и коммунальные услуги?",
+      "why": "Întreținerea может включать плату за воду и отопление."
+    },
+    {
+      "ro": "Trebuie să dau indexul la apă.",
+      "ru": "Мне нужно передать показания счётчика воды.",
+      "why": "Indexul la apă — разговорное обозначение показаний счётчика воды."
+    },
+    {
+      "ro": "Liftul nu merge.",
+      "ru": "Лифт не работает.",
+      "why": "Здесь merge значит «работает»."
+    },
+    {
+      "ro": "Nu avem apă caldă.",
+      "ru": "У нас нет горячей воды.",
+      "why": "Apă caldă — горячая вода."
+    },
+    {
+      "ro": "Când vine administratorul?",
+      "ru": "Когда придёт администратор дома?",
+      "why": "Când спрашивает о времени прихода."
+    },
+    {
+      "ro": "Pe avizier scrie că liftul nu merge.",
+      "ru": "На доске объявлений написано, что лифт не работает.",
+      "why": "Pe avizier указывает, где ты прочитал новость."
+    },
+    {
+      "ro": "Am pierdut cheile.",
+      "ru": "Я потерял(а) ключи.",
+      "why": "Cheile — ключи, которые ты ищешь."
+    },
+    {
+      "ro": "Vă mulțumesc pentru ajutor.",
+      "ru": "Спасибо вам за помощь.",
+      "why": "Vă делает благодарность вежливой."
+    },
+    {
+      "ro": "Trebuie să sun la administrație?",
+      "ru": "Мне нужно позвонить в домоуправление?",
+      "why": "La administrație указывает, куда звонить."
+    }
+  ],
+  "contrasts": [
+    {
+      "left": {
+        "ro": "Liftul nu merge.",
+        "ru": "Лифт не работает.",
+        "why": "Здесь merge значит «работает»."
+      },
+      "right": {
+        "ro": "Nu avem apă caldă.",
+        "ru": "У нас нет горячей воды.",
+        "why": "Apă caldă — горячая вода."
+      },
+      "why": "Nu merge сообщает о поломке, nu avem — об отсутствии чего-то у жильцов."
+    }
+  ],
+  "pitfalls": [
+    {
+      "wrong": "Liftul merge nu.",
+      "right": "Liftul nu merge.",
+      "why": "Поставь nu перед действием merge."
+    },
+    {
+      "wrong": "Trebuie sun la administrație?",
+      "right": "Trebuie să sun la administrație?",
+      "why": "Перед sun после trebuie нужна связка să."
+    }
+  ],
+  "selfExplanation": [
+    "Как спросить, нужно ли звонить, если ты ещё не звонил?"
+  ],
+  "exercises": [
+    {
+      "id": "G.A0.19.practice.01",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.payment",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "La administrația blocului. О чём вопрос?",
+      "answers": [
+        "Где платить за дом?"
+      ],
+      "hint": "Слушай вопросительное слово.",
+      "explanation": "Unde спрашивает о месте, где принимают оплату.",
+      "audio": "Unde se plătește întreținerea?",
+      "choices": [
+        "Когда платить?",
+        "Где платить за дом?",
+        "Сколько стоит вода?"
+      ]
+    },
+    {
+      "id": "G.A0.19.practice.02",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.meter",
+      "mode": "practice",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "Bună ziua! Объясни, что нужно передать показания воды.",
+      "answers": [
+        "Trebuie să dau indexul la apă."
+      ],
+      "hint": "Речь о счётчике.",
+      "explanation": "Indexul la apă обозначает показания счётчика воды.",
+      "audio": "Cu ce vă pot ajuta?",
+      "choices": [
+        "Unde se plătește întreținerea?",
+        "Mulțumesc mult!",
+        "Trebuie să dau indexul la apă."
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.19.practice.03",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.lift",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Ce se întâmplă la scara A? Сообщи о поломке лифта.",
+      "answers": [
+        "Liftul nu merge."
+      ],
+      "hint": "Скажи, что устройство не работает.",
+      "explanation": "Nu перед merge показывает, что лифт не работает.",
+      "tokens": [
+        "merge.",
+        "avem",
+        "nu",
+        "Liftul"
+      ]
+    },
+    {
+      "id": "G.A0.19.practice.04",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.water",
+      "mode": "practice",
+      "template": "T4",
+      "kind": "choice",
+      "prompt": "Aveți apă caldă la scara B? Ответь за жильцов отрицательно.",
+      "answers": [
+        "Nu avem apă caldă."
+      ],
+      "hint": "Отвечай за жильцов подъезда.",
+      "explanation": "Avem означает «у нас есть», а nu отрицает наличие воды.",
+      "choices": [
+        "Liftul nu merge.",
+        "Nu avem apă caldă.",
+        "Avem apă caldă."
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.19.practice.05",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.arrival",
+      "mode": "practice",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Așteptăm la intrare. Спроси, когда придёт администратор.",
+      "answers": [
+        "Când vine administratorul?",
+        "Administratorul când vine?"
+      ],
+      "hint": "Тебе нужно узнать время.",
+      "explanation": "Când уточняет время прихода администратора в дом.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.practice.06",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.notice",
+      "mode": "practice",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Mesaj de la vecina mea. Запиши на слух.",
+      "answers": [
+        "Pe avizier scrie că liftul nu merge."
+      ],
+      "hint": "Соседка пересказывает объявление.",
+      "explanation": "Pe avizier указывает, где соседка прочитала про лифт.",
+      "audio": "Pe avizier scrie că liftul nu merge.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.practice.07",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.lost",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "În fața blocului. Что случилось?",
+      "answers": [
+        "Потерялись ключи"
+      ],
+      "hint": "Послушай, какой предмет ищут.",
+      "explanation": "Cheile — ключи, а am pierdut означает потерю.",
+      "audio": "Am pierdut cheile.",
+      "choices": [
+        "Сломался лифт",
+        "Потерялись ключи",
+        "Нет горячей воды"
+      ]
+    },
+    {
+      "id": "G.A0.19.practice.08",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.call",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Lift defect. Спроси, нужно ли звонить в домоуправление.",
+      "answers": [
+        "Trebuie să sun la administrație?"
+      ],
+      "hint": "Уточни своё следующее действие.",
+      "explanation": "Trebuie să sun выражает необходимость сделать звонок.",
+      "tokens": [
+        "administrație?",
+        "dau",
+        "la",
+        "sun",
+        "să",
+        "Trebuie"
+      ]
+    },
+    {
+      "id": "G.A0.19.practice.09",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.entrance",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Lift defect • B. Уточни подъезд и поломку.",
+      "answers": [
+        "La scara B. Liftul nu merge.",
+        "La scara B nu merge liftul.",
+        "Liftul nu merge la scara B.",
+        "La scara B, liftul nu merge."
+      ],
+      "hint": "Начни с места поломки.",
+      "explanation": "La scara B указывает, в каком подъезде сломан лифт.",
+      "audio": "La ce scară?",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.practice.10",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.thanks",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Administratorul te ajută. Поблагодари за помощь на «вы».",
+      "answers": [
+        "Vă mulțumesc pentru ajutor.",
+        "Vă mulțumesc mult pentru ajutor!"
+      ],
+      "hint": "Назови причину благодарности.",
+      "explanation": "Pentru ajutor уточняет, за что ты благодаришь администратора.",
+      "audio": "Mulțumesc! Sun acum.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.control.01",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.intercom",
+      "mode": "control",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "La intrarea în bloc. Домофон сломан. Ответь.",
+      "answers": [
+        "Interfonul nu merge."
+      ],
+      "hint": "Посетитель не может дозвониться.",
+      "explanation": "Nu merge сообщает о поломке домофона у входа.",
+      "audio": "De ce nu răspundeți la interfon?",
+      "choices": [
+        "Interfonul merge bine.",
+        "Telefonul e la mine.",
+        "Interfonul nu merge."
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.19.control.02",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.pay-today",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Casierie • ultima zi. Спроси «Мне нужно заплатить сегодня?»",
+      "answers": [
+        "Trebuie să plătesc azi?",
+        "Trebuie să plătesc astăzi?",
+        "Azi trebuie să plătesc?",
+        "Trebuie să achit azi?"
+      ],
+      "hint": "Уточни срок платежа.",
+      "explanation": "Trebuie să plătesc уточняет обязанность, azi указывает срок.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.control.03",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.electricity",
+      "mode": "control",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Vecinii de la etajul doi. Запиши на слух.",
+      "answers": [
+        "Nu avem curent."
+      ],
+      "hint": "Речь об отключении в доме.",
+      "explanation": "Curent здесь означает электричество, которого сейчас нет.",
+      "audio": "Nu avem curent.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.control.04",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.payment-place",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Factura de apă. Спроси «Где я могу заплатить за воду?»",
+      "answers": [
+        "Unde pot plăti apa?",
+        "Unde pot să plătesc apa?",
+        "Unde pot plăti pentru apă?",
+        "Unde pot să plătesc pentru apă?",
+        "Unde pot achita factura de apă?",
+        "Unde pot plăti factura de apă?",
+        "Unde pot să plătesc factura de apă?"
+      ],
+      "hint": "Тебе нужно узнать место оплаты.",
+      "explanation": "Unde спрашивает о месте, а pot plăti означает «могу заплатить».",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.retention.01",
+      "objectiveId": "G.A0.19.o1",
+      "familyId": "G.A0.19.cold-water",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Cum e apa la voi? Напиши, что у вас нет холодной воды.",
+      "answers": [
+        "Nu avem apă rece.",
+        "N-avem apă rece.",
+        "Noi nu avem apă rece.",
+        "Noi n-avem apă rece."
+      ],
+      "hint": "Отвечай от лица жильцов.",
+      "explanation": "Rece означает «холодная», поэтому речь о холодной воде.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.19.retention.02",
+      "objectiveId": "G.A0.19.o2",
+      "familyId": "G.A0.19.keys",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Cheile sunt la portar. Спроси «Мне нужно прийти сейчас?»",
+      "answers": [
+        "Trebuie să vin acum?",
+        "Acum trebuie să vin?",
+        "Trebuie să vin chiar acum?"
+      ],
+      "hint": "Уточни срочность визита.",
+      "explanation": "Vin относится к тебе, а acum означает «сейчас».",
+      "acceptMissingMarks": true
+    }
+  ],
+  "writing": {
+    "prompt": "Напиши в чат дома про лифт. Укажи подъезд и спроси, когда придёт администратор.",
+    "transferPrompt": "Напиши соседке про отсутствие воды. Уточни, нужно ли звонить.",
+    "targetWords": [
+      5,
+      24
+    ],
+    "plan": [
+      "Назови подъезд.",
+      "Опиши проблему.",
+      "Задай вопрос."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Содержание",
+        "description": "Понятно, что случилось."
+      },
+      {
+        "key": "organisation",
+        "label": "Порядок",
+        "description": "Сначала указано место."
+      },
+      {
+        "key": "range",
+        "label": "Выражения",
+        "description": "Есть вопрос о следующем действии."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Отрицание стоит перед глаголом."
+      }
+    ]
+  },
+  "speaking": {
+    "prompt": "Ты заметил поломку в подъезде. Спроси соседа, нужно ли звонить в домоуправление.",
+    "model": "Trebuie să sun la administrație?",
+    "followUps": [
+      "Ce s-a întâmplat?",
+      "La ce scară?",
+      "Aveți apă caldă?"
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Ты спросил о звонке."
+      },
+      {
+        "key": "interaction",
+        "label": "Диалог",
+        "description": "Сосед узнал подъезд."
+      },
+      {
+        "key": "clarity",
+        "label": "Произношение",
+        "description": "Название службы слышно отчётливо."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "После trebuie есть să."
+      }
+    ]
+  },
+  "listening": {
+    "title": "Лифт в подъезде B и вода в подъезде A",
+    "script": "Dan: Bună ziua! Liftul nu merge.\nAna: Bună ziua! La ce scară?\nDan: La scara B. Liftul nu merge.\nAna: Mulțumesc! Sun acum.\nDan: Vă mulțumesc pentru ajutor.",
+    "transferScript": "Ion: Nu avem apă caldă.\nMara: La ce scară?\nIon: La scara A. Când vine administratorul?\nMara: Vine azi la trei.",
+    "questions": [
+      {
+        "prompt": "Кто сообщает о поломке?",
+        "answers": [
+          "Dan"
+        ],
+        "format": "short",
+        "explanation": "Дан первым пишет о проблеме в доме."
+      },
+      {
+        "prompt": "Что сломано?",
+        "answers": [
+          "liftul"
+        ],
+        "format": "short",
+        "explanation": "Дан дважды упоминает лифт в подъезде."
+      },
+      {
+        "prompt": "Кто собирается звонить?",
+        "answers": [
+          "Ana"
+        ],
+        "format": "short",
+        "explanation": "Ана говорит, что позвонит прямо сейчас."
+      }
+    ],
+    "transferQuestions": [
+      {
+        "prompt": "Какой воды нет?",
+        "answers": [
+          "caldă",
+          "apă caldă"
+        ],
+        "format": "short",
+        "explanation": "Ион сообщает об отсутствии горячей воды."
+      },
+      {
+        "prompt": "Кого ждут жильцы?",
+        "answers": [
+          "administratorul",
+          "pe administrator"
+        ],
+        "format": "short",
+        "explanation": "Ион спрашивает о приходе администратора дома."
+      },
+      {
+        "prompt": "Во сколько он придёт?",
+        "answers": [
+          "la trei",
+          "trei"
+        ],
+        "format": "short",
+        "explanation": "Мара называет время прихода в последней реплике."
+      }
+    ]
+  },
+  "sourceIds": [
+    "doom",
+    "ubb-a1a2"
+  ],
+  "vocabulary": [
+    {
+      "ro": "Unde se plătește întreținerea?",
+      "ru": "Где вносить плату за содержание дома и коммунальные услуги?",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Trebuie să dau indexul la apă.",
+      "ru": "Мне нужно передать показания счётчика воды.",
+      "note": "разг."
+    },
+    {
+      "ro": "Liftul nu merge.",
+      "ru": "Лифт не работает.",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Nu avem apă caldă.",
+      "ru": "У нас нет горячей воды.",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Când vine administratorul?",
+      "ru": "Когда придёт администратор дома?",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Pe avizier scrie că liftul nu merge.",
+      "ru": "На доске объявлений написано, что лифт не работает.",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Am pierdut cheile.",
+      "ru": "Я потерял(а) ключи.",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Vă mulțumesc pentru ajutor.",
+      "ru": "Спасибо вам за помощь.",
+      "note": "на «вы»"
+    },
+    {
+      "ro": "Trebuie să sun la administrație?",
+      "ru": "Мне нужно позвонить в домоуправление?",
+      "note": "нейтр."
+    }
+  ],
+  "ruleReferences": [
+    {
+      "title": "dexonline · merge",
+      "url": "https://dexonline.ro/definitie/merge",
+      "note": "Значение «работать» для устройства."
+    },
+    {
+      "title": "dexonline · trebui",
+      "url": "https://dexonline.ro/definitie/trebui",
+      "note": "Необходимость действия в конструкции с să."
+    }
+  ],
+  "recovery": [
+    "La etajul trei. Как скажешь, что свет не работает? [Lumina nu merge.|Nu merge lumina.]",
+    "Administratorul e ocupat. Как спросишь, нужно ли позвонить завтра? [Trebuie să sun mâine?|Mâine trebuie să sun?]"
+  ],
+  "coverage": {
+    "G.A0.19.o1": {
+      "section": "formation",
+      "example": "Liftul nu merge.",
+      "genre": "Сообщение о поломке",
+      "source": {
+        "title": "dexonline · merge",
+        "url": "https://dexonline.ro/definitie/merge",
+        "note": "Значение «работать» для устройства."
+      },
+      "transferPrompt": "Сообщи соседу о сломанном домофоне у второго входа."
+    },
+    "G.A0.19.o2": {
+      "section": "contrasts",
+      "example": "Trebuie să sun la administrație?",
+      "genre": "Вопрос жильца",
+      "source": {
+        "title": "dexonline · trebui",
+        "url": "https://dexonline.ro/definitie/trebui",
+        "note": "Необходимость действия в конструкции с să."
+      },
+      "transferPrompt": "Узнай, нужно ли сегодня передать показания воды."
+    }
+  },
+  "mission": {
+    "action": "Прочитай объявление в подъезде и проговори вопрос о звонке.",
+    "ro": "Trebuie să sun la administrație?",
+    "ru": "Мне нужно позвонить в домоуправление?"
+  }
+}

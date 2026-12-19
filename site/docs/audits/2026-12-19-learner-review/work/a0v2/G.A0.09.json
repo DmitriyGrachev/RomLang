@@ -1,0 +1,702 @@
+{
+  "id": "G.A0.09",
+  "level": "A0",
+  "profile": "phrase",
+  "sinceSchedulePolicy": 5,
+  "strand": "Румынский для жизни в Бухаресте",
+  "title": "Поздоровайся и поблагодари",
+  "summary": "Bună ziua! — Добрый день! Послушай и ответь соседу у лифта.",
+  "soundChapterId": "G.A0.07",
+  "grammarChapterId": "G.A1.25",
+  "prerequisites": [],
+  "legacyLessonIds": [
+    "A1.04"
+  ],
+  "academyIds": [],
+  "objectives": [
+    {
+      "id": "G.A0.09.o1",
+      "label": "Подобрать приветствие по времени суток",
+      "skill": "listening"
+    },
+    {
+      "id": "G.A0.09.o2",
+      "label": "Поблагодарить, ответить на спасибо и попрощаться",
+      "skill": "speaking"
+    }
+  ],
+  "sections": [
+    {
+      "key": "meaning",
+      "title": "Как встретить соседа",
+      "body": [
+        "Утром скажи Bună dimineața! Днём с незнакомым человеком поздоровайся так же вежливо, но замени dimineața на ziua."
+      ]
+    },
+    {
+      "key": "formation",
+      "title": "Как произнести приветствие",
+      "body": [
+        "В слове bună выдели голосом первый слог. В конце слышен короткий расслабленный гласный ă. Сравни вечернее приветствие и короткое дружеское."
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "Как поблагодарить на прощание",
+      "body": [
+        "Сначала поблагодари за помощь, затем попрощайся. В mulțumesc выдели голосом конец. Буква ț звучит примерно как «ц»."
+      ]
+    },
+    {
+      "key": "contrasts",
+      "title": "Как ответить соседу у лифта",
+      "body": [
+        "Сосед придержал дверь. Поблагодари его. Русское «пожалуйста» при просьбе зависит от обращения. На «вы» скажи Vă rog, на «ты» — Te rog. В ответ на спасибо подходит Cu plăcere!"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "title": "Поздоровайся и поблагодари",
+      "headers": [
+        "Реплика",
+        "По-русски",
+        "Обращение и ситуация"
+      ],
+      "rows": [
+        [
+          "Bună ziua!",
+          "Добрый день! / Здравствуйте!",
+          "На «вы», днём"
+        ],
+        [
+          "Bună dimineața!",
+          "Доброе утро!",
+          "Нейтрально"
+        ],
+        [
+          "Bună seara!",
+          "Добрый вечер!",
+          "Нейтрально"
+        ],
+        [
+          "Bună!",
+          "Привет!",
+          "На «ты»"
+        ],
+        [
+          "La revedere!",
+          "До свидания!",
+          "Нейтрально, подходит на «вы»"
+        ],
+        [
+          "Mulțumesc!",
+          "Спасибо!",
+          "Нейтрально"
+        ],
+        [
+          "Mersi!",
+          "Спасибо!",
+          "разг., на слух"
+        ],
+        [
+          "Cu plăcere!",
+          "Пожалуйста! В ответ на благодарность.",
+          "Нейтрально"
+        ],
+        [
+          "Vă rog.",
+          "Пожалуйста. При просьбе.",
+          "На «вы»"
+        ],
+        [
+          "Te rog.",
+          "Пожалуйста. При просьбе.",
+          "На «ты»"
+        ]
+      ],
+      "note": "Vă подходит для вежливой просьбы к соседу, te — для просьбы к другу."
+    }
+  ],
+  "examples": [
+    {
+      "ro": "Bună ziua!",
+      "ru": "Добрый день! / Здравствуйте!",
+      "why": "На «вы», днём. Подходит для встречи с незнакомым человеком."
+    },
+    {
+      "ro": "Bună dimineața!",
+      "ru": "Доброе утро!",
+      "why": "Нейтрально. Так встречают человека утром."
+    },
+    {
+      "ro": "Bună seara!",
+      "ru": "Добрый вечер!",
+      "why": "Нейтрально. Слово seara называет вечер."
+    },
+    {
+      "ro": "Bună!",
+      "ru": "Привет!",
+      "why": "На «ты». С друзьями достаточно одного слова."
+    },
+    {
+      "ro": "La revedere!",
+      "ru": "До свидания!",
+      "why": "Нейтрально, подходит на «вы». Скажи это, когда уходишь."
+    },
+    {
+      "ro": "Mulțumesc!",
+      "ru": "Спасибо!",
+      "why": "Нейтрально. Так благодарят за помощь."
+    },
+    {
+      "ro": "Mersi!",
+      "ru": "Спасибо!",
+      "why": "разг., на слух. Так благодарят в непринуждённом разговоре."
+    },
+    {
+      "ro": "Cu plăcere!",
+      "ru": "Пожалуйста! В ответ на благодарность.",
+      "why": "Нейтрально. Собеседник уже поблагодарил тебя."
+    },
+    {
+      "ro": "Vă rog.",
+      "ru": "Пожалуйста. При просьбе.",
+      "why": "На «вы». Добавь к просьбе на «вы»."
+    },
+    {
+      "ro": "Te rog.",
+      "ru": "Пожалуйста. При просьбе.",
+      "why": "На «ты». Так просят друга об услуге."
+    }
+  ],
+  "vocabulary": [
+    {
+      "ro": "Bună ziua!",
+      "ru": "Добрый день! / Здравствуйте!",
+      "note": "На «вы», днём"
+    },
+    {
+      "ro": "Bună dimineața!",
+      "ru": "Доброе утро!",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Bună seara!",
+      "ru": "Добрый вечер!",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Bună!",
+      "ru": "Привет!",
+      "note": "На «ты»"
+    },
+    {
+      "ro": "La revedere!",
+      "ru": "До свидания!",
+      "note": "Нейтрально, подходит на «вы»"
+    },
+    {
+      "ro": "Mulțumesc!",
+      "ru": "Спасибо!",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Mersi!",
+      "ru": "Спасибо!",
+      "note": "разг., на слух"
+    },
+    {
+      "ro": "Cu plăcere!",
+      "ru": "Пожалуйста! В ответ на благодарность.",
+      "note": "Нейтрально"
+    },
+    {
+      "ro": "Vă rog.",
+      "ru": "Пожалуйста. При просьбе.",
+      "note": "На «вы»"
+    },
+    {
+      "ro": "Te rog.",
+      "ru": "Пожалуйста. При просьбе.",
+      "note": "На «ты»"
+    }
+  ],
+  "contrasts": [
+    {
+      "left": {
+        "ro": "Vă rog.",
+        "ru": "Пожалуйста. При просьбе.",
+        "why": "На «вы». Добавь к просьбе на «вы»."
+      },
+      "right": {
+        "ro": "Te rog.",
+        "ru": "Пожалуйста. При просьбе.",
+        "why": "На «ты». Так просят друга об услуге."
+      },
+      "why": "Vă подходит для вежливой просьбы к соседу, te — для просьбы к другу."
+    }
+  ],
+  "pitfalls": [
+    {
+      "wrong": "Bună zi!",
+      "right": "Bună ziua!",
+      "why": "Дневное приветствие заканчивается полной формой ziua."
+    },
+    {
+      "wrong": "Cu plăcerea!",
+      "right": "Cu plăcere!",
+      "why": "В ответе на благодарность у plăcere нет конечного a."
+    }
+  ],
+  "selfExplanation": [
+    "Что скажешь в ответ на спасибо и что добавишь к просьбе?"
+  ],
+  "exercises": [
+    {
+      "id": "G.A0.09.practice.01",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.morning",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "Cafenea • Deschis de la 7. Что слышишь?",
+      "answers": [
+        "Доброе утро!"
+      ],
+      "explanation": "Dimineața называет утро, когда кафе только открывается.",
+      "hint": "Посмотри на время открытия.",
+      "audio": "Bună dimineața!",
+      "choices": [
+        "Доброе утро!",
+        "Добрый день!",
+        "Добрый вечер!"
+      ]
+    },
+    {
+      "id": "G.A0.09.practice.02",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.day",
+      "mode": "practice",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "Recepție • Ora 14. Ответь вежливо.",
+      "answers": [
+        "Bună ziua!"
+      ],
+      "explanation": "Днём у стойки уместно вежливое Bună ziua!",
+      "hint": "Сейчас уже после полудня.",
+      "audio": "Bună ziua!",
+      "choices": [
+        "Bună seara!",
+        "Bună ziua!",
+        "La revedere!"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.09.practice.03",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.evening",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Concert • Intrarea la ora 20. Поздоровайся вечером.",
+      "answers": [
+        "Bună seara!"
+      ],
+      "explanation": "Seara означает вечер, концерт начинается в восемь.",
+      "hint": "Вспомни приветствие после заката.",
+      "tokens": [
+        "seara!",
+        "dimineața!",
+        "Bună"
+      ]
+    },
+    {
+      "id": "G.A0.09.practice.04",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.friend",
+      "mode": "practice",
+      "template": "T4",
+      "kind": "choice",
+      "prompt": "Ana: Salut! Как сказать подруге «Привет»?",
+      "answers": [
+        "Bună!"
+      ],
+      "explanation": "Короткое Bună подходит для встречи с подругой.",
+      "hint": "Вы давно на «ты».",
+      "choices": [
+        "Bună!",
+        "Cu plăcere!",
+        "La revedere!"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.09.practice.05",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.office",
+      "mode": "practice",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Birou de informații • Ora 9. Пожелай доброго утра.",
+      "answers": [
+        "Bună dimineața!"
+      ],
+      "explanation": "В девять утра подходит приветствие с dimineața.",
+      "hint": "Ты здороваешься в начале дня.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.practice.06",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.thanks",
+      "mode": "practice",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Ana: Poftiți! Запиши услышанный ответ.",
+      "answers": [
+        "Mulțumesc!"
+      ],
+      "explanation": "За предложенную вещь благодарят словом Mulțumesc!",
+      "hint": "Послушай ещё раз, особенно конец.",
+      "audio": "Mulțumesc!",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.practice.07",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.farewell",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "Ieșire • La lift. Что говорит сосед?",
+      "answers": [
+        "До свидания!"
+      ],
+      "explanation": "La revedere говорят, когда расходятся после встречи.",
+      "hint": "Сосед уже выходит.",
+      "audio": "La revedere!",
+      "choices": [
+        "До свидания!",
+        "Добрый вечер!",
+        "Спасибо!"
+      ]
+    },
+    {
+      "id": "G.A0.09.practice.08",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.welcome",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Dan: Mulțumesc! Ответь на благодарность.",
+      "answers": [
+        "Cu plăcere!"
+      ],
+      "explanation": "Cu plăcere буквально значит «с удовольствием», так отвечают на спасибо.",
+      "hint": "Сосед благодарит тебя за помощь.",
+      "tokens": [
+        "plăcere!",
+        "La",
+        "Cu"
+      ]
+    },
+    {
+      "id": "G.A0.09.practice.09",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.lift",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "La lift • Vecinul ține ușa. Поздоровайся днём и поблагодари за дверь.",
+      "answers": [
+        "Bună ziua! Mulțumesc!"
+      ],
+      "explanation": "После дневного приветствия добавь Mulțumesc за помощь.",
+      "hint": "Сосед пропустил тебя вперёд.",
+      "audio": "Bună ziua!",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.practice.10",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.leave",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Dan: Cu plăcere! Попрощайся с Даном по имени.",
+      "answers": [
+        "La revedere, Dan!"
+      ],
+      "explanation": "После благодарности La revedere завершает встречу у лифта.",
+      "hint": "Ты выходишь из лифта.",
+      "audio": "Cu plăcere!",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.control.01",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.bakery",
+      "mode": "control",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "Brutărie • Ora 8. Как поприветствуешь Марию по имени?",
+      "answers": [
+        "Bună dimineața, Maria!"
+      ],
+      "explanation": "В восемь утра продавца приветствуют словами Bună dimineața!",
+      "hint": "Время завтрака.",
+      "audio": "Bună!",
+      "choices": [
+        "Bună seara, Maria!",
+        "Bună dimineața, Maria!",
+        "Cu plăcere, Maria!"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.09.control.02",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.theatre",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Teatrul Central • Ora 19. Скажи «Добрый вечер, Ана».",
+      "answers": [
+        "Bună seara, Ana!"
+      ],
+      "explanation": "Вечером перед именем подходит приветствие Bună seara!",
+      "hint": "Встреча перед вечерним спектаклем.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.control.03",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.parcel",
+      "mode": "control",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Dan: Poftiți coletul! Запиши ответ получателя.",
+      "answers": [
+        "Mulțumesc, Dan!"
+      ],
+      "explanation": "Получатель благодарит за посылку и называет Дана по имени.",
+      "hint": "Вслушайся в обращение в конце.",
+      "audio": "Mulțumesc, Dan!",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.control.04",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.book",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Mara: Mersi pentru carte! Ответь «Пожалуйста, Мара».",
+      "answers": [
+        "Cu plăcere, Mara!"
+      ],
+      "explanation": "Mersi выражает благодарность за книгу, поэтому подходит Cu plăcere.",
+      "hint": "Ты помог другу с книгой.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.retention.01",
+      "objectiveId": "G.A0.09.o1",
+      "familyId": "G.A0.09.train",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Gara de Nord • Ora 13. Скажи «Добрый день, Раду».",
+      "answers": [
+        "Bună ziua, Radu!"
+      ],
+      "explanation": "В час дня перед именем подходит Bună ziua.",
+      "hint": "Поезд пришёл после полудня.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.09.retention.02",
+      "objectiveId": "G.A0.09.o2",
+      "familyId": "G.A0.09.keys",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Ioana: Poftiți cheile! Скажи «Спасибо, Иоана».",
+      "answers": [
+        "Mulțumesc, Ioana!",
+        "Mersi, Ioana!"
+      ],
+      "explanation": "За ключи можно поблагодарить словами Mulțumesc или Mersi.",
+      "hint": "Обратись к ней по имени.",
+      "acceptMissingMarks": true
+    }
+  ],
+  "listening": {
+    "title": "Поздоровайся и поблагодари",
+    "script": "Dan: Bună ziua!\nAna: Bună ziua! Mulțumesc!\nDan: Cu plăcere!\nAna: La revedere!",
+    "transferScript": "Mara: Bună seara!\nPaul: Bună seara, Mara!\nMara: Mersi, Paul!\nPaul: Cu plăcere!\nMara: La revedere!",
+    "questions": [
+      {
+        "prompt": "Какое время суток названо?",
+        "answers": [
+          "день",
+          "ziua"
+        ],
+        "format": "short",
+        "explanation": "Оба говорят Bună ziua!"
+      },
+      {
+        "prompt": "Кто благодарит?",
+        "answers": [
+          "Ana"
+        ],
+        "format": "short",
+        "explanation": "Ана говорит Mulțumesc!"
+      },
+      {
+        "prompt": "Кто отвечает на спасибо?",
+        "answers": [
+          "Dan"
+        ],
+        "format": "short",
+        "explanation": "Дан отвечает Cu plăcere!"
+      }
+    ],
+    "transferQuestions": [
+      {
+        "prompt": "Когда встретились собеседники?",
+        "answers": [
+          "вечером",
+          "вечер",
+          "seara"
+        ],
+        "format": "short",
+        "explanation": "В начале слышно Bună seara!"
+      },
+      {
+        "prompt": "Кто говорит спасибо?",
+        "answers": [
+          "Mara"
+        ],
+        "format": "short",
+        "explanation": "Мара выбирает разговорное Mersi!"
+      },
+      {
+        "prompt": "Как зовут того, кого благодарят?",
+        "answers": [
+          "Paul"
+        ],
+        "format": "short",
+        "explanation": "Мара обращается к Паулу по имени."
+      }
+    ],
+    "pace": "slow",
+    "transferPace": "normal"
+  },
+  "speaking": {
+    "prompt": "Сосед придержал дверь. Поблагодари его вслух.",
+    "model": "Mulțumesc!",
+    "followUps": [
+      "С утра сосед здоровается первым. Ответь ему.",
+      "Он благодарит за помощь. Что скажешь?",
+      "Вы выходите на разных этажах. Попрощайся."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Поблагодарить, ответить на спасибо и попрощаться."
+      },
+      {
+        "key": "interaction",
+        "label": "Ответ",
+        "description": "Ответ подходит к последней реплике собеседника."
+      },
+      {
+        "key": "clarity",
+        "label": "Звучание",
+        "description": "В слове bună выдели голосом первый слог. В конце слышен короткий расслабленный гласный ă. Сравни вечернее приветствие и короткое дружеское."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Обращение подходит к ситуации."
+      }
+    ]
+  },
+  "writing": {
+    "prompt": "Напиши соседке днём. Поблагодари за помощь и попрощайся.",
+    "transferPrompt": "Напиши другу вечером. Ответь на спасибо и попрощайся.",
+    "targetWords": [
+      3,
+      16
+    ],
+    "plan": [
+      "Поздоровайся по времени суток.",
+      "Передай благодарность или ответь на неё.",
+      "Закончи разговор прощанием."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Смысл",
+        "description": "Передай благодарность или ответь на неё."
+      },
+      {
+        "key": "organisation",
+        "label": "Порядок",
+        "description": "Собеседнику понятно, с чего начинается разговор."
+      },
+      {
+        "key": "range",
+        "label": "Фразы",
+        "description": "Закончи разговор прощанием."
+      },
+      {
+        "key": "accuracy",
+        "label": "Письмо",
+        "description": "Проверь знаки над буквами и под ними."
+      }
+    ]
+  },
+  "sourceIds": [
+    "doom",
+    "ubb-a1a2"
+  ],
+  "recovery": [
+    "Hotel Central • Ora 7. Как пожелать доброго утра Мирче? [Bună dimineața, Mircea!]",
+    "Elena: Mersi pentru flori! Как ответить «Пожалуйста, Елена»? [Cu plăcere, Elena!]"
+  ],
+  "coverage": {
+    "G.A0.09.o1": {
+      "section": "meaning",
+      "example": "Bună ziua!",
+      "genre": "Встреча у подъезда",
+      "source": {
+        "title": "dexonline · zi",
+        "url": "https://dexonline.ro/definitie/zi",
+        "note": "Значение и написание слова zi в реплике."
+      },
+      "transferPrompt": "У подъезда полдень. Как поприветствуешь нового соседа?"
+    },
+    "G.A0.09.o2": {
+      "section": "contrasts",
+      "example": "Cu plăcere!",
+      "genre": "Переписка с другом",
+      "source": {
+        "title": "dexonline · plăcere",
+        "url": "https://dexonline.ro/definitie/pl%C4%83cere",
+        "note": "Значение и написание слова plăcere в реплике."
+      },
+      "transferPrompt": "Друг благодарит за фотографию. Ответь ему по имени."
+    }
+  },
+  "mission": {
+    "action": "Днём поздоровайся на кассе.",
+    "ro": "Bună ziua!",
+    "ru": "Добрый день! / Здравствуйте!"
+  }
+}

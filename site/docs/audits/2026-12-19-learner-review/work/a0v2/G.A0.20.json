@@ -1,0 +1,707 @@
+{
+  "id": "G.A0.20",
+  "level": "A0",
+  "profile": "phrase",
+  "sinceSchedulePolicy": 5,
+  "strand": "Румынский для жизни в Бухаресте",
+  "title": "Попроси прислать сообщение",
+  "summary": "На экране Apel pierdut — «Пропущенный вызов». Перезвони. После Alo? уточни имя собеседника с помощью cu cine.",
+  "soundChapterId": "G.A0.03",
+  "grammarChapterId": "G.A1.03",
+  "prerequisites": [],
+  "legacyLessonIds": [
+    "A1.23"
+  ],
+  "academyIds": [],
+  "objectives": [
+    {
+      "id": "G.A0.20.o1",
+      "label": "Понять звонящего и сообщить о проблеме со связью",
+      "skill": "listening"
+    },
+    {
+      "id": "G.A0.20.o2",
+      "label": "Попросить письменный ответ и подтвердить получение",
+      "skill": "writing"
+    }
+  ],
+  "sections": [
+    {
+      "key": "meaning",
+      "title": "Узнай, кто звонит",
+      "body": [
+        "На экране Apel pierdut — «Пропущенный вызов». Перезвони. После Alo? уточни имя собеседника с помощью cu cine."
+      ]
+    },
+    {
+      "key": "formation",
+      "title": "Услышь начало слова",
+      "body": [
+        "Сравни î в Îmi и în. Начальный звук одинаковый. В слове mâine тот же звук обозначен буквой â."
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "Попроси написать",
+      "body": [
+        "Поставь nu перед всей связкой. Vă aud bine. — Я вас хорошо слышу. Nu vă aud bine. — Я вас плохо слышу. В просьбе о сообщении îmi значит «мне»."
+      ]
+    },
+    {
+      "key": "contrasts",
+      "title": "Заверши разговор с курьером",
+      "body": [
+        "Курьер уточняет, куда написать. Назови удобный канал связи с pe. Когда сообщение придёт, подтверди получение и пожелай хорошего дня."
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "title": "Как продолжить разговор?",
+      "headers": [
+        "По-румынски",
+        "По-русски"
+      ],
+      "rows": [
+        [
+          "vă aud",
+          "я вас слышу"
+        ],
+        [
+          "vă sun",
+          "я вам звоню"
+        ],
+        [
+          "îmi scrieți",
+          "вы мне пишете"
+        ],
+        [
+          "trimiteți",
+          "вы отправляете"
+        ],
+        [
+          "adresa",
+          "адрес"
+        ],
+        [
+          "poza",
+          "фотография"
+        ],
+        [
+          "numărul",
+          "номер"
+        ],
+        [
+          "semnal",
+          "сигнал"
+        ],
+        [
+          "deloc",
+          "совсем не"
+        ],
+        [
+          "acum",
+          "сейчас"
+        ]
+      ],
+      "note": "В выражении vă sun по-русски говорим «вам», хотя румынское sun требует прямого дополнения."
+    }
+  ],
+  "examples": [
+    {
+      "ro": "Alo?",
+      "ru": "Алло?",
+      "why": "Так отвечают на телефонный звонок."
+    },
+    {
+      "ro": "Cu cine vorbesc?",
+      "ru": "С кем я говорю?",
+      "why": "Cu cine помогает узнать, кто на линии."
+    },
+    {
+      "ro": "Nu vă aud bine.",
+      "ru": "Я вас плохо слышу.",
+      "why": "Nu перед vă aud показывает, что слышно плохо."
+    },
+    {
+      "ro": "Vă sun eu în cinci minute.",
+      "ru": "Я вам перезвоню через пять минут.",
+      "why": "Eu подчёркивает, что перезвонишь именно ты."
+    },
+    {
+      "ro": "Îmi puteți scrie un mesaj?",
+      "ru": "Можете написать мне сообщение?",
+      "why": "Îmi показывает, кому написать. Puteți звучит вежливо."
+    },
+    {
+      "ro": "Pe WhatsApp, vă rog.",
+      "ru": "В WhatsApp, пожалуйста.",
+      "why": "Pe называет канал связи."
+    },
+    {
+      "ro": "Am primit mesajul.",
+      "ru": "Я получил(а) сообщение.",
+      "why": "Mesajul — то самое сообщение, которого ты ждал."
+    },
+    {
+      "ro": "Mulțumesc, o zi bună!",
+      "ru": "Спасибо, хорошего дня!",
+      "why": "Так можно вежливо закончить разговор."
+    }
+  ],
+  "contrasts": [
+    {
+      "left": {
+        "ro": "Nu vă aud bine.",
+        "ru": "Я вас плохо слышу.",
+        "why": "Nu перед vă aud показывает, что слышно плохо."
+      },
+      "right": {
+        "ro": "Îmi puteți scrie un mesaj?",
+        "ru": "Можете написать мне сообщение?",
+        "why": "Îmi показывает, кому написать. Puteți звучит вежливо."
+      },
+      "why": "В первой фразе ты объясняешь проблему. Во второй предлагаешь решение."
+    }
+  ],
+  "pitfalls": [
+    {
+      "wrong": "Vă nu aud bine.",
+      "right": "Nu vă aud bine.",
+      "why": "Nu ставим перед сочетанием vă aud."
+    },
+    {
+      "wrong": "Pe WhatsApp, te rog.",
+      "right": "Pe WhatsApp, vă rog.",
+      "why": "С незнакомым курьером на «вы» используй vă rog."
+    }
+  ],
+  "selfExplanation": [
+    "Что означает Apel pierdut на экране телефона? Как узнаешь, кто звонил?"
+  ],
+  "exercises": [
+    {
+      "id": "G.A0.20.practice.01",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.caller",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "Număr necunoscut. Что спрашивает собеседник?",
+      "answers": [
+        "С кем я говорю?"
+      ],
+      "hint": "Вопрос касается личности собеседника.",
+      "explanation": "Cu cine помогает узнать, кто сейчас на линии.",
+      "audio": "Cu cine vorbesc?",
+      "choices": [
+        "Когда вы придёте?",
+        "Какой у вас номер?",
+        "С кем я говорю?"
+      ]
+    },
+    {
+      "id": "G.A0.20.practice.02",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.answer-call",
+      "mode": "practice",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "Apel pierdut. Тебе звонят снова. Как откликнешься?",
+      "answers": [
+        "Alo?"
+      ],
+      "hint": "Начни телефонный разговор.",
+      "explanation": "Apel pierdut — пропущенный вызов. На новый звонок ответь Alo.",
+      "audio": "Alo, bună ziua!",
+      "choices": [
+        "Alo?",
+        "Pe mâine!",
+        "La revedere!"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.20.practice.03",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.bad-line",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Mă auziți bine? Скажи, что плохо слышишь собеседника.",
+      "answers": [
+        "Nu vă aud bine."
+      ],
+      "hint": "Скажи об этом вежливо.",
+      "explanation": "Nu ставим перед vă aud, чтобы сообщить о плохой связи.",
+      "tokens": [
+        "bine.",
+        "eu",
+        "aud",
+        "vă",
+        "Nu"
+      ]
+    },
+    {
+      "id": "G.A0.20.practice.04",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.callback",
+      "mode": "practice",
+      "template": "T4",
+      "kind": "choice",
+      "prompt": "Puteți vorbi acum? Пообещай перезвонить через пять минут.",
+      "answers": [
+        "Vă sun eu în cinci minute."
+      ],
+      "hint": "Сейчас ты занят.",
+      "explanation": "În cinci minute указывает, через сколько ты перезвонишь.",
+      "choices": [
+        "Nu vă aud bine.",
+        "Cu cine vorbesc?",
+        "Vă sun eu în cinci minute."
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.20.practice.05",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.message",
+      "mode": "practice",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Cum vă pot ajuta? Попроси написать тебе сообщение на «вы».",
+      "answers": [
+        "Îmi puteți scrie un mesaj?",
+        "Puteți să-mi scrieți un mesaj?",
+        "Puteți să îmi scrieți un mesaj?",
+        "Îmi puteți trimite un mesaj?",
+        "Puteți să-mi trimiteți un mesaj?"
+      ],
+      "hint": "Спроси о возможности написать тебе.",
+      "explanation": "Îmi указывает получателя, а puteți выражает вежливую просьбу.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.practice.06",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.channel",
+      "mode": "practice",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Mesaj pentru curier. Запиши на слух.",
+      "answers": [
+        "Pe WhatsApp, vă rog."
+      ],
+      "hint": "Слушай название приложения.",
+      "explanation": "Pe вводит название приложения, через которое удобно общаться.",
+      "audio": "Pe WhatsApp, vă rog.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.practice.07",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.receipt",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "După apel. Что подтверждает клиент?",
+      "answers": [
+        "Сообщение пришло"
+      ],
+      "hint": "Клиент уже проверил телефон.",
+      "explanation": "Am primit значит, что сообщение уже получено.",
+      "audio": "Am primit mesajul.",
+      "choices": [
+        "Звонок пропущен",
+        "Адрес неверный",
+        "Сообщение пришло"
+      ]
+    },
+    {
+      "id": "G.A0.20.practice.08",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.goodbye",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "Gata, am trimis mesajul. Поблагодари и пожелай хорошего дня.",
+      "answers": [
+        "Mulțumesc, o zi bună!"
+      ],
+      "hint": "Заверши разговор дружелюбно.",
+      "explanation": "O zi bună — пожелание хорошего дня при прощании.",
+      "tokens": [
+        "bună!",
+        "seară",
+        "zi",
+        "o",
+        "Mulțumesc,"
+      ]
+    },
+    {
+      "id": "G.A0.20.practice.09",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.courier-request",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Curierul e pe drum. Объясни, что плохо слышишь, и попроси написать сообщение.",
+      "answers": [
+        "Nu vă aud bine. Îmi puteți scrie un mesaj?",
+        "Nu vă aud bine. Îmi puteți trimite un mesaj?",
+        "Nu vă aud bine. Puteți să-mi scrieți un mesaj?",
+        "Nu vă aud bine. Puteți să îmi scrieți un mesaj?"
+      ],
+      "hint": "Сначала объясни причину просьбы.",
+      "explanation": "Nu vă aud bine объясняет, почему удобнее сообщение.",
+      "audio": "Bună ziua! Sunt curierul.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.practice.10",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.courier-confirm",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "Curierul propune o aplicație. Ответь «Да, пожалуйста».",
+      "answers": [
+        "Da, vă rog.",
+        "Da, vă rog frumos."
+      ],
+      "hint": "Согласись вежливо.",
+      "explanation": "Da подтверждает выбор приложения, vă rog смягчает ответ.",
+      "audio": "Pe WhatsApp?",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.control.01",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.restored",
+      "mode": "control",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "După un nou apel. Теперь слышно хорошо. Ответь.",
+      "answers": [
+        "Acum vă aud bine."
+      ],
+      "hint": "Связь восстановилась.",
+      "explanation": "Acum отмечает перемену, а bine подтверждает хорошую связь.",
+      "audio": "Mă auziți acum?",
+      "choices": [
+        "Acum vă aud bine.",
+        "Nu am semnal.",
+        "Vă sun mâine."
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.20.control.02",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.address",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Livrare la domiciliu. Попроси на «вы» прислать тебе адрес.",
+      "answers": [
+        "Îmi puteți trimite adresa?",
+        "Puteți să-mi trimiteți adresa?",
+        "Puteți să îmi trimiteți adresa?",
+        "Trimiteți-mi adresa, vă rog.",
+        "Îmi trimiteți adresa, vă rog?",
+        "Îmi puteți scrie adresa?"
+      ],
+      "hint": "Уточни, что именно нужно прислать.",
+      "explanation": "Adresa называет нужные сведения, а îmi означает «мне».",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.control.03",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.signal",
+      "mode": "control",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "Apel din metrou. Запиши на слух.",
+      "answers": [
+        "Nu am semnal."
+      ],
+      "hint": "Прислушайся к началу жалобы.",
+      "explanation": "Nu am semnal означает, что телефон не ловит сеть.",
+      "audio": "Nu am semnal.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.control.04",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.photo",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "V-am trimis o poză. Скажи «Я получил фото».",
+      "answers": [
+        "Am primit poza.",
+        "Am primit fotografia.",
+        "Am primit o poză."
+      ],
+      "hint": "Подтверди получение конкретного снимка.",
+      "explanation": "Poza называет именно тот снимок, который собеседник отправил.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.retention.01",
+      "objectiveId": "G.A0.20.o1",
+      "familyId": "G.A0.20.no-sound",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Alo, mă auziți? Ответь «Я вас совсем не слышу».",
+      "answers": [
+        "Nu vă aud deloc.",
+        "Deloc nu vă aud."
+      ],
+      "hint": "Подчеркни, что звука совсем нет.",
+      "explanation": "Deloc усиливает отрицание и означает «совсем» в этой фразе.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.20.retention.02",
+      "objectiveId": "G.A0.20.o2",
+      "familyId": "G.A0.20.phone-number",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "Rezervare la restaurant. Попроси на «вы» прислать тебе номер телефона.",
+      "answers": [
+        "Îmi puteți trimite numărul de telefon?",
+        "Puteți să-mi trimiteți numărul de telefon?",
+        "Puteți să îmi trimiteți numărul de telefon?",
+        "Trimiteți-mi numărul de telefon, vă rog.",
+        "Îmi trimiteți numărul de telefon, vă rog?",
+        "Îmi puteți scrie numărul de telefon?"
+      ],
+      "hint": "Назови нужные контактные данные.",
+      "explanation": "Numărul de telefon уточняет, какие данные ты просишь прислать.",
+      "acceptMissingMarks": true
+    }
+  ],
+  "writing": {
+    "prompt": "Напиши курьеру в чат о плохой связи. Попроси прислать адрес.",
+    "transferPrompt": "Ответь администратору в чате. Подтверди получение фото и пообещай перезвонить.",
+    "targetWords": [
+      5,
+      24
+    ],
+    "plan": [
+      "Поздоровайся.",
+      "Объясни ситуацию.",
+      "Предложи следующий шаг."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Содержание",
+        "description": "Собеседнику ясно, что делать дальше."
+      },
+      {
+        "key": "organisation",
+        "label": "Порядок",
+        "description": "Причина стоит перед просьбой."
+      },
+      {
+        "key": "range",
+        "label": "Выражения",
+        "description": "Есть вежливая реплика."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Обращение на «вы» выдержано."
+      }
+    ]
+  },
+  "speaking": {
+    "prompt": "Курьер ждёт подтверждения. Скажи ему, что сообщение пришло.",
+    "model": "Am primit mesajul.",
+    "followUps": [
+      "Mă auziți?",
+      "Ați primit și adresa?",
+      "Vă sun mai târziu?"
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Получение подтверждено."
+      },
+      {
+        "key": "interaction",
+        "label": "Диалог",
+        "description": "Ты ответил на вопрос об адресе."
+      },
+      {
+        "key": "clarity",
+        "label": "Произношение",
+        "description": "Слышно окончание слова mesajul."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Для получения использовано am primit."
+      }
+    ]
+  },
+  "listening": {
+    "title": "Курьер и звонок Мары",
+    "script": "Ana: Alo?\nDan: Bună ziua! Sunt curierul.\nAna: Nu vă aud bine. Îmi puteți scrie un mesaj?\nDan: Pe WhatsApp?\nAna: Da, vă rog.\nDan: Bine, o zi bună!",
+    "transferScript": "Ion: Alo? Cu cine vorbesc?\nMara: Sunt Mara. Ați primit mesajul?\nIon: Da, am primit mesajul. Vă sun eu în cinci minute.\nMara: Mulțumesc, o zi bună!",
+    "questions": [
+      {
+        "prompt": "Кем представился Дан?",
+        "answers": [
+          "curierul",
+          "curier"
+        ],
+        "format": "short",
+        "explanation": "Дан представляется курьером сразу после приветствия."
+      },
+      {
+        "prompt": "Кто плохо слышит?",
+        "answers": [
+          "Ana"
+        ],
+        "format": "short",
+        "explanation": "Ана жалуется на связь и просит написать."
+      },
+      {
+        "prompt": "Какое приложение предложил курьер?",
+        "answers": [
+          "WhatsApp",
+          "pe WhatsApp"
+        ],
+        "format": "short",
+        "explanation": "Дан спрашивает, подойдёт ли Ане WhatsApp."
+      }
+    ],
+    "transferQuestions": [
+      {
+        "prompt": "Кто звонит Иону?",
+        "answers": [
+          "Mara"
+        ],
+        "format": "short",
+        "explanation": "Женщина представляется Марой в начале разговора."
+      },
+      {
+        "prompt": "Что получил Ион?",
+        "answers": [
+          "mesajul",
+          "un mesaj"
+        ],
+        "format": "short",
+        "explanation": "Ион подтверждает получение сообщения от Мары."
+      },
+      {
+        "prompt": "Через сколько минут он перезвонит?",
+        "answers": [
+          "cinci",
+          "cinci minute",
+          "în cinci minute"
+        ],
+        "format": "short",
+        "explanation": "Ион обещает перезвонить через пять минут."
+      }
+    ]
+  },
+  "sourceIds": [
+    "doom",
+    "ubb-a1a2"
+  ],
+  "vocabulary": [
+    {
+      "ro": "Alo?",
+      "ru": "Алло?",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Cu cine vorbesc?",
+      "ru": "С кем я говорю?",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Nu vă aud bine.",
+      "ru": "Я вас плохо слышу.",
+      "note": "на «вы», отрицание"
+    },
+    {
+      "ro": "Vă sun eu în cinci minute.",
+      "ru": "Я вам перезвоню через пять минут.",
+      "note": "на «вы», в ответ на звонок"
+    },
+    {
+      "ro": "Îmi puteți scrie un mesaj?",
+      "ru": "Можете написать мне сообщение?",
+      "note": "на «вы»"
+    },
+    {
+      "ro": "Pe WhatsApp, vă rog.",
+      "ru": "В WhatsApp, пожалуйста.",
+      "note": "на «вы»"
+    },
+    {
+      "ro": "Am primit mesajul.",
+      "ru": "Я получил(а) сообщение.",
+      "note": "нейтр."
+    },
+    {
+      "ro": "Mulțumesc, o zi bună!",
+      "ru": "Спасибо, хорошего дня!",
+      "note": "нейтр."
+    }
+  ],
+  "ruleReferences": [
+    {
+      "title": "dexonline · auzi",
+      "url": "https://dexonline.ro/definitie/auzi",
+      "note": "Слуховое восприятие и форма aud."
+    },
+    {
+      "title": "dexonline · primi",
+      "url": "https://dexonline.ro/definitie/primi",
+      "note": "Получение сообщения или документа."
+    }
+  ],
+  "recovery": [
+    "Apel de la birou. Как скажешь, что сейчас не можешь говорить? [Nu pot vorbi acum.|Nu pot să vorbesc acum.|Acum nu pot vorbi.]",
+    "V-am trimis adresa. Как подтвердишь получение адреса? [Am primit adresa.|Da, am primit adresa.]"
+  ],
+  "coverage": {
+    "G.A0.20.o1": {
+      "section": "formation",
+      "example": "Nu vă aud bine.",
+      "genre": "Телефонный разговор",
+      "source": {
+        "title": "dexonline · auzi",
+        "url": "https://dexonline.ro/definitie/auzi",
+        "note": "Слуховое восприятие и форма aud."
+      },
+      "transferPrompt": "Объясни, что в тоннеле плохо слышишь звонящего."
+    },
+    "G.A0.20.o2": {
+      "section": "contrasts",
+      "example": "Am primit mesajul.",
+      "genre": "Ответ в чате",
+      "source": {
+        "title": "dexonline · primi",
+        "url": "https://dexonline.ro/definitie/primi",
+        "note": "Получение сообщения или документа."
+      },
+      "transferPrompt": "Подтверди получение номера квартиры от хозяина."
+    }
+  },
+  "mission": {
+    "action": "Подтверди знакомому, что сообщение пришло.",
+    "ro": "Am primit mesajul.",
+    "ru": "Я получил(а) сообщение."
+  }
+}

@@ -1,0 +1,676 @@
+{
+  "id": "G.A0.15",
+  "level": "A0",
+  "profile": "phrase",
+  "sinceSchedulePolicy": 5,
+  "strand": "Румынский для жизни в Бухаресте",
+  "title": "Уточни путь и место остановки",
+  "summary": "Найди остановку, проверь маршрут и объясни водителю такси, где выйти.",
+  "soundChapterId": "G.A0.04",
+  "grammarChapterId": "G.A1.14",
+  "prerequisites": [],
+  "legacyLessonIds": [
+    "A1.20"
+  ],
+  "academyIds": [],
+  "objectives": [
+    {
+      "id": "G.A0.15.o1",
+      "label": "Уточнить маршрут и место выхода",
+      "skill": "listening"
+    },
+    {
+      "id": "G.A0.15.o2",
+      "label": "Договориться об остановке и уточнить время поездки",
+      "skill": "speaking"
+    }
+  ],
+  "sections": [
+    {
+      "key": "meaning",
+      "title": "Спроси дорогу",
+      "body": [
+        "Начни с Unde e — «Где находится?». Для остановки добавь stația de autobuz, для метро — metroul.",
+        "Вместо короткого e можно сказать este."
+      ]
+    },
+    {
+      "key": "formation",
+      "title": "Услышь название остановки",
+      "body": [
+        "В stație и Opriți буква ț звучит близко к «ц». В вопросе Unde e metroul? короткое e звучит как «йе».",
+        "Спроси La ce stație cobor?, если нужно узнать, где выходить."
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "Проверь маршрут и назови место",
+      "body": [
+        "После merge la назови цель поездки. Сравни Merge la gară? и Merge la metrou?",
+        "В такси уточни точку остановки словами aici — «здесь» или la intrare — «у входа»."
+      ]
+    },
+    {
+      "key": "contrasts",
+      "title": "Обсуди поездку с водителем",
+      "body": [
+        "Водитель предупреждает о пробке. Спроси Cât durează? Так ты узнаешь длительность поездки.",
+        "Если задерживаешься, после Întârzii назови время опоздания."
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "title": "Укажи цель поездки",
+      "headers": [
+        "Куда",
+        "Вопрос"
+      ],
+      "note": "После la идёт место назначения.",
+      "rows": [
+        [
+          "К вокзалу",
+          "Merge la gară?"
+        ],
+        [
+          "К метро",
+          "Merge la metrou?"
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "ro": "Unde e stația de autobuz?",
+      "ru": "Где автобусная остановка?",
+      "why": "Unde открывает вопрос о месте."
+    },
+    {
+      "ro": "Unde e metroul?",
+      "ru": "Где метро?",
+      "why": "Metroul обозначает метро."
+    },
+    {
+      "ro": "Autobuzul ăsta merge la gară?",
+      "ru": "Этот автобус идёт к вокзалу?",
+      "why": "Ăsta указывает на автобус перед тобой."
+    },
+    {
+      "ro": "La ce stație cobor?",
+      "ru": "На какой остановке мне выходить?",
+      "why": "Cobor здесь означает «выхожу из транспорта»."
+    },
+    {
+      "ro": "Opriți aici, vă rog.",
+      "ru": "Остановитесь здесь, пожалуйста.",
+      "why": "Aici указывает на место рядом с тобой."
+    },
+    {
+      "ro": "Mă lăsați la intrare?",
+      "ru": "Высадите меня у входа?",
+      "why": "La intrare уточняет, где нужно высадить пассажира."
+    },
+    {
+      "ro": "Cât durează?",
+      "ru": "Сколько времени займёт поездка?",
+      "why": "Cât спрашивает о длительности поездки."
+    },
+    {
+      "ro": "E aglomerat.",
+      "ru": "На дороге много машин.",
+      "why": "В машине так говорят о плотном движении."
+    },
+    {
+      "ro": "Întârzii zece minute.",
+      "ru": "Опоздаю на десять минут.",
+      "why": "Zece minute передаёт время опоздания."
+    }
+  ],
+  "vocabulary": [
+    {
+      "ro": "Unde e stația de autobuz?",
+      "ru": "Где автобусная остановка?",
+      "note": "Нейтрально."
+    },
+    {
+      "ro": "Unde e metroul?",
+      "ru": "Где метро?",
+      "note": "Нейтрально."
+    },
+    {
+      "ro": "Autobuzul ăsta merge la gară?",
+      "ru": "Этот автобус идёт к вокзалу?",
+      "note": "Разговорная речь."
+    },
+    {
+      "ro": "La ce stație cobor?",
+      "ru": "На какой остановке мне выходить?",
+      "note": "Нейтрально."
+    },
+    {
+      "ro": "Opriți aici, vă rog.",
+      "ru": "Остановитесь здесь, пожалуйста.",
+      "note": "На «вы»."
+    },
+    {
+      "ro": "Mă lăsați la intrare?",
+      "ru": "Высадите меня у входа?",
+      "note": "На «вы»."
+    },
+    {
+      "ro": "Cât durează?",
+      "ru": "Сколько времени займёт поездка?",
+      "note": "Нейтрально."
+    },
+    {
+      "ro": "E aglomerat.",
+      "ru": "На дороге много машин.",
+      "note": "Нейтрально, на слух, в машине."
+    },
+    {
+      "ro": "Întârzii zece minute.",
+      "ru": "Опоздаю на десять минут.",
+      "note": "Нейтрально."
+    }
+  ],
+  "contrasts": [
+    {
+      "left": {
+        "ro": "Unde e stația de autobuz?",
+        "ru": "Где автобусная остановка?",
+        "why": "Unde открывает вопрос о месте."
+      },
+      "right": {
+        "ro": "La ce stație cobor?",
+        "ru": "На какой остановке мне выходить?",
+        "why": "Cobor здесь означает «выхожу из транспорта»."
+      },
+      "why": "Первый вопрос помогает найти остановку, второй — выбрать остановку для выхода."
+    }
+  ],
+  "pitfalls": [
+    {
+      "wrong": "Unde stația de autobuz?",
+      "right": "Unde e stația de autobuz?",
+      "why": "В полном вопросе перед названием места нужен глагол e."
+    },
+    {
+      "wrong": "Merge gară?",
+      "right": "Merge la gară?",
+      "why": "Перед целью движения здесь нужно la."
+    }
+  ],
+  "selfExplanation": [
+    "Как ты уточнишь, идёт ли автобус к метро?"
+  ],
+  "exercises": [
+    {
+      "id": "G.A0.15.practice.01",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.stop",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "«Bună ziua! Mă puteți ajuta?» Что ищет прохожий?",
+      "answers": [
+        "Автобусную остановку"
+      ],
+      "hint": "Прислушайся к названию транспорта.",
+      "explanation": "Stația de autobuz означает место, где останавливается автобус.",
+      "audio": "Unde e stația de autobuz?",
+      "choices": [
+        "Вокзал",
+        "Автобусную остановку",
+        "Метро"
+      ]
+    },
+    {
+      "id": "G.A0.15.practice.02",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.metro",
+      "mode": "practice",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "«Ce căutați? Vă pot ajuta?» Спроси, где метро.",
+      "answers": [
+        "Unde e metroul?"
+      ],
+      "hint": "Нужен вопрос о месте.",
+      "explanation": "Unde e metroul помогает найти метро в незнакомом месте.",
+      "audio": "Ce căutați? Vă pot ajuta?",
+      "choices": [
+        "Unde e stația de autobuz?",
+        "Mulțumesc!",
+        "Unde e metroul?"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.15.practice.03",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.station",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "«Acesta e autobuzul.» Спроси, идёт ли этот автобус к вокзалу.",
+      "answers": [
+        "Autobuzul ăsta merge la gară?"
+      ],
+      "hint": "Укажи именно на этот автобус.",
+      "explanation": "La gară обозначает направление к вокзалу.",
+      "tokens": [
+        "la",
+        "merge",
+        "gară?",
+        "unde",
+        "ăsta",
+        "Autobuzul"
+      ]
+    },
+    {
+      "id": "G.A0.15.practice.04",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.exit",
+      "mode": "practice",
+      "template": "T4",
+      "kind": "choice",
+      "prompt": "«Da, merge la gară.» Узнай, на какой остановке выйти.",
+      "answers": [
+        "La ce stație cobor?"
+      ],
+      "hint": "Ты уже знаешь направление.",
+      "explanation": "La ce stație уточняет остановку для выхода из автобуса.",
+      "choices": [
+        "Unde e metroul?",
+        "La ce stație cobor?",
+        "Autobuzul ăsta merge la gară?"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.15.practice.05",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.route",
+      "mode": "practice",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "«Autobuzul pleacă acum.» Спроси коротко, идёт ли он к метро.",
+      "answers": [
+        "Merge la metrou?",
+        "Autobuzul merge la metrou?",
+        "Autobuzul ăsta merge la metrou?",
+        "Merge până la metrou?"
+      ],
+      "hint": "Назови цель движения.",
+      "explanation": "После merge la поставь metrou как цель поездки.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.practice.06",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.entrance",
+      "mode": "practice",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "«Unde vă las?» Запиши вопрос пассажира.",
+      "answers": [
+        "Mă lăsați la intrare?"
+      ],
+      "hint": "Прислушайся к месту высадки.",
+      "explanation": "La intrare значит «у входа», где пассажир хочет выйти.",
+      "audio": "Mă lăsați la intrare?",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.practice.07",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.sign",
+      "mode": "practice",
+      "template": "T1",
+      "kind": "choice",
+      "prompt": "«Ieșire spre taxiuri». Куда ведёт указатель? Послушай прохожего.",
+      "answers": [
+        "К стоянке такси"
+      ],
+      "hint": "Сверь надпись со словами прохожего.",
+      "explanation": "Ieșire означает выход, а spre taxiuri задаёт направление.",
+      "audio": "Pe aici ieșiți la taxiuri.",
+      "choices": [
+        "На платформу",
+        "К стоянке такси",
+        "В автобус"
+      ]
+    },
+    {
+      "id": "G.A0.15.practice.08",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.here",
+      "mode": "practice",
+      "template": "T3",
+      "kind": "transform",
+      "prompt": "«Unde sunteți?» Ответь, что ты у входа.",
+      "answers": [
+        "Sunt la intrare."
+      ],
+      "hint": "Назови своё место у двери.",
+      "explanation": "La intrare указывает, где тебя может найти водитель.",
+      "tokens": [
+        "la",
+        "unde",
+        "intrare.",
+        "Sunt"
+      ]
+    },
+    {
+      "id": "G.A0.15.practice.09",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.drop",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "«Bună ziua! Unde vă las?» Спроси, высадит ли водитель у входа.",
+      "answers": [
+        "Mă lăsați la intrare?",
+        "Mă puteți lăsa la intrare?",
+        "Puteți să mă lăsați la intrare?"
+      ],
+      "hint": "Задай вопрос о высадке.",
+      "explanation": "Mă lăsați позволяет попросить водителя высадить тебя.",
+      "audio": "Bună ziua! Unde vă las?",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.practice.10",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.halt",
+      "mode": "practice",
+      "template": "T7",
+      "kind": "transform",
+      "prompt": "«Da, sigur. Aici e bine?» Вежливо попроси остановиться здесь.",
+      "answers": [
+        "Opriți aici, vă rog.",
+        "Vă rog să opriți aici.",
+        "Opriți aici, vă rog frumos."
+      ],
+      "hint": "Обратись к водителю на «вы».",
+      "explanation": "Opriți обращено к водителю, а vă rog смягчает просьбу.",
+      "audio": "Da, sigur. Aici e bine?",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.control.01",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.tram",
+      "mode": "control",
+      "template": "T2",
+      "kind": "choice",
+      "prompt": "«Tramvaiul pleacă imediat.» Спроси, идёт ли он к вокзалу.",
+      "answers": [
+        "Tramvaiul merge la gară?"
+      ],
+      "hint": "Уточни направление трамвая.",
+      "explanation": "Tramvaiul обозначает трамвай, а la gară указывает цель.",
+      "audio": "Tramvaiul pleacă imediat.",
+      "choices": [
+        "Unde e tramvaiul?",
+        "Tramvaiul merge la gară?",
+        "Tramvaiul merge la metrou?"
+      ],
+      "choicesInRomanian": true
+    },
+    {
+      "id": "G.A0.15.control.02",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.hotel",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "«Căutați ceva?» Узнай, где вокзал.",
+      "answers": [
+        "Unde e gara?",
+        "Unde este gara?"
+      ],
+      "hint": "Спроси о месте, где находится вокзал.",
+      "explanation": "В вопросе о конкретном вокзале нужна форма gara.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.control.03",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.park",
+      "mode": "control",
+      "template": "T6",
+      "kind": "transform",
+      "prompt": "«Se vede parcul.» Запиши просьбу пассажира.",
+      "answers": [
+        "Opriți la parc, vă rog."
+      ],
+      "hint": "Услышь, где просят остановиться.",
+      "explanation": "La parc указывает водителю место остановки у парка.",
+      "audio": "Opriți la parc, vă rog.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.control.04",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.time",
+      "mode": "control",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "«E trafic mare.» Спроси, сколько займёт поездка до метро.",
+      "answers": [
+        "Cât durează până la metrou?",
+        "Cât facem până la metrou?",
+        "Cât durează drumul până la metrou?"
+      ],
+      "hint": "Добавь конечную точку к вопросу о времени.",
+      "explanation": "Până la metrou ограничивает поездку нужным отрезком пути.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.retention.01",
+      "objectiveId": "G.A0.15.o1",
+      "familyId": "G.A0.15.bus",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "«Aici e centrul.» Спроси, где вход в метро.",
+      "answers": [
+        "Unde e intrarea la metrou?",
+        "Unde este intrarea la metrou?",
+        "Unde e intrarea în metrou?",
+        "Unde este intrarea în metrou?"
+      ],
+      "hint": "Ты ищешь конкретный вход.",
+      "explanation": "Intrarea обозначает вход, а la metrou уточняет, куда он ведёт.",
+      "acceptMissingMarks": true
+    },
+    {
+      "id": "G.A0.15.retention.02",
+      "objectiveId": "G.A0.15.o2",
+      "familyId": "G.A0.15.gate",
+      "mode": "retention",
+      "template": "T5",
+      "kind": "transform",
+      "prompt": "«Am ajuns. Unde vă las?» Спроси, высадят ли тебя у ворот (poartă).",
+      "answers": [
+        "Mă lăsați la poartă?",
+        "Mă puteți lăsa la poartă?",
+        "Puteți să mă lăsați la poartă?"
+      ],
+      "hint": "Спроси водителя на «вы».",
+      "explanation": "После la слово poartă обозначает место у ворот.",
+      "acceptMissingMarks": true
+    }
+  ],
+  "listening": {
+    "title": "Уточни путь и место остановки",
+    "script": "Ion: Bună ziua! Unde vă las?\nAna: Mă lăsați la intrare?\nIon: Da, sigur. Aici e bine?\nAna: Opriți aici, vă rog.\nIon: Am oprit.\nAna: Mulțumesc!",
+    "transferScript": "Dan: Autobuzul ăsta merge la gară?\nMara: Da, dar e aglomerat.\nDan: Cât durează?\nMara: Zece minute.\nDan: La ce stație cobor?\nMara: La Gara de Nord.",
+    "questions": [
+      {
+        "prompt": "Где Ана хочет выйти?",
+        "answers": [
+          "la intrare",
+          "intrare"
+        ],
+        "explanation": "Она спрашивает о высадке у входа.",
+        "format": "short"
+      },
+      {
+        "prompt": "Каким словом Ана указывает место рядом?",
+        "answers": [
+          "aici"
+        ],
+        "explanation": "Она говорит Opriți aici.",
+        "format": "short"
+      },
+      {
+        "prompt": "Как Ана благодарит водителя?",
+        "answers": [
+          "Mulțumesc"
+        ],
+        "explanation": "В конце поездки слышно Mulțumesc.",
+        "format": "short"
+      }
+    ],
+    "transferQuestions": [
+      {
+        "prompt": "Куда едет Дан?",
+        "answers": [
+          "la gară",
+          "gară",
+          "Gara de Nord",
+          "la Gara de Nord"
+        ],
+        "explanation": "Дан спрашивает про автобус к вокзалу.",
+        "format": "short"
+      },
+      {
+        "prompt": "Сколько минут займёт дорога?",
+        "answers": [
+          "zece",
+          "10",
+          "zece minute"
+        ],
+        "explanation": "Мара отвечает Zece minute.",
+        "format": "short"
+      },
+      {
+        "prompt": "Как называется остановка?",
+        "answers": [
+          "Gara de Nord",
+          "la Gara de Nord"
+        ],
+        "explanation": "Мара называет остановку Gara de Nord.",
+        "format": "short"
+      }
+    ],
+    "pace": "slow",
+    "transferPace": "slow"
+  },
+  "speaking": {
+    "prompt": "Ты в такси. Попроси остановиться здесь.",
+    "model": "Opriți aici, vă rog.",
+    "followUps": [
+      "La intrare?",
+      "Aici e bine?",
+      "Plătiți cu cardul?"
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Собеседник понял твою реплику."
+      },
+      {
+        "key": "interaction",
+        "label": "Диалог",
+        "description": "Ты отвечаешь на вопрос собеседника и даёшь ему время ответить."
+      },
+      {
+        "key": "clarity",
+        "label": "Произношение",
+        "description": "Слова легко различить на слух."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Ты сохраняешь обращение на «вы»."
+      }
+    ]
+  },
+  "writing": {
+    "prompt": "Напиши другу в чат, что на дороге много машин и ты опоздаешь на десять минут.",
+    "transferPrompt": "Напиши водителю, что ты у метро, и попроси подъехать ко входу.",
+    "targetWords": [
+      6,
+      20
+    ],
+    "plan": [
+      "Поздоровайся.",
+      "Объясни причину задержки.",
+      "Уточни время опоздания."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Адресат понял обе детали сообщения."
+      },
+      {
+        "key": "organisation",
+        "label": "Порядок",
+        "description": "После приветствия сразу понятно, зачем ты пишешь."
+      },
+      {
+        "key": "range",
+        "label": "Слова",
+        "description": "Ты используешь подходящие выражения из разговора."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Ты проверяешь окончания и знаки у румынских букв."
+      }
+    ]
+  },
+  "sourceIds": [
+    "doom",
+    "ubb-a1a2",
+    "cefr"
+  ],
+  "recovery": [
+    "«Căutați ceva?» Как спросить, где остановка трамвая (tramvai)? [Unde e stația de tramvai?|Unde este stația de tramvai?]",
+    "«Oprim aici?» Как попросить остановиться у метро? [Opriți la metrou, vă rog.|Vă rog să opriți la metrou.|La metrou, vă rog.]"
+  ],
+  "coverage": {
+    "G.A0.15.o1": {
+      "section": "formation",
+      "example": "La ce stație cobor?",
+      "genre": "Разговор в автобусе",
+      "source": {
+        "title": "dexonline · stație",
+        "url": "https://dexonline.ro/definitie/stație",
+        "note": "Значение и формы слова stație в разговоре."
+      },
+      "transferPrompt": "Узнай у пассажира, где выйти по дороге в парк."
+    },
+    "G.A0.15.o2": {
+      "section": "usage",
+      "example": "Mă lăsați la intrare?",
+      "genre": "Поездка в такси",
+      "source": {
+        "title": "dexonline · intrare",
+        "url": "https://dexonline.ro/definitie/intrare",
+        "note": "Значение и формы слова intrare в разговоре."
+      },
+      "transferPrompt": "Попроси водителя высадить тебя у входа в гостиницу."
+    }
+  },
+  "mission": {
+    "action": "В такси попроси остановиться там, где выходишь.",
+    "ro": "Opriți aici, vă rog.",
+    "ru": "Остановитесь здесь, пожалуйста."
+  }
+}
