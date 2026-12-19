@@ -271,7 +271,7 @@ test('completed practice opens control separately after the daily target', () =>
   assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Проверить себя/);
 });
 
-test('exhausting every control closes the portion and shows the next eligible date', () => {
+test('exhausting every control closes the portion until phrase review and shows the later control date', () => {
   const practice = first.exercises.filter(item => item.mode === 'practice').map(item => studyAttempt(first, item));
   const errors = first.exercises.filter(item => item.mode === 'control').map(item => ({
     ...studyAttempt(first, item), status: 'incorrect' as const, schedulePolicy: SCHEDULE_POLICY,
@@ -283,12 +283,26 @@ test('exhausting every control closes the portion and shows the next eligible da
   assert.equal(data.done, true);
   assert.equal(data.next, undefined);
   assert.equal(data.minutesRemaining, 0);
-  assert.equal(data.nextReviewDue, +now + 21 * 86_400_000);
+  const phrasesDue = +now + 86_400_000;
+  const controlDue = +now + 21 * 86_400_000;
+  assert.equal(data.nextReviewDue, phrasesDue);
   assert.equal(data.plan.some(item => item.destination.page === 'deep-practice'), false);
   assert.match(render(data), /будет доступна 22 декабря/);
   assert.match(render(data), /Дополнительная тренировка/);
   assert.doesNotMatch(render(data), /Проверить себя/);
-  assert.equal(view(snapshot, new Date(data.nextReviewDue)).next?.destination.page, 'deep-practice');
+
+  // The first lesson also schedules both directions of each phrase after one day.
+  assert.ok(first.phraseIds?.length);
+  const review = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot, now: phrasesDue });
+  assert.deepEqual(review.dueItems.map(item => item.key).sort(),
+    first.phraseIds.flatMap(id => [`word:${id}:recognition`, `word:${id}:recall`]).sort());
+  const tomorrow = view(snapshot, new Date(phrasesDue));
+  assert.equal(tomorrow.nextReviewDue, controlDue);
+  assert.ok(tomorrow.plan.some(item => item.destination.page === 'review' && !item.done));
+  assert.equal(tomorrow.plan.some(item => item.destination.page === 'deep-practice'), false);
+  assert.equal(view(snapshot, new Date(controlDue - 1)).next, undefined);
+  assert.deepEqual(view(snapshot, new Date(controlDue)).next?.destination,
+    { page: 'deep-practice', id: first.id + '~control' });
 });
 
 test('a fresh bookmark cannot make early retention mandatory or open a practice fallback', () => {
