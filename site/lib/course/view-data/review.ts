@@ -391,6 +391,18 @@ export function preparePhraseReveal(
   }};
 }
 
+// A receipt can land between rendering the self-assessment buttons and clicking one.
+// Only rebase a write on the same card. Another write replaces shownWordIds even
+// within the same millisecond, so a second click cannot append a duplicate.
+export function reviewSaveBase(expected: ReviewPortion | null, current: ReviewPortion | null, next: ReviewPortion) {
+  if (expected === current) return next;
+  if (expected && current && next === expected && expected.keys === current.keys
+    && expected.index === current.index && expected.draft === current.draft && expected.updatedAt === current.updatedAt
+    && expected.shownWordIds === current.shownWordIds && current.pendingIds.length < expected.pendingIds.length) {
+    return current;
+  }
+}
+
 /** Receipts never touch `updatedAt`: the resume window follows learner activity only. */
 export function settleReviewCheckpoint(
   checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,

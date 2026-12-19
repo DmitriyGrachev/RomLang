@@ -16,7 +16,7 @@ import {
   deferWordBundle, gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, preparePhraseReveal, prepareReviewAnswer,
   hasReviewHelp, isReviewPortionRecent, newReviewCheckpoint, phraseAudioExposure, phraseSolutionExposure,
   recentReviewHelp, restoreReviewPortion, reviewOutcome,
-  reviewPortion, reviewTarget, settleReviewCheckpoint, withReviewHelpShown, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
+  reviewPortion, reviewSaveBase, reviewTarget, settleReviewCheckpoint, withReviewHelpShown, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
 } from '../../lib/course/view-data/review.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -315,9 +315,10 @@ function useReviewProgress(
 
   function save(expected: ReviewPortion | null, next: ReviewPortion, writes: LearningEvent[]) {
     const previous = current.current;
-    if (expected !== previous.portion) return false;
+    const base = reviewSaveBase(expected, previous.portion, next);
+    if (!base) return false;
     const now = Date.now();
-    const portion = {...next, updatedAt: now};
+    const portion = {...base, updatedAt: now};
     const updated = writes.length
       ? withReviewWrites(previous.outbox, portion, portion.keys[portion.index], writes, now, !storageKey)
       : {outbox: previous.outbox, portion};

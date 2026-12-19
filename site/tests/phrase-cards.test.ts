@@ -15,6 +15,7 @@ import {DAY_MS} from '../lib/course/review-schedules.ts';
 import {
   deferWordBundle, newReviewCheckpoint, phraseAudioExposure, phraseSolutionExposure,
   preparePhraseReveal, prepareReviewAnswer, reviewQueueData, restoreReviewPortion,
+  reviewSaveBase, settleReviewCheckpoint, withReviewWrites,
 } from '../lib/course/view-data/review.ts';
 import {generate} from '../scripts/bench-event-log.mjs';
 
@@ -156,6 +157,32 @@ test('Сервер принимает оба направления, повто�
 
 const recognition = {kind: 'word', mode: 'recognition', refId: id} as const;
 const recall = {...recognition, mode: 'recall'} as const;
+
+test('Быстрая самооценка после подтверждения перевода сохраняет ответ и не дублирует его', () => {
+  const key = 'word:' + id + ':recognition';
+  const portion = {keys: [key], index: 0, previousKeys: [], startedAt: start, updatedAt: start,
+    pendingIds: [], feedback: [], shownWordIds: []};
+  const {outbox} = newReviewCheckpoint();
+  const {writes} = preparePhraseReveal(recognition, 'skip', false, false, outbox, portion, emptySnapshot(), start)!;
+  const shown = {...newReviewCheckpoint(), ...withReviewWrites(outbox, portion, key, writes, start, false)};
+  const exposure = writes[0];
+  const saved = settleReviewCheckpoint(shown, new Map([[exposure.id, exposure]]), new Set());
+  const rendered = shown.portion;
+  const base = reviewSaveBase(rendered, saved.portion, rendered);
+  assert.ok(base);
+  const answer = prepareReviewAnswer(recognition, '', false, true, emptySnapshot(), start);
+  const updated = withReviewWrites(saved.outbox, base, key, [answer], start, false);
+  assert.deepEqual(updated.portion.feedback, [{key, event: exposure}]);
+  assert.deepEqual(updated.portion.pendingIds, [answer.id]);
+  assert.deepEqual(updated.outbox.prepared, [{key, event: answer}]);
+  assert.equal(reviewSaveBase(rendered, updated.portion, rendered), undefined);
+  const confirmed = settleReviewCheckpoint({...saved, ...updated}, new Map([[answer.id, answer]]), new Set());
+  assert.equal(reviewSaveBase(rendered, confirmed.portion, rendered), undefined);
+  const rejected = settleReviewCheckpoint(shown, new Map(), new Set([exposure.id]));
+  assert.equal(reviewSaveBase(rendered, rejected.portion, rendered), undefined);
+  assert.equal(reviewSaveBase(rendered, {...saved.portion!, draft: 'другая версия'}, rendered), undefined);
+  assert.equal(reviewSaveBase(rendered, rendered, portion), portion);
+});
 
 function compareAt(time: number) {
   const {outbox} = newReviewCheckpoint();
