@@ -224,8 +224,12 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const result = receipt && exercise ? lessonFeedback(receipt, exercise) : undefined;
   const pending = result?.status === 'pending';
   const waiting = Boolean(practice && session.receipts[practice.id] && !receipt);
-  const waitingCount = visibleSteps.filter(entry => session.receipts[entry.id]
-    && (!attempts.has(entry.id) || unconfirmedAttempts.has(entry.id))).length;
+  const pendingAnswers = steps.filter(entry => session.receipts[entry.id]
+    && (!attempts.has(entry.id) || unconfirmedAttempts.has(entry.id)));
+  const waitingCount = pendingAnswers.filter(entry => visibleSteps.includes(entry)).length;
+  const archivedWaiting = pendingAnswers.length - waitingCount;
+  const lookupFailure = currentLookup?.error
+    ? attemptIds.some(id => !history.has(id)) ? lookupError : reportLookupError : undefined;
   const progress = {attempts, savedReports, unconfirmedAttempts};
   const keepSummaryCheckpoint = !step && shouldKeepLessonCheckpoint(steps, session, progress);
   const lastTheory = index === lastTheoryIndex;
@@ -691,7 +695,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         corrected={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair
           && !unconfirmedAttempts.has(entry.id) && attempts.get(entry.id)?.status === 'correct').length}
         repairs={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair && attempts.has(entry.id)
-          && !unconfirmedAttempts.has(entry.id)).length} waiting={waitingCount} learning={learning}
+          && !unconfirmedAttempts.has(entry.id)).length} waiting={waitingCount} archivedWaiting={archivedWaiting} lookupFailure={lookupFailure} learning={learning}
         retryLookup={currentLookup?.error ? retryLookup : undefined}>
         {deferred.map(entry => <Button key={entry.id} onClick={() => {
           setError('');
@@ -732,13 +736,15 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   );
 }
 
-function LessonSummary({chapterTitle, results, repairs, corrected, deferred, waiting, learning, retryLookup, children}: {
+function LessonSummary({chapterTitle, results, repairs, corrected, deferred, waiting, archivedWaiting, lookupFailure, learning, retryLookup, children}: {
   chapterTitle: string;
   deferred: number;
   results: ReturnType<typeof lessonResults>;
   repairs: number;
   corrected: number;
   waiting: number;
+  archivedWaiting: number;
+  lookupFailure?: string;
   learning: Learning;
   retryLookup?: () => void;
   children?: ReactNode;
@@ -759,8 +765,9 @@ function LessonSummary({chapterTitle, results, repairs, corrected, deferred, wai
         {repairs > 0 && <div><dt>Исправлено при повторе</dt><dd>{corrected}</dd></div>}
         <div><dt>Серия, дней</dt><dd>{streak}</dd></div>
       </dl>
+      {archivedWaiting > 0 && <p role="status">Проверяем сохранённые ответы на прежние задания · {archivedWaiting}</p>}
       {retryLookup && <>
-        <p role="alert">{waiting ? lookupError : reportLookupError}</p>
+        <p role="alert">{lookupFailure}</p>
         <Button onClick={retryLookup}>Проверить снова</Button>
       </>}
       {children}

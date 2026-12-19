@@ -399,8 +399,8 @@
         "hint": "Сосед благодарит тебя за помощь.",
         "tokens": [
           "plăcere!",
-          "La",
-          "Cu"
+          "Cu",
+          "La"
         ]
       },
       {
@@ -1779,9 +1779,9 @@
         "explanation": "Mulțumesc после nu смягчает отказ от пакета.",
         "hint": "Поблагодари за предложение.",
         "tokens": [
-          "mulțumesc.",
+          "Nu,",
           "Da,",
-          "Nu,"
+          "mulțumesc."
         ]
       },
       {
@@ -2399,9 +2399,9 @@
         "explanation": "В doi lei оба слова заканчиваются на «й».",
         "hint": "Вспомни, как звучит число два.",
         "tokens": [
-          "lei.",
+          "Doi",
           "Un",
-          "Doi"
+          "lei."
         ]
       },
       {
@@ -5858,8 +5858,8 @@
         "tokens": [
           "sâmbătă.",
           "liberă",
-          "liber",
-          "Sunt"
+          "Sunt",
+          "liber"
         ]
       },
       {
@@ -6473,8 +6473,8 @@
         "tokens": [
           "burta.",
           "capul.",
-          "doare",
-          "Mă"
+          "Mă",
+          "doare"
         ]
       },
       {
@@ -7976,8 +7976,8 @@
           "bună!",
           "seară",
           "zi",
-          "o",
-          "Mulțumesc,"
+          "Mulțumesc,",
+          "o"
         ]
       },
       {

@@ -402,9 +402,9 @@
       "explanation": "Mulțumesc после nu смягчает отказ от пакета.",
       "hint": "Поблагодари за предложение.",
       "tokens": [
-        "mulțumesc.",
+        "Nu,",
         "Da,",
-        "Nu,"
+        "mulțumesc."
       ]
     },
     {

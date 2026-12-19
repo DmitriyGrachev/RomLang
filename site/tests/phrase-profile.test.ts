@@ -2,10 +2,29 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {addRecoveryChecks} from '../lib/course/deep-recovery.ts';
 import {deepChapterMap} from '../lib/course/deep.ts';
+import {orderedOptions} from '../lib/course/exercise-order.ts';
 import type {DeepChapter, DeepExercise, PhraseTemplate} from '../lib/course/deep-types.ts';
 import {checkGrid, checkPhraseProfile} from '../scripts/validate-phrase-profile.mjs';
 import {checkActivePools, checkAuthoredPool} from '../scripts/validate-profile-pools.mjs';
 import {violations} from '../scripts/validate-practice.mjs';
+
+test('phrase tiles never show the entire answer in order, even during repair', () => {
+  let total = 0;
+  for (const chapter of deepChapterMap.values()) {
+    if (chapter.profile !== 'phrase') continue;
+    for (const item of chapter.exercises) {
+      if (!item.tokens) continue;
+      for (const seed of [item.id, item.id + ':repair']) {
+        const tiles = orderedOptions(item.tokens, seed).join(' ').toLocaleLowerCase('ro');
+        for (const answer of item.answers) {
+          assert.ok(!(' ' + tiles + ' ').includes(' ' + answer.toLocaleLowerCase('ro') + ' '), seed);
+        }
+      }
+      total++;
+    }
+  }
+  assert.equal(total, 24);
+});
 
 type Ensure = (ok: unknown, message: string) => void;
 function errors(check: (ensure: Ensure) => void) {
