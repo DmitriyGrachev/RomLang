@@ -225,6 +225,7 @@
 
 /* Tables (also in the full-explanation drawer) scroll inside their box, never the page. */
 .rl-lesson-table {
+  position: relative;
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;

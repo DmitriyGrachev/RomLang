@@ -44,6 +44,7 @@ test('the short theory check accepts the reference lesson and rejects each typic
   rejects(change(0, {lines: [{ro: 'Cartea este pe masă.', ru: 'Книга на столе.'}]}), /practice\.02: готовый ответ/u);
   rejects(change(0, {lines: [{ro: 'Am un ceas şi o carte.', ru: 'У меня есть часы и книга.'}]}), /седилью/u);
   rejects(brief.slice(0, 2), /нужно 3–7/u);
+  rejects(change(0, {lines: [{ro: 'Ușa este deschisă.', ru: 'Дверь открыта.'}]}), /retention\.02: готовый ответ/u);
 });
 
 test('brief checks actual speech for every example and table row', () => {

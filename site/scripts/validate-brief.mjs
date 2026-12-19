@@ -53,7 +53,8 @@ function completedAnswers({answers, prompt, context}) {
   const result = new Set();
   for (const answer of answers) {
     if (words(answer) > 1) result.add(plain(answer));
-    for (const source of [prompt, context]) {
+    for (const field of [prompt, context]) {
+      const source = field?.replace(/\.{3}|…/gu, '___');
       if (!source?.includes('___')) continue;
       const count = source.split('___').length - 1;
       const parts = count === 1 ? [answer] : answer.split(/[,;/]/u);
@@ -89,6 +90,7 @@ export function briefIssues(chapter, steps, retired = new Set()) {
     const all = screenText(screen);
     const count = words(all.join(' '));
     if (!order.includes(screen.section)) flag(index, `нет раздела ${screen.section}`);
+    if (screen.readingSection && !order.includes(screen.readingSection)) flag(index, 'нет раздела полного объяснения');
     if (index && order.indexOf(screen.section) < order.indexOf(brief[index - 1].section)) flag(index, 'порядок экранов расходится с порядком разделов');
     if (count > limits.screenWords) flag(index, `слов ${count}, предел ${limits.screenWords}`);
     if (!cyrillic.test(title) || words(title) > limits.titleWords || /[.:]$/u.test(title)) flag(index, `заголовок «${title}»: до ${limits.titleWords} слов, по-русски, без точки`);

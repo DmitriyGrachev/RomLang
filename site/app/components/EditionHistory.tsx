@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useState, type ReactNode} from 'react';
+import {savedMarksNote} from '../screens/lesson-audio.tsx';
 import {loadChapter} from '../../lib/course/content-client';
 import {attemptReview, type ChapterEditions} from '../../lib/course/editions';
 import type {DeepExercise, StudyEvidence} from '../../lib/course/deep-types';
@@ -40,6 +41,7 @@ export function ArchivedAttempt({item, receipt}: {item: DeepExercise; receipt: S
       <p>Твой ответ — {receipt.answer}</p>
       <p>{{correct: 'Верно', incorrect: 'Неверно', pending: 'Ожидает проверки', spelling: 'Проверь диакритику'}[result.status]}</p>
       {result.canonical && <p lang="ro">{result.canonical}</p>}
+      {savedMarksNote(exercise, receipt)}
       <p>{exercise.explanation}</p>
     </>;
   }}</EditionHistory>;

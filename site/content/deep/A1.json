@@ -33,6 +33,219 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.10",
+          "practice.13",
+          "practice.14",
+          "control.02",
+          "retention.01",
+          "retention.03",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Я и мы",
+        "text": [
+          "A fi значит «быть»."
+        ],
+        "lines": [
+          {
+            "ro": "Eu sunt Radu.",
+            "ru": "Я Раду.",
+            "note": "О себе скажи sunt."
+          },
+          {
+            "ro": "Noi suntem prieteni.",
+            "ru": "Мы друзья.",
+            "note": "О себе и других скажи suntem."
+          },
+          {
+            "ro": "Sunt la curs.",
+            "ru": "Я на занятии.",
+            "note": "Можно пропустить eu. Глагол sunt остаётся."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.05",
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.10",
+          "practice.11",
+          "practice.12",
+          "practice.13",
+          "practice.14",
+          "practice.15",
+          "control.02",
+          "control.05",
+          "control.club",
+          "retention.01"
+        ],
+        "title": "О ком речь",
+        "lines": [
+          {
+            "ro": "Dan este aici.",
+            "ru": "Дан здесь.",
+            "note": "Dan — как el, Ana — как ea."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Быть"
+          ],
+          "rows": [
+            [
+              "я",
+              "eu sunt"
+            ],
+            [
+              "ты",
+              "tu ești"
+            ],
+            [
+              "он, она",
+              "el/ea este"
+            ],
+            [
+              "мы",
+              "noi suntem"
+            ],
+            [
+              "вы",
+              "voi sunteți"
+            ],
+            [
+              "они",
+              "ei/ele sunt"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.06",
+          "practice.08",
+          "practice.12",
+          "control.club",
+          "retention.03"
+        ],
+        "title": "Как спросить о месте",
+        "lines": [
+          {
+            "ro": "Dumneavoastră sunteți la hotel?",
+            "ru": "Вы в гостинице?",
+            "note": "Вежливо даже к одному. К друзьям — voi sunteți."
+          },
+          {
+            "ro": "Unde este parcul?",
+            "ru": "Где парк?",
+            "note": "Для одного места, например вокзала, бери este."
+          },
+          {
+            "ro": "Unde e Dan?",
+            "ru": "Где Дан?",
+            "note": "Вместо este часто говорят e."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.04",
+          "practice.11",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02"
+        ],
+        "title": "Как сказать «не» и переспросить",
+        "lines": [
+          {
+            "ro": "Dan nu este aici.",
+            "ru": "Дана здесь нет.",
+            "note": "Поставь nu перед глаголом."
+          },
+          {
+            "ro": "Dan nu este aici?",
+            "ru": "Дана здесь нет?",
+            "note": "Сохрани порядок слов. Добавь вопросительный знак."
+          },
+          {
+            "ro": "prezență",
+            "ru": "присутствие"
+          },
+          {
+            "ro": "absență",
+            "ru": "отсутствие"
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "readingSection": "contrasts",
+        "tasks": [
+          "control.05"
+        ],
+        "title": "Где она и как себя чувствует",
+        "lines": [
+          {
+            "ro": "Lia este acasă.",
+            "ru": "Лия дома."
+          },
+          {
+            "ro": "Lia este obosită.",
+            "ru": "Лия устала.",
+            "note": "Вместо места назови состояние. Оставь este."
+          },
+          {
+            "ro": "Dan este obosit.",
+            "ru": "Дан устал."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.16",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Что написать в анкете",
+        "lines": [
+          {
+            "ro": "Sunt Lia.",
+            "ru": "Я Лия.",
+            "note": "Nume — имя."
+          },
+          {
+            "ro": "Sunt profesoară.",
+            "ru": "Я преподавательница.",
+            "note": "Profesie — профессия."
+          },
+          {
+            "ro": "Sunt la hotel.",
+            "ru": "Я в гостинице.",
+            "note": "Loc — место."
+          }
+        ],
+        "text": [
+          "Если отдельно есть prenume (личное имя), в nume обычно пишут фамилию."
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -1366,6 +1579,186 @@
         "id": "G.A1.02.o3",
         "label": "Строить вопрос и отрицание с a avea",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.10",
+          "practice.13",
+          "practice.14",
+          "control.02",
+          "retention.01"
+        ],
+        "title": "У кого есть ключи",
+        "lines": [
+          {
+            "ro": "Eu am două chei.",
+            "ru": "У меня два ключа."
+          },
+          {
+            "ro": "Noi avem o cheie.",
+            "ru": "У нас один ключ.",
+            "note": "Выбирай am или avem по владельцам."
+          },
+          {
+            "ro": "Am o hartă.",
+            "ru": "У меня есть карта.",
+            "note": "По am уже ясно, у кого."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.03",
+          "practice.05",
+          "practice.08",
+          "practice.09",
+          "practice.10",
+          "practice.12",
+          "practice.13",
+          "practice.14",
+          "practice.15",
+          "practice.16",
+          "control.02",
+          "control.03",
+          "control.05",
+          "control.06",
+          "control.bilete",
+          "retention.01",
+          "retention.02",
+          "retention.03",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Как сказать «есть»",
+        "text": [
+          "A avea значит «иметь». Для одного имени бери are."
+        ],
+        "table": {
+          "headers": [
+            "У кого",
+            "Что сказать"
+          ],
+          "rows": [
+            [
+              "у меня",
+              "eu am"
+            ],
+            [
+              "у тебя",
+              "tu ai"
+            ],
+            [
+              "у него, у неё",
+              "el/ea are"
+            ],
+            [
+              "у нас",
+              "noi avem"
+            ],
+            [
+              "у вас",
+              "voi aveți"
+            ],
+            [
+              "у них",
+              "ei/ele au"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.16",
+          "control.05",
+          "control.06",
+          "control.bilete",
+          "retention.03"
+        ],
+        "title": "Как спросить и ответить",
+        "text": [
+          "Nu aveți часто сокращают до n-aveți."
+        ],
+        "lines": [
+          {
+            "ro": "Ai un pix?",
+            "ru": "У тебя есть ручка?",
+            "note": "Можно пропустить tu."
+          },
+          {
+            "ro": "Nu, nu am.",
+            "ru": "Нет, у меня нет.",
+            "note": "Ставь nu перед am."
+          },
+          {
+            "ro": "Nu aveți un pix?",
+            "ru": "У вас нет ручки?",
+            "note": "Вежливо с dumneavoastră или без него."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.03",
+          "practice.12",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Сколько тебе лет",
+        "lines": [
+          {
+            "ro": "Am doi ani.",
+            "ru": "Мне два года.",
+            "note": "Для возраста бери a avea."
+          },
+          {
+            "ro": "Dan are douăzeci și unu de ani.",
+            "ru": "Дану двадцать один год.",
+            "note": "Douăzeci — двадцать, și — и, unu — один."
+          }
+        ],
+        "text": [
+          "От 20 до 99 ставь de перед ani. Двадцать лет — douăzeci de ani."
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.05",
+          "practice.11",
+          "retention.02"
+        ],
+        "title": "У меня есть или мне нужно",
+        "lines": [
+          {
+            "ro": "Am o hartă.",
+            "ru": "У меня есть карта."
+          },
+          {
+            "ro": "Am nevoie de o hartă.",
+            "ru": "Мне нужна карта.",
+            "note": "После nevoie de оставь o hartă целиком."
+          },
+          {
+            "ro": "Ai nevoie de timp?",
+            "ru": "Тебе нужно время?"
+          }
+        ]
       }
     ],
     "sections": [
@@ -2720,6 +3113,171 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.13"
+        ],
+        "title": "Когда можно пропустить «я»",
+        "lines": [
+          {
+            "ro": "Eu sunt Mia, tu ești Vlad.",
+            "ru": "Я Мия, ты Влад.",
+            "note": "Eu и tu показывают, где чьё имя."
+          },
+          {
+            "ro": "Sunt Mia și am o cheie.",
+            "ru": "Я Мия, и у меня есть ключ.",
+            "note": "По am ясно, что Мия продолжает о себе."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.11",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.04",
+          "retention.01",
+          "retention.02"
+        ],
+        "title": "Мы или они",
+        "lines": [
+          {
+            "ro": "Eu și Lia",
+            "ru": "я и Лия",
+            "note": "Включаешь себя — скажи noi (мы)."
+          },
+          {
+            "ro": "Mia și Lia",
+            "ru": "Мия и Лия",
+            "note": "Только девушки — ele (они)."
+          },
+          {
+            "ro": "Vlad și Lia",
+            "ru": "Влад и Лия",
+            "note": "Есть мужчина — ei (они)."
+          }
+        ],
+        "text": [
+          "Учитывай только тех, о ком говоришь."
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.10",
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "На «ты» или на «вы»",
+        "lines": [
+          {
+            "ro": "Dumneavoastră sunteți medic?",
+            "ru": "Вы врач?",
+            "note": "Так можно спросить одного незнакомого взрослого."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Обращение",
+            "Быть",
+            "Иметь"
+          ],
+          "rows": [
+            [
+              "tu · к другу",
+              "ești",
+              "ai"
+            ],
+            [
+              "voi · к друзьям",
+              "sunteți",
+              "aveți"
+            ],
+            [
+              "dumneavoastră · вежливо",
+              "sunteți",
+              "aveți"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.12",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Куда поставить «не»",
+        "lines": [
+          {
+            "ro": "Eu nu am bilet.",
+            "ru": "У меня нет билета.",
+            "note": "Здесь достаточно bilet без un."
+          },
+          {
+            "ro": "Ele nu au timp.",
+            "ru": "У них нет времени.",
+            "note": "С ele бери au."
+          }
+        ],
+        "text": [
+          "Поставь nu перед глаголом. Его форма остаётся прежней."
+        ]
+      },
+      {
+        "section": "interference",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.12",
+          "practice.15",
+          "control.03",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Как выбрать форму после «не»",
+        "lines": [
+          {
+            "ro": "Noi nu suntem la curs.",
+            "ru": "Мы не на занятии.",
+            "note": "С noi меняй sunt на suntem."
+          },
+          {
+            "ro": "Noi nu avem apă.",
+            "ru": "У нас нет воды.",
+            "note": "Вместо am бери avem."
+          },
+          {
+            "ro": "El nu este aici.",
+            "ru": "Он не здесь.",
+            "note": "Для el или ea бери este."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -3965,6 +4523,223 @@
         "skill": "reading"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.f01",
+          "practice.morning",
+          "control.f01",
+          "retention.f01"
+        ],
+        "title": "Как поздороваться",
+        "lines": [
+          {
+            "ro": "Salut, Dan! Bună, Ina!",
+            "ru": "Привет, Дан! Привет, Ина!",
+            "note": "Между друзьями."
+          },
+          {
+            "ro": "Bună dimineața, domnule!",
+            "ru": "Доброе утро, господин!"
+          },
+          {
+            "ro": "Bună ziua, doamnă!",
+            "ru": "Добрый день, госпожа!"
+          },
+          {
+            "ro": "Bună seara, domnule!",
+            "ru": "Добрый вечер, господин!"
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.f02",
+          "practice.soon",
+          "control.f02",
+          "retention.f02"
+        ],
+        "title": "Когда увидимся",
+        "lines": [
+          {
+            "ro": "Ne vedem mâine?",
+            "ru": "Увидимся завтра?"
+          },
+          {
+            "ro": "Da, pe mâine!",
+            "ru": "Да, до завтра!",
+            "note": "После pe назови день."
+          },
+          {
+            "ro": "Pe curând, Dan!",
+            "ru": "До скорого, Дан!"
+          }
+        ],
+        "table": {
+          "headers": [
+            "День",
+            "Перевод"
+          ],
+          "rows": [
+            [
+              "luni",
+              "понедельник"
+            ],
+            [
+              "vineri",
+              "пятница"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.f03",
+          "practice.question",
+          "control.f03",
+          "retention.f03"
+        ],
+        "title": "Как познакомиться",
+        "lines": [
+          {
+            "ro": "Și cum te cheamă?",
+            "ru": "А тебя как зовут?",
+            "note": "Без și получится «Как тебя зовут?»"
+          },
+          {
+            "ro": "Mă cheamă Ina.",
+            "ru": "Меня зовут Ина."
+          },
+          {
+            "ro": "Sunt Dan.",
+            "ru": "Я Дан.",
+            "note": "Подставь своё имя."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.f04",
+          "control.f04",
+          "retention.f04",
+          "practice.r07",
+          "control.r07",
+          "retention.r07"
+        ],
+        "title": "Как представить близких",
+        "lines": [
+          {
+            "ro": "El este Dan, prietenul meu.",
+            "ru": "Это Дан, мой друг.",
+            "note": "El — он."
+          },
+          {
+            "ro": "Ea este Eva, prietena mea.",
+            "ru": "Это Ева, моя подруга.",
+            "note": "Ea — она."
+          },
+          {
+            "ro": "Ea-i Dora, sora mea.",
+            "ru": "Это Дора, моя сестра.",
+            "note": "Полностью пиши este вместо -i."
+          },
+          {
+            "ro": "Acesta-i Dan.",
+            "ru": "Это Дан."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.f39",
+          "control.f39",
+          "retention.f39",
+          "practice.spell"
+        ],
+        "title": "Как проверить имя",
+        "lines": [
+          {
+            "ro": "Pe litere, vă rog!",
+            "ru": "По буквам, пожалуйста!",
+            "note": "Vă rog — «пожалуйста»."
+          },
+          {
+            "ro": "D, I, N, A. Dina.",
+            "ru": "Д, И, Н, А. Дина.",
+            "note": "Сверь буквы. Запиши имя слитно."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.t01",
+          "control.t01",
+          "retention.t01"
+        ],
+        "title": "Анкета",
+        "table": {
+          "headers": [
+            "Поле",
+            "Перевод",
+            "Пример"
+          ],
+          "rows": [
+            [
+              "Prenume",
+              "имя",
+              "Prenumele este Eva."
+            ],
+            [
+              "Nume de familie",
+              "фамилия",
+              "Numele de familie este Stan."
+            ],
+            [
+              "Vârstă",
+              "возраст",
+              "Am 18 ani."
+            ]
+          ]
+        },
+        "text": [
+          "Возраст стоит перед ani или de ani."
+        ]
+      },
+      {
+        "section": "interference",
+        "readingSection": "depth",
+        "tasks": [
+          "practice.t02",
+          "control.t02",
+          "retention.t02"
+        ],
+        "title": "Страна, город и языки",
+        "lines": [
+          {
+            "ro": "Sunt din România.",
+            "ru": "Я из Румынии."
+          },
+          {
+            "ro": "Locuiesc în Paris.",
+            "ru": "Я живу в Париже."
+          },
+          {
+            "ro": "Vorbesc română și franceză.",
+            "ru": "Говорю по-румынски и по-французски.",
+            "note": "Și значит «и»."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -5069,6 +5844,211 @@
         "id": "G.A1.04.o3",
         "label": "Отличать средний род от мужского и женского",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.13"
+        ],
+        "title": "Студенты или студентки",
+        "table": {
+          "headers": [
+            "Кто",
+            "Один или одна",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "студент",
+              "un student",
+              "studenți"
+            ],
+            [
+              "студентка",
+              "o studentă",
+              "studente"
+            ]
+          ]
+        },
+        "text": [
+          "В student добавь i и замени t на ț. В studentă замени ă на e."
+        ]
+      },
+      {
+        "section": "formation",
+        "readingSection": "meaning",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.09",
+          "practice.10",
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "practice.16",
+          "control.01",
+          "control.02",
+          "control.03",
+          "control.05",
+          "control.06",
+          "control.hotel",
+          "retention.01",
+          "retention.02",
+          "retention.03",
+          "retention.lectura-aplicata",
+          "retention.telefon-rezerva"
+        ],
+        "title": "Как узнать род",
+        "table": {
+          "headers": [
+            "Род",
+            "Один или одна",
+            "Два или две"
+          ],
+          "rows": [
+            [
+              "masculin · мужской",
+              "un elev",
+              "doi elevi"
+            ],
+            [
+              "feminin · женский",
+              "o elevă",
+              "două eleve"
+            ],
+            [
+              "neutru · средний",
+              "un tren",
+              "două trenuri"
+            ]
+          ]
+        },
+        "text": [
+          "Посчитай до двух. Одного un мало, чтобы узнать род."
+        ]
+      },
+      {
+        "section": "formation",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.05",
+          "practice.09",
+          "practice.10",
+          "practice.11",
+          "practice.16",
+          "control.06",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Стул по-румынски среднего рода",
+        "table": {
+          "headers": [
+            "Род",
+            "Один или одна",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "средний",
+              "un scaun · стул",
+              "scaune"
+            ],
+            [
+              "мужской",
+              "un băiat · мальчик",
+              "băieți"
+            ],
+            [
+              "женский",
+              "o casă · дом",
+              "case"
+            ]
+          ]
+        },
+        "text": [
+          "Выбирай doi или două по румынскому роду. В băiat буква a меняется на e, а t на ț."
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "practice.12",
+          "practice.14",
+          "practice.15",
+          "control.04",
+          "control.hotel"
+        ],
+        "title": "Как меняется слово",
+        "table": {
+          "headers": [
+            "Одно",
+            "Несколько",
+            "Род"
+          ],
+          "rows": [
+            [
+              "o casă · дом",
+              "case",
+              "женский"
+            ],
+            [
+              "o fată · девочка",
+              "fete",
+              "женский"
+            ],
+            [
+              "o carte · книга",
+              "cărți",
+              "женский"
+            ],
+            [
+              "un hotel · гостиница",
+              "hoteluri",
+              "средний"
+            ]
+          ]
+        },
+        "text": [
+          "Сравни casă и fată. В слове fată меняется ещё и первая гласная."
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "control.03",
+          "retention.02"
+        ],
+        "title": "Когда писать две буквы подряд",
+        "table": {
+          "headers": [
+            "Один или одна",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "un copil · ребёнок",
+              "copii"
+            ],
+            [
+              "o familie · семья",
+              "familii"
+            ]
+          ]
+        },
+        "text": [
+          "В обоих словах на конце две i. Для детей возьми doi, для семей — două."
+        ]
       }
     ],
     "sections": [
@@ -6314,6 +7294,179 @@
         "id": "G.A1.05.o3",
         "label": "Различать знакомство с предметом и простую классификацию",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.plic-cu-chei",
+          "practice.09",
+          "practice.13",
+          "practice.asistenta-la-cabinet",
+          "control.papetarie-creion",
+          "control.02",
+          "retention.lampa-de-citit",
+          "retention.01"
+        ],
+        "title": "Как впервые назвать вещь",
+        "lines": [
+          {
+            "ro": "Ai un pix?",
+            "ru": "У тебя есть ручка?",
+            "note": "Подойдёт любая. Pix среднего рода."
+          },
+          {
+            "ro": "Caut o carte.",
+            "ru": "Я ищу книгу.",
+            "note": "Carte женского рода."
+          }
+        ],
+        "text": [
+          "Ставь un перед словами мужского и среднего рода, o перед женскими.",
+          "Смотри на род румынского слова."
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.10",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Даже перед гласной",
+        "text": [
+          "Первая буква ничего не меняет. Запомни эти слова по роду."
+        ],
+        "table": {
+          "headers": [
+            "Средний род",
+            "Женский род"
+          ],
+          "rows": [
+            [
+              "apartament · квартира",
+              "întrebare · вопрос"
+            ],
+            [
+              "scaun · стул",
+              "hartă · карта"
+            ],
+            [
+              "formular · бланк",
+              "cameră · комната"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.05",
+          "practice.timbre-postale",
+          "practice.06",
+          "practice.11",
+          "practice.15",
+          "control.ciuperci-pentru-supa",
+          "control.03",
+          "control.04",
+          "retention.otet-in-salata",
+          "retention.02"
+        ],
+        "title": "Несколько или немного",
+        "lines": [
+          {
+            "ro": "Cumpăr niște mere.",
+            "ru": "Куплю несколько яблок.",
+            "note": "Точного числа нет."
+          },
+          {
+            "ro": "Beau niște lapte.",
+            "ru": "Я пью немного молока.",
+            "note": "Порции не считаем."
+          }
+        ],
+        "text": [
+          "После niște ставь предметы во множественном числе.",
+          "Воду (apă) и уксус (oțet) оставь в единственном."
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.12",
+          "practice.16",
+          "practice.asistenta-la-cabinet",
+          "control.05",
+          "control.06",
+          "retention.profesia-lui-ivan",
+          "retention.03"
+        ],
+        "title": "Кто ты по профессии",
+        "lines": [
+          {
+            "ro": "Intră o profesoară.",
+            "ru": "Входит учительница.",
+            "note": "Впервые называешь человека."
+          },
+          {
+            "ro": "Sunt profesoară.",
+            "ru": "Я учительница.",
+            "note": "Просто профессия. Убери un или o."
+          },
+          {
+            "ro": "Este un medic bun.",
+            "ru": "Он хороший врач.",
+            "note": "Даёшь оценку. Здесь нужно un."
+          }
+        ],
+        "text": [
+          "После sunt или este просто назови профессию или статус (student)."
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.06",
+          "practice.11",
+          "practice.15",
+          "retention.02"
+        ],
+        "title": "Как меняется само слово",
+        "text": [
+          "После niște в значении «несколько» бери слово справа."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "scaun · стул",
+              "scaune"
+            ],
+            [
+              "copil · ребёнок",
+              "copii"
+            ],
+            [
+              "carte · книга",
+              "cărți"
+            ]
+          ]
+        }
       }
     ],
     "sections": [
@@ -12613,6 +13766,203 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.12",
+          "practice.13",
+          "practice.14",
+          "practice.16",
+          "control.02"
+        ],
+        "title": "Мой или моя",
+        "lines": [
+          {
+            "ro": "Unde e pixul meu?",
+            "ru": "Где моя ручка?",
+            "note": "Meu для мужского и среднего рода."
+          },
+          {
+            "ro": "Unde e geanta mea?",
+            "ru": "Где моя сумка?",
+            "note": "Женский род, как carte."
+          }
+        ],
+        "text": [
+          "Сначала назови вещь, потом скажи, чья она.",
+          "И мужчина, и женщина выбирают форму по роду вещи."
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.09",
+          "practice.12",
+          "practice.14",
+          "practice.16",
+          "control.03",
+          "control.05",
+          "retention.03"
+        ],
+        "title": "Какое окончание нужно",
+        "text": [
+          "Перед «мой» или «наш» возьми форму «тот самый». Telefon среднего рода."
+        ],
+        "table": {
+          "headers": [
+            "Слово",
+            "Тот самый"
+          ],
+          "rows": [
+            [
+              "telefon · телефон",
+              "telefonul"
+            ],
+            [
+              "carte · книга",
+              "cartea"
+            ],
+            [
+              "casă · дом",
+              "casa"
+            ],
+            [
+              "cheie · ключ",
+              "cheia"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Его или её",
+        "lines": [
+          {
+            "ro": "Geanta lui e aici.",
+            "ru": "Его сумка здесь.",
+            "note": "Сумка принадлежит мужчине."
+          },
+          {
+            "ro": "Geanta ei e aici.",
+            "ru": "Её сумка здесь."
+          },
+          {
+            "ro": "biletele Anei",
+            "ru": "билеты Анны"
+          },
+          {
+            "ro": "biletele ei",
+            "ru": "её билеты"
+          }
+        ],
+        "text": [
+          "Вместо имени поставь lui или ei. Для нескольких вещей слова те же."
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.10",
+          "control.01",
+          "retention.01"
+        ],
+        "title": "Как сказать «мои»",
+        "text": [
+          "Для среднего рода выбирай mele, как для женского."
+        ],
+        "table": {
+          "headers": [
+            "Род",
+            "Кто или что",
+            "Мои"
+          ],
+          "rows": [
+            [
+              "мужской",
+              "prietenii · друзья",
+              "mei"
+            ],
+            [
+              "женский",
+              "cărțile · книги",
+              "mele"
+            ],
+            [
+              "средний",
+              "telefoanele · телефоны",
+              "mele"
+            ],
+            [
+              "средний",
+              "caietele · тетради",
+              "mele"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.07",
+          "practice.11",
+          "control.05",
+          "retention.03"
+        ],
+        "title": "Когда вещь общая",
+        "lines": [
+          {
+            "ro": "Unde e bagajul nostru?",
+            "ru": "Где наш багаж?",
+            "note": "Мужской и средний род."
+          },
+          {
+            "ro": "Unde e mașina noastră?",
+            "ru": "Где наша машина?",
+            "note": "Женский род."
+          }
+        ],
+        "text": [
+          "Casă, cameră и cheie тоже женского рода."
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.08",
+          "control.06"
+        ],
+        "title": "Как вежливо сказать «Ваш»",
+        "lines": [
+          {
+            "ro": "Poftiți pașaportul dumneavoastră.",
+            "ru": "Вот Ваш паспорт."
+          },
+          {
+            "ro": "Acestea sunt actele dumneavoastră?",
+            "ru": "Это Ваши документы?",
+            "note": "Слово dumneavoastră не меняется."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -16535,6 +17885,434 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.13",
+          "practice.16",
+          "control.06",
+          "retention.03",
+          "retention.a120-sta"
+        ],
+        "title": "Куда и как",
+        "lines": [
+          {
+            "ro": "Merg la gară.",
+            "ru": "Иду или еду на вокзал.",
+            "note": "la — куда"
+          },
+          {
+            "ro": "Merg pe jos.",
+            "ru": "Иду пешком."
+          },
+          {
+            "ro": "Merg cu metroul.",
+            "ru": "Еду на метро.",
+            "note": "cu — на чём"
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.revenire-la-birou",
+          "practice.invitatie-la-ceai",
+          "control.vizita-duminica",
+          "control.orar-refacut",
+          "retention.filmul-din-nou",
+          "retention.invitati-la-picnic"
+        ],
+        "title": "Приходить и возвращаться",
+        "lines": [
+          {
+            "ro": "Ana vine.",
+            "ru": "Ана приходит."
+          },
+          {
+            "ro": "Ana revine.",
+            "ru": "Ана возвращается.",
+            "note": "Добавь re- слитно."
+          },
+          {
+            "ro": "Veniți la cină?",
+            "ru": "Придёте на ужин?"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Приходить"
+          ],
+          "rows": [
+            [
+              "eu",
+              "vin"
+            ],
+            [
+              "tu",
+              "vii"
+            ],
+            [
+              "el/ea",
+              "vine"
+            ],
+            [
+              "noi",
+              "venim"
+            ],
+            [
+              "voi",
+              "veniți"
+            ],
+            [
+              "ei/ele",
+              "vin"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.03",
+          "practice.07",
+          "practice.08",
+          "practice.11",
+          "practice.12",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.05",
+          "control.orar-refacut",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Идти и делать",
+        "lines": [
+          {
+            "ro": "Merg acasă și fac ceai.",
+            "ru": "Иду домой и готовлю чай.",
+            "note": "Меняй оба глагола."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a merge",
+            "a face"
+          ],
+          "rows": [
+            [
+              "eu",
+              "merg",
+              "fac"
+            ],
+            [
+              "tu",
+              "mergi",
+              "faci"
+            ],
+            [
+              "el/ea",
+              "merge",
+              "face"
+            ],
+            [
+              "noi",
+              "mergem",
+              "facem"
+            ],
+            [
+              "voi",
+              "mergeți",
+              "faceți"
+            ],
+            [
+              "ei/ele",
+              "merg",
+              "fac"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.05",
+          "practice.06",
+          "practice.09",
+          "practice.10",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "control.05",
+          "control.apa-la-casa",
+          "retention.02",
+          "retention.termos-la-chiosc"
+        ],
+        "title": "Брать или готовить",
+        "lines": [
+          {
+            "ro": "Iau un ceai.",
+            "ru": "Беру чай."
+          },
+          {
+            "ro": "Fac ceai.",
+            "ru": "Готовлю чай."
+          },
+          {
+            "ro": "Ana ia metroul.",
+            "ru": "Ана едет на метро.",
+            "note": "Здесь без cu."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a lua"
+          ],
+          "rows": [
+            [
+              "eu",
+              "iau"
+            ],
+            [
+              "tu",
+              "iei"
+            ],
+            [
+              "el/ea",
+              "ia"
+            ],
+            [
+              "noi",
+              "luăm"
+            ],
+            [
+              "voi",
+              "luați"
+            ],
+            [
+              "ei/ele",
+              "iau"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.invitatie-la-ceai",
+          "practice.panou-la-gara",
+          "control.vizita-duminica",
+          "control.apa-la-casa",
+          "retention.filmul-din-nou",
+          "retention.termos-la-chiosc"
+        ],
+        "title": "Видеть и пить",
+        "lines": [
+          {
+            "ro": "Vezi ce beau?",
+            "ru": "Видишь, что я пью?"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a vedea",
+            "a bea"
+          ],
+          "rows": [
+            [
+              "eu",
+              "văd",
+              "beau"
+            ],
+            [
+              "tu",
+              "vezi",
+              "bei"
+            ],
+            [
+              "el/ea",
+              "vede",
+              "bea"
+            ],
+            [
+              "noi",
+              "vedem",
+              "bem"
+            ],
+            [
+              "voi",
+              "vedeți",
+              "beți"
+            ],
+            [
+              "ei/ele",
+              "văd",
+              "beau"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "limits",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.11",
+          "practice.12",
+          "control.02",
+          "retention.invitati-la-picnic"
+        ],
+        "title": "Вы или я",
+        "lines": [
+          {
+            "ro": "Voi nu mergeți acasă?",
+            "ru": "Вы не идёте домой?",
+            "note": "nu перед глаголом"
+          },
+          {
+            "ro": "Voi merge acasă.",
+            "ru": "Я пойду домой."
+          },
+          {
+            "ro": "Faceți o pauză?",
+            "ru": "Делаете перерыв?"
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.a119-da",
+          "control.a119-da",
+          "control.a119-da-transfer",
+          "retention.a119-da",
+          "practice.a120-sta",
+          "control.a120-sta",
+          "control.a120-sta-transfer",
+          "retention.a120-sta"
+        ],
+        "title": "Давать и сидеть",
+        "lines": [
+          {
+            "ro": "Stau aici.",
+            "ru": "Я остаюсь здесь."
+          },
+          {
+            "ro": "Stau în Iași.",
+            "ru": "Я живу в Яссах."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a da",
+            "a sta"
+          ],
+          "rows": [
+            [
+              "eu",
+              "dau",
+              "stau"
+            ],
+            [
+              "tu",
+              "dai",
+              "stai"
+            ],
+            [
+              "el/ea",
+              "dă",
+              "stă"
+            ],
+            [
+              "noi",
+              "dăm",
+              "stăm"
+            ],
+            [
+              "voi",
+              "dați",
+              "stați"
+            ],
+            [
+              "ei/ele",
+              "dau",
+              "stau"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "depth",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.a121-manca",
+          "control.a121-manca",
+          "control.a121-manca-transfer",
+          "retention.a121-manca"
+        ],
+        "title": "Кто ест",
+        "lines": [
+          {
+            "ro": "Mănânc pâine.",
+            "ru": "Я ем хлеб."
+          },
+          {
+            "ro": "Mâncăm pâine.",
+            "ru": "Мы едим хлеб.",
+            "note": "Ударение на ă."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a mânca"
+          ],
+          "rows": [
+            [
+              "eu",
+              "mănânc"
+            ],
+            [
+              "tu",
+              "mănânci"
+            ],
+            [
+              "el/ea",
+              "mănâncă"
+            ],
+            [
+              "noi",
+              "mâncăm"
+            ],
+            [
+              "voi",
+              "mâncați"
+            ],
+            [
+              "ei/ele",
+              "mănâncă"
+            ]
+          ]
+        }
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -18396,6 +20174,203 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.13",
+          "retention.lectura-aplicata",
+          "retention.02"
+        ],
+        "title": "Я просыпаюсь, ты просыпаешься",
+        "lines": [
+          {
+            "ro": "Eu mă trezesc la opt.",
+            "ru": "Я просыпаюсь в восемь."
+          },
+          {
+            "ro": "Tu te trezești la șapte?",
+            "ru": "Ты просыпаешься в семь?",
+            "note": "Сравни две пары слов перед la."
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.03",
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.10",
+          "practice.13",
+          "practice.14",
+          "practice.15",
+          "control.01",
+          "control.02",
+          "control.03",
+          "control.04",
+          "retention.01",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Как выбрать пару слов",
+        "text": [
+          "Возьми оба слова из одной строки."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Просыпаться",
+            "Мыться"
+          ],
+          "rows": [
+            [
+              "eu",
+              "mă trezesc",
+              "mă spăl"
+            ],
+            [
+              "tu",
+              "te trezești",
+              "te speli"
+            ],
+            [
+              "el/ea",
+              "se trezește",
+              "se spală"
+            ],
+            [
+              "noi",
+              "ne trezim",
+              "ne spălăm"
+            ],
+            [
+              "voi",
+              "vă treziți",
+              "vă spălați"
+            ],
+            [
+              "ei/ele",
+              "se trezesc",
+              "se spală"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "readingSection": "meaning",
+        "tasks": [
+          "practice.05",
+          "practice.12",
+          "control.02",
+          "control.06"
+        ],
+        "title": "Как назвать имя",
+        "lines": [
+          {
+            "ro": "Mă numesc Dan.",
+            "ru": "Меня зовут Дан.",
+            "note": "Здесь mă отдельно как «себя» не переводи."
+          },
+          {
+            "ro": "Cum te numești?",
+            "ru": "Как тебя зовут?"
+          },
+          {
+            "ro": "Fratele meu se numește Dan.",
+            "ru": "Моего брата зовут Дан.",
+            "note": "Для Дана и Аны тоже бери se."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "depth",
+        "tasks": [
+          "practice.07",
+          "practice.09",
+          "practice.10",
+          "practice.14",
+          "retention.01"
+        ],
+        "title": "Два действия подряд",
+        "lines": [
+          {
+            "ro": "Mă trezesc și mă spăl.",
+            "ru": "Я просыпаюсь и умываюсь."
+          },
+          {
+            "ro": "Ne trezim și ne spălăm.",
+            "ru": "Мы просыпаемся и умываемся.",
+            "note": "Поменяй обе пары, даже если опускаешь noi."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.04",
+          "practice.16",
+          "control.05",
+          "retention.03"
+        ],
+        "title": "Моюсь или мою что-то",
+        "lines": [
+          {
+            "ro": "Mă spăl.",
+            "ru": "Я моюсь."
+          },
+          {
+            "ro": "Spăl un pahar.",
+            "ru": "Я мою стакан.",
+            "note": "Моешь предмет? Убери mă."
+          },
+          {
+            "ro": "o cană",
+            "ru": "чашка"
+          },
+          {
+            "ro": "Eu merg acasă.",
+            "ru": "Я иду домой.",
+            "note": "С merg тоже без mă."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.08",
+          "practice.11",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02"
+        ],
+        "title": "Куда поставить «не»",
+        "lines": [
+          {
+            "ro": "Eu nu mă trezesc târziu.",
+            "ru": "Я не просыпаюсь поздно.",
+            "note": "Поставь nu перед всей парой."
+          },
+          {
+            "ro": "Voi nu vă spălați acum?",
+            "ru": "Вы сейчас не умываетесь?",
+            "note": "В вопросе сохрани порядок слов."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -19739,6 +21714,194 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.03",
+          "practice.05",
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "practice.16",
+          "control.01",
+          "control.02",
+          "control.05",
+          "control.06",
+          "retention.01",
+          "retention.03",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Где искать ключ",
+        "lines": [
+          {
+            "ro": "Cheia este pe masă.",
+            "ru": "Ключ на столе.",
+            "note": "Pe значит «на поверхности»."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Где?",
+            "Перевод"
+          ],
+          "rows": [
+            [
+              "pe scaun",
+              "на стуле"
+            ],
+            [
+              "sub scaun",
+              "под стулом"
+            ],
+            [
+              "lângă scaun",
+              "рядом со стулом"
+            ],
+            [
+              "în geantă",
+              "внутри сумки"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.12",
+          "control.02"
+        ],
+        "title": "Где ты сейчас",
+        "lines": [
+          {
+            "ro": "Sunt la magazin.",
+            "ru": "Я в магазине.",
+            "note": "La просто называет место."
+          },
+          {
+            "ro": "Sunt în magazin.",
+            "ru": "Я внутри магазина.",
+            "note": "Если ты внутри, подходят оба варианта."
+          },
+          {
+            "ro": "Ana este la curs.",
+            "ru": "Ана на занятии.",
+            "note": "Запомни la curs целиком."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.05",
+          "practice.11",
+          "practice.14",
+          "practice.16",
+          "control.05",
+          "retention.01",
+          "retention.03"
+        ],
+        "title": "Когда оставить букву ă",
+        "lines": [
+          {
+            "ro": "pe masă",
+            "ru": "на столе"
+          },
+          {
+            "ro": "pe masa din bucătărie",
+            "ru": "на столе на кухне",
+            "note": "Здесь уточнили, на каком столе."
+          },
+          {
+            "ro": "lângă ușă",
+            "ru": "рядом с дверью",
+            "note": "Без уточнений обычно оставляй ă."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.08",
+          "practice.10",
+          "practice.16",
+          "control.04",
+          "retention.01",
+          "retention.03"
+        ],
+        "title": "Если уже знаешь, что ищешь",
+        "lines": [
+          {
+            "ro": "Unde este cartea?",
+            "ru": "Где книга?",
+            "note": "Предмет (obiectul) уже назвали."
+          },
+          {
+            "ro": "Cartea este lângă telefon.",
+            "ru": "Книга рядом с телефоном.",
+            "note": "Теперь ты знаешь место (locul)."
+          },
+          {
+            "ro": "Cartea e aici.",
+            "ru": "Книга здесь.",
+            "note": "Можешь сократить este до e, но не пропускай."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.15",
+          "control.03",
+          "control.05",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Что ты видишь в комнате?",
+        "lines": [
+          {
+            "ro": "În cameră este un scaun.",
+            "ru": "В комнате стул.",
+            "note": "Начни с места. Один предмет — este."
+          },
+          {
+            "ro": "Pe scaun sunt două cărți.",
+            "ru": "На стуле две книги.",
+            "note": "Стул один, но книг две. Выбирай sunt."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "readingSection": "contrasts",
+        "tasks": [
+          "control.06",
+          "retention.01"
+        ],
+        "title": "А если сумку перенесли?",
+        "lines": [
+          {
+            "ro": "Geanta este sub pat.",
+            "ru": "Сумка под кроватью."
+          },
+          {
+            "ro": "Cheia este în geantă.",
+            "ru": "Ключ в сумке.",
+            "note": "Перенеси сумку. Ключ всё равно внутри."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -20906,6 +23069,180 @@
         "id": "G.A1.14.o3",
         "label": "Извлекать порядок шагов маршрута",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.04",
+          "practice.10",
+          "practice.13",
+          "practice.15",
+          "practice.16",
+          "control.02",
+          "control.04",
+          "control.05",
+          "retention.01",
+          "retention.02"
+        ],
+        "title": "Куда или в какую сторону?",
+        "lines": [
+          {
+            "ro": "Merg la hotel.",
+            "ru": "Я иду в гостиницу.",
+            "note": "La называет цель пути."
+          },
+          {
+            "ro": "Merg spre hotel.",
+            "ru": "Я иду в сторону гостиницы.",
+            "note": "Spre показывает направление. Можно свернуть раньше."
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.03",
+          "practice.05",
+          "practice.10",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Откуда ты идёшь?",
+        "lines": [
+          {
+            "ro": "Vin din magazin.",
+            "ru": "Я иду из магазина.",
+            "note": "Идёшь из здания или парка — din."
+          },
+          {
+            "ro": "Vin de la școală.",
+            "ru": "Я возвращаюсь из школы.",
+            "note": "С занятия или тренировки тоже говори de la."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.04",
+          "practice.08",
+          "practice.11",
+          "control.03"
+        ],
+        "title": "Когда идёшь внутрь",
+        "lines": [
+          {
+            "ro": "Merg în magazin.",
+            "ru": "Я иду в магазин.",
+            "note": "Внутрь магазина или парка — în."
+          },
+          {
+            "ro": "Merg la magazin.",
+            "ru": "Я иду в магазин.",
+            "note": "Здесь магазин — цель пути."
+          },
+          {
+            "ro": "Intru în hotel.",
+            "ru": "Я вхожу в гостиницу.",
+            "note": "Переступаешь порог — скажи intru în."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "control.02",
+          "retention.01"
+        ],
+        "title": "Как соединить две части пути",
+        "lines": [
+          {
+            "ro": "Vin din muzeu și merg la hotel.",
+            "ru": "Я иду из музея в гостиницу.",
+            "note": "После și («и») назови, куда идёшь дальше."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.09",
+          "practice.12"
+        ],
+        "title": "На метро или пешком?",
+        "lines": [
+          {
+            "ro": "Azi merg cu metroul.",
+            "ru": "Сегодня я еду на метро.",
+            "note": "Запомни cu metroul вместе с последней l."
+          },
+          {
+            "ro": "Mâine merg pe jos.",
+            "ru": "Завтра я иду пешком.",
+            "note": "Pe jos — два слова."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Что за чем",
+        "lines": [
+          {
+            "ro": "Mai întâi la hotel, apoi la bancă, la final la parc.",
+            "ru": "Сначала в гостиницу, потом в банк, в конце в парк.",
+            "note": "Întâi тоже значит «сначала»."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.a160",
+          "control.a160",
+          "control.a160-transfer",
+          "retention.a160"
+        ],
+        "title": "Если показываешь рукой",
+        "lines": [
+          {
+            "ro": "Vino până aici!",
+            "ru": "Дойди досюда!"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Где или куда?",
+            "Откуда?"
+          ],
+          "rows": [
+            [
+              "aici · здесь, сюда",
+              "de aici · отсюда"
+            ],
+            [
+              "acolo · там, туда",
+              "de acolo · оттуда"
+            ]
+          ]
+        }
       }
     ],
     "sections": [
@@ -22242,6 +24579,215 @@
         "id": "G.A1.15.o3",
         "label": "Читать сумму и единицу из явных данных",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.03",
+          "practice.07",
+          "practice.09",
+          "practice.10",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "retention.01"
+        ],
+        "title": "Два или две",
+        "lines": [
+          {
+            "ro": "doi băieți",
+            "ru": "два мальчика",
+            "note": "Смотри на род румынского слова."
+          },
+          {
+            "ro": "două fete",
+            "ru": "две девочки"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Род",
+            "Что считаешь",
+            "Два или две"
+          ],
+          "rows": [
+            [
+              "мужской",
+              "lei · леи",
+              "doi"
+            ],
+            [
+              "женский",
+              "cărți · книги",
+              "două"
+            ],
+            [
+              "средний",
+              "scaune · стулья",
+              "două"
+            ],
+            [
+              "средний",
+              "kilograme · килограммы",
+              "două"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.11",
+          "practice.15",
+          "control.01",
+          "control.04",
+          "control.06",
+          "retention.01",
+          "retention.02",
+          "retention.03"
+        ],
+        "title": "Когда добавить de",
+        "lines": [
+          {
+            "ro": "nouăsprezece mere",
+            "ru": "девятнадцать яблок",
+            "note": "От 1 до 19 сразу называй предмет."
+          },
+          {
+            "ro": "douăzeci de mere",
+            "ru": "двадцать яблок",
+            "note": "От 20 до 99 вставь de."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Число",
+            "Словами"
+          ],
+          "rows": [
+            [
+              "14",
+              "paisprezece"
+            ],
+            [
+              "18",
+              "optsprezece"
+            ],
+            [
+              "30",
+              "treizeci"
+            ],
+            [
+              "40",
+              "patruzeci"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.05",
+          "control.01",
+          "control.02",
+          "retention.01"
+        ],
+        "title": "Если в конце двойка",
+        "lines": [
+          {
+            "ro": "douăzeci și doi de băieți",
+            "ru": "двадцать два мальчика",
+            "note": "Соедини десяток и единицы словом și."
+          },
+          {
+            "ro": "treizeci și două de fete",
+            "ru": "тридцать две девочки",
+            "note": "Поставь de после всего числа."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Два",
+            "Двенадцать"
+          ],
+          "rows": [
+            [
+              "doi",
+              "doisprezece"
+            ],
+            [
+              "două",
+              "douăsprezece"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "practice.12",
+          "control.03",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Штуки или килограммы",
+        "lines": [
+          {
+            "ro": "Trei pere, vă rog.",
+            "ru": "Три груши, пожалуйста."
+          },
+          {
+            "ro": "Un kilogram de prune, vă rog.",
+            "ru": "Килограмм слив, пожалуйста.",
+            "note": "Между мерой и товаром ставь de."
+          },
+          {
+            "ro": "două kilograme de cartofi",
+            "ru": "два килограмма картошки",
+            "note": "Считай килограммы."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.16",
+          "control.04",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Как проверить чек",
+        "lines": [
+          {
+            "ro": "cinci lei pe kilogram",
+            "ru": "пять леев за килограмм",
+            "note": "На ценнике пишут 5 lei/kg."
+          },
+          {
+            "ro": "trei kilograme",
+            "ru": "три килограмма",
+            "note": "Умножь количество на цену. Получится 15 леев."
+          },
+          {
+            "ro": "cinci mere",
+            "ru": "пять яблок",
+            "note": "В чеке сначала ищи количество."
+          }
+        ],
+        "text": [
+          "Для общего итога сложи суммы всех строк."
+        ]
       }
     ],
     "sections": [
@@ -23669,6 +26215,191 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.06",
+          "practice.09",
+          "practice.13",
+          "control.01",
+          "control.02",
+          "control.05",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Который час и во сколько встреча?",
+        "lines": [
+          {
+            "ro": "Este ora unu.",
+            "ru": "Сейчас час."
+          },
+          {
+            "ro": "Ne vedem la ora unu.",
+            "ru": "Увидимся в час.",
+            "note": "Перед временем встречи ставь la."
+          },
+          {
+            "ro": "Plec la două.",
+            "ru": "Ухожу в два.",
+            "note": "Можно опустить ora. Для двух часов бери două."
+          },
+          {
+            "ro": "la treisprezece",
+            "ru": "в 13:00"
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.07",
+          "practice.14",
+          "control.01",
+          "control.05",
+          "retention.01"
+        ],
+        "title": "Как добавить минуты",
+        "lines": [
+          {
+            "ro": "la 09:15",
+            "ru": "в 9:15",
+            "note": "Цифры можно оставить как есть."
+          },
+          {
+            "ro": "la nouă și un sfert",
+            "ru": "в девять с четвертью",
+            "note": "Четверть часа — 15 минут."
+          },
+          {
+            "ro": "nouă și jumătate",
+            "ru": "половина десятого",
+            "note": "К девяти прибавь половину часа."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.08",
+          "control.05",
+          "retention.01"
+        ],
+        "title": "В десять или до десяти",
+        "lines": [
+          {
+            "ro": "Încep la zece.",
+            "ru": "Начинаю в десять."
+          },
+          {
+            "ro": "Stau până la șase.",
+            "ru": "Останусь до шести.",
+            "note": "Для «до» нужны оба слова."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.13",
+          "practice.02",
+          "practice.03",
+          "practice.12",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "control.05",
+          "retention.02",
+          "retention.03"
+        ],
+        "title": "Один раз или каждую неделю",
+        "lines": [
+          {
+            "ro": "Marți la nouă.",
+            "ru": "Во вторник в девять."
+          },
+          {
+            "ro": "Marțea alerg dimineața.",
+            "ru": "По вторникам я бегаю утром.",
+            "note": "Так сразу ясно, что это привычка."
+          }
+        ],
+        "table": {
+          "headers": [
+            "День",
+            "План",
+            "Каждую неделю"
+          ],
+          "rows": [
+            [
+              "понедельник",
+              "luni",
+              "lunea"
+            ],
+            [
+              "вторник",
+              "marți",
+              "marțea"
+            ],
+            [
+              "четверг",
+              "joi",
+              "joia"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "interference",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.16"
+        ],
+        "title": "Как прочитать дату",
+        "lines": [
+          {
+            "ro": "în mai",
+            "ru": "в мае"
+          },
+          {
+            "ro": "pe trei iunie",
+            "ru": "третьего июня",
+            "note": "После pe идут число и месяц. Trei — 3."
+          },
+          {
+            "ro": "pe întâi mai",
+            "ru": "первого мая",
+            "note": "Для первого числа запомни întâi."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Если встречу перенесли",
+        "lines": [
+          {
+            "ro": "Joi nu pot.",
+            "ru": "В четверг не могу."
+          },
+          {
+            "ro": "Vineri la zece.",
+            "ru": "В пятницу в десять."
+          },
+          {
+            "ro": "Corectez, la unsprezece.",
+            "ru": "Поправлюсь, в одиннадцать.",
+            "note": "Бери последний день и последнее время."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -24934,6 +27665,197 @@
         "id": "G.A1.17.o3",
         "label": "Различать вопрос о причине и о времени",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.12",
+          "practice.13",
+          "practice.14",
+          "retention.01"
+        ],
+        "title": "Ждёшь имя или название вещи?",
+        "lines": [
+          {
+            "ro": "Cine este în cameră?",
+            "ru": "Кто в комнате?",
+            "note": "Спроси так, если ждёшь имя."
+          },
+          {
+            "ro": "Ce este în cameră?",
+            "ru": "Что в комнате?",
+            "note": "В ответ могут назвать стол."
+          },
+          {
+            "ro": "la ușă",
+            "ru": "у двери",
+            "note": "Поставь место после este."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.08",
+          "practice.11",
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.01",
+          "retention.03"
+        ],
+        "title": "Когда, во сколько или почему?",
+        "lines": [
+          {
+            "ro": "Când pleacă Ana?",
+            "ru": "Когда Ана уезжает?"
+          },
+          {
+            "ro": "La ce oră?",
+            "ru": "Во сколько?"
+          },
+          {
+            "ro": "Luni, la nouă.",
+            "ru": "В понедельник в девять.",
+            "note": "Перед часом стоит la."
+          },
+          {
+            "ro": "De ce nu pleacă Ana?",
+            "ru": "Почему Ана не уезжает?",
+            "note": "Для причины замени când на de ce."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.05",
+          "practice.09",
+          "practice.11",
+          "practice.15",
+          "control.01",
+          "control.03",
+          "control.04",
+          "retention.01",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Где или куда?",
+        "lines": [
+          {
+            "ro": "Unde este farmacia?",
+            "ru": "Где аптека?"
+          },
+          {
+            "ro": "Unde e Dan?",
+            "ru": "Где Дан?",
+            "note": "В разговоре este часто сокращают до e."
+          },
+          {
+            "ro": "Unde mergi?",
+            "ru": "Куда ты идёшь?",
+            "note": "Можно ответить «La bibliotecă» — «В библиотеку»."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.06",
+          "practice.07",
+          "practice.10",
+          "control.02"
+        ],
+        "title": "Сколько людей или предметов?",
+        "lines": [
+          {
+            "ro": "Câți băieți vin?",
+            "ru": "Сколько мальчиков придёт?"
+          },
+          {
+            "ro": "Câte fete vin?",
+            "ru": "Сколько девочек придёт?"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Род",
+            "Сколько",
+            "Что считаешь"
+          ],
+          "rows": [
+            [
+              "мужской",
+              "câți",
+              "vecini · соседи"
+            ],
+            [
+              "женский",
+              "câte",
+              "camere · комнаты"
+            ],
+            [
+              "средний",
+              "câte",
+              "scaune · стулья"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.09",
+          "practice.15",
+          "control.01",
+          "control.04",
+          "retention.02"
+        ],
+        "title": "Как спросить на «ты» и «Вы»",
+        "lines": [
+          {
+            "ro": "Tu înveți aici.",
+            "ru": "Ты учишься здесь."
+          },
+          {
+            "ro": "Unde înveți?",
+            "ru": "Где ты учишься?",
+            "note": "Убери aici и tu. Английское do не нужно."
+          },
+          {
+            "ro": "Dumneavoastră unde învățați?",
+            "ru": "А Вы где учитесь?"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Жить",
+            "Работать"
+          ],
+          "rows": [
+            [
+              "tu · ты",
+              "locuiești",
+              "lucrezi"
+            ],
+            [
+              "dumneavoastră · Вы",
+              "locuiți",
+              "lucrați"
+            ]
+          ]
+        }
       }
     ],
     "sections": [
@@ -26263,6 +29185,214 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.04",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.06",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Могу, хочу или нужно",
+        "lines": [
+          {
+            "ro": "Pot veni azi.",
+            "ru": "Я могу прийти сегодня.",
+            "note": "У меня есть возможность."
+          },
+          {
+            "ro": "Vreau să vin azi.",
+            "ru": "Я хочу прийти сегодня.",
+            "note": "Говорю о желании."
+          },
+          {
+            "ro": "Trebuie să vin azi.",
+            "ru": "Мне нужно прийти сегодня."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "practice.09",
+          "practice.10",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02"
+        ],
+        "title": "Кто может или хочет",
+        "text": [
+          "С вежливым dumneavoastră бери ту же форму, что с voi."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Мочь",
+            "Хотеть"
+          ],
+          "rows": [
+            [
+              "eu",
+              "pot",
+              "vreau"
+            ],
+            [
+              "tu",
+              "poți",
+              "vrei"
+            ],
+            [
+              "el/ea",
+              "poate",
+              "vrea"
+            ],
+            [
+              "noi",
+              "putem",
+              "vrem"
+            ],
+            [
+              "voi",
+              "puteți",
+              "vreți"
+            ],
+            [
+              "ei/ele",
+              "pot",
+              "vor"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.05",
+          "practice.07",
+          "practice.09",
+          "control.01",
+          "control.03",
+          "retention.01"
+        ],
+        "title": "Что поставить после «могу»",
+        "lines": [
+          {
+            "ro": "Poți veni azi?",
+            "ru": "Можешь прийти сегодня?",
+            "note": "У a veni убери a."
+          },
+          {
+            "ro": "Putem veni azi.",
+            "ru": "Можем прийти сегодня.",
+            "note": "Без să слово veni не меняется."
+          },
+          {
+            "ro": "Putem să venim.",
+            "ru": "Мы можем прийти."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.08",
+          "practice.14",
+          "control.02",
+          "retention.01"
+        ],
+        "title": "Что именно ты отрицаешь",
+        "lines": [
+          {
+            "ro": "Nu pot veni.",
+            "ru": "Я не могу прийти."
+          },
+          {
+            "ro": "Pot pleca, dar nu vreau.",
+            "ru": "Могу уйти, но не хочу."
+          }
+        ],
+        "text": [
+          "Ставь nu перед тем, что отрицаешь."
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "meaning",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.11",
+          "practice.12",
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.03",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Нужна вещь или нужно действовать",
+        "lines": [
+          {
+            "ro": "Am nevoie de un bilet.",
+            "ru": "Мне нужен билет.",
+            "note": "После de назови вещь."
+          },
+          {
+            "ro": "Trebuie să cumpăr un bilet.",
+            "ru": "Мне нужно купить билет.",
+            "note": "После să назови действие."
+          },
+          {
+            "ro": "Trebuie să plecăm.",
+            "ru": "Нам нужно уйти.",
+            "note": "Trebuie не меняется."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.15",
+          "retention.02"
+        ],
+        "title": "Теперь говоришь за всех",
+        "text": [
+          "Замени eu на noi и поменяй оба слова вокруг să."
+        ],
+        "table": {
+          "headers": [
+            "Действие",
+            "Я хочу",
+            "Мы хотим"
+          ],
+          "rows": [
+            [
+              "уйти",
+              "vreau să plec",
+              "vrem să plecăm"
+            ],
+            [
+              "пить",
+              "vreau să beau",
+              "vrem să bem"
+            ]
+          ]
+        }
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -27575,6 +30705,215 @@
         "id": "G.A1.19.o3",
         "label": "Ставить nu внутри нужной части предложения",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.05",
+          "practice.09",
+          "practice.13",
+          "practice.14",
+          "control.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Кто пойдёт",
+        "lines": [
+          {
+            "ro": "Trebuie să merg.",
+            "ru": "Мне нужно идти."
+          },
+          {
+            "ro": "Trebuie să mergem.",
+            "ru": "Нам нужно идти."
+          },
+          {
+            "ro": "Ana vrea să venim.",
+            "ru": "Ана хочет, чтобы мы пришли."
+          }
+        ],
+        "text": [
+          "Слово после să показывает, кто действует. Scriem значит «мы пишем»."
+        ]
+      },
+      {
+        "section": "meaning",
+        "readingSection": "depth",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.11",
+          "practice.a279",
+          "control.01",
+          "retention.01"
+        ],
+        "title": "Как сказать «быть»",
+        "text": [
+          "У a fi после să особые формы."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Хочет",
+            "Быть"
+          ],
+          "rows": [
+            [
+              "eu",
+              "vreau",
+              "să fiu"
+            ],
+            [
+              "tu",
+              "vrei",
+              "să fii"
+            ],
+            [
+              "el/ea",
+              "vrea",
+              "să fie"
+            ],
+            [
+              "noi",
+              "vrem",
+              "să fim"
+            ],
+            [
+              "voi",
+              "vreți",
+              "să fiți"
+            ],
+            [
+              "ei/ele",
+              "vor",
+              "să fie"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.08",
+          "practice.09",
+          "practice.12",
+          "practice.14",
+          "control.02",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "От себя или от группы",
+        "text": [
+          "Для eu, tu, noi, voi после să обычно подходит настоящее время."
+        ],
+        "lines": [
+          {
+            "ro": "Vrei să faci ceai?",
+            "ru": "Хочешь приготовить чай?"
+          },
+          {
+            "ro": "Vrem să facem ceai.",
+            "ru": "Хотим приготовить чай.",
+            "note": "Для «мы» поменяй оба глагола."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.02",
+          "practice.07",
+          "practice.10",
+          "practice.13",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02"
+        ],
+        "title": "Он, она и они",
+        "text": [
+          "После să у них одна форма. Сравни «хочет» и «хотят»."
+        ],
+        "table": {
+          "headers": [
+            "Действие",
+            "Она хочет",
+            "Они хотят"
+          ],
+          "rows": [
+            [
+              "идти",
+              "vrea să meargă",
+              "vor să meargă"
+            ],
+            [
+              "прийти",
+              "vrea să vină",
+              "vor să vină"
+            ],
+            [
+              "делать",
+              "vrea să facă",
+              "vor să facă"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Куда поставить «не»",
+        "lines": [
+          {
+            "ro": "Nu vreau să întârzii.",
+            "ru": "Я не хочу опоздать.",
+            "note": "Nu перед vreau отрицает желание (dorința)."
+          },
+          {
+            "ro": "Vreau să nu întârzii.",
+            "ru": "Я хочу не опоздать.",
+            "note": "Nu после să отрицает действие (acțiunea)."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a279",
+          "control.a279",
+          "control.a279-transfer",
+          "retention.a279"
+        ],
+        "title": "Когда писать fi и fii",
+        "lines": [
+          {
+            "ro": "Fii calm!",
+            "ru": "Будь спокоен!"
+          },
+          {
+            "ro": "Nu fi trist!",
+            "ru": "Не грусти!"
+          },
+          {
+            "ro": "Poți fi calm.",
+            "ru": "Можешь быть спокоен."
+          },
+          {
+            "ro": "Te rog să nu fii nervos.",
+            "ru": "Прошу тебя не нервничать.",
+            "note": "Для «ты» сохраняй fii даже после să nu."
+          }
+        ]
       }
     ],
     "sections": [
@@ -29074,6 +32413,238 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.13",
+          "control.01"
+        ],
+        "title": "Как сказать, кто пойдёт",
+        "lines": [
+          {
+            "ro": "Eu o să merg acasă.",
+            "ru": "Я пойду домой."
+          },
+          {
+            "ro": "Ea o să meargă acasă.",
+            "ru": "Она пойдёт домой."
+          }
+        ],
+        "text": [
+          "В разговоре о будущем оставь o să как есть. После него выбери форму для того, кто пойдёт."
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.07",
+          "practice.09",
+          "practice.14",
+          "practice.16",
+          "control.01",
+          "control.02",
+          "control.03",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Что поставить после o să",
+        "text": [
+          "После o să бери те же формы, что после să."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Прийти",
+            "Сделать"
+          ],
+          "rows": [
+            [
+              "eu",
+              "vin",
+              "fac"
+            ],
+            [
+              "tu",
+              "vii",
+              "faci"
+            ],
+            [
+              "noi",
+              "venim",
+              "facem"
+            ],
+            [
+              "el/ea",
+              "vină",
+              "facă"
+            ],
+            [
+              "ei/ele",
+              "vină",
+              "facă"
+            ]
+          ]
+        },
+        "lines": [
+          {
+            "ro": "Ele o să meargă.",
+            "ru": "Они пойдут."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Если обещаешь за двоих",
+        "lines": [
+          {
+            "ro": "Eu o să aduc apa.",
+            "ru": "Я принесу воду."
+          },
+          {
+            "ro": "Noi o să aducem apa.",
+            "ru": "Мы принесём воду.",
+            "note": "К aduc добавь окончание -em."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.05",
+          "practice.06",
+          "practice.08",
+          "practice.10",
+          "practice.11",
+          "practice.12",
+          "practice.15",
+          "control.01",
+          "control.03",
+          "control.04",
+          "control.05",
+          "retention.02",
+          "retention.03"
+        ],
+        "title": "Более официальный вариант",
+        "text": [
+          "Возьми слово из словаря без a."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Пойти",
+            "Прийти"
+          ],
+          "rows": [
+            [
+              "eu",
+              "voi merge",
+              "voi veni"
+            ],
+            [
+              "tu",
+              "vei merge",
+              "vei veni"
+            ],
+            [
+              "el/ea",
+              "va merge",
+              "va veni"
+            ],
+            [
+              "noi",
+              "vom merge",
+              "vom veni"
+            ],
+            [
+              "voi",
+              "veți merge",
+              "veți veni"
+            ],
+            [
+              "ei/ele",
+              "vor merge",
+              "vor veni"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.06",
+          "practice.08",
+          "practice.10",
+          "practice.12",
+          "practice.15",
+          "control.03",
+          "control.05",
+          "retention.02"
+        ],
+        "title": "Я буду или вы будете",
+        "lines": [
+          {
+            "ro": "Voi lucra azi.",
+            "ru": "Я буду работать сегодня."
+          },
+          {
+            "ro": "Voi veți lucra azi?",
+            "ru": "Вы будете работать сегодня?"
+          },
+          {
+            "ro": "Nu vom pleca.",
+            "ru": "Мы не уедем.",
+            "note": "Nu перед vom. От a pleca осталось pleca."
+          },
+          {
+            "ro": "Vei face cafea?",
+            "ru": "Ты приготовишь кофе?"
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.16",
+          "control.04",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Желание или план",
+        "lines": [
+          {
+            "ro": "Vor să plece.",
+            "ru": "Они хотят уйти."
+          },
+          {
+            "ro": "Vor pleca.",
+            "ru": "Они уйдут."
+          },
+          {
+            "ro": "Vreau să cânt.",
+            "ru": "Я хочу спеть."
+          },
+          {
+            "ro": "O să cânt.",
+            "ru": "Я спою.",
+            "note": "Замени vreau на o."
+          }
+        ],
+        "text": [
+          "Желание ещё не план."
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -30464,6 +34035,240 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.10",
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.03",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Кто вчера работал",
+        "text": [
+          "Такое прошедшее называется perfect compus."
+        ],
+        "lines": [
+          {
+            "ro": "Tu ai lucrat ieri.",
+            "ru": "Ты вчера работал.",
+            "note": "Меняй ai по таблице. Оставь lucrat."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Начало"
+          ],
+          "rows": [
+            [
+              "я",
+              "eu am"
+            ],
+            [
+              "ты",
+              "tu ai"
+            ],
+            [
+              "он, она",
+              "el/ea a"
+            ],
+            [
+              "мы",
+              "noi am"
+            ],
+            [
+              "вы",
+              "voi ați"
+            ],
+            [
+              "они",
+              "ei/ele au"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.07",
+          "practice.09",
+          "practice.10",
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.04",
+          "control.bilet",
+          "retention.02"
+        ],
+        "title": "Второе слово называется причастием",
+        "text": [
+          "В этих словах убери отдельное a и добавь t в конце."
+        ],
+        "table": {
+          "headers": [
+            "Действие",
+            "Причастие"
+          ],
+          "rows": [
+            [
+              "a lucra · работать",
+              "lucrat"
+            ],
+            [
+              "a veni · приходить",
+              "venit"
+            ],
+            [
+              "a citi · читать",
+              "citit"
+            ],
+            [
+              "a lua · брать",
+              "luat"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.03",
+          "control.06"
+        ],
+        "title": "Как перейти от настоящего к прошлому",
+        "lines": [
+          {
+            "ro": "Voi lucrați azi.",
+            "ru": "Вы работаете сегодня.",
+            "note": "Prezent значит «настоящее»."
+          },
+          {
+            "ro": "Voi ați lucrat ieri.",
+            "ru": "Вы работали вчера.",
+            "note": "Trecut значит «прошлое»."
+          },
+          {
+            "ro": "Maria a venit.",
+            "ru": "Мария пришла.",
+            "note": "Даже про Марию скажи venit без ă."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.08",
+          "practice.12",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Эти пары запомни целиком",
+        "lines": [
+          {
+            "ro": "Faci ceai?",
+            "ru": "Готовишь чай?"
+          },
+          {
+            "ro": "Ai făcut ceai?",
+            "ru": "Приготовил чай?"
+          }
+        ],
+        "table": {
+          "headers": [
+            "Действие",
+            "Причастие"
+          ],
+          "rows": [
+            [
+              "a merge · идти",
+              "mers"
+            ],
+            [
+              "a face · делать",
+              "făcut"
+            ],
+            [
+              "a fi · быть",
+              "fost"
+            ],
+            [
+              "a scrie · писать",
+              "scris"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "limits",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.12",
+          "control.bilet",
+          "retention.02"
+        ],
+        "title": "Как сказать «не»",
+        "lines": [
+          {
+            "ro": "Am luat trenul.",
+            "ru": "Я поехал на поезде.",
+            "note": "Так же говорят про автобус и такси."
+          },
+          {
+            "ro": "Nu am mers pe jos.",
+            "ru": "Я не шёл пешком.",
+            "note": "Ставь nu перед am."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Сколько времени или до конца",
+        "lines": [
+          {
+            "ro": "Am citit două ore.",
+            "ru": "Я читал два часа.",
+            "note": "Знаем, дочитал ли? Nu — нет. Известна только длительность."
+          },
+          {
+            "ro": "Am citit până la capăt.",
+            "ru": "Я дочитал до конца."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -31798,6 +35603,216 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.04",
+          "practice.10",
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "control.01",
+          "control.02",
+          "control.04",
+          "control.05",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Одна вещь или несколько",
+        "lines": [
+          {
+            "ro": "Îmi place poza.",
+            "ru": "Мне нравится фотография.",
+            "note": "Одна вещь — place."
+          },
+          {
+            "ro": "Îmi plac pozele.",
+            "ru": "Мне нравятся фотографии.",
+            "note": "Несколько вещей — plac."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Одна",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "cartea · книга",
+              "cărțile · книги"
+            ],
+            [
+              "parcul · парк",
+              "parcurile · парки"
+            ],
+            [
+              "mărul · яблоко",
+              "merele · яблоки"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.05",
+          "practice.06",
+          "practice.08",
+          "practice.09",
+          "practice.11",
+          "practice.13",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "control.05",
+          "retention.01",
+          "retention.02"
+        ],
+        "title": "Кому нравится",
+        "lines": [
+          {
+            "ro": "Ne place poza.",
+            "ru": "Нам нравится фотография.",
+            "note": "Нас несколько, но фотография одна."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кому",
+            "Первое слово"
+          ],
+          "rows": [
+            [
+              "мне",
+              "îmi"
+            ],
+            [
+              "тебе",
+              "îți"
+            ],
+            [
+              "ему, ей",
+              "îi"
+            ],
+            [
+              "нам",
+              "ne"
+            ],
+            [
+              "вам",
+              "vă"
+            ],
+            [
+              "им",
+              "le"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.08",
+          "control.03",
+          "retention.02"
+        ],
+        "title": "Как спросить и ответить",
+        "lines": [
+          {
+            "ro": "Îți plac pozele?",
+            "ru": "Тебе нравятся фотографии?"
+          },
+          {
+            "ro": "Vă plac pozele?",
+            "ru": "Вам нравятся фотографии?",
+            "note": "Так спроси одного человека вежливо или целую группу."
+          },
+          {
+            "ro": "Nu îmi plac pozele.",
+            "ru": "Мне не нравятся фотографии.",
+            "note": "Поставь nu перед словом «кому»."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.09",
+          "practice.15",
+          "control.04",
+          "control.05",
+          "retention.01"
+        ],
+        "title": "Как сказать «я люблю»",
+        "lines": [
+          {
+            "ro": "Îmi place muzica.",
+            "ru": "Я люблю музыку.",
+            "note": "Скажи «мне нравится». Eu значит «я», îmi — «мне»."
+          },
+          {
+            "ro": "Ne place muzica.",
+            "ru": "Мы любим музыку.",
+            "note": "Замени только îmi на ne."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.11",
+          "practice.14",
+          "control.01",
+          "control.02"
+        ],
+        "title": "Что именно нравится",
+        "lines": [
+          {
+            "ro": "Îmi plac filmele.",
+            "ru": "Мне нравятся фильмы.",
+            "note": "Unul — один, mai multe — несколько."
+          },
+          {
+            "ro": "Îmi place să văd filme.",
+            "ru": "Мне нравится смотреть фильмы.",
+            "note": "Нравится одно занятие. Перед să здесь ставь place."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.16",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Как сделать заказ",
+        "lines": [
+          {
+            "ro": "Îmi place cafeaua, dar acum vreau ceai.",
+            "ru": "Мне нравится кофе, но сейчас я хочу чай."
+          },
+          {
+            "ro": "Aș vrea o banană.",
+            "ru": "Я хотел бы банан."
+          },
+          {
+            "ro": "Vreau o banană.",
+            "ru": "Я хочу банан.",
+            "note": "A vrea значит «хотеть». Vreau — «хочу»."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -32988,6 +37003,194 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.t11",
+          "practice.swap",
+          "control.t11",
+          "retention.t11"
+        ],
+        "title": "Что взять взамен",
+        "lines": [
+          {
+            "ro": "Apă în loc de ceai, vă rog.",
+            "ru": "Воду вместо чая, пожалуйста.",
+            "note": "Сначала назови замену."
+          },
+          {
+            "ro": "Pâine în loc de orez.",
+            "ru": "Хлеб вместо риса."
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.t14",
+          "control.t14",
+          "retention.t14",
+          "practice.t15",
+          "control.t15",
+          "retention.t15"
+        ],
+        "title": "Размер и цвет",
+        "table": {
+          "headers": [
+            "Скажи",
+            "По-русски"
+          ],
+          "rows": [
+            [
+              "o mărime mai mare",
+              "размер побольше"
+            ],
+            [
+              "o mărime mai mică",
+              "размер поменьше"
+            ],
+            [
+              "mărimea 40",
+              "размер 40"
+            ],
+            [
+              "o geantă verde",
+              "зелёная сумка"
+            ],
+            [
+              "o șapcă roșie",
+              "красная кепка"
+            ],
+            [
+              "o bicicletă neagră",
+              "чёрный велосипед"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.t24",
+          "control.t24",
+          "retention.t24"
+        ],
+        "title": "Чем займёмся вместе",
+        "text": [
+          "Найди время, когда оба свободны. Спроси про занятие в этот час от лица «мы»."
+        ],
+        "lines": [
+          {
+            "ro": "Înotăm azi?",
+            "ru": "Сегодня поплаваем?"
+          },
+          {
+            "ro": "Desenăm mâine?",
+            "ru": "Завтра порисуем?"
+          },
+          {
+            "ro": "Jucăm șah joi?",
+            "ru": "В четверг сыграем в шахматы?"
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.f65",
+          "practice.time",
+          "practice.skill",
+          "control.f65",
+          "retention.f65"
+        ],
+        "title": "Умею или могу сейчас",
+        "lines": [
+          {
+            "ro": "Știu să înot.",
+            "ru": "Я умею плавать.",
+            "note": "Я научился."
+          },
+          {
+            "ro": "Azi nu pot înota.",
+            "ru": "Сегодня я не могу поплавать."
+          },
+          {
+            "ro": "Pot să înot mâine.",
+            "ru": "Могу поплавать завтра."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.f56",
+          "control.f56",
+          "retention.f56"
+        ],
+        "title": "Попроси разрешения",
+        "lines": [
+          {
+            "ro": "Am voie să intr?",
+            "ru": "Мне можно войти?"
+          },
+          {
+            "ro": "Da, ai voie să intri.",
+            "ru": "Да, тебе можно войти."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "readingSection": "interference",
+        "tasks": [
+          "practice.r04",
+          "practice.echo",
+          "control.r04",
+          "retention.r04"
+        ],
+        "title": "Придёшь или нет",
+        "lines": [
+          {
+            "ro": "Vii? Vin!",
+            "ru": "Придёшь? Приду!"
+          },
+          {
+            "ro": "Nu vii? Ba da, vin!",
+            "ru": "Не придёшь? Да приду же!",
+            "note": "Возрази двумя словами."
+          },
+          {
+            "ro": "Nu vii? Nu, nu vin.",
+            "ru": "Не придёшь? Нет, не приду.",
+            "note": "Pleci? — Уходишь? Plec — ухожу."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "readingSection": "depth",
+        "tasks": [
+          "practice.f07",
+          "control.f07",
+          "retention.f07"
+        ],
+        "title": "Спасибо и пожалуйста",
+        "lines": [
+          {
+            "ro": "Vă mulțumesc pentru ajutor!",
+            "ru": "Благодарю вас за помощь!"
+          },
+          {
+            "ro": "Cu plăcere, Ana!",
+            "ru": "С удовольствием, Ана!",
+            "note": "Так отвечают на благодарность."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -33943,6 +38146,214 @@
         "id": "G.A1.23.o3",
         "label": "Формулировать запрос о помощи и времени",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.09",
+          "practice.13",
+          "control.02",
+          "retention.01"
+        ],
+        "title": "Что ты чувствуешь",
+        "lines": [
+          {
+            "ro": "Mi-e cald.",
+            "ru": "Мне жарко.",
+            "note": "Начни с mi-e («мне»), затем назови ощущение."
+          },
+          {
+            "ro": "Acum mi-e frig.",
+            "ru": "Сейчас мне холодно."
+          },
+          {
+            "ro": "Mi-e sete acum.",
+            "ru": "Сейчас мне хочется пить."
+          },
+          {
+            "ro": "Deja mi-e foame.",
+            "ru": "Мне уже хочется есть."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.09",
+          "practice.14",
+          "control.01",
+          "retention.01"
+        ],
+        "title": "Кому холодно",
+        "table": {
+          "headers": [
+            "Кому",
+            "Полностью",
+            "Коротко"
+          ],
+          "rows": [
+            [
+              "мне",
+              "îmi este frig acum",
+              "mi-e frig acum"
+            ],
+            [
+              "тебе",
+              "îți este frig acum",
+              "ți-e frig acum"
+            ],
+            [
+              "нам",
+              "ne este frig acum",
+              "ne e frig acum"
+            ]
+          ]
+        },
+        "text": [
+          "Пиши mi-e и ți-e через дефис. В ne e оставь пробел."
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.07",
+          "practice.16",
+          "control.05",
+          "retention.03"
+        ],
+        "title": "Что тебе нужно",
+        "lines": [
+          {
+            "ro": "Am nevoie de o programare.",
+            "ru": "Мне нужна запись на приём."
+          },
+          {
+            "ro": "Avem nevoie de ajutor.",
+            "ru": "Нам нужна помощь.",
+            "note": "После nevoie сохрани de."
+          },
+          {
+            "ro": "încă o programare",
+            "ru": "ещё одна запись"
+          },
+          {
+            "ro": "două programări",
+            "ru": "две записи"
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.08",
+          "practice.10",
+          "practice.11",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Болит или болят",
+        "lines": [
+          {
+            "ro": "Mă doare mâna.",
+            "ru": "У меня болит рука."
+          },
+          {
+            "ro": "Mă dor mâinile.",
+            "ru": "У меня болят руки."
+          },
+          {
+            "ro": "Nu mă doare spatele.",
+            "ru": "У меня не болит спина."
+          }
+        ],
+        "text": [
+          "Считай части тела (părți ale corpului). Одна болит — doare, несколько болят — dor."
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.08",
+          "practice.10",
+          "practice.11",
+          "practice.15",
+          "control.03",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Что именно болит",
+        "table": {
+          "headers": [
+            "Болит",
+            "Болят"
+          ],
+          "rows": [
+            [
+              "ochiul · глаз",
+              "ochii · глаза"
+            ],
+            [
+              "piciorul · нога",
+              "picioarele · ноги"
+            ],
+            [
+              "urechea · ухо",
+              "urechile · уши"
+            ],
+            [
+              "genunchiul · колено",
+              "genunchii · колени"
+            ]
+          ]
+        },
+        "lines": [
+          {
+            "ro": "capul",
+            "ru": "голова"
+          },
+          {
+            "ro": "gâtul",
+            "ru": "горло"
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "На когда запись",
+        "lines": [
+          {
+            "ro": "pentru vineri",
+            "ru": "на пятницу"
+          },
+          {
+            "ro": "pentru dimineață",
+            "ru": "на утро"
+          },
+          {
+            "ro": "Joi la ora șaisprezece?",
+            "ru": "В четверг в шестнадцать часов?",
+            "note": "Время на часах — 16:00."
+          }
+        ]
       }
     ],
     "sections": [
@@ -35280,6 +39691,183 @@
         "id": "G.A1.24.o3",
         "label": "Устранять неясные ссылки и подтверждать договорённость",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.13",
+          "practice.a283",
+          "control.01",
+          "control.a283",
+          "control.a283-transfer",
+          "retention.a283"
+        ],
+        "title": "«И» или «но»",
+        "lines": [
+          {
+            "ro": "Iau mere și pere.",
+            "ru": "Беру яблоки и груши.",
+            "note": "Два предмета с și — без запятой."
+          },
+          {
+            "ro": "Pot joi, dar nu vineri.",
+            "ru": "Могу в четверг, но не в пятницу.",
+            "note": "Перед dar нужна запятая."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.09",
+          "practice.11",
+          "practice.15",
+          "control.04"
+        ],
+        "title": "Вчера, сегодня и завтра",
+        "lines": [
+          {
+            "ro": "Ieri am fost aici.",
+            "ru": "Вчера я был здесь."
+          },
+          {
+            "ro": "Azi eu sunt la curs.",
+            "ru": "Сегодня я на занятии.",
+            "note": "Сохрани sunt и в «я дома»."
+          },
+          {
+            "ro": "Mâine o să vin.",
+            "ru": "Завтра приду.",
+            "note": "O să показывает план."
+          },
+          {
+            "ro": "Ea o să meargă.",
+            "ru": "Она пойдёт."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "readingSection": "limits",
+        "tasks": [
+          "practice.10",
+          "control.03",
+          "retention.02"
+        ],
+        "title": "Ходили или пошли бы",
+        "lines": [
+          {
+            "ro": "Am mers ieri la magazin.",
+            "ru": "Я вчера ходил в магазин.",
+            "note": "Так же скажи «мы ходили»."
+          },
+          {
+            "ro": "Noi am merge.",
+            "ru": "Мы бы пошли."
+          },
+          {
+            "ro": "Am cumpărat ieri lapte.",
+            "ru": "Я вчера купил молоко."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "readingSection": "contrasts",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.12",
+          "practice.14",
+          "control.02",
+          "retention.01",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Почему или что потом",
+        "lines": [
+          {
+            "ro": "Plec, pentru că e târziu.",
+            "ru": "Ухожу, потому что поздно.",
+            "note": "Причина — cauză."
+          },
+          {
+            "ro": "Dan vine pentru că vrea.",
+            "ru": "Дан приходит, потому что хочет.",
+            "note": "Можно без запятой. Имя не повторяй."
+          },
+          {
+            "ro": "Mănânc, apoi plec.",
+            "ru": "Ем, потом ухожу.",
+            "note": "Порядок — ordine."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "readingSection": "usage",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.16",
+          "control.05"
+        ],
+        "title": "Кто такая «она»",
+        "lines": [
+          {
+            "ro": "Mara are o geantă.",
+            "ru": "У Мары есть сумка."
+          },
+          {
+            "ro": "Ea e aici.",
+            "ru": "Она здесь.",
+            "note": "Кто именно?"
+          },
+          {
+            "ro": "Mara e aici.",
+            "ru": "Мара здесь."
+          },
+          {
+            "ro": "Geanta e aici.",
+            "ru": "Сумка здесь."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "readingSection": "contrasts",
+        "tasks": [
+          "control.a283",
+          "control.a283-transfer"
+        ],
+        "title": "Замена",
+        "lines": [
+          {
+            "ro": "Nu iau apă, ci ceai.",
+            "ru": "Беру не воду, а чай.",
+            "note": "Перед ci поставь запятую."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Что решили",
+        "lines": [
+          {
+            "ro": "Ion vine joi la opt. Scuze, la zece.",
+            "ru": "Ион придёт в четверг в восемь. Извини, в десять.",
+            "note": "Изменился только час."
+          }
+        ]
       }
     ],
     "sections": [
