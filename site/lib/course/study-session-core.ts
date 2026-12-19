@@ -1,6 +1,7 @@
 import {previousExercise} from './editions.ts';
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
+import {isRetiredExercise} from './learner-path.ts';
 import {studyContinuation} from './daily-study.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
@@ -86,7 +87,7 @@ export function parseStudySessionRoute(id: string | undefined, history: readonly
 
 /** A known practice attempt itself establishes that the chapter has been visited. */
 export function selectStudyMistakes(history: readonly StudyEvidence[], chapters: readonly DeepChapter[]): StudySessionItem[] {
-  return [...latestPractice(history, chapters, true).values()].filter(needsStudyRepair).sort((a, b) => orderTime(b, a))
+  return [...latestPractice(history, chapters, true).values()].filter(item => !isRetiredExercise(item.exerciseId!) && needsStudyRepair(item)).sort((a, b) => orderTime(b, a))
     .map(evidence => ({chapterId: evidence.chapterId, exerciseId: evidence.exerciseId!}));
 }
 
@@ -94,7 +95,7 @@ export function selectStudySessionItems(route: StudySessionRoute, history: reado
   const index = chapterIndex(chapters);
   const bank = route.source === 'mistakes'
     ? selectStudyMistakes(history, chapters)
-    : (index.get(route.source)?.exercises ?? []).filter(item => item.mode === 'practice').map(item => ({chapterId: route.source, exerciseId: item.id}));
+    : (index.get(route.source)?.exercises ?? []).filter(item => item.mode === 'practice' && !isRetiredExercise(item.id)).map(item => ({chapterId: route.source, exerciseId: item.id}));
   const latest = latestPractice(history, chapters);
   const priority = (item: StudySessionItem) => {
     const last = latest.get(item.exerciseId);
@@ -319,7 +320,9 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
           || selected.get(evidence.exerciseId) !== evidence.chapterId || Date.parse(evidence.at) > created + 60_000;
       })) return null;
     if (route.source === 'mistakes') {
-      const originallyMissed = new Set(selectStudyMistakes(saved.baselineEventIds.map(id => byId.get(id)!), chapters).map(item => item.exerciseId));
+      const baseline = saved.baselineEventIds.map(id => byId.get(id)!);
+      const originallyMissed = new Set([...latestPractice(baseline, chapters, true).values()]
+        .filter(needsStudyRepair).map(item => item.exerciseId));
       if (saved.items.some(item => !originallyMissed.has(item.exerciseId))) return null;
     }
     if (!Array.isArray(saved.attempts) || saved.attempts.length > saved.items.length * 2 || !Number.isInteger(saved.acknowledged)
@@ -367,6 +370,20 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
     if (round.hintOpen) {
       const current = studySessionStep(round);
       if (current && !round.helpedExerciseIds.includes(current.item.exerciseId)) round.helpedExerciseIds.push(current.item.exerciseId);
+    }
+    // Validate the entire saved round first. Removing closed items earlier would
+    // shift attempts, repairs and a possibly assisted draft onto another question.
+    if (round.items.some(item => isRetiredExercise(item.exerciseId))) {
+      const items = round.items.filter(item => !isRetiredExercise(item.exerciseId));
+      if (!items.length) return null;
+      const active = (item: StudySessionItem) => !isRetiredExercise(item.exerciseId);
+      round = withPhase({...round, items, contentKey: contentKey(items, chapters),
+        attempts: round.attempts.filter(active),
+        acknowledged: round.attempts.slice(0, round.acknowledged).filter(active).length,
+        baselineEventIds: round.baselineEventIds.filter(id => !isRetiredExercise(byId.get(id)!.exerciseId!)),
+        helpedExerciseIds: round.helpedExerciseIds.filter(id => !isRetiredExercise(id)),
+        ...(restoredStep && !active(restoredStep.item) && {draft: '', hintOpen: false}),
+      });
     }
     return reconcileStudySession(round, history, chapters);
   } catch {

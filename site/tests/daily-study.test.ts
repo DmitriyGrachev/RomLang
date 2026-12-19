@@ -165,11 +165,11 @@ test('a streak can continue from yesterday but a missed calendar day breaks it',
  assert.equal(dailyStudyActivity({},new Date('2026-11-06T12:00:00.000Z')).streak,0);
 });
 
-const firstChapters=deepChapters.slice(0,4);
+const firstChapters=deepChapters.filter(chapter => chapter.level === 'A2').slice(0,4);
 test('a new learner is sent to the first theory chapter, not to unseen practice',()=>{
  const continuation=studyContinuation(firstChapters,[])!;
  assert.ok(continuation);
- assert.equal(continuation.chapter.id,'G.A0.01');
+ assert.equal(continuation.chapter.id,'G.A2.01');
  assert.equal(continuation.entry,'theory');
  assert.equal(continuation.theoryOpened,false);
  assert.equal(continuation.practiceAnswered,0);
@@ -178,15 +178,15 @@ test('a new learner is sent to the first theory chapter, not to unseen practice'
 
 test('reviewing an earlier chapter does not replace the furthest deliberately opened learning topic',()=>{
  const history=[
-  evidence('G.A0.03','view','2026-10-29T10:00:00.000Z',{viewIntent:'study'}),
+  evidence('G.A2.03','view','2026-10-29T10:00:00.000Z',{viewIntent:'study'}),
   ...practice(firstChapters[0]).map(e=>({...e,studyIntent:'review' as const})),
-  evidence('G.A0.01','view','2026-10-30T17:00:00.000Z',{viewIntent:'reference'}),
-  evidence('G.A0.04','feedback','2026-10-30T18:00:00.000Z'),
+  evidence('G.A2.01','view','2026-10-30T17:00:00.000Z',{viewIntent:'reference'}),
+  evidence('G.A2.04','feedback','2026-10-30T18:00:00.000Z'),
  ];
  const before=JSON.stringify(history);
  const continuation=studyContinuation(firstChapters,history)!;
  assert.ok(continuation);
- assert.equal(continuation.chapter.id,'G.A0.03');
+ assert.equal(continuation.chapter.id,'G.A2.03');
  assert.equal(continuation.entry,'practice');
  assert.equal(continuation.independentObjectives,0);
  assert.equal(JSON.stringify(history),before);
@@ -197,24 +197,24 @@ test('an advanced diagnostic control or a hint alone never becomes the beginner 
  const item=advanced.exercises.find(exercise=>exercise.mode==='control')!;
  const history=[
   evidence(advanced.id,'attempt',undefined,{mode:'control',exerciseId:item.id,status:'incorrect'}),
-  evidence('G.A0.04','help'),
+  evidence('G.A2.04','help'),
  ];
- assert.equal(studyContinuation(deepChapters,history)?.chapter.id,'G.A0.01');
+ assert.equal(studyContinuation(deepChapters,history)?.chapter.id,deepChapterMap.has('G.A0.09')?'G.A0.09':'G.A1.25');
 });
 
 test('a legitimately attempted chapter still opens its theory first when no theory view was saved',()=>{
  const continuation=studyContinuation(firstChapters,practice(firstChapters[1]).slice(0,1))!;
  assert.ok(continuation);
- assert.equal(continuation.chapter.id,'G.A0.02');
+ assert.equal(continuation.chapter.id,'G.A2.02');
  assert.equal(continuation.entry,'theory');
  assert.equal(continuation.practiceAnswered,1);
 });
 
 test('finishing practice keeps the current topic for its independent check',()=>{
- const history=[evidence('G.A0.01','view'),...practice(firstChapters[0])];
+ const history=[evidence('G.A2.01','view'),...practice(firstChapters[0])];
  const continuation=studyContinuation(firstChapters,history)!;
  assert.ok(continuation);
- assert.equal(continuation.chapter.id,'G.A0.01');
+ assert.equal(continuation.chapter.id,'G.A2.01');
  assert.equal(continuation.practiceComplete,true);
  const progress=studyMilestones(firstChapters,history);
  assert.equal(progress.practiceCompletedChapters,1);
@@ -228,7 +228,7 @@ test('retries and old-version answers cannot complete the current practice serie
  const history=[evidence(chapter.id,'view'),...partial,{...partial[0],id:'retry'},...practice(chapter,'2.0.0')];
  const continuation=studyContinuation(firstChapters,history)!;
  assert.ok(continuation);
- assert.equal(continuation.chapter.id,'G.A0.01');
+ assert.equal(continuation.chapter.id,'G.A2.01');
  assert.equal(continuation.practiceComplete,false);
  assert.equal(continuation.practiceAnswered,chapter.exercises.filter(item=>item.mode==='practice').length-1);
  assert.equal(studyMilestones(firstChapters,history).practiceCompletedChapters,0);
@@ -239,7 +239,7 @@ test('the final completed chapter remains available and never wraps back to the 
  const history=[evidence(last.id,'view'),...practice(last)];
  const continuation=studyContinuation(firstChapters,history)!;
  assert.ok(continuation);
- assert.equal(continuation.chapter.id,'G.A0.04');
+ assert.equal(continuation.chapter.id,'G.A2.04');
  assert.equal(continuation.practiceComplete,true);
  assert.equal(continuation.entry,'practice');
 });
@@ -253,6 +253,6 @@ test('due chapter recommendations preserve the existing control and delayed-rete
   evidence(second.id,'attempt','2026-10-28T12:00:00.000Z',{exerciseId:item.id,objectiveId:item.objectiveId,familyId:item.familyId,mode:'control',novel:true,status:'correct'}),
  ];
  const due=dueStudyChapters(firstChapters,history,new Date('2026-10-31T12:00:00.000Z'));
- assert.deepEqual(due.map(item=>[item.chapter.id,item.mode]),[['G.A0.02','retention'],['G.A0.01','control']]);
+ assert.deepEqual(due.map(item=>[item.chapter.id,item.mode]),[['G.A2.02','retention'],['G.A2.01','control']]);
  assert.deepEqual(dueStudyChapters(firstChapters,[],new Date('2026-10-31T12:00:00.000Z')),[]);
 });

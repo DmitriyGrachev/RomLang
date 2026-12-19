@@ -17,10 +17,10 @@ import {DEEP_VERSION} from './deep-grading.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
-import {equivalentLessons, lessonEditions, stageFourEditions} from './lesson-editions.ts';
+import {equivalentLessons, lessonEditions, stageFiveEditions, stageFourEditions} from './lesson-editions.ts';
 import {audioDraftKeys} from './audio-draft-keys.ts';
 import {theoryDraftKeys} from './theory-draft-keys.ts';
-import {lessonRepair, type LessonStep} from './lesson-steps.ts';
+import {isVisibleLessonStep, lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -40,6 +40,8 @@ export type LessonSession = {
   // The regular queue position also keeps reached repairs in place during a revisit.
   index: number;
   revisitId?: string;
+  /** Appended replacements outside the completed series of a previous edition. */
+  skippedIds?: string[];
   drafts: Record<string, LessonDraft>;
   receipts: Record<string, string>;
   repairIds: string[];
@@ -149,12 +151,15 @@ export function lessonCheckpointKey(scope: string | null, chapterId: string, bun
   const [oldHash, oldLength, hash, length, oldSteps] = pair;
   if (current !== storageKey(scope, chapterId, hash, length)) return current;
   const previous = storageKey(scope, chapterId, oldHash, oldLength);
-  const first = stageFourEditions.get(chapterId);
-  if (first && first[2] === oldHash && first[3] === oldLength) {
-    const ancestor = {current: previous, previous: storageKey(scope, chapterId, first[0], first[1]), oldSteps: first[4]};
-    return {current, previous, oldSteps, ancestor};
+  const key: CheckpointKey = {current, previous, oldSteps};
+  let link = key;
+  for (const editions of [stageFiveEditions, stageFourEditions]) {
+    const prior = editions.get(chapterId);
+    if (!prior || storageKey(scope, chapterId, prior[2], prior[3]) !== link.previous) continue;
+    link.ancestor = {current: link.previous, previous: storageKey(scope, chapterId, prior[0], prior[1]), oldSteps: prior[4]};
+    link = link.ancestor;
   }
-  return {current, previous, oldSteps};
+  return key;
 }
 
 export function lessonExposureKey(accountScope: string | null, chapterId: string) {
@@ -267,16 +272,51 @@ export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string
   return ids.map(id => ({...practice.get(id)!, id: `${id}:repair`, repair: true}));
 }
 
-export function readLessonSession(scope: string | null, key: CheckpointKey, steps: readonly LessonStep[], chapterId: string): LessonSession | undefined {
+export function lessonStepIncluded(step: LessonStep, session: LessonSession) {
+  return isVisibleLessonStep(step) && !session.skippedIds?.includes(step.id);
+}
+
+export function lessonCursor(steps: readonly LessonStep[], session: LessonSession, start: number, direction: 1 | -1 = 1) {
+  let index = start;
+  while (steps[index] && !lessonStepIncluded(steps[index], session)) index += direction;
+  return index;
+}
+
+function resumeVisibleStep(steps: readonly LessonStep[], saved: LessonSession) {
+  const index = lessonCursor(steps, saved, saved.index);
+  let revisitId = saved.revisitId;
+  if (revisitId && !steps.some(step => step.id === revisitId && lessonStepIncluded(step, saved))) {
+    revisitId = firstUnansweredLessonStep(steps.slice(0, index), saved.receipts, saved);
+  }
+  return index === saved.index && revisitId === saved.revisitId ? saved : {...saved, index, revisitId};
+}
+
+export function readLessonSession(scope: string | null, key: CheckpointKey, steps: readonly LessonStep[], chapterId: string) {
+  const saved = readPhysicalSession(scope, key, steps, chapterId);
+  return saved && resumeVisibleStep([...steps, ...lessonRepairs(steps, saved.repairIds)], saved);
+}
+
+function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: readonly LessonStep[], chapterId: string): LessonSession | undefined {
   try {
     const current = typeof key === 'string' ? key : key.current;
     const raw = scope ? window.sessionStorage.getItem(current) : guestDrafts.get(current);
-    if (raw == null && typeof key !== 'string' && key.oldSteps < steps.length) {
+    if (raw == null && typeof key !== 'string' && key.oldSteps <= steps.length) {
       // Validate against the original queue, including its repair steps. Only
       // the repairs and summary move when new practice is appended.
-      const saved = readLessonSession(scope, key.ancestor ?? key.previous, steps.slice(0, key.oldSteps), chapterId);
-      if (!saved || saved.index < key.oldSteps) return saved;
-      return {...saved, index: saved.index + steps.length - key.oldSteps};
+      const original = steps.slice(0, key.oldSteps);
+      const saved = readPhysicalSession(scope, key.ancestor ?? key.previous, original, chapterId);
+      if (!saved) return;
+      const previous = [...original, ...lessonRepairs(original, saved.repairIds)];
+      const current = [...steps, ...lessonRepairs(steps, saved.repairIds)];
+      const id = previous[saved.index]?.id;
+      const index = id ? current.findIndex(step => step.id === id) : current.length;
+      if (index < 0) return;
+      // Earlier expansions still use their original revisit rules. Policy 5
+      // replacements must not reopen an already finished practice series.
+      const skipped = saved.index < key.oldSteps ? [] : steps.slice(key.oldSteps)
+        .filter(step => step.kind === 'practice' && step.exercise.sinceSchedulePolicy === 5);
+      if (!skipped.length) return {...saved, index};
+      return {...saved, index, skippedIds: [...(saved.skippedIds ?? []), ...skipped.map(step => step.id)]};
     }
     // Per step: the attempt, quote and question plus the prepared payload, with JSON escaping.
     if (!raw || raw.length > 100_000 + steps.length * 2 * 74_000) return;
@@ -298,7 +338,10 @@ export function readLessonSession(scope: string | null, key: CheckpointKey, step
         || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
       return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step, chapterId)} : {}, receipts, repairIds};
     }
-    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds'].includes(key))
+    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds', 'skippedIds'].includes(key))
+      || (saved.skippedIds !== undefined && (!Array.isArray(saved.skippedIds) || saved.skippedIds.length > steps.length
+        || saved.skippedIds.some(id => !steps.some(step => step.kind === 'practice' && step.id === id
+          && step.exercise.sinceSchedulePolicy === 5 && (step.exercise.practiceRevision ?? 1) > 1))))
       || !record(saved.drafts) || Object.keys(saved.drafts).some(id => !practice.has(id))
       || (saved.revisitId !== undefined && !queue.slice(0, saved.index)
         .some(step => step.kind === 'practice' && step.id === saved.revisitId))) return;
@@ -310,8 +353,8 @@ export function readLessonSession(scope: string | null, key: CheckpointKey, step
   }
 }
 
-export function firstUnansweredLessonStep(steps: readonly LessonStep[], receipts: LessonSession['receipts']) {
-  return steps.find(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))?.id;
+export function firstUnansweredLessonStep(steps: readonly LessonStep[], receipts: LessonSession['receipts'], session = emptyLessonSession) {
+  return steps.find(step => step.kind === 'practice' && lessonStepIncluded(step, session) && !Object.hasOwn(receipts, step.id))?.id;
 }
 
 export function shouldKeepLessonCheckpoint(steps: readonly LessonStep[], session: LessonSession, {
@@ -322,8 +365,13 @@ export function shouldKeepLessonCheckpoint(steps: readonly LessonStep[], session
   unconfirmedAttempts: ReadonlySet<string>;
 }) {
   const hasUnconfirmedAnswer = steps.some(step => step.kind === 'practice' &&
-    (!session.receipts[step.id] || !attempts.has(step.id) || unconfirmedAttempts.has(step.id)));
-  return hasUnconfirmedAnswer || Object.entries(session.drafts).some(([id, draft]) =>
+    (session.receipts[step.id] ? !attempts.has(step.id) || unconfirmedAttempts.has(step.id) : lessonStepIncluded(step, session)));
+  const hiddenDraft = steps.some(step => {
+    if (step.kind !== 'practice' || isVisibleLessonStep(step)) return false;
+    const draft = session.drafts[step.id];
+    return draft && (draft.answer || draft.hint || draft.languageHelp || draft.retryAssisted);
+  });
+  return hasUnconfirmedAnswer || hiddenDraft || Object.entries(session.drafts).some(([id, draft]) =>
     draft.report?.trim() && !savedReports.has(id));
 }
 
@@ -388,7 +436,9 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
 
   const reachedThrough = saved.revisitId ? saved.index - 1 : saved.index;
   const frozen = previousRepairs.filter((step, position) =>
-    base.length + position <= reachedThrough || Object.hasOwn(saved.receipts, step.id));
+    base.length + position <= reachedThrough || Object.hasOwn(saved.receipts, step.id)
+      || !isVisibleLessonStep(step) || Object.hasOwn(saved.drafts, step.id)
+      || needsStudyRepair({status: attempts.get(step.exercise.id)?.status}));
   const repairIds = new Set(frozen.map(step => step.exercise.id));
   for (const step of base) {
     if (step.kind === 'practice' && lessonRepair(step, attempts.get(step.id)?.status)) {
@@ -397,11 +447,13 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   }
   const ids = [...repairIds];
   const steps = [...base, ...lessonRepairs(base, ids)];
-  const revisitId = saved.revisitId ?? (saved.index >= base.length + previousRepairs.length
-    ? firstUnansweredLessonStep(steps.slice(0, saved.index), receipts) : undefined);
-  const unchanged = drafts === saved.drafts && receipts === saved.receipts && revisitId === saved.revisitId
+  const cursor = resumeVisibleStep(steps, saved);
+  const atSummary = cursor.index >= base.length + previousRepairs.length || cursor.index >= steps.length;
+  const revisitId = cursor.revisitId ?? (atSummary
+    ? firstUnansweredLessonStep(steps.slice(0, cursor.index), receipts, saved) : undefined);
+  const unchanged = cursor === saved && drafts === saved.drafts && receipts === saved.receipts && revisitId === saved.revisitId
     && ids.length === saved.repairIds.length && ids.every((id, position) => id === saved.repairIds[position]);
-  const session = unchanged ? saved : {...saved, drafts, receipts, repairIds: ids, revisitId};
+  const session = unchanged ? saved : {...cursor, drafts, receipts, repairIds: ids, revisitId};
   return {session, steps, attempts, unconfirmedAttempts, rejected, savedReports};
 }
 
@@ -435,7 +487,7 @@ export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMa
   let total = 0;
   let pending = 0;
   for (const step of steps) {
-    if (step.kind !== 'practice' || unconfirmedAttempts.has(step.id)) continue;
+    if (step.kind !== 'practice' || !isVisibleLessonStep(step) || unconfirmedAttempts.has(step.id)) continue;
     const receipt = attempts.get(step.id);
     if (receipt?.status === 'pending') {
       pending++;

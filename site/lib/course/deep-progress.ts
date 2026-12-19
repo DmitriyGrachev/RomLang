@@ -1,3 +1,4 @@
+import {isRetiredExercise} from './learner-path.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {checkReadyAt, compareContacts, effectiveAttempts, familiarWait, firstFamilyReady, retentionSchedule} from './retention-schedule.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
@@ -12,13 +13,16 @@ function chapterHistory(history: readonly StudyEvidence[], chapterId: string, ch
   const unique = new Map<string, StudyEvidence>();
   const families = new Map(chapter?.exercises?.map(e => [e.id, e.familyId]));
   const delayed = new Map<string, string[]>();
-  const delayedSince = new Map<string, number>();
+  const editions = new Map<string, CheckItem[]>();
   for (const item of chapter?.exercises ?? []) {
     if (item.mode !== 'retention') continue;
+    const pool = editions.get(item.objectiveId) ?? [];
+    pool.push(item);
+    editions.set(item.objectiveId, pool);
+    if (isRetiredExercise(item.id)) continue;
     const goal = delayed.get(item.objectiveId) ?? [];
     goal.push(item.familyId);
     delayed.set(item.objectiveId, goal);
-    delayedSince.set(item.familyId, Math.min(delayedSince.get(item.familyId) ?? Infinity, item.sinceSchedulePolicy ?? 1));
   }
   for (const e of history) {
     if (e.chapterId !== chapterId) continue;
@@ -30,7 +34,7 @@ function chapterHistory(history: readonly StudyEvidence[], chapterId: string, ch
   for (const e of contacts) {
     if (e.exerciseId && e.familyId && !families.has(e.exerciseId)) families.set(e.exerciseId, e.familyId);
   }
-  const {attempts, last, delayedAt} = effectiveAttempts(contacts, families, delayed, delayedSince);
+  const {attempts, last, delayedAt} = effectiveAttempts(contacts, families, editions);
   const byGoal = new Map<string, StudyEvidence[]>();
   for (const e of attempts) {
     if (!e.objectiveId) continue;
@@ -77,14 +81,14 @@ function objectiveAccess<T extends CheckItem>(
   const items = projection.byGoal.get(id) ?? [];
   const progress = retentionSchedule(items, now, historical, projection.delayedAt);
   const firstDelayed = firstFamilyReady(projection.delayed.get(id), projection.last);
-  const exercises = chapter?.exercises.filter(e => e.objectiveId === id) ?? [];
+  const exercises = chapter?.exercises.filter(e => e.objectiveId === id && (historical || !isRetiredExercise(e.id))) ?? [];
   const availability = (item: T) => {
     const last = projection.last.get(item.familyId);
     const familiarAt = historical ? familiarCheckAt(item, projection.contacts, true)
       : last === undefined ? undefined : last + familiarWait;
     const readyAt = checkReadyAt(item.mode, progress.eligible.at(-1), progress.independent,
       progress.readyAt, firstDelayed, item.mode === 'practice' ? undefined : familiarAt);
-    const role = item.mode !== 'practice' && readyAt !== undefined && readyAt <= (now ?? Infinity)
+    const role = (historical || !isRetiredExercise(item.id)) && item.mode !== 'practice' && readyAt !== undefined && readyAt <= (now ?? Infinity)
       ? 'evidence' as const : 'training' as const;
     return {item, familiarAt, readyAt, role};
   };
@@ -155,7 +159,7 @@ export function retentionReadyAt(chapter: CheckChapter & {id: string}, objective
 export function retentionAccess(chapter: DeepChapter, item: DeepExercise, history: readonly StudyEvidence[], now: number, explicitHelp = false) {
   const access = objectiveAccess(item.objectiveId, chapterHistory(history, chapter.id, chapter), chapter, now);
   const {familiarAt, readyAt, role} = access.availability(item);
-  const available = item.mode === 'practice' ? readyAt !== undefined && readyAt <= now : !explicitHelp && role === 'evidence';
+  const available = !isRetiredExercise(item.id) && (item.mode === 'practice' ? readyAt !== undefined && readyAt <= now : !explicitHelp && role === 'evidence');
   return {readyAt, familiarAt, available, role: explicitHelp ? 'training' : role, retained: access.progress.retained};
 }
 
@@ -193,7 +197,7 @@ export function controlSeries(chapter: DeepChapter, history: readonly StudyEvide
       ranks.set(item.id, role !== 'evidence' ? 2 : familiarAt === undefined ? 0 : 1);
     }
   }
-  const controls = chapter.exercises.filter(item => item.mode === 'control').sort((a,b) => ranks.get(a.id)! - ranks.get(b.id)!);
+  const controls = chapter.exercises.filter(item => item.mode === 'control' && !isRetiredExercise(item.id)).sort((a,b) => ranks.get(a.id)! - ranks.get(b.id)!);
   return rotateExamples(controls, lastExampleContacts(projection.contacts));
 }
 
@@ -201,7 +205,7 @@ export function retentionSeries(chapter: DeepChapter, history: readonly StudyEvi
   const projection = chapterHistory(history, chapter.id, chapter);
   const last = historical ? undefined : lastExampleContacts(projection.contacts);
   const candidates = last ? {
-    exercises: rotateExamples(chapter.exercises.filter(item => item.mode !== 'practice'), last),
+    exercises: rotateExamples(chapter.exercises.filter(item => item.mode !== 'practice' && !isRetiredExercise(item.id)), last),
   } : chapter;
   const result: DeepExercise[] = [];
   for (const {id} of chapter.objectives) {

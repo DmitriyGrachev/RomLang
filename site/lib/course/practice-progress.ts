@@ -1,3 +1,4 @@
+import {isRetiredExercise} from './learner-path.ts';
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
 
 export function currentPracticeRevision(chapter:{exercises: Pick<DeepChapter['exercises'][number],'mode'|'practiceRevision'>[]}):number{
@@ -15,12 +16,12 @@ export function chapterPracticeProgress(chapter:{id:string;exercises:readonly Pi
  }
  // Report the newest series the learner actually finished before it was extended.
  // If none is complete, earlier answers still count toward the current series.
- let current={practiceAnswered:0,practiceTotal:practice.length,practiceComplete:false};
  for(const revision of revisions){
   const series=practice.filter(item=>(item.practiceRevision??1)<=revision);
   const answered=series.filter(item=>(firstRevisionByExercise.get(item.id)??Infinity)<=revision).length;
   if(answered===series.length)return {practiceAnswered:answered,practiceTotal:series.length,practiceComplete:true};
-  if(revision===revisions[0])current={...current,practiceAnswered:answered};
  }
- return current;
+ const active = practice.filter(item => !isRetiredExercise(item.id));
+ const answered = active.filter(item => firstRevisionByExercise.has(item.id)).length;
+ return {practiceAnswered: answered, practiceTotal: active.length, practiceComplete: answered > 0 && answered === active.length};
 }

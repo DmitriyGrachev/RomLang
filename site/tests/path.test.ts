@@ -43,6 +43,7 @@ const { index, route, today } = await loadPath(fixture().client);
 const now = Date.parse('2026-11-30T09:00:00Z');
 const day = 86_400_000;
 const first = deepChapters[0];
+const entryId = deepChapterMap.has('G.A0.09') ? 'G.A0.09' : 'G.A1.25';
 const diagnostic = deepChapterMap.get('G.A1.05')!;
 const snapshot = { completed: {}, study: [] };
 
@@ -69,7 +70,15 @@ const noop = () => {};
 
 test('all chapters are available to a new learner, with a prerequisite hint and enabled actions', () => {
   const path = pathProgress(index, route, today, []);
-  assert.equal(path.next?.id, first.id);
+  assert.equal(path.next?.id, entryId);
+  assert.equal(index.deep[0].id, entryId);
+  assert.deepEqual(index.deep[0].prerequisites, []);
+  assert.deepEqual(pathChapter('G.A1.01').missing, []);
+  const optional = sectionsFor('A0').find(section => section.optional)!;
+  assert.equal(optional.title, 'Звуки и письмо — подробно');
+  assert.equal(optional.entries.length, 8);
+  assert.equal(path.levels[0].requiredTotal, path.levels[0].chapters.length - 8);
+  assert.ok(optional.entries.every(entry => entry.rows[0].label === 'по желанию'));
   const chapters = path.levels.flatMap(level => level.chapters);
   assert.equal(chapters.length, deepChapters.length);
   assert(chapters.every(chapter => chapter.status === 'unseen' && !chapter.credited));
@@ -85,6 +94,18 @@ test('all chapters are available to a new learner, with a prerequisite hint and 
   assert.match(output, />Урок<\/span><svg/);
   assert.match(output, />Проверка главы<\/span><svg/);
   assert.doesNotMatch(output, /\bdisabled\b/);
+});
+
+test('completed optional practice still opens its own check without entering the main path', () => {
+  const sounds = deepChapterMap.get('G.A0.01')!;
+  const history = sounds.exercises.filter(item => item.mode === 'practice' && item.sinceSchedulePolicy !== 5)
+    .map(item => attempt(sounds.id, item));
+  const entry = sectionsFor('A0', history).flatMap(section => section.entries).find(e => e.chapter.id === sounds.id)!;
+  assert.equal(entry.chapter.statusLabel, 'В процессе');
+  const check = entry.rows.find(row => row.key === 'check')!.actions[0];
+  assert.equal(check.title, 'Проверить себя');
+  assert.equal(pathDestination(check, index, {...snapshot, study: history}, now).id, sounds.id + '~control');
+  assert.equal(pathProgress(index, route, today, history).next?.id, entryId);
 });
 
 test('inserted grammar chapters stay beside their anchors without diverting returning learners', () => {
@@ -133,7 +154,10 @@ test('communication chapters follow their anchors and preserve a later lesson in
     const section = sectionsFor(anchor.level, history).find(s => s.entries.some(e => e.chapter.id === after))!;
     const position = section.entries.findIndex(entry => entry.chapter.id === after);
     const added = section.entries[position + 1]?.chapter;
-    assert.equal(added?.id, id, after);
+    if (id === entryId) {
+      assert.equal(section.entries[0].chapter.id, id);
+      assert.deepEqual(section.entries[0].chapter.missing, []);
+    } else assert.equal(added?.id, id, after);
     assert.equal(added.status, 'unseen');
     assert.equal(added.credited, false);
     assert.equal(deepChapters[deepChapters.indexOf(anchor) + 1].id, id);
@@ -157,8 +181,8 @@ test('next chapter and progress match CourseOverview for diagnostics, reference 
     .map((ex, i) => attempt(chapter.id, ex, i)));
 
   for (const [history, expected, diagnosticStatus] of [
-    [[check], first.id, 'pending-delayed-check'],
-    [[reference], first.id, 'viewed'],
+    [[check], entryId, 'pending-delayed-check'],
+    [[reference], entryId, 'viewed'],
     [[practice], diagnostic.id, 'studying'],
     [completed, deepChapters.at(-1)!.id, 'pending-delayed-check'],
   ] as const) {
@@ -518,6 +542,7 @@ test('two history entries at the same Path level restore their own row and offse
   try {
     await path.show();
     path.flushFrames();
+    if (entryId !== first.id) await act(() => path.container.findButton(first.title)!.click());
     await act(() => path.stubRowButton('Проверка главы', 354).click());
     path.navigate('course', 'A0');
     await path.remount();
@@ -580,7 +605,8 @@ test('a stale Path chapter or foreign account is discarded without removing rout
       path.history.replaceState(withPathReturn(routerState, invalid), '', '?page=course&id=A0');
       path.viewportActions.length = 0;
       await path.remount();
-      assert.ok(path.container.findButton('Урок'));
+      assert.ok(path.container.findButton(first.title));
+      assert.equal(Boolean(path.container.findButton('Урок')), first.id === entryId);
       assert.deepEqual(path.viewportActions, [['scrollTo', { top: 0, behavior: 'instant' }]]);
       assert.deepEqual(path.history.state, routerState);
     }

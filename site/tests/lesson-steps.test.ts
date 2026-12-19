@@ -7,7 +7,7 @@ import {deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, readLessonSession, saveLessonSession, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
-import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryScreens, type LessonStep} from '../lib/course/lesson-steps.ts';
+import {isVisibleLessonStep, buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryScreens, type LessonStep} from '../lib/course/lesson-steps.ts';
 import {practiceItems} from '../lib/course/practice-draft.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
 
@@ -58,7 +58,9 @@ test('all chapters keep every section and practice task, in engine order within 
     assert.deepEqual(steps, buildLessonSteps(chapter, [], publishedCoverage), chapter.id);
     const cards = steps.filter(step => step.kind === 'theory');
     const practice = steps.filter(step => step.kind === 'practice');
-    const original = practiceItems(chapter, 'practice', []);
+    const original = chapter.exercises.filter(item => item.mode === 'practice');
+    assert.deepEqual(practice.filter(isVisibleLessonStep).map(step => step.id).sort(),
+      practiceItems(chapter, 'practice', []).map(item => item.id).sort());
     assert.deepEqual(cards.map(card => card.section), chapter.sections, chapter.id);
     assert.equal(new Set(steps.map(step => step.id)).size, steps.length, chapter.id);
     assert.equal(practice.length, original.length, chapter.id);
@@ -190,7 +192,7 @@ test('G.A0.07 presents the four stress rules in order across theory screens', ()
 });
 
 test('a key found only in a later rule or table appears before practice, even without coverage', () => {
-  const chapter = deepChapters[0];
+  const chapter = deepChapters.find(item => item.id === 'G.A2.01')!;
   const exercise = chapter.exercises.find(item => item.mode === 'practice')!;
   const form = {title: 'Формы', headers: ['Лицо', 'Форма'], rows: [['eu', 'fiu'], ['tu', 'fii']], note: ''};
   const fixture = {...chapter, forms: [form], sections: [
@@ -251,14 +253,14 @@ test('lesson scheduling introduces no adjacent shared answers in any chapter', (
   });
   for (const chapter of deepChapters) {
     const authored = new Set(overlaps(practiceItems(chapter, 'practice', [])));
-    const scheduled = buildLessonSteps(chapter, [], publishedCoverage)
+    const scheduled = buildLessonSteps(chapter, [], publishedCoverage).filter(isVisibleLessonStep)
       .flatMap(step => step.kind === 'practice' ? [step.exercise] : []);
     assert.deepEqual(overlaps(scheduled).filter(pair => !authored.has(pair)), [], chapter.id);
   }
 });
 
 test('repairs never requeue a second miss and feedback uses a stored verdict', () => {
-  const step = buildLessonSteps(deepChapters[0], []).find((entry): entry is Extract<LessonStep, {kind: 'practice'}> => entry.kind === 'practice')!;
+  const step = buildLessonSteps(deepChapters[0], []).filter(isVisibleLessonStep).find((entry): entry is Extract<LessonStep, {kind: 'practice'}> => entry.kind === 'practice')!;
   const repair = lessonRepair(step, 'incorrect')!;
   assert.equal(lessonRepair(repair, 'spelling'), undefined);
   assert.equal(lessonRepair(step, 'pending'), undefined);

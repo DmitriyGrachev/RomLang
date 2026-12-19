@@ -1,5 +1,6 @@
 import { loadIndex, loadRoute, loadToday, type ContentIndex, type RouteProjection, type TodayProjection, type loadSearch } from '../content-client.ts';
 import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus, completedChapterCount } from '../next-action.ts';
+import { isOptionalChapter, pathPrerequisites } from '../learner-path.ts';
 import { chapterLearningState } from '../study-navigation.ts';
 import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import { normalizeTextbookSearch } from '../textbook.ts';
@@ -11,6 +12,8 @@ type SearchIndex = Awaited<ReturnType<typeof loadSearch<'textbook'>>>;
 type SearchCatalog = Pick<ContentIndex, 'modules' | 'lessons' | 'academy' | 'life' | 'studyLevels'>;
 type ChapterProjection = RouteProjection['chapters'][number] & Pick<TodayProjection['chapters'][number], 'objectives' | 'exercises'>;
 export type PathChapter = ChapterSummary & ChapterProjection & {
+  optional: boolean;
+  practiceComplete: boolean;
   status: ChapterDisplayStatus;
   statusLabel: string;
   productive: ReturnType<typeof productiveLabels>;
@@ -57,22 +60,24 @@ export function pathProgress(
 
   const levels = index.studyLevels.map(id => {
     const chapters: PathChapter[] = ordered.filter(chapter => chapter.level === id).map((chapter, i) => {
-      const missing = chapter.prerequisites.flatMap(prerequisite => {
+      const missing = pathPrerequisites(chapter, ordered[0].id).flatMap(prerequisite => {
         const required = byId.get(prerequisite);
         return required && !confirmed.has(prerequisite) ? [required] : [];
       });
       const status = chapterDisplayStatus(chapter, history);
       const events = current.filter(event => event.chapterId === chapter.id);
+      const state = chapterLearningState(chapter, events);
       return {
-        ...chapter, position: i + 1, missing,
-        status, credited: confirmed.has(chapter.id),
-        statusLabel: chapterLearningState(chapter, events).retained ? 'Формы закреплены' : pathStatusLabels[status],
+        ...chapter, position: i + 1, missing, optional: isOptionalChapter(chapter.id),
+        status, practiceComplete: state.practiceComplete, credited: confirmed.has(chapter.id),
+        statusLabel: state.retained ? 'Формы закреплены' : pathStatusLabels[status],
         productive: productiveLabels(productiveWork(events)),
         skillsDone: skillsDone(chapter.id, history),
       };
     });
     // Same rule as Today's «Закреплено»: every objective passed its delayed check.
-    return { id, chapters, completed: completedChapterCount(chapters, history, now) };
+    const required = chapters.filter(chapter => !chapter.optional);
+    return { id, chapters, requiredTotal: required.length, completed: completedChapterCount(required, history, now) };
   });
   return { levels, next: courseContinuation({ study: history }, { chapters: ordered })?.chapter };
 }
@@ -141,11 +146,12 @@ export function chapterRows(
   chapter: PathChapter,
   index: Pick<ContentIndex, 'lessons' | 'academy'>,
 ): PathRow[] {
+  const checkTitle = chapter.optional && chapter.practiceComplete && !chapter.credited ? 'Проверить себя' : 'Проверка главы';
   const rows = [
-    actionRow('lesson', 'Урок', 'learn', chapter.id, 'обязательно'),
+    actionRow('lesson', 'Урок', 'learn', chapter.id, chapter.optional ? 'по желанию' : 'обязательно'),
     {
-      key: 'check', title: 'Проверка главы', label: 'для зачёта', detail: 'Без подсказок.',
-      actions: [{ title: 'Проверка главы', page: 'deep-practice', id: chapter.id, check: chapter }],
+      key: 'check', title: checkTitle, label: 'для зачёта', detail: 'Без подсказок.',
+      actions: [{ title: checkTitle, page: 'deep-practice', id: chapter.id, check: chapter }],
     },
   ];
   rows.push(...skillRows(chapter));
@@ -182,6 +188,7 @@ export type PathSection = {
   id: string;
   level: StudyLevel;
   title: string;
+  optional: boolean;
   entries: { chapter: PathChapter; rows: PathRow[] }[];
   end: PathRow[];
 };
@@ -208,7 +215,8 @@ export function pathSections(
           actions: [{ title, page: 'lesson', id: section.checkpointId, replay: 'checkpoint' }],
         });
       }
-      return { id: section.id, level, title: section.title, entries, end };
+      const optional = entries.length > 0 && entries.every(entry => entry.chapter.optional);
+      return { id: section.id, level, title: section.title, optional, entries, end };
     });
 }
 

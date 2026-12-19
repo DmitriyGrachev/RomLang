@@ -73,7 +73,7 @@ test('compact continuation preserves Today and CourseOverview entry rules', () =
   const diagnosticAnswer = receipt(laterChapter, diagnostic, [], now);
   const read = studyEvent(chapter, 'read', now - 1000);
   const bookmark = {chapterId: chapter.id, at: now - 2000};
-  const first = deepChapters[0];
+  const first = deepChapterMap.get('G.A0.09') ?? deepChapterMap.get('G.A1.25')!;
   assertContinuation({study: [diagnosticAnswer]}, first.id + '~study');
   assertContinuation({study: [read, diagnosticAnswer], preferences: {dailyTarget: 15}}, chapter.id + '~15');
   assertContinuation({study: [], bookmark}, chapter.id + '~study');
@@ -130,7 +130,7 @@ test('progress and calendar results match the legacy entries on compact metadata
 });
 
 test('check uses the engine cooldown and offers a due retention task before independent credit', () => {
-  const first = deepChapters[0];
+  const first = deepChapterMap.get('G.A2.01')!;
   const objective = first.objectives[0];
   const controls = first.exercises.filter(item => item.objectiveId === objective.id && item.mode === 'control');
   const history: StudyEvidence[] = [];
@@ -147,7 +147,7 @@ test('check uses the engine cooldown and offers a due retention task before inde
 });
 
 test('check after one correct and one wrong control answer goes to retention, not exhausted control', () => {
-  const first = deepChapters[0];
+  const first = deepChapterMap.get('G.A2.01')!;
   const controls = first.exercises.filter(item => item.mode === 'control').slice(0, 2);
   const history: StudyEvidence[] = [];
   history.push(receipt(first, controls[0], history, now, controls[0].answers[0]));

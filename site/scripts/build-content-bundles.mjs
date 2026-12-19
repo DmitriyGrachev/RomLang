@@ -15,6 +15,7 @@ import {
   asLesson, catalog, checkpoints, courseVersion, dictionary, examB2, exerciseOwner,
   lessons, levels, lifeUnits, missions, modules, practiceTopics, theoryExtensions,
 } from '../lib/course/data.ts';
+import {isOptionalChapter, pathOrder, pathPrerequisites} from '../lib/course/learner-path.ts';
 import {DEEP_VERSION} from '../lib/course/deep-engine.ts';
 import {deepChapters, deepSources, studyLevels} from '../lib/course/deep.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
@@ -107,13 +108,14 @@ export function pathProjection() {
     id, level, title, order: index + 1, checkpointId: checkpoint_id, chapterIds: [], situationIds: [],
   }]));
   const moduleByLesson = new Map(modules.flatMap(module => module.lessons.map(({id}) => [id, module])));
-  const chapters = deepChapters.map(({id, level, strand, legacyLessonIds, academyIds}, index) => {
+  const chapters = pathOrder(deepChapters).map(({id, level, strand, legacyLessonIds, academyIds}, index) => {
     const order = index + 1;
     let sectionId;
     if (level === 'A0') {
       sectionId = `A0:${encodeURIComponent(strand)}`;
       if (!sections.has(sectionId)) {
-        sections.set(sectionId, {id: sectionId, level, title: strand, order, chapterIds: [], situationIds: []});
+        const title = isOptionalChapter(id) ? 'Звуки и письмо — подробно' : strand;
+        sections.set(sectionId, {id: sectionId, level, title, order, chapterIds: [], situationIds: []});
       }
     } else {
       const links = new Map();
@@ -144,18 +146,22 @@ export function pathProjection() {
 }
 
 function todayProjection(path) {
+  const byId = new Map(deepChapters.map(chapter => [chapter.id, chapter]));
   return {
     ...path,
     chapterVersion: DEEP_VERSION,
-    chapters: deepChapters.map((chapter, index) => ({
-      ...path.chapters[index],
-      summary: chapter.summary,
-      examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
-      objectives: chapter.objectives.map(({id, label}) => ({id, label})),
-      exercises: chapter.exercises.map(exerciseMembership),
-      lifeId: lifeUnits.find(unit => chapter.legacyLessonIds.includes(unit.anchorLessonId))?.id,
-      academyId: chapter.academyIds.find(id => academyMap.has(id)),
-    })),
+    chapters: path.chapters.map(entry => {
+      const chapter = byId.get(entry.id);
+      return {
+        ...entry,
+        summary: chapter.summary,
+        examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
+        objectives: chapter.objectives.map(({id, label}) => ({id, label})),
+        exercises: chapter.exercises.map(exerciseMembership),
+        lifeId: lifeUnits.find(unit => chapter.legacyLessonIds.includes(unit.anchorLessonId))?.id,
+        academyId: chapter.academyIds.find(id => academyMap.has(id)),
+      };
+    }),
     // Today filters an unscoped due deck with no query and only displays counts.
     wordIds: dictionary.map(({id}) => id),
   };
@@ -300,8 +306,8 @@ export function buildContentBundles(out) {
     courseVersion,
     bundlePaths,
     studyLevels,
-    deep: deepChapters.map((chapter, i) => ({
-      ...identify(chapter), order: i + 1, prerequisites: chapter.prerequisites,
+    deep: pathOrder(deepChapters).map((chapter, i) => ({
+      ...identify(chapter), order: i + 1, prerequisites: pathPrerequisites(chapter, pathProjectionData.chapters[0].id),
       objectiveIds: chapter.objectives.map(({id}) => id),
       skills: {
         listening: {questions: chapter.listening.questions.length},

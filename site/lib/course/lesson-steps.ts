@@ -1,3 +1,4 @@
+import {isRetiredExercise} from './learner-path.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
 import {needsStudyRepair} from './study-session-core.ts';
@@ -117,21 +118,38 @@ function practiceBatches(items: DeepExercise[], gaps: number) {
   });
 }
 
+export function isVisibleLessonStep(step: LessonStep) {
+  return step.kind === 'theory' || !isRetiredExercise(step.exercise.id);
+}
+
+// Four cards with two closing dialogue turns. At ten tasks the groups are 2/3/3/2.
+function phraseSteps(chapter: DeepChapter, items: DeepExercise[], makePractice: (item: DeepExercise) => LessonStep) {
+  const middle = Math.ceil((items.length - 4) / 2);
+  const starts = [0, 2, 2 + middle, items.length - 2, items.length];
+  return chapter.sections.flatMap((section, index): LessonStep[] => [
+    {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: [...section.body], rows: [],
+      examples: chapter.examples.slice(index * 2, index === 3 ? undefined : index * 2 + 2)},
+    ...items.slice(starts[index], starts[index + 1]).map(item => ({...makePractice(item), sectionKey: section.key})),
+  ]);
+}
+
 export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEvidence[], coverage: Record<string, CoverageLink> = {}, choiceSeed = history.length): LessonStep[] {
   const authored = chapter.exercises.filter(item => item.mode === 'practice');
   // Saved checkpoints use positions. Keep the existing batches (including
   // earlier interleaved revisions) and put subsequent additions after them.
   const firstAddition = authored.findIndex(item => {
+    if (item.sinceSchedulePolicy === 5 && (item.practiceRevision ?? 1) > 1) return true;
     const entry = chapter.editionIndex?.[item.id];
     return (item.practiceRevision ?? 1) > 1 && entry && 'base' in entry && entry.base === null;
   });
   const boundary = firstAddition > 0 ? firstAddition : authored.length;
-  const batches = practiceBatches(authored.slice(0, boundary), chapter.sections.length - 1);
-  const links = chapter.objectives.map(objective => coverage[objective.id]).filter(link => link !== undefined);
   const makePractice = (exercise: DeepExercise): LessonStep => ({
     kind: 'practice', id: exercise.id, exercise, repair: false,
     choices: exercise.choices && orderedOptions(exercise.choices, `${exercise.id}:${choiceSeed}`),
   });
+  if ('profile' in chapter && chapter.profile === 'phrase') return phraseSteps(chapter, authored, makePractice);
+  const batches = practiceBatches(authored.slice(0, boundary), chapter.sections.length - 1);
+  const links = chapter.objectives.map(objective => coverage[objective.id]).filter(link => link !== undefined);
   const steps = chapter.sections.flatMap((section, index): LessonStep[] => {
     // Prefer the teaching section recorded in the published coverage.
     const matched = batches.findIndex(batch => batch.length > 1 && coverage[batch[0].objectiveId]?.section === section.key);
@@ -158,7 +176,8 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
   let index = 0;
   const ordered = revealsAnswer ? steps.map(step => step.kind === 'theory' ? step : makePractice(authored[index++])) : steps;
   ordered.push(...authored.slice(boundary).map(makePractice));
-  return prepareTheory(chapter, ordered, coverage);
+  prepareTheory(chapter, ordered.filter(isVisibleLessonStep), coverage);
+  return ordered;
 }
 
 export function lessonPracticePayload(chapterId: string, step: Extract<LessonStep, {kind: 'practice'}>, answer: string, helped: boolean) {
@@ -175,6 +194,6 @@ export function lessonFeedback(receipt: StudyEvidence, exercise: DeepExercise) {
 
 export function lessonRepair(step: Extract<LessonStep, {kind: 'practice'}>, status: StudyEvidence['status']) {
   // Same first-pass miss policy as study-session. Each missed step appends once.
-  if (step.repair || !needsStudyRepair({status})) return;
+  if (step.repair || !isVisibleLessonStep(step) || !needsStudyRepair({status})) return;
   return {...step, id: `${step.id}:repair`, repair: true};
 }

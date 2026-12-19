@@ -2,6 +2,7 @@ import type {DeepChapter,StudyEvidence} from './deep-types.ts';
 import type {Snapshot} from './types.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {nextStudyReview,objectiveProgress,studyReviewMode} from './deep-progress.ts';
+import {requiredPath} from './learner-path.ts';
 import {chapterLearningState,type StudyProgressChapter} from './study-navigation.ts';
 import type {LearningEnvelope} from './learning-state.ts';
 import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay, studyActivityKey, wordActivityKey, type ActivityKey} from './daily-event.ts';
@@ -91,6 +92,7 @@ function chapterState<Chapter extends StudyProgressChapter>(chapter:Chapter,hist
 }
 
 export function studyContinuation<Chapter extends StudyProgressChapter>(chapters:readonly Chapter[],history:readonly StudyEvidence[]):StudyContinuation<Chapter>|undefined{
+ chapters = requiredPath(chapters);
  if(!chapters.length)return;
  const indices=new Map(chapters.map((chapter,index)=>[chapter.id,index]));
  const ordered=[...history].filter(e=>e.chapterVersion===DEEP_VERSION&&indices.has(e.chapterId))

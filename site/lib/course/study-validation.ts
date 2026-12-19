@@ -4,6 +4,7 @@ import {contentReferenceError} from './content-reference.ts';
 import {importAnswerKey, listeningEdition, productiveEdition, productiveHelp} from './editions.ts';
 import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
+import {isRetiredExercise} from './learner-path.ts';
 import {SCHEDULE_POLICY} from './retention-schedule.ts';
 import {DAY_MS, FAMILIAR_CHECK_DAYS} from './review-schedules.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
@@ -97,7 +98,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   if (p.intent !== undefined && p.intent !== 'training') throw new Error('Неизвестный режим попытки');
   const explicitHelp = submissionHelp(p, context);
   if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== 2
-    && p.schedulePolicy !== 3 && p.schedulePolicy !== SCHEDULE_POLICY) {
+    && p.schedulePolicy !== 3 && p.schedulePolicy !== 4 && p.schedulePolicy !== SCHEDULE_POLICY) {
     throw new Error('Неизвестная версия расписания');
   }
   const answer=readText(p.answer,4000,true);
@@ -123,12 +124,13 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   // exercises present in that catalog can carry its policy on import. Live
   // submissions and receipts always use the current pool, even from old tabs.
   let schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
-  if (context === 'import' && (p.schedulePolicy === 2 || p.schedulePolicy === 3)) {
+  if (context === 'import' && (p.schedulePolicy === 2 || p.schedulePolicy === 3 || p.schedulePolicy === 4)) {
     // The rules-4 snapshot predates the first pool expansion. Later additions
     // carry an explicit minimum policy independent of their grading keys.
     const introduced = exercise.sinceSchedulePolicy ?? (importAnswerKey(chapter, exercise, 4) === null ? 3 : 2);
     if (p.schedulePolicy >= introduced) schedulePolicy = p.schedulePolicy;
   }
+  const training = p.intent === 'training' || (!replay && isRetiredExercise(exercise.id, Number(schedulePolicy)));
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);
@@ -145,7 +147,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    ...(practiceRevision===undefined?{}:{practiceRevision}),
    ...(schedulePolicy===undefined?{}:{schedulePolicy}),
    ...(explicitHelp===undefined?{}:{explicitHelp}),
-   ...(p.intent==='training'?{intent:'training'}:{}),
+   ...(training?{intent:'training'}:{}),
    ...((status==='correct'||status==='spelling')&&typeof result.canonical==='string'?{canonical:result.canonical}:{}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
    assisted:p.assisted===true||(!replay&&explicitHelp===true)||(!reassessment&&contacts.some(e=>e.action==='help'&&e.targetId===exercise.id)),
