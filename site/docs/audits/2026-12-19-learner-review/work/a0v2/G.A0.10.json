@@ -495,7 +495,7 @@
       "answers": [
         "Scuzați-mă, mai rar, vă rog!"
       ],
-      "explanation": "Mai rar означает, что собеседник просит говорить медленнее.",
+      "explanation": "Scuzați-mă и вежливое vă rog отдели запятыми от просьбы mai rar.",
       "hint": "Слушай просьбу до конца.",
       "audio": "Scuzați-mă, mai rar, vă rog!",
       "acceptMissingMarks": true
@@ -566,8 +566,7 @@
         "prompt": "Что предлагают на кассе?",
         "answers": [
           "O pungă",
-          "pungă",
-          "пакет"
+          "pungă"
         ],
         "format": "short",
         "explanation": "В вопросе дважды звучит o pungă."
@@ -579,8 +578,7 @@
           "să repete întrebarea",
           "repetați",
           "Puteți să repetați",
-          "a repeta",
-          "повторить"
+          "a repeta"
         ],
         "format": "short",
         "explanation": "Puteți să repetați? — просьба повторить вопрос."
@@ -589,8 +587,7 @@
         "prompt": "Согласился ли покупатель?",
         "answers": [
           "Nu",
-          "Nu, mulțumesc",
-          "нет"
+          "Nu, mulțumesc"
         ],
         "format": "short",
         "explanation": "В конце слышно Nu, mulțumesc!"
@@ -602,8 +599,7 @@
         "answers": [
           "Engleză",
           "engleza",
-          "limba engleză",
-          "английский"
+          "limba engleză"
         ],
         "format": "short",
         "explanation": "Первый вопрос — Vorbiți engleză?"
@@ -615,9 +611,7 @@
           "rusa",
           "în rusă",
           "rusește",
-          "limba rusă",
-          "русский",
-          "на русском"
+          "limba rusă"
         ],
         "format": "short",
         "explanation": "На вопрос Vorbiți rusă? она отвечает Da."

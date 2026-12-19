@@ -503,7 +503,7 @@
       "answers": [
         "Cu cardul, mulțumesc."
       ],
-      "explanation": "Cu cardul указывает, чем покупатель оплатит цветы.",
+      "explanation": "Cu cardul называет способ оплаты. Перед mulțumesc поставь запятую.",
       "hint": "Дослушай ответ до конца.",
       "audio": "Cu cardul, mulțumesc.",
       "acceptMissingMarks": true
@@ -574,7 +574,8 @@
           "Nu",
           "Nu am",
           "N-am",
-          "нет"
+          "Nu are",
+          "N-are"
         ],
         "format": "short",
         "explanation": "В ответ слышно Nu am."
@@ -586,9 +587,7 @@
           "o pungă",
           "una, vă rog",
           "Da, una, vă rog",
-          "1",
-          "один",
-          "один пакет"
+          "1"
         ],
         "format": "short",
         "explanation": "Una заменяет o pungă — один пакет."
@@ -600,7 +599,7 @@
           "cardul",
           "card",
           "Plătesc cu cardul",
-          "картой"
+          "Plătește cu cardul"
         ],
         "format": "short",
         "explanation": "Покупатель говорит Plătesc cu cardul."
@@ -614,7 +613,9 @@
           "numerar",
           "cash",
           "Plătesc în numerar",
-          "наличными"
+          "Plătește în numerar",
+          "Plătesc cash",
+          "Plătește cash"
         ],
         "format": "short",
         "explanation": "Мара платит наличными — în numerar."
@@ -623,8 +624,7 @@
         "prompt": "Нужен ли ей чек?",
         "answers": [
           "Da",
-          "Da, vă rog",
-          "да"
+          "Da, vă rog"
         ],
         "format": "short",
         "explanation": "На вопрос о чеке слышно Da."
@@ -633,8 +633,7 @@
         "prompt": "Чего желает кассир на прощание?",
         "answers": [
           "O zi bună",
-          "zi bună",
-          "хорошего дня"
+          "zi bună"
         ],
         "format": "short",
         "explanation": "O zi bună! — пожелание хорошего дня."

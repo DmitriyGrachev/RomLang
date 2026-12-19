@@ -275,7 +275,7 @@
         "Pe WhatsApp, vă rog."
       ],
       "hint": "Улови название приложения.",
-      "explanation": "Pe перед WhatsApp указывает, куда писать.",
+      "explanation": "Pe WhatsApp значит «в WhatsApp». Перед vă rog поставь запятую.",
       "audio": "Pe WhatsApp, vă rog.",
       "acceptMissingMarks": true
     },
@@ -347,7 +347,10 @@
         "Nu, nu prea vă aud.",
         "Nu, nu vă aud prea bine.",
         "Nu vă aud.",
-        "Nu, nu vă aud."
+        "Nu, nu vă aud.",
+        "Nu vă aud deloc.",
+        "Nu, nu vă aud deloc.",
+        "Nu. Nu vă aud deloc."
       ],
       "hint": "Скажи, что плохо слышишь собеседника.",
       "explanation": "Nu vă aud bine объясняет проблему со связью.",
@@ -391,7 +394,7 @@
       "explanation": "Acum значит «сейчас», bine подтверждает хорошую слышимость.",
       "audio": "Mă auziți acum?",
       "choices": [
-        "Nu am semnal.",
+        "Am primit poza.",
         "Acum vă aud bine."
       ],
       "choicesInRomanian": true
@@ -467,15 +470,16 @@
       "mode": "retention",
       "template": "T5",
       "kind": "transform",
-      "prompt": "Alo, mă auziți? Скажи «Я вас совсем не слышу».",
+      "prompt": "Alo, mă auziți? Скажи «Сейчас я вас совсем не слышу».",
       "answers": [
-        "Nu vă aud deloc.",
-        "Deloc nu vă aud.",
+        "Acum nu vă aud deloc.",
         "Nu vă aud deloc acum.",
-        "Nu vă aud absolut deloc."
+        "Nu vă aud acum deloc.",
+        "Acum nu vă aud absolut deloc.",
+        "Nu vă aud absolut deloc acum."
       ],
       "hint": "Звука совсем нет.",
-      "explanation": "Deloc усиливает отрицание и здесь значит «совсем».",
+      "explanation": "Acum значит «сейчас». Deloc усиливает отрицание и значит «совсем».",
       "acceptMissingMarks": true
     },
     {

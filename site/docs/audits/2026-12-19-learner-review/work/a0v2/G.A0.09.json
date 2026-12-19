@@ -486,7 +486,7 @@
       "answers": [
         "Mulțumesc, Dan!"
       ],
-      "explanation": "В реплике «Mulțumesc, Dan!» после благодарности звучит имя.",
+      "explanation": "Имя Dan отдели запятой от благодарности Mulțumesc.",
       "hint": "Вслушайся в обращение в конце.",
       "audio": "Mulțumesc, Dan!",
       "acceptMissingMarks": true
@@ -548,8 +548,7 @@
         "answers": [
           "ziua",
           "zi",
-          "Bună ziua",
-          "день"
+          "Bună ziua"
         ],
         "format": "short",
         "explanation": "Оба говорят Bună ziua!"
@@ -577,9 +576,7 @@
         "answers": [
           "seara",
           "seară",
-          "Bună seara",
-          "вечером",
-          "вечер"
+          "Bună seara"
         ],
         "format": "short",
         "explanation": "В начале слышно Bună seara!"

@@ -424,7 +424,11 @@
         "Apa cât costă?",
         "Cât e apa?",
         "Cât face apa?",
-        "Cât este apa?"
+        "Cât este apa?",
+        "Cât costă o apă?",
+        "Cât e o apă?",
+        "Cât este o apă?",
+        "Cât face o apă?"
       ],
       "explanation": "В вопросе о конкретной воде apă меняется на apa.",
       "hint": "Спроси о товаре, который видишь.",
@@ -489,7 +493,11 @@
         "Sucul cât costă?",
         "Cât e sucul?",
         "Cât face sucul?",
-        "Cât este sucul?"
+        "Cât este sucul?",
+        "Cât costă un suc?",
+        "Cât e un suc?",
+        "Cât este un suc?",
+        "Cât face un suc?"
       ],
       "explanation": "Для вопроса об этом соке используй форму sucul.",
       "hint": "Речь о конкретном соке.",
@@ -539,7 +547,11 @@
         "Cafeaua cât costă?",
         "Cât e cafeaua?",
         "Cât face cafeaua?",
-        "Cât este cafeaua?"
+        "Cât este cafeaua?",
+        "Cât costă o cafea?",
+        "Cât e o cafea?",
+        "Cât este o cafea?",
+        "Cât face o cafea?"
       ],
       "explanation": "В вопросе о выбранном кофе используй форму cafeaua.",
       "hint": "Спроси о кофе на вынос.",
@@ -579,7 +591,6 @@
         "answers": [
           "Cincizeci",
           "cincizeci de bani",
-          "пятьдесят",
           "50"
         ],
         "format": "short",
@@ -592,8 +603,7 @@
           "să repete prețul",
           "repetați",
           "Puteți să repetați",
-          "a repeta",
-          "повторить"
+          "a repeta"
         ],
         "format": "short",
         "explanation": "Puteți să repetați? — просьба повторить цену."
@@ -606,7 +616,6 @@
           "Două",
           "două pungi",
           "Două pungi, vă rog",
-          "два",
           "2"
         ],
         "format": "short",
@@ -625,7 +634,6 @@
         "answers": [
           "Douăzeci",
           "douăzeci de lei",
-          "двадцать",
           "20"
         ],
         "format": "short",

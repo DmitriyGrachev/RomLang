@@ -327,7 +327,7 @@
         "La pachet, vă rog."
       ],
       "hint": "Прислушайся к выбору гостя.",
-      "explanation": "La pachet означает, что гость заберёт заказ с собой.",
+      "explanation": "La pachet значит «с собой». Перед vă rog поставь запятую.",
       "audio": "La pachet, vă rog.",
       "acceptMissingMarks": true
     },
@@ -360,7 +360,8 @@
       "kind": "transform",
       "prompt": "«Rămâneți aici?» Ответь «Здесь, пожалуйста».",
       "answers": [
-        "Pentru aici, vă rog."
+        "Pentru aici, vă rog.",
+        "Aici, vă rog."
       ],
       "hint": "Ты остаёшься в кафе.",
       "explanation": "Pentru aici означает, что гость остаётся в кафе.",
@@ -368,7 +369,7 @@
         "vă",
         "aici,",
         "rog.",
-        "pachet",
+        "Aici,",
         "Pentru"
       ]
     },
@@ -466,7 +467,7 @@
         "Pe terasă, vă rog."
       ],
       "hint": "Послушай, где гость хочет выпить кофе.",
-      "explanation": "Pe terasă означает, что гость выбрал место на террасе.",
+      "explanation": "Pe terasă означает «на террасе». Перед vă rog поставь запятую.",
       "audio": "Pe terasă, vă rog.",
       "acceptMissingMarks": true
     },

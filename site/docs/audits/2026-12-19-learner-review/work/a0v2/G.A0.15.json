@@ -319,11 +319,11 @@
       "kind": "transform",
       "prompt": "«Unde vă las?» Запиши вопрос пассажира.",
       "answers": [
-        "Mă lăsați la intrare?"
+        "Mă lăsați aici?"
       ],
-      "hint": "Прислушайся к месту высадки.",
-      "explanation": "La intrare значит «у входа», где пассажир хочет выйти.",
-      "audio": "Mă lăsați la intrare?",
+      "hint": "Пассажир просит высадить его в этом месте.",
+      "explanation": "Mă lăsați aici? — «Высадите меня здесь?» Aici указывает на место остановки.",
+      "audio": "Mă lăsați aici?",
       "acceptMissingMarks": true
     },
     {
@@ -456,7 +456,7 @@
         "Opriți la parc, vă rog."
       ],
       "hint": "Услышь, где просят остановиться.",
-      "explanation": "La parc указывает водителю место остановки у парка.",
+      "explanation": "La parc указывает место остановки. Перед vă rog поставь запятую.",
       "audio": "Opriți la parc, vă rog.",
       "acceptMissingMarks": true
     },

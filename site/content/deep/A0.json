@@ -487,7 +487,7 @@
         "answers": [
           "Mulțumesc, Dan!"
         ],
-        "explanation": "В реплике «Mulțumesc, Dan!» после благодарности звучит имя.",
+        "explanation": "Имя Dan отдели запятой от благодарности Mulțumesc.",
         "hint": "Вслушайся в обращение в конце.",
         "audio": "Mulțumesc, Dan!",
         "acceptMissingMarks": true
@@ -549,8 +549,7 @@
           "answers": [
             "ziua",
             "zi",
-            "Bună ziua",
-            "день"
+            "Bună ziua"
           ],
           "format": "short",
           "explanation": "Оба говорят Bună ziua!"
@@ -578,9 +577,7 @@
           "answers": [
             "seara",
             "seară",
-            "Bună seara",
-            "вечером",
-            "вечер"
+            "Bună seara"
           ],
           "format": "short",
           "explanation": "В начале слышно Bună seara!"
@@ -1174,7 +1171,7 @@
         "answers": [
           "Scuzați-mă, mai rar, vă rog!"
         ],
-        "explanation": "Mai rar означает, что собеседник просит говорить медленнее.",
+        "explanation": "Scuzați-mă и вежливое vă rog отдели запятыми от просьбы mai rar.",
         "hint": "Слушай просьбу до конца.",
         "audio": "Scuzați-mă, mai rar, vă rog!",
         "acceptMissingMarks": true
@@ -1245,8 +1242,7 @@
           "prompt": "Что предлагают на кассе?",
           "answers": [
             "O pungă",
-            "pungă",
-            "пакет"
+            "pungă"
           ],
           "format": "short",
           "explanation": "В вопросе дважды звучит o pungă."
@@ -1258,8 +1254,7 @@
             "să repete întrebarea",
             "repetați",
             "Puteți să repetați",
-            "a repeta",
-            "повторить"
+            "a repeta"
           ],
           "format": "short",
           "explanation": "Puteți să repetați? — просьба повторить вопрос."
@@ -1268,8 +1263,7 @@
           "prompt": "Согласился ли покупатель?",
           "answers": [
             "Nu",
-            "Nu, mulțumesc",
-            "нет"
+            "Nu, mulțumesc"
           ],
           "format": "short",
           "explanation": "В конце слышно Nu, mulțumesc!"
@@ -1281,8 +1275,7 @@
           "answers": [
             "Engleză",
             "engleza",
-            "limba engleză",
-            "английский"
+            "limba engleză"
           ],
           "format": "short",
           "explanation": "Первый вопрос — Vorbiți engleză?"
@@ -1294,9 +1287,7 @@
             "rusa",
             "în rusă",
             "rusește",
-            "limba rusă",
-            "русский",
-            "на русском"
+            "limba rusă"
           ],
           "format": "short",
           "explanation": "На вопрос Vorbiți rusă? она отвечает Da."
@@ -1889,7 +1880,7 @@
         "answers": [
           "Cu cardul, mulțumesc."
         ],
-        "explanation": "Cu cardul указывает, чем покупатель оплатит цветы.",
+        "explanation": "Cu cardul называет способ оплаты. Перед mulțumesc поставь запятую.",
         "hint": "Дослушай ответ до конца.",
         "audio": "Cu cardul, mulțumesc.",
         "acceptMissingMarks": true
@@ -1960,7 +1951,8 @@
             "Nu",
             "Nu am",
             "N-am",
-            "нет"
+            "Nu are",
+            "N-are"
           ],
           "format": "short",
           "explanation": "В ответ слышно Nu am."
@@ -1972,9 +1964,7 @@
             "o pungă",
             "una, vă rog",
             "Da, una, vă rog",
-            "1",
-            "один",
-            "один пакет"
+            "1"
           ],
           "format": "short",
           "explanation": "Una заменяет o pungă — один пакет."
@@ -1986,7 +1976,7 @@
             "cardul",
             "card",
             "Plătesc cu cardul",
-            "картой"
+            "Plătește cu cardul"
           ],
           "format": "short",
           "explanation": "Покупатель говорит Plătesc cu cardul."
@@ -2000,7 +1990,9 @@
             "numerar",
             "cash",
             "Plătesc în numerar",
-            "наличными"
+            "Plătește în numerar",
+            "Plătesc cash",
+            "Plătește cash"
           ],
           "format": "short",
           "explanation": "Мара платит наличными — în numerar."
@@ -2009,8 +2001,7 @@
           "prompt": "Нужен ли ей чек?",
           "answers": [
             "Da",
-            "Da, vă rog",
-            "да"
+            "Da, vă rog"
           ],
           "format": "short",
           "explanation": "На вопрос о чеке слышно Da."
@@ -2019,8 +2010,7 @@
           "prompt": "Чего желает кассир на прощание?",
           "answers": [
             "O zi bună",
-            "zi bună",
-            "хорошего дня"
+            "zi bună"
           ],
           "format": "short",
           "explanation": "O zi bună! — пожелание хорошего дня."
@@ -2526,7 +2516,11 @@
           "Apa cât costă?",
           "Cât e apa?",
           "Cât face apa?",
-          "Cât este apa?"
+          "Cât este apa?",
+          "Cât costă o apă?",
+          "Cât e o apă?",
+          "Cât este o apă?",
+          "Cât face o apă?"
         ],
         "explanation": "В вопросе о конкретной воде apă меняется на apa.",
         "hint": "Спроси о товаре, который видишь.",
@@ -2591,7 +2585,11 @@
           "Sucul cât costă?",
           "Cât e sucul?",
           "Cât face sucul?",
-          "Cât este sucul?"
+          "Cât este sucul?",
+          "Cât costă un suc?",
+          "Cât e un suc?",
+          "Cât este un suc?",
+          "Cât face un suc?"
         ],
         "explanation": "Для вопроса об этом соке используй форму sucul.",
         "hint": "Речь о конкретном соке.",
@@ -2641,7 +2639,11 @@
           "Cafeaua cât costă?",
           "Cât e cafeaua?",
           "Cât face cafeaua?",
-          "Cât este cafeaua?"
+          "Cât este cafeaua?",
+          "Cât costă o cafea?",
+          "Cât e o cafea?",
+          "Cât este o cafea?",
+          "Cât face o cafea?"
         ],
         "explanation": "В вопросе о выбранном кофе используй форму cafeaua.",
         "hint": "Спроси о кофе на вынос.",
@@ -2681,7 +2683,6 @@
           "answers": [
             "Cincizeci",
             "cincizeci de bani",
-            "пятьдесят",
             "50"
           ],
           "format": "short",
@@ -2694,8 +2695,7 @@
             "să repete prețul",
             "repetați",
             "Puteți să repetați",
-            "a repeta",
-            "повторить"
+            "a repeta"
           ],
           "format": "short",
           "explanation": "Puteți să repetați? — просьба повторить цену."
@@ -2708,7 +2708,6 @@
             "Două",
             "două pungi",
             "Două pungi, vă rog",
-            "два",
             "2"
           ],
           "format": "short",
@@ -2727,7 +2726,6 @@
           "answers": [
             "Douăzeci",
             "douăzeci de lei",
-            "двадцать",
             "20"
           ],
           "format": "short",
@@ -3895,7 +3893,18 @@
           "La cinci.",
           "Locuiesc la cinci.",
           "Stau la cinci.",
-          "La etajul 5."
+          "La etajul 5.",
+          "Eu stau la cinci.",
+          "Eu locuiesc la cinci.",
+          "Locuiesc la etajul 5.",
+          "Eu locuiesc la etajul 5.",
+          "Stau la etajul 5.",
+          "Eu stau la etajul 5.",
+          "La 5.",
+          "Locuiesc la 5.",
+          "Stau la 5.",
+          "Eu stau la 5.",
+          "Eu locuiesc la 5."
         ],
         "hint": "Назови свой этаж.",
         "explanation": "Cinci после etajul указывает на пятый этаж.",
@@ -3992,7 +4001,15 @@
           "Locuiesc la doi.",
           "Stau la doi.",
           "Eu locuiesc la doi.",
-          "Eu stau la doi."
+          "Eu stau la doi.",
+          "Locuiesc la etajul 2.",
+          "Stau la etajul 2.",
+          "Eu locuiesc la etajul 2.",
+          "Eu stau la etajul 2.",
+          "Locuiesc la 2.",
+          "Stau la 2.",
+          "Eu locuiesc la 2.",
+          "Eu stau la 2."
         ],
         "hint": "Ответь с глаголом «живу».",
         "explanation": "Doi после etajul указывает на второй этаж.",
@@ -4028,7 +4045,11 @@
           "Da, sunt vecinul de la cinci.",
           "Da, sunt vecinul de la etajul cinci.",
           "Da, eu sunt vecinul de la cinci.",
-          "Da, eu sunt vecinul de la etajul cinci."
+          "Da, eu sunt vecinul de la etajul cinci.",
+          "Da, sunt vecinul de la 5.",
+          "Da, sunt vecinul de la etajul 5.",
+          "Da, eu sunt vecinul de la 5.",
+          "Da, eu sunt vecinul de la etajul 5."
         ],
         "hint": "Начни с согласия. Говорит мужчина.",
         "explanation": "Vecinul указывает на мужчину, а de la cinci уточняет этаж.",
@@ -4500,11 +4521,11 @@
         "kind": "transform",
         "prompt": "«Unde vă las?» Запиши вопрос пассажира.",
         "answers": [
-          "Mă lăsați la intrare?"
+          "Mă lăsați aici?"
         ],
-        "hint": "Прислушайся к месту высадки.",
-        "explanation": "La intrare значит «у входа», где пассажир хочет выйти.",
-        "audio": "Mă lăsați la intrare?",
+        "hint": "Пассажир просит высадить его в этом месте.",
+        "explanation": "Mă lăsați aici? — «Высадите меня здесь?» Aici указывает на место остановки.",
+        "audio": "Mă lăsați aici?",
         "acceptMissingMarks": true
       },
       {
@@ -4637,7 +4658,7 @@
           "Opriți la parc, vă rog."
         ],
         "hint": "Услышь, где просят остановиться.",
-        "explanation": "La parc указывает водителю место остановки у парка.",
+        "explanation": "La parc указывает место остановки. Перед vă rog поставь запятую.",
         "audio": "Opriți la parc, vă rog.",
         "acceptMissingMarks": true
       },
@@ -5168,7 +5189,7 @@
           "La pachet, vă rog."
         ],
         "hint": "Прислушайся к выбору гостя.",
-        "explanation": "La pachet означает, что гость заберёт заказ с собой.",
+        "explanation": "La pachet значит «с собой». Перед vă rog поставь запятую.",
         "audio": "La pachet, vă rog.",
         "acceptMissingMarks": true
       },
@@ -5201,7 +5222,8 @@
         "kind": "transform",
         "prompt": "«Rămâneți aici?» Ответь «Здесь, пожалуйста».",
         "answers": [
-          "Pentru aici, vă rog."
+          "Pentru aici, vă rog.",
+          "Aici, vă rog."
         ],
         "hint": "Ты остаёшься в кафе.",
         "explanation": "Pentru aici означает, что гость остаётся в кафе.",
@@ -5209,7 +5231,7 @@
           "vă",
           "aici,",
           "rog.",
-          "pachet",
+          "Aici,",
           "Pentru"
         ]
       },
@@ -5307,7 +5329,7 @@
           "Pe terasă, vă rog."
         ],
         "hint": "Послушай, где гость хочет выпить кофе.",
-        "explanation": "Pe terasă означает, что гость выбрал место на террасе.",
+        "explanation": "Pe terasă означает «на террасе». Перед vă rog поставь запятую.",
         "audio": "Pe terasă, vă rog.",
         "acceptMissingMarks": true
       },
@@ -5723,7 +5745,7 @@
         "audio": "Cât e ceasul?",
         "choices": [
           "E ora trei.",
-          "Cât e ora?"
+          "La ora trei."
         ],
         "choicesInRomanian": true
       },
@@ -7913,7 +7935,7 @@
           "Pe WhatsApp, vă rog."
         ],
         "hint": "Улови название приложения.",
-        "explanation": "Pe перед WhatsApp указывает, куда писать.",
+        "explanation": "Pe WhatsApp значит «в WhatsApp». Перед vă rog поставь запятую.",
         "audio": "Pe WhatsApp, vă rog.",
         "acceptMissingMarks": true
       },
@@ -7985,7 +8007,10 @@
           "Nu, nu prea vă aud.",
           "Nu, nu vă aud prea bine.",
           "Nu vă aud.",
-          "Nu, nu vă aud."
+          "Nu, nu vă aud.",
+          "Nu vă aud deloc.",
+          "Nu, nu vă aud deloc.",
+          "Nu. Nu vă aud deloc."
         ],
         "hint": "Скажи, что плохо слышишь собеседника.",
         "explanation": "Nu vă aud bine объясняет проблему со связью.",
@@ -8029,7 +8054,7 @@
         "explanation": "Acum значит «сейчас», bine подтверждает хорошую слышимость.",
         "audio": "Mă auziți acum?",
         "choices": [
-          "Nu am semnal.",
+          "Am primit poza.",
           "Acum vă aud bine."
         ],
         "choicesInRomanian": true
@@ -8105,15 +8130,16 @@
         "mode": "retention",
         "template": "T5",
         "kind": "transform",
-        "prompt": "Alo, mă auziți? Скажи «Я вас совсем не слышу».",
+        "prompt": "Alo, mă auziți? Скажи «Сейчас я вас совсем не слышу».",
         "answers": [
-          "Nu vă aud deloc.",
-          "Deloc nu vă aud.",
+          "Acum nu vă aud deloc.",
           "Nu vă aud deloc acum.",
-          "Nu vă aud absolut deloc."
+          "Nu vă aud acum deloc.",
+          "Acum nu vă aud absolut deloc.",
+          "Nu vă aud absolut deloc acum."
         ],
         "hint": "Звука совсем нет.",
-        "explanation": "Deloc усиливает отрицание и здесь значит «совсем».",
+        "explanation": "Acum значит «сейчас». Deloc усиливает отрицание и значит «совсем».",
         "acceptMissingMarks": true
       },
       {
@@ -16409,7 +16435,7 @@
         "kind": "choice",
         "sinceSchedulePolicy": 5,
         "practiceRevision": 2,
-        "prompt": "«luCREZ, bună». Ударный слог выделен заглавными буквами. Где в записи такое же ударение?",
+        "prompt": "«luCREZ, bună». В каком слове из записи ударение там же, где в lucrez?",
         "audio": "Casă. Cafea.",
         "choices": [
           "casă",
@@ -16466,7 +16492,7 @@
         "mode": "control",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "«lecție, ciTEȘte». Какое слово в записи совпадает по месту ударения с отмеченным?",
+        "prompt": "«lecție, ciTEȘte». В каком слове из записи ударение там же, где в citește?",
         "audio": "Sâmbătă. Mașină.",
         "answers": [
           "mașină"
@@ -16481,7 +16507,7 @@
         "mode": "control",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "«fruMOS, masă». Найди в записи слово с ударением на месте выделенного слога.",
+        "prompt": "«fruMOS, masă». В каком слове из записи ударение там же, где в frumos?",
         "audio": "Copil. Carte.",
         "answers": [
           "copil"
@@ -16555,7 +16581,7 @@
         "mode": "retention",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "«normal, LUcru». Найди в записи слово с ударением на месте выделенного слога.",
+        "prompt": "«normal, LUcru». В каком слове из записи ударение там же, где в lucru?",
         "audio": "Oraș. Sunet.",
         "answers": [
           "sunet"
@@ -16601,7 +16627,7 @@
         "kind": "transform",
         "sinceSchedulePolicy": 5,
         "recovery": true,
-        "prompt": "«cuvintele, farmaCIe». Какое слово в записи совпадает по месту ударения с отмеченным?",
+        "prompt": "«cuvintele, farmaCIe». В каком слове из записи ударение там же, где в farmacie?",
         "audio": "România. Familie.",
         "answers": [
           "România"
