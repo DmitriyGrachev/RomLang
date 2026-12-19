@@ -1,5 +1,5 @@
 'use client';
-import {LessonAudio, audioChoiceLanguage, hasLessonAudio} from '../screens/lesson-audio.tsx';
+import {LessonAudio, audioChoiceLanguage, hasLessonAudio, savedMarksNote} from '../screens/lesson-audio.tsx';
 
 import {AnswerDetail} from './AnswerDetail.tsx';
 import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
@@ -24,7 +24,7 @@ import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
 import {ExerciseLanguageHelp} from './CourseLanguageHelp';
 import {RomanianText} from './RomanianText';
-import {SavedStudyAnswer} from './SavedStudyAnswer';
+import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
 import StudyStages from './StudyStages';
 import ChoiceOptions from './ChoiceOptions';
 
@@ -99,6 +99,10 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const [notice, setNotice] = useState('');
   const [ruleOpen, setRuleOpen] = useState(false);
   const checking = useRef(false);
+  const recording = useRef(false);
+  const [recordingHelp, setRecordingHelp] = useState(false);
+  const [played, setPlayed] = useState<string>();
+  const [openedHint, setOpenedHint] = useState<string>();
   const answerRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const ruleHeadingRef = useRef<HTMLHeadingElement>(null);
   const ruleToggleRef = useRef<HTMLButtonElement>(null);
@@ -152,6 +156,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const languageTexts = item ? [item.prompt, item.context ?? '', ...(item.choices ?? [])] : [];
   const report = round ? studySessionReport(round) : null;
   const focusKey = round ? `${round.id}:${round.acknowledged}:${feedback?.eventId ?? round.phase}` : '';
+  const needsPlayback = !!item?.audio && played !== focusKey;
+  const hintOpen = round?.hintOpen && (!item?.audio || openedHint === focusKey);
   useEffect(() => {
     if (!focusKey || priorFocus.current === focusKey) return;
     const firstRender = !priorFocus.current;
@@ -173,19 +179,41 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     setError('');
   };
 
-  const markHelp = (showHint = false, transcript = false) => {
+  const markHelp = (showHint = false) => {
     const current = roundRef.current;
     const currentStep = current && studySessionStep(current);
     if (!current || !currentStep || currentStep.feedback) return;
     const {chapterId, exerciseId} = currentStep.item;
     const alreadyMarked = current.helpedExerciseIds.includes(exerciseId);
-    const recorded = history.some(evidence => evidence.action === 'help' && evidence.chapterId === chapterId && evidence.targetId === exerciseId);
     commit({...current, helpedExerciseIds: alreadyMarked ? current.helpedExerciseIds : [...current.helpedExerciseIds, exerciseId],
       hintOpen: current.hintOpen || showHint, updatedAt: new Date().toISOString()});
-    if (recorded || (alreadyMarked && !transcript)) return true;
+    if (alreadyMarked && !showHint) return true;
     // Keep the local assistance flag even if saving the help event fails.
     try {learning.send('study', {chapterId, action: 'help', targetId: exerciseId}); return true;}
     catch (cause) {setError((cause as Error).message);}
+  };
+
+  const revealAudioHelp = async (showHint = false) => {
+    if (!chapter || !item || !round || feedback || recording.current) return false;
+    recording.current = true;
+    setRecordingHelp(true);
+    try {
+      await queueStudyHelp(learning, chapter, item);
+      const current = roundRef.current;
+      if (!current || current.id !== round.id || current.acknowledged !== round.acknowledged
+        || studySessionStep(current)?.item.exerciseId !== item.id || studySessionStep(current)?.feedback) return false;
+      commit({...current, helpedExerciseIds: [...new Set([...current.helpedExerciseIds, item.id])],
+        hintOpen: current.hintOpen || showHint, updatedAt: new Date().toISOString()});
+      if (showHint) setOpenedHint(focusKey);
+      setError('');
+      return true;
+    } catch (cause) {
+      setError((cause as Error).message);
+      return false;
+    } finally {
+      recording.current = false;
+      setRecordingHelp(false);
+    }
   };
 
   const helpNavigate: Navigate = (page, target) => {
@@ -196,7 +224,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const check = () => {
     const current = roundRef.current;
     const currentStep = current && studySessionStep(current);
-    if (!current || !currentStep || currentStep.feedback || !current.draft.trim() || checking.current) return;
+    if (!current || !currentStep || currentStep.feedback || !current.draft.trim() || checking.current
+      || recording.current || needsPlayback) return;
     checking.current = true;
     const {chapterId, exerciseId} = currentStep.item;
     const assisted = (current.route.source==='mistakes'&&deepChapterMap.get(chapterId)?.exercises.find(e=>e.id===exerciseId)?.mode!=='practice') || currentStep.pass === 'repair' || current.helpedExerciseIds.includes(exerciseId)
@@ -316,6 +345,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
                 <SavedStudyAnswer learning={learning} chapter={owner} exerciseId={last?.exerciseId}>
                 {answers.map((answer, answerIndex) => <p key={answer.eventId}><strong>{answerIndex ? 'Повторный ответ' : 'Первый ответ'}:</strong> <span className="session-saved-answer">{answer.answer}</span>{answer.assisted && <small className="session-help-label">с помощью</small>}</p>)}
                 {last?.canonical && <p><strong>Принятый вариант:</strong> <RomanianText text={answerSentence(exercise, last.canonical)} chapterId={owner.id} navigate={navigate}/></p>}
+                {last && savedMarksNote(exercise, receiptFor(last))}
                 {last && <AnswerDetail learning={learning} chapter={owner} item={exercise} receipt={receiptFor(last)}/>}
                 {last && <p><RomanianText text={exercise.explanation} chapterId={owner.id} navigate={navigate}/></p>}
                 </SavedStudyAnswer>
@@ -386,7 +416,15 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           exerciseId={resumed ? feedback?.exerciseId : undefined} skip={advance}>
         <article className="session-task" key={item.id + ':' + step.pass} aria-labelledby="session-task-title">
           <h2 id="session-task-title" ref={taskHeadingRef} tabIndex={-1}>{translatedText(presentation.instruction)}</h2>
-          {hasLessonAudio(item) && <LessonAudio key={item.id + ':' + step.pass} item={item} answered={!!feedback} onHelp={() => markHelp(false, true) === true}/>}
+          {hasLessonAudio(item) && <LessonAudio key={item.id + ':' + step.pass} item={item} answered={!!feedback}
+            busy={recordingHelp} onPlayback={ok => setPlayed(ok ? focusKey : undefined)}
+            onHelp={() => revealAudioHelp()} onDefer={() => {
+              if (!recording.current && roundRef.current) {
+                persist(roundRef.current);
+                navigate('today');
+              }
+            }}/>}
+          {needsPlayback && !feedback && <p>Перед проверкой прослушай запись. Можно отложить подход и продолжить с этого места.</p>}
           {presentation.conditions && <div className="session-conditions">{translatedText(presentation.conditions)}</div>}
           {presentation.translation && <p className="session-visible-translation"><span>Значение:</span> {presentation.translation}</p>}
           {presentation.context && <div className="session-context">{translatedText(presentation.context)}</div>}
@@ -402,17 +440,24 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
             </>}
             {item.kind !== 'choice' && item.kind !== 'explain' && <div className="session-diacritics" role="group" aria-label="Вставить румынскую букву">{['ă', 'â', 'î', 'ș', 'ț'].map(letter => <button key={letter} type="button" lang="ro" aria-label={`Вставить ${letter}`} disabled={!!feedback} onMouseDown={event => event.preventDefault()} onClick={() => insertLetter(letter)}>{letter}</button>)}</div>}
             <div className="session-help-actions">
-              {!feedback && <button className="text-button" type="button" aria-expanded={round.hintOpen} aria-controls="session-hint" onClick={() => {const current = roundRef.current; if (!current) return; if (current.hintOpen) commit({...current, hintOpen: false, updatedAt: new Date().toISOString()}); else markHelp(true);}}>Подсказка</button>}
+              {!feedback && <button className="text-button" type="button" disabled={recordingHelp} aria-expanded={hintOpen} aria-controls="session-hint" onClick={() => {
+                const current = roundRef.current;
+                if (!current) return;
+                if (hintOpen) commit({...current, hintOpen: false, updatedAt: new Date().toISOString()});
+                else if (item.audio) void revealAudioHelp(true);
+                else markHelp(true);
+              }}>Подсказка</button>}
               <button ref={ruleToggleRef} className="text-button" type="button" aria-expanded={ruleOpen} aria-controls="session-rule" onClick={() => ruleOpen ? closeRule() : openRule()}>{ruleOpen ? 'Скрыть правило' : 'Посмотреть правило'}</button>
             </div>
-            {round.hintOpen && <aside id="session-hint" className="session-hint"><strong>Подсказка</strong><p>{translatedText(item.hint)}</p></aside>}
-            {!feedback && <div className="session-submit"><button className="button green" type="submit" disabled={!round.draft.trim()}>{item.kind === 'explain' ? 'Сохранить и сверить' : 'Проверить'}</button></div>}
+            {hintOpen && <aside id="session-hint" className="session-hint"><strong>Подсказка</strong><p>{translatedText(item.hint)}</p></aside>}
+            {!feedback && <div className="session-submit"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||!round.draft.trim()}>{item.kind === 'explain' ? 'Сохранить и сверить' : 'Проверить'}</button></div>}
           </form>
           {!feedback && <p className="session-help-note" role={helped ? 'status' : undefined}>{helped ? step.pass === 'repair' ? 'Повтор после разбора учитывается как практика с опорой.' : 'Для этого ответа открыта помощь. Он учитывается как практика с опорой.' : 'Ответ с подсказкой учитывается как практика с опорой.'}</p>}
           {error && <p role="alert" className="session-error">{error}</p>}
           {feedback && <section className={'session-feedback ' + feedback.status} aria-labelledby="session-feedback-title">
             <div className="session-feedback-title"><span aria-hidden="true">{feedback.status === 'correct' ? <CheckCircle2 size={24}/> : feedback.status === 'pending' ? <BookOpen size={24}/> : <RotateCcw size={24}/>}</span><h3 id="session-feedback-title" ref={feedbackHeadingRef} tabIndex={-1}>{feedbackTitle(feedback)}</h3></div>
             {feedback.canonical && <div className="session-canonical"><span>{feedbackText === feedback.canonical ? 'Возможный ответ' : 'Фраза целиком'}</span><strong><RomanianText text={feedbackText} chapterId={chapter.id} navigate={helpNavigate}/></strong></div>}
+            {savedMarksNote(item, receiptFor(feedback))}
             <AnswerDetail learning={learning} chapter={chapter} item={item} receipt={receiptFor(feedback)}/>
             <div className="session-explanation"><strong>{feedback.status === 'pending' ? 'Ориентир для самопроверки' : 'Почему так'}</strong><p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={helpNavigate}/></p></div>
             {alternatives.length > 0 && <details className="session-accepted"><summary>Другие допустимые варианты</summary><ul>{alternatives.map(answer => <li key={answer}><RomanianText text={answer} chapterId={chapter.id} navigate={helpNavigate}/></li>)}</ul></details>}
