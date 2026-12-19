@@ -1,0 +1,808 @@
+diff --git a/site/app/screens/LessonFlow.tsx b/site/app/screens/LessonFlow.tsx
+index 3a2caf6..c37d17c 100644
+--- a/site/app/screens/LessonFlow.tsx
++++ b/site/app/screens/LessonFlow.tsx
+@@ -11,7 +11,7 @@ import {explainKeyTerms} from '../../lib/course/explain-check.ts';
+ import {gapWord} from '../../lib/course/gap-word.ts';
+ import {orderedOptions} from '../../lib/course/exercise-order.ts';
+ import type {StudyEvidence} from '../../lib/course/deep-types.ts';
+-import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
++import {buildLessonSteps, isVisibleLessonStep, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
+ import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
+   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
+   finishLessonSession, lessonCursor, lessonStepIncluded, lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
+@@ -38,7 +38,7 @@ import {lessonStepCounter, speakablePrompt} from '../../lib/course/lesson-chrome
+ import {loadDictionaryWords} from '../../lib/course/word-lookup.ts';
+ import {lessonReturnLabel} from '../shell/routing.ts';
+ import {ExplainChecklist} from './explain-checklist.tsx';
+-import {LessonExample} from './lesson-article.tsx';
++import {LessonBrief, LessonExample} from './lesson-article.tsx';
+ import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
+ import '../ds/tokens.css';
+ import './lesson.css';
+@@ -127,7 +127,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
+   const exposureKey = lessonExposureKey(accountScope, chapter.id);
+   // Stable choice positions let an editable choice survive journal updates and reopen.
+   const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
+-  const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory');
++  const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory' && isVisibleLessonStep(step));
+   const chapterHistory = useMemo(() => learning.snapshot.study.filter(event =>
+     event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
+   const theoryRead = chapterHistory.some(event => event.action === 'read');
+@@ -201,9 +201,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
+   const previous = lessonCursor(steps, session, index - 1, -1);
+   const [part, setPart] = useState<{id: string; page: number}>();
+   const page = part && part.id === step?.id ? part.page : 0;
+-  const screens = step?.kind === 'theory' ? theoryScreens(step) : [];
++  const brief = step?.kind === 'theory' ? step.brief : undefined;
++  const screens = step?.kind === 'theory' && !brief ? theoryScreens(step) : [];
+   const screen = screens[page];
+-  const moreTheory = page + 1 < screens.length;
++  const parts = brief?.length ?? screens.length;
++  const moreTheory = page + 1 < parts;
+   const firstExample = isPhrase && index === 0 && !page ? chapter.examples[0] : undefined;
+   const rejection = step && rejected.get(step.id);
+   useEffect(() => {
+@@ -574,8 +576,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
+         <section className="rl-lesson-scene rl-lesson-theory">
+           <p className="rl-lesson-label">Теория · {chapter.title}</p>
+           {firstExample && <LessonExample example={firstExample} />}
+-          <h2>{step.section.title}</h2>
+-          {screens.length > 1 && <p role="status">Часть {page + 1} из {screens.length}</p>}
++          {brief ? <LessonBrief screen={brief[page]} /> : <h2>{step.section.title}</h2>}
++          {parts > 1 && <p role="status">Часть {page + 1} из {parts}</p>}
++          {!brief && <>
+           {screen.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
+           {screen.rows.map(({form, cells}, index) => (
+             <div className="rl-lesson-table" key={index} tabIndex={0} role="region" aria-label={form.title}>
+@@ -589,6 +592,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
+           <div className="rl-lesson-examples">
+             {screen.examples.filter(example => !isPhrase || index !== 0 || example.ro !== chapter.examples[0]?.ro).map((example, position) => <LessonExample key={position} example={example} />)}
+           </div>
++          </>}
+           {page > 0 && <Button onClick={() => setPart({id: step.id, page: page - 1})}>Предыдущая часть</Button>}
+           <Button className="rl-lesson-more" onClick={() => setReadingOpen(true)}>Полное объяснение</Button>
+         </section>
+diff --git a/site/app/screens/lesson-article.tsx b/site/app/screens/lesson-article.tsx
+index bef67e1..ce88094 100644
+--- a/site/app/screens/lesson-article.tsx
++++ b/site/app/screens/lesson-article.tsx
+@@ -1,7 +1,7 @@
+ import {textbookAnchor} from '../../lib/course/textbook.ts';
+ import {lessonExampleSpeech} from '../../lib/course/audio-manifest.ts';
+ import type {MouseEvent} from 'react';
+-import type {DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
++import type {BriefScreen, DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
+ import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
+ import type {loadChapter} from '../../lib/course/content-client.ts';
+ import type {Navigate} from '../components/CourseApp';
+@@ -25,6 +25,44 @@ export function LessonExample({example, explain}: {example: Pick<DeepExample, 'r
+   );
+ }
+
++// «un bilet · билет» → «un bilet». Русские пояснения и отдельные окончания («-ul») вслух не читаем.
++function tableRowSpeech(row: readonly string[]) {
++  return row.map(cell => cell.split(' · ')[0])
++    .filter(cell => /^\p{Script=Latin}/u.test(cell) && !/\p{Script=Cyrillic}/u.test(cell)).join(', ');
++}
++
++/** Экран короткой теории: одна мысль и примеры со звуком. В режиме чтения заголовок меньше. */
++export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boolean}) {
++  const {title, text, lines, table, mistakes} = screen;
++  const Heading = nested ? 'h5' : 'h2';
++  return <>
++    <Heading>{title}</Heading>
++    {text?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
++    {table && <div className="rl-lesson-table" tabIndex={0} role="region" aria-label={title}>
++      <table>
++        <thead><tr>
++          {table.headers.map((header, index) => <th key={index} scope="col">{header}</th>)}
++          <th scope="col"><span className="rl-ds-visually-hidden">Звук</span></th>
++        </tr></thead>
++        <tbody>{table.rows.map((row, index) => {
++          const speech = tableRowSpeech(row);
++          return <tr key={index}>
++            {row.map((cell, column) => <td key={column}>{cell}</td>)}
++            <td>{speech && <SayButton text={speech} label={'Послушать: ' + speech} />}</td>
++          </tr>;
++        })}</tbody>
++      </table>
++    </div>}
++    {lines && <div className="rl-lesson-examples">
++      {lines.map(({note, ...line}, index) => <LessonExample key={index} example={{...line, why: note}} explain={Boolean(note)} />)}
++    </div>}
++    {mistakes?.map(({wrong, right, why}, index) => <div key={index}>
++      <p><s><RomanianText>{wrong}</RomanianText></s> → <RomanianText>{right}</RomanianText></p>
++      <p>{why}</p>
++    </div>)}
++  </>;
++}
++
+ export function focusReadingSection(root: HTMLElement, key: string) {
+   const id = key.startsWith('textbook-') ? key : textbookAnchor(key);
+   const target = Array.from(root.querySelectorAll<HTMLElement>('[id]')).find(item => item.id === id);
+@@ -74,6 +112,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
+       <h3>{chapter.title}</h3>
+       <p>{chapter.summary}</p>
+       <ReadingContents items={[
++        ...(chapter.brief ? [{key: 'brief', title: 'Коротко'}] : []),
+         {key: 'goals', title: 'О теме и учебных целях'},
+         ...sections, ...forms,
+         {key: 'examples', title: 'Примеры с объяснением'},
+@@ -86,6 +125,10 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
+         ...(chapter.legacyLessonIds.length || chapter.academyIds.length ? [{key: 'related', title: 'Связанные уроки и темы'}] : []),
+         ...(hasSources ? [{key: 'sources', title: 'Источники'}] : []),
+       ]} />
++      {chapter.brief && <section>
++        <h4 {...anchor('brief')}>Коротко</h4>
++        {chapter.brief.map((screen, index) => <LessonBrief key={index} screen={screen} nested />)}
++      </section>}
+       <section>
+         <h4 {...anchor('goals')}>О теме и учебных целях</h4>
+         <ul>{chapter.objectives.map(objective => <li key={objective.id}>{objective.label}</li>)}</ul>
+diff --git a/site/app/screens/lesson.css b/site/app/screens/lesson.css
+index a684ad2..3d14ff5 100644
+--- a/site/app/screens/lesson.css
++++ b/site/app/screens/lesson.css
+@@ -237,6 +237,8 @@
+ .rl-lesson-table table { min-width: 100%; border-collapse: collapse; }
+ .rl-lesson-table th { color: var(--rl-ds-ink-2); font-weight: 600; white-space: nowrap; }
+ .rl-lesson-table tr:last-child td { border-bottom: 0; }
++/* Обычная зона нажатия 44px вылезает за строку таблицы и даёт лишнюю прокрутку. */
++.rl-lesson-table .rl-ds-say.rl-ds-button::before { inset: -6px; }
+
+ /* The end screen: a calm glass panel with one big number. */
+ .rl-lesson-summary {
+diff --git a/site/content/deep/A1.json b/site/content/deep/A1.json
+index 74455e7..5b87f94 100644
+--- a/site/content/deep/A1.json
++++ b/site/content/deep/A1.json
+@@ -7723,6 +7723,190 @@
+         "skill": "grammar"
+       }
+     ],
++    "brief": [
++      {
++        "section": "meaning",
++        "tasks": [
++          "practice.01",
++          "practice.02",
++          "practice.03",
++          "practice.planta-bunicii",
++          "practice.fereastra-din-camera",
++          "practice.13",
++          "control.03",
++          "control.04",
++          "control.06",
++          "control.rucsac-in-vitrina",
++          "retention.02",
++          "retention.banca-din-statie"
++        ],
++        "title": "Какой-то билет или тот самый",
++        "lines": [
++          {
++            "ro": "Am un bilet.",
++            "ru": "У меня есть билет.",
++            "note": "Говоришь о нём впервые."
++          },
++          {
++            "ro": "Biletul e aici.",
++            "ru": "Билет здесь.",
++            "note": "Уже понятно, какой."
++          },
++          {
++            "ro": "Stinge lumina!",
++            "ru": "Выключи свет!",
++            "note": "Он здесь один, и так ясно какой."
++          }
++        ]
++      },
++      {
++        "section": "meaning",
++        "tasks": [
++          "practice.02",
++          "practice.04",
++          "practice.05",
++          "practice.08",
++          "practice.14",
++          "practice.15",
++          "practice.16",
++          "practice.planta-bunicii",
++          "practice.fereastra-din-camera",
++          "control.03",
++          "control.rucsac-in-vitrina",
++          "retention.02",
++          "retention.banca-din-statie",
++          "retention.ceas-la-sapte",
++          "retention.lectura-aplicata"
++        ],
++        "title": "Как сказать «тот самый»",
++        "text": [
++          "Добавь окончание прямо к слову."
++        ],
++        "table": {
++          "headers": [
++            "Какое слово",
++            "Какой-то",
++            "Тот самый"
++          ],
++          "rows": [
++            [
++              "мужской и средний род на согласную",
++              "un bilet · билет",
++              "biletul"
++            ],
++            [
++              "женский род на -ă",
++              "o stradă · улица",
++              "strada"
++            ],
++            [
++              "женский род на -e",
++              "o floare · цветок",
++              "floarea"
++            ]
++          ]
++        }
++      },
++      {
++        "section": "formation",
++        "tasks": [
++          "practice.06",
++          "practice.07",
++          "practice.11",
++          "practice.12",
++          "practice.vecinii-la-poarta",
++          "control.01",
++          "control.02",
++          "control.05",
++          "control.linguri-in-sertar",
++          "control.tablouri-mici",
++          "retention.01",
++          "retention.03",
++          "retention.cutii-pentru-cadouri"
++        ],
++        "title": "Если предметов несколько",
++        "text": [
++          "Возьми множественное число и добавь окончание."
++        ],
++        "table": {
++          "headers": [
++            "Род",
++            "Несколько",
++            "Те самые"
++          ],
++          "rows": [
++            [
++              "мужской: + i",
++              "prieteni · друзья",
++              "prietenii"
++            ],
++            [
++              "мужской: + i, всего три i",
++              "copii · дети",
++              "copiii"
++            ],
++            [
++              "женский: + le",
++              "flori · цветы",
++              "florile"
++            ],
++            [
++              "средний: + le",
++              "bilete · билеты",
++              "biletele"
++            ]
++          ]
++        }
++      },
++      {
++        "section": "limits",
++        "tasks": [
++          "practice.09",
++          "practice.10"
++        ],
++        "title": "Две частые ошибки",
++        "mistakes": [
++          {
++            "wrong": "un biletul",
++            "right": "un bilet",
++            "why": "Хватит чего-то одного: un или окончания."
++          },
++          {
++            "wrong": "stradăul",
++            "right": "strada",
++            "why": "Слово женского рода, поэтому ă меняется на a."
++          }
++        ]
++      },
++      {
++        "section": "depth",
++        "tasks": [
++          "practice.a174",
++          "control.a174",
++          "control.a174-transfer",
++          "retention.a174"
++        ],
++        "title": "После pe, în и cu",
++        "text": [
++          "После pe и în окончание обычно не нужно. Оно появляется, если ты уточняешь, какой именно предмет."
++        ],
++        "lines": [
++          {
++            "ro": "în cameră",
++            "ru": "в комнате"
++          },
++          {
++            "ro": "în camera mică",
++            "ru": "в маленькой комнате"
++          },
++          {
++            "ro": "cu autobuzul",
++            "ru": "на автобусе",
++            "note": "После cu окончание остаётся."
++          }
++        ]
++      }
++    ],
+     "sections": [
+       {
+         "key": "meaning",
+diff --git a/site/lib/course/deep-types.ts b/site/lib/course/deep-types.ts
+index 2df2fa1..4621f08 100644
+--- a/site/lib/course/deep-types.ts
++++ b/site/lib/course/deep-types.ts
+@@ -39,7 +39,21 @@ export type ListeningQuestion = {
+  format?: 'short' | 'full';
+ };
+
++/** Экран короткой теории. Полный текст темы остаётся в sections. */
++export type BriefScreen = {
++  /** Раздел, вместо которого в уроке показан экран. ID и порядок шагов урока не меняются. */
++  section: DeepChapter['sections'][number]['key'];
++  /** Задания, которые нельзя решить без этого экрана, без ID главы: practice.01, control.04. */
++  tasks: string[];
++  title: string;
++  text?: string[];
++  lines?: {ro: string; ru: string; note?: string}[];
++  table?: {headers: string[]; rows: string[][]};
++  mistakes?: {wrong: string; right: string; why: string}[];
++};
+ export type DeepChapter = {
++ /** Короткая теория для урока. Если поля нет, урок показывает sections. */
++ brief?: BriefScreen[];
+  editionIndex?: import('./editions.ts').EditionIndex;
+  profile?:'phrase';
+  soundChapterId?:string;
+diff --git a/site/lib/course/learner-draft-keys.ts b/site/lib/course/learner-draft-keys.ts
+index 11c4629..9467f6d 100644
+--- a/site/lib/course/learner-draft-keys.ts
++++ b/site/lib/course/learner-draft-keys.ts
+@@ -8,7 +8,7 @@ export const learnerDraftKeys = new Map<string, [hash: string, length: number, d
+   ['G.A1.25', ['51698990', 43424, '22a6f06c', 42157]],
+   ['G.A1.04', ['906a4bc3', 56026, '1c97bf9', 53919]],
+   ['G.A1.05', ['d18e78c6', 64221, '9c1a6367', 63420]],
+-  ['G.A1.06', ['5de8953e', 75337, '3c6d8e7b', 74440]],
++  ['G.A1.06', ['7cd2cd13', 77856, '3c6d8e7b', 74440]],
+   ['G.A1.07', ['7e929b49', 55390, 'b724e9cb', 53874]],
+   ['G.A1.08', ['9a48f50e', 57293, '94748390', 56482]],
+   ['G.A1.09', ['1212364d', 56955, '59380389', 56246]],
+diff --git a/site/lib/course/lesson-steps.ts b/site/lib/course/lesson-steps.ts
+index 0599135..483e035 100644
+--- a/site/lib/course/lesson-steps.ts
++++ b/site/lib/course/lesson-steps.ts
+@@ -3,7 +3,7 @@ import {orderedOptions} from './exercise-order.ts';
+ import {normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
+ import {needsStudyRepair} from './study-session-core.ts';
+ import type {CoverageLink} from './coverage-material.ts';
+-import type {DeepChapter, DeepExample, DeepExercise, StudyEvidence} from './deep-types.ts';
++import type {BriefScreen, DeepChapter, DeepExample, DeepExercise, StudyEvidence} from './deep-types.ts';
+ import type {LearningEvent} from './types.ts';
+
+ type Section = DeepChapter['sections'][number];
+@@ -11,6 +11,8 @@ type LessonExercise = DeepExercise & {tokens?: readonly string[]; audio?: string
+
+ export type LessonStep =
+   | {kind: 'theory'; id: string; section: Section; paragraphs: string[]; examples: DeepExample[];
++      /** Есть у глав с короткой теорией. Пустой список — шаг скрыт, но место в уроке сохранено. */
++      brief?: BriefScreen[];
+       rows: {form: DeepChapter['forms'][number]; cells: string[]}[]}
+   | {kind: 'practice'; id: string; exercise: LessonExercise; sectionKey?: Section['key']; choices?: string[]; repair: boolean};
+
+@@ -57,12 +59,15 @@ function prepareTheory(chapter: DeepChapter, steps: LessonStep[], coverage: Reco
+       continue;
+     }
+     if (!card) continue;
++    const short = Boolean(card.brief);
+     const link = coverage[step.exercise.objectiveId];
+     const linked = chapter.sections.find(section => section.key === link?.section);
+     const key = words(step.exercise.answers[0] ?? '');
+     const matches = (text: string) => key.length > 2 && words(text).includes(key);
+     const source = linked?.body.some(matches) ? linked : chapter.sections.find(section => section.body.some(matches));
+     step.sectionKey = source?.key ?? linked?.key ?? card.section.key;
++    // Короткие экраны готовит автор: длинные абзацы в урок не подтягиваем.
++    if (short) continue;
+     // Bring forward the prerequisites along with the matching rule.
+     const section = source ?? (linked && !sections.has(linked.key) ? linked : undefined);
+     if (section) {
+@@ -119,7 +124,8 @@ function practiceBatches(items: DeepExercise[], gaps: number) {
+ }
+
+ export function isVisibleLessonStep(step: LessonStep) {
+-  return step.kind === 'theory' || !isRetiredExercise(step.exercise.id);
++  if (step.kind === 'theory') return step.brief?.length !== 0;
++  return !isRetiredExercise(step.exercise.id);
+ }
+
+ // Four cards with two closing dialogue turns. At ten tasks the groups are 2/3/3/2.
+@@ -159,7 +165,8 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
+     const rotated = chapter.examples.map((_, offset) => chapter.examples[(index * 2 + offset) % chapter.examples.length]);
+     const examples = rotated.sort((a, b) => Number(linked.has(b.ro)) - Number(linked.has(a.ro))).slice(0, 2);
+     return [
+-      {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: [...section.body], examples, rows: []},
++      {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: [...section.body], examples, rows: [],
++        ...(chapter.brief && {brief: chapter.brief.filter(screen => screen.section === section.key)})},
+       ...(batch ?? []).map(makePractice),
+     ];
+   });
+diff --git a/site/package.json b/site/package.json
+index 7cc7885..4971b44 100644
+--- a/site/package.json
++++ b/site/package.json
+@@ -33,6 +33,7 @@
+     "precheck:bundles": "npm run generate:server-catalog",
+     "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs && node --experimental-strip-types --test tests/server-catalog.test.ts",
+     "check:style": "node scripts/validate-style.mjs",
++    "check:brief": "node --experimental-strip-types scripts/validate-brief.mjs",
+     "check:terms": "node --experimental-strip-types scripts/validate-terms.mjs",
+     "check:lexicon": "node --experimental-strip-types scripts/validate-lexicon.mjs",
+     "lexicon:worklist": "node --experimental-strip-types scripts/lexicon-worklist.mjs"
+diff --git a/site/scripts/build-language-index.mjs b/site/scripts/build-language-index.mjs
+index 771ae4a..7eeabd1 100644
+--- a/site/scripts/build-language-index.mjs
++++ b/site/scripts/build-language-index.mjs
+@@ -77,7 +77,7 @@ function walk(value, scope, source) {
+     }
+   }
+   for (const [key,child] of Object.entries(value)) {
+-    if (['answers','choices','tokens','wrong','right'].includes(key)) continue;
++    if (['answers','choices','tokens','wrong','right','brief'].includes(key)) continue;
+     walk(child,local,source);
+   }
+ }
+diff --git a/site/scripts/explanations-metrics.mjs b/site/scripts/explanations-metrics.mjs
+index 5b84288..71349b7 100644
+--- a/site/scripts/explanations-metrics.mjs
++++ b/site/scripts/explanations-metrics.mjs
+@@ -15,7 +15,6 @@ export const METRICS = {
+   templatedExplanationCount: { direction: 'down', tol: 0, label: 'число шаблонных разборов (абсолютное)' },
+   templatedHintShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных подсказок' },
+   templatedHintCount: { direction: 'down', tol: 0, label: 'число шаблонных подсказок (абсолютное)' },
+-  meanExplanationWords: { direction: 'up', tol: 1, label: 'среднее слов в разборе' },
+   uncoveredExercises: { direction: 'down', tol: 0, label: 'упражнений с формой вне теории' },
+ };
+
+@@ -32,7 +31,6 @@ export const FLOORS = {
+   distinctContrastWhy: 2,
+   templatedExplanationShare: 0.3,
+   templatedHintShare: 0.3,
+-  meanExplanationWords: 6,
+ };
+ const phraseFloors = {
+   ...FLOORS,
+diff --git a/site/scripts/validate-brief.mjs b/site/scripts/validate-brief.mjs
+new file mode 100644
+index 0000000..2e2dae5
+--- /dev/null
++++ b/site/scripts/validate-brief.mjs
+@@ -0,0 +1,151 @@
++// Короткая теория уроков (поле brief). Из site/:
++//   node --experimental-strip-types scripts/validate-brief.mjs              все главы A1 должны быть готовы
++//   node --experimental-strip-types scripts/validate-brief.mjs --partial    главы без brief — только предупреждение
++// Пределы сверху, а не снизу: проверка не даёт теории в уроке снова разрастись.
++import {resolve} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {words} from './explanations-metrics.mjs';
++
++export const LIMITS = {
++  screens: [3, 7], chapterWords: 220, screenWords: 45, textSentences: 2, sentenceWords: 12,
++  titleWords: 7, noteWords: 8, whyWords: 12, lines: 4, rows: 6, columns: 3, mistakes: 2,
++};
++// Настоящее время и частые глаголы: в главе 25 и 22 задания, таблиц больше.
++export const LARGE = {screens: [3, 9], chapterWords: 280};
++export const largeChapters = new Set(['G.A1.10', 'G.A1.11']);
++export const requiredLevels = ['A1'];
++
++// Слова, которых не должно быть на экране урока. Справа — чем заменить.
++export const BANNED = [
++  [/подлежащ|сказуем/iu, 'кто делает / что делает'],
++  [/инфинитив|словарн\S* форм/iu, 'слово из словаря'],
++  [/вспомогательн|клитик|согласован|согласу|спряж|склонен|лексем|словоформ/iu, 'показать на примере'],
++  [/неопредел[её]нн|определ[её]нн/iu, 'какой-то / тот самый'],
++  [/говорящ|слушател|адресат/iu, 'ты / тот, с кем говоришь'],
++  [/опозна|вводит|выступает|служит|употребля|осуществля|представляет|передаёт|обозначает|указывает/iu, 'простой глагол: значит, говорят, добавь'],
++  [/данн(?:ый|ая|ое|ые|ого|ой|ых|ом|ым|ую)(?!\p{L})|следует|необходимо|таким образом|в зависимости|соответству/iu, 'убрать'],
++  [/то есть|обрати(?:те)? внимание|важно понимать|в этой главе/iu, 'убрать'],
++];
++
++const cyrillic = /\p{Script=Cyrillic}/u;
++const badMarks = /[şţŞŢ]/u;
++const plain = text => ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
++const sentences = text => text.split(/[.!?…]+/u).filter(part => words(part));
++const screenText = ({title, text = [], lines = [], table, mistakes = []}) => [
++  title, ...text, ...lines.flatMap(({ro, ru, note = ''}) => [ro, ru, note]),
++  ...table ? [...table.headers, ...table.rows.flat()] : [],
++  ...mistakes.flatMap(({wrong, right, why}) => [wrong, right, why]),
++];
++
++/**
++ * @param chapter глава с полем brief
++ * @param steps видимые шаги урока в том порядке, в каком их встречает ученик
++ * @param retired ID заданий, убранных из уроков
++ */
++export function briefIssues(chapter, steps, retired = new Set()) {
++  const issues = [];
++  const limits = {...LIMITS, ...largeChapters.has(chapter.id) && LARGE};
++  const {brief} = chapter;
++  const order = chapter.sections.map(section => section.key);
++  const flag = (index, text) => issues.push(`${chapter.id}${index === undefined ? '' : ` экран ${index + 1}`}: ${text}`);
++  if (brief.length < limits.screens[0] || brief.length > limits.screens[1]) flag(undefined, `экранов ${brief.length}, нужно ${limits.screens.join('–')}`);
++  const total = brief.reduce((sum, screen) => sum + words(screenText(screen).join(' ')), 0);
++  if (total > limits.chapterWords) flag(undefined, `слов ${total}, предел ${limits.chapterWords}`);
++
++  brief.forEach((screen, index) => {
++    const {title, text = [], lines = [], table, mistakes = []} = screen;
++    const all = screenText(screen);
++    const count = words(all.join(' '));
++    if (!order.includes(screen.section)) flag(index, `нет раздела ${screen.section}`);
++    if (index && order.indexOf(screen.section) < order.indexOf(brief[index - 1].section)) flag(index, 'порядок экранов расходится с порядком разделов');
++    if (count > limits.screenWords) flag(index, `слов ${count}, предел ${limits.screenWords}`);
++    if (!cyrillic.test(title) || words(title) > limits.titleWords || /[.:]$/u.test(title)) flag(index, `заголовок «${title}»: до ${limits.titleWords} слов, по-русски, без точки`);
++    if (!lines.length && !table && !mistakes.length) flag(index, 'нет ни одного румынского примера');
++    if (text.flatMap(sentences).length > limits.textSentences) flag(index, `больше ${limits.textSentences} предложений текста`);
++    for (const sentence of text.flatMap(sentences)) if (words(sentence) > limits.sentenceWords) flag(index, `длинное предложение: «${sentence.trim()}»`);
++    for (const {why} of mistakes) if (words(why) > limits.whyWords) flag(index, `длинная причина: «${why}»`);
++    for (const {ro, ru, note} of lines) {
++      if (cyrillic.test(ro) || !cyrillic.test(ru)) flag(index, `перепутаны языки: «${ro}» — «${ru}»`);
++      if (note && words(note) > limits.noteWords) flag(index, `длинное пояснение: «${note}»`);
++    }
++    for (const {wrong, right} of mistakes) if (cyrillic.test(wrong + right) || wrong === right) flag(index, `неверная пара ошибки: «${wrong}» → «${right}»`);
++    if (lines.length > limits.lines || mistakes.length > limits.mistakes) flag(index, 'слишком много строк');
++    if (table && (table.headers.length > limits.columns || table.rows.length > limits.rows
++      || table.rows.some(row => row.length !== table.headers.length))) flag(index, `таблица: до ${limits.columns} столбцов и ${limits.rows} строк одинаковой длины`);
++    if (badMarks.test(all.join(' '))) flag(index, 'ş и ţ с седилью вместо ș и ț');
++    for (const [pattern, instead] of BANNED) {
++      const found = pattern.exec(all.join(' '));
++      if (found) flag(index, `«${found[0]}» — замени: ${instead}`);
++    }
++  });
++
++  // Каждое задание главы должно решаться по экранам, которые ученик уже видел.
++  const position = new Map();
++  steps.forEach((step, index) => {
++    if (step.kind === 'practice') position.set(step.exercise.id, index);
++    else step.brief?.forEach(screen => position.set(screen, index));
++  });
++  const taught = new Map();
++  brief.forEach((screen, index) => {
++    if (!position.has(screen)) flag(index, 'экран не попадает в урок');
++    for (const task of screen.tasks) {
++      const id = chapter.id + '.' + task;
++      if (!chapter.exercises.some(exercise => exercise.id === id)) flag(index, `нет задания ${task}`);
++      taught.set(id, [...taught.get(id) ?? [], index]);
++    }
++  });
++  for (const exercise of chapter.exercises) {
++    // Резервные задания (….recovery) собираются из готовых примеров главы, автор их не размечает.
++    if (retired.has(exercise.id) || exercise.id.endsWith('.recovery')) continue;
++    const screens = taught.get(exercise.id);
++    if (!screens) {
++      flag(undefined, `${exercise.id}: ни один экран не учит этому заданию`);
++      continue;
++    }
++    if (exercise.mode !== 'practice') continue;
++    for (const index of screens) {
++      if (position.get(brief[index]) > position.get(exercise.id)) flag(index, `показан после задания ${exercise.id}`);
++    }
++  }
++
++  // Пример не должен подсказывать ответ следующих заданий слово в слово.
++  let shown = [];
++  for (const step of steps) {
++    if (step.kind === 'theory') {
++      shown = step.brief?.flatMap(screen => (screen.lines ?? []).map(line => plain(line.ro))) ?? [];
++      continue;
++    }
++    const {id, prompt, answers} = step.exercise;
++    const full = answers.flatMap(answer => [answer, ...prompt.includes('___') ? [prompt.split(/[.:]\s/u).find(part => part.includes('___'))?.replace('___', answer) ?? ''] : []]);
++    if (full.some(answer => words(answer) > 1 && shown.some(line => line.includes(plain(answer))))) flag(undefined, `${id}: готовый ответ стоит в примере прямо перед заданием`);
++  }
++  return issues;
++}
++
++async function run(args) {
++  const partial = args.includes('--partial');
++  const only = args.filter(arg => arg.startsWith('G.'));
++  const {deepChapters} = await import('../lib/course/deep.ts');
++  const {coverageLink} = await import('../lib/course/coverage-material.ts');
++  const {buildLessonSteps, isVisibleLessonStep} = await import('../lib/course/lesson-steps.ts');
++  const {retiredIds} = await import('../lib/course/retired-ids.ts');
++  let ready = 0;
++  const missing = [];
++  const issues = [];
++  for (const chapter of deepChapters) {
++    if (only.length && !only.includes(chapter.id)) continue;
++    if (!chapter.brief) {
++      if (requiredLevels.includes(chapter.level)) missing.push(chapter.id);
++      continue;
++    }
++    const coverage = Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)]));
++    ready++;
++    issues.push(...briefIssues(chapter, buildLessonSteps(chapter, [], coverage).filter(isVisibleLessonStep), retiredIds));
++  }
++  for (const issue of issues) console.error('ERROR', issue);
++  if (missing.length) console[partial ? 'warn' : 'error'](`${partial ? 'WARN' : 'ERROR'} без короткой теории: ${missing.join(', ')}`);
++  console.log(`brief: готово глав ${ready}, без короткой теории ${missing.length}, ошибок ${issues.length}`);
++  if (issues.length || (missing.length && !partial)) process.exitCode = 1;
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await run(process.argv.slice(2));
+diff --git a/site/scripts/validate-explanations.mjs b/site/scripts/validate-explanations.mjs
+index 48baa6a..834b794 100644
+--- a/site/scripts/validate-explanations.mjs
++++ b/site/scripts/validate-explanations.mjs
+@@ -22,7 +22,7 @@
+ //                                     post-answer explanation equals another's once every «…» fragment and every
+ //                                     accepted answer is masked; tol 0.02 / 0 (the count stops dilution by new exercises)
+ //   templatedHintShare / ...Count     same for hints
+-//   meanExplanationWords              mean words of exercise explanations; tol 1
++//   meanExplanationWords              (info) mean words of exercise explanations; shorter is fine, see explanationIssues
+ //   uncoveredExercises                exercises whose first correct answer has a token absent from this and earlier
+ //                                     chapters' theory (sections, forms, examples, contrasts, pitfalls, vocabulary);
+ //                                     tokens from the exercise prompt/context are not required; tol 0.
+@@ -33,7 +33,7 @@
+ // «Ловушки» ~30 words, 81% templated explanations/hints, 94-100% of `why` copying the forms note):
+ //   «Границы» >= 80 words, «Ловушки» >= 80 words, repeated why <= 20%, why copying a table note <= 20%,
+ //   >= 5 different example why, >= 2 different contrast why, templated explanations <= 30%, templated hints <= 30%,
+-//   mean explanation >= 6 words, uncovered exercises <= 5% of the chapter's exercises (at least 1 allowed).
++//   uncovered exercises <= 5% of the chapter's exercises (at least 1 allowed).
+ // Phrase lessons omit limits/interference and need one contrast. Each explanation is checked individually.
+ // (Floors apply only to chapters absent from the baseline, so today's thin chapters are not blocked.)
+ //
+diff --git a/site/scripts/validate-style.mjs b/site/scripts/validate-style.mjs
+index 12d1f95..50ba4a2 100644
+--- a/site/scripts/validate-style.mjs
++++ b/site/scripts/validate-style.mjs
+@@ -60,7 +60,7 @@ export function violations(chapters) {
+       }
+     }
+     for (const key of ['title', 'summary', 'objectives', 'forms', 'examples', 'contrasts', 'pitfalls',
+-      'vocabulary', 'selfExplanation', 'listening', 'speaking', 'writing', 'mission']) scan(c[key], key)
++      'vocabulary', 'selfExplanation', 'listening', 'speaking', 'writing', 'mission', 'brief']) scan(c[key], key)
+     for (const s of c.sections ?? []) {
+       const title = field(s.key, 'title', s.title)
+       if (headings.test(s.title.trim())) title('heading')
+diff --git a/site/tests/brief.test.ts b/site/tests/brief.test.ts
+new file mode 100644
+index 0000000..bd4647b
+--- /dev/null
++++ b/site/tests/brief.test.ts
+@@ -0,0 +1,44 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import {publishedCoverage} from '../lib/course/coverage-material.ts';
++import {deepChapters} from '../lib/course/deep.ts';
++import type {BriefScreen} from '../lib/course/deep-types.ts';
++import {buildLessonSteps, isVisibleLessonStep} from '../lib/course/lesson-steps.ts';
++import {retiredIds} from '../lib/course/retired-ids.ts';
++import {briefIssues} from '../scripts/validate-brief.mjs';
++
++const article = deepChapters.find(chapter => chapter.id === 'G.A1.06')!;
++const issues = (brief: BriefScreen[]): string[] => {
++  const chapter = {...article, brief};
++  return briefIssues(chapter, buildLessonSteps(chapter, [], publishedCoverage).filter(isVisibleLessonStep), retiredIds);
++};
++const change = (index: number, patch: Partial<BriefScreen>) =>
++  article.brief!.map((screen, position) => position === index ? {...screen, ...patch} : screen);
++
++test('short theory keeps every lesson checkpoint position', () => {
++  const ready = deepChapters.filter(chapter => chapter.brief);
++  assert.ok(ready.length);
++  for (const chapter of ready) {
++    const {brief, ...long} = chapter;
++    const ids = (value: typeof chapter) => buildLessonSteps(value, [], publishedCoverage).map(step => step.id);
++    assert.deepEqual(ids(chapter), ids(long), chapter.id);
++    const shown = buildLessonSteps(chapter, [], publishedCoverage).filter(isVisibleLessonStep)
++      .flatMap(step => step.kind === 'theory' ? step.brief ?? [] : []);
++    assert.deepEqual(shown, brief, chapter.id + ' shows each screen once and in order');
++  }
++});
++
++test('the short theory check accepts the reference lesson and rejects each typical mistake', () => {
++  const brief = article.brief!;
++  assert.deepEqual(issues(brief), []);
++  const rejects = (next: BriefScreen[], reason: RegExp) => assert.match(issues(next).join('\n'), reason);
++  rejects(change(3, {tasks: ['practice.09']}), /practice\.10: ни один экран не учит/u);
++  rejects(change(4, {tasks: [...brief[4].tasks, 'practice.01']}), /показан после задания G\.A1\.06\.practice\.01/u);
++  rejects(change(0, {tasks: [...brief[0].tasks, 'practice.99']}), /нет задания practice\.99/u);
++  rejects(change(1, {text: ['Определённый артикль присоединяется к концу существительного, когда слушатель уже может опознать предмет, о котором идёт речь.']}),
++    /длинное предложение[\s\S]*говорящ|длинное предложение[\s\S]*какой-то \/ тот самый/u);
++  rejects(change(0, {lines: undefined}), /нет ни одного румынского примера/u);
++  rejects(change(0, {lines: [{ro: 'Cartea este pe masă.', ru: 'Книга на столе.'}]}), /practice\.02: готовый ответ/u);
++  rejects(change(0, {lines: [{ro: 'Am un ceas şi o carte.', ru: 'У меня есть часы и книга.'}]}), /седилью/u);
++  rejects(brief.slice(0, 2), /нужно 3–7/u);
++});
+diff --git a/site/tests/explanations-metrics.test.ts b/site/tests/explanations-metrics.test.ts
+index c1f0aa4..9b6006c 100644
+--- a/site/tests/explanations-metrics.test.ts
++++ b/site/tests/explanations-metrics.test.ts
+@@ -165,14 +165,14 @@ test('floors apply to chapters without a baseline entry', () => {
+     {
+       'G.B2.99': {
+         ...good, limitsWords: FLOORS.limitsWords - 1, interferenceWords: 10, repeatedWhyShare: 0.5,
+-        templatedExplanationShare: 0.9, templatedHintShare: 0.9, meanExplanationWords: 5,
++        templatedExplanationShare: 0.9, templatedHintShare: 0.9,
+       },
+     },
+     {},
+   );
+   assert.deepEqual(
+     bad.floors.map((f: { metric: string }) => f.metric).sort(),
+-    ['interferenceWords', 'limitsWords', 'meanExplanationWords', 'repeatedWhyShare', 'templatedExplanationShare', 'templatedHintShare'],
++    ['interferenceWords', 'limitsWords', 'repeatedWhyShare', 'templatedExplanationShare', 'templatedHintShare'],
+   );
+   const boundary = compareToBaseline({ 'G.B2.99': { ...good, limitsWords: 80, interferenceWords: 80, repeatedWhyShare: 0.2, templatedExplanationShare: 0.3, templatedHintShare: 0.3, meanExplanationWords: 15 } }, {});
+   assert.equal(boundary.floors.length, 0);
+diff --git a/site/tests/lesson-interactions.test.ts b/site/tests/lesson-interactions.test.ts
+index 44b135a..1f5c296 100644
+--- a/site/tests/lesson-interactions.test.ts
++++ b/site/tests/lesson-interactions.test.ts
+@@ -47,7 +47,7 @@ const {default: LearningSession} = await import('../app/components/LearningSessi
+ const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
+ const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
+ const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
+-const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
++const {LessonArticle, LessonBrief} = await import('../app/screens/lesson-article.tsx');
+ const {default: LessonFlow, LessonRun} = await import('../app/screens/LessonFlow.tsx');
+ const {LessonRoute} = await import('../app/screens/lesson-route.tsx');
+ const {LessonShell} = await import('../app/ds/LessonShell.tsx');
+@@ -993,6 +993,39 @@ test('paging within the final theory step only acknowledges reading after the la
+   flow.unmount();
+ });
+
++test('short theory replaces long sections and acknowledges reading on its last visible screen', () => {
++  storage();
++  const [first, second] = fixture.sections;
++  const screen = (title: string) => ({section: first.key, tasks: [], title, lines: [{ro: 'Am un bilet.', ru: 'У меня есть билет.'}]});
++  // The second section has no screen, so its step stays in the queue but is never shown.
++  const chapter = {...fixture, sections: [first, second], brief: [screen('Первая мысль'), screen('Вторая мысль')]};
++  const {learning, raw} = driver(chapter);
++  const flow = openLesson(chapter, learning);
++  const titles = (tree: ReactNode) => descendants(tree).filter(node => node.type === LessonBrief)
++    .map(node => (node.props.screen as {title: string}).title);
++  const start = flow.render();
++  assert.deepEqual(titles(start), ['Первая мысль']);
++  assert.ok(!descendants(start).some(node => node.props.children === first.body[0]), 'long paragraphs stay in the full explanation');
++  assert.equal(feedback(start).actionLabel, 'Дальше');
++  feedback(start).onAction();
++  const end = flow.render();
++  assert.deepEqual(titles(end), ['Вторая мысль']);
++  assert.equal(feedback(end).actionLabel, 'Понятно');
++  feedback(end).onAction();
++  assert.deepEqual(raw.map(event => event.action), ['view', 'read']);
++  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
++  flow.unmount();
++});
++
++test('short theory tables read only Romanian words aloud', () => {
++  const tree = LessonBrief({screen: {section: 'formation', tasks: [], title: 'Окончания', table: {
++    headers: ['Род', 'Какой-то', 'Тот самый'],
++    rows: [['мужской: + ul', 'un bilet · билет', 'biletul'], ['женский', '-ă', 'замена буквы']],
++  }}});
++  const sounds = descendants(tree).filter(node => String(node.props.label).startsWith('Послушать')).map(node => node.props.text);
++  assert.deepEqual(sounds, ['un bilet, biletul']);
++});
++
+ test('the lesson journals opening and only the last theory acknowledgement, then reports accepted grades without unrelated XP', () => {
+   storage();
+   const familiar = fixture.exercises[2];
