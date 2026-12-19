@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {selectionTime, serializePracticeSelection} from './fixtures/practice-selection.mjs';
+import {selectionHistory, selectionTime, serializePracticeSelection} from './fixtures/practice-selection.mjs';
 
 // Captured from origin/main at b73dc672d03b07ae194fb7e202f64e949f426fe7.
 // To reproduce, extract `git archive <baseline> site` into a scratch directory.
-// Copy in this branch's bench-event-log.mjs and fixtures/practice-selection.mjs
+// Copy in bench-event-log.mjs and fixtures/practice-selection.mjs from 66bd9e9
 // at their original paths, then run this from the extracted repo root:
 // node --experimental-strip-types --input-type=module -e "import {writeFileSync} from 'node:fs'; import {selectionTime,serializePracticeSelection} from './site/tests/fixtures/practice-selection.mjs'; Date.now = () => selectionTime; for (const n of [1000,5000]) writeFileSync('site/tests/fixtures/practice-main-'+n+'.jsonl',serializePracticeSelection(n))"
 for (const size of [1_000, 5_000]) {
@@ -30,6 +30,36 @@ for (const size of [1_000, 5_000]) {
       }
       return JSON.stringify(row);
     });
-    assert.equal(serializePracticeSelection(size), rows.join('\n') + '\n');
+    const log = selectionHistory(size);
+    assert.equal(serializePracticeSelection(log), rows.join('\n') + '\n');
+
+    // The same old log on the live roster. Keep mistakes, draft metadata,
+    // locked goals and all unaffected selections byte-for-byte identical.
+    const prefix = 'G.A0.01.practice.';
+    const closed = new Set(['02', '06', '07', '08', '12', '14', '15'].map(id => prefix + id));
+    const practice = JSON.parse(rows[0]).ids as string[];
+    // Of the surviving questions these were answered correctly, oldest
+    // last contact first. In the longer log 04 still needs correction.
+    const correct = size === 1_000 ? ['05', 'intro.03', '10']
+      : ['09', 'intro.03', 'intro.02', '01', '05', '16', 'cine-citeste', '11', '10'];
+    const seen = (size === 1_000 ? correct : ['04', ...correct]).map(id => prefix + id);
+    const pool = [...practice.filter(id => !seen.includes(id) && !closed.has(id)), ...seen];
+    assert.equal(pool.length, 13);
+    const kind = (id: string) => /intro|cine-citeste/.test(id) ? 0
+      : /\.0[1345]$/.test(id) ? 1 : id.endsWith('.13') ? 3 : 2;
+    const live = rows.map(line => {
+      const row = JSON.parse(line);
+      if (row.route.startsWith('G.A0.01~') && row.items) {
+        const count = Number(row.route.split('~')[1]);
+        row.items = pool.slice(0, count).sort((a, b) => kind(a) - kind(b))
+          .map(exerciseId => ({chapterId: 'G.A0.01', exerciseId}));
+      } else if (!row.items) {
+        const selection = row.draft ?? row;
+        selection.ids = selection.ids.filter((id: string) => !closed.has(id)).map((id: string) =>
+          id.replace('.control.01', '.control.mesaj-dan').replace('.retention.01', '.retention.acasa'));
+      }
+      return JSON.stringify(row);
+    });
+    assert.equal(serializePracticeSelection(log, true), live.join('\n') + '\n');
   });
 }

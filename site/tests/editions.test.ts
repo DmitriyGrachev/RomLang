@@ -126,7 +126,15 @@ test(`${chapterId} was added after both snapshots and has no published work or v
       const stale = event('stale', {
         chapterId, exerciseId, action: 'attempt', answer: exercise.answers[0], rules: GRADING_RULES, schedulePolicy: 3,
       });
-      assert.equal(validateEvent(stale, serverCatalog(), emptySnapshot(), 'import').payload.schedulePolicy, 4, exerciseId);
+      // Policy 3 predates this chapter. Import must fall back to today's
+      // pool, while an actual policy-4 receipt keeps its original pool.
+      assert.equal(validateEvent(stale, serverCatalog(), emptySnapshot(), 'import').payload.schedulePolicy, 5, exerciseId);
+      const prior = event('prior', {...stale.payload, rules: 6, schedulePolicy: 4});
+      const imported = validateEvent(prior, serverCatalog(), emptySnapshot(), 'import');
+      assert.equal(imported.payload.schedulePolicy, 4, exerciseId);
+      assert.equal(imported.payload.rules, 6, exerciseId);
+      assert.equal(validateEvent(imported, serverCatalog(), emptySnapshot(), true).payload.schedulePolicy, 4, exerciseId);
+      assert.equal(validateEvent(prior, serverCatalog(), emptySnapshot(), 'receipt').payload.schedulePolicy, 5, exerciseId);
     }
   }
 });
