@@ -39,6 +39,10 @@ test('в разборе фразы причинный союз сам по се�
   for (const link of ['ведь', 'потому что', 'так как', 'поэтому', 'а значит,', 'значит,']) {
     assert.deepEqual(check(`Это ответ на вопрос, ${link} он правильный`), ['specific'], link);
   }
+  for (const quote of ['«Cât costă?»', 'Ana']) {
+    assert.deepEqual(check('Это ответ на вопрос ' + quote + ', а значит, он правильный.'), ['specific']);
+  }
+  assert.deepEqual(check('Am primit значит, что сообщение уже получено.'), []);
   assert.deepEqual(check('Cobor значит «я спускаюсь» или «я выхожу».'), []);
   assert.deepEqual(check('Zece lei пишется без de, ведь десять меньше двадцати.'), []);
   assert.deepEqual(check('Предлог не нужен, ведь название валюты идёт сразу после числа.'), []);

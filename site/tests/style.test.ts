@@ -87,6 +87,8 @@ test('пустой разбор с «ведь» попадает в наруше
     const issues = phraseIssues({ answers: ['Zece lei.'], explanation: 'Это ответ на вопрос, ' + link + ' он правильный' })
     assert.deepEqual(issues, ['c|e|explanation|specific'])
   }
+  const quoted = phraseIssues({ answers: ['Zece lei.'], explanation: 'Это ответ на вопрос «Cât costă?», а значит, он правильный.' })
+  assert.deepEqual(quoted, ['c|e|explanation|specific'])
   assert.deepEqual(phraseIssues({ answers: ['Cobor aici.'], explanation: 'Cobor значит «я спускаюсь» или «я выхожу».' }), [])
 })
 

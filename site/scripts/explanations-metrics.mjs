@@ -149,7 +149,9 @@ export function explanationIssues(e, phrase) {
   // In phrase lessons a connective alone gives no evidence for the answer.
   const legacyReason = !phrase && /потому что|поэтому|так как|ведь/iu.test(text)
   // «Значит» can introduce a translation or just a conclusion («а значит, …»).
-  const meaning = /означает|значит/iu.test(text) && (!phrase || /\p{Script=Latin}/u.test(text))
+  const meaning = phrase
+    ? /\p{Script=Latin}+[»”"’!]?\s+(?:означает|значит)(?:,\s+что)?\s+[«„“"]?\p{Script=Cyrillic}/iu.test(text)
+    : /означает|значит/iu.test(text)
   const reason = /указывает|показывает|обозначает|называем|просишь|отвечаешь|благодаришь|предлагаешь|уточняешь|вежлив|звучит|слышно/iu
   // A speaker's name in the prompt or audio says nothing about the chosen answer.
   const forms = answers.flat().filter(t => /^[a-z][-a-z’']+$/u.test(t) && !['de', 'la', 'si', 'cu', 'in', 'pe'].includes(t))
