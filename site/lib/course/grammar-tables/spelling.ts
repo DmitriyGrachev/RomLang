@@ -28,6 +28,7 @@ export const spelling: GrammarArticle[] = [
   {
     id: 'spelling-protective-h',
     source: doom('reguli_scriere_pronuntare', '§§ 2.2.6, 2.2.9 · ce/che, ci/chi, ge/ghe, gi/ghi'),
+    additionalSources: [doom('semne_grafice', '§ 1.1 · Literele, таблица звуковых соответствий')],
     title: 'Когда нужна h после c и g',
     chapterId: 'G.A0.05',
     summary: 'Перед e и i буква h сохраняет у c и g звуки, близкие к русским «к» и «г». Сама h в этих сочетаниях не звучит.',
@@ -223,7 +224,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-question-mark',
-    source: punctuation('03._Semnul_%C3%AEntreb%C4%83rii', '§§ 193–195'),
+    source: punctuation('03._Semnul_%C3%AEntreb%C4%83rii', '§§ 193–196'),
     title: 'Точка или вопросительный знак при dacă',
     chapterId: 'G.B1.30',
     summary: 'Проверьте, ждёте ли вы ответа на всю реплику. Внутри сообщения косвенный вопрос сам по себе не требует вопросительного знака.',
@@ -243,7 +244,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-comma-address',
-    source: punctuation('05._Virgula', '§ 228'),
+    source: punctuation('05._Virgula', '§§ 226, 228'),
     title: 'Запятые при обращении и вводном обороте',
     chapterId: 'G.B1.30',
     summary: 'Отделите имя собеседника или вводный оборот от основной мысли. Если вставка стоит в середине, отметьте обе её границы.',

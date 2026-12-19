@@ -91,7 +91,10 @@ test('reimporting unversioned and policy 2–4 answers regrades once and never d
   const study = (await getStateV2(store, 'user', catalog)).envelope.state.study;
   assert.deepEqual(study.map(e => e.schedulePolicy), [5, 2, 3, 4]);
   assert.ok(study.every(e => e.status === 'correct'));
-  assert.equal(study[0].intent, 'training');
+  // Only actual imports without either stamp can restore published evidence.
+  assert.equal(study[0].intent, undefined);
+  const oldQueued = validateEvent(events[0], catalog, emptySnapshot(), 'receipt');
+  assert.equal(oldQueued.payload.intent, 'training');
 });
 
 test('each control uses its own delayed pool, including gaps and overlapping members of one family', () => {

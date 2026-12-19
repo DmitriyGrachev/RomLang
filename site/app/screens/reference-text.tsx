@@ -52,6 +52,7 @@ export function ChapterSources({chapterId}: {chapterId: string}) {
     {rules.map(rule => <div key={rule.id}>
       <a href={pageHref('grammar-tables', rule.id)} target="_blank" rel="noreferrer">{rule.title}</a>
       <GrammarSource source={rule.source} />
+      {rule.additionalSources?.map((source, i) => <GrammarSource key={i} source={source} />)}
     </div>)}
   </section>;
 }

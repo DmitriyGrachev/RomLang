@@ -72,7 +72,7 @@ export function buildCatalog() {
       }
     }
   }
-  if (Object.keys(catalog).length !== 288) throw new Error("Ожидалось 288 сценариев");
+  if (Object.keys(catalog).length !== 312) throw new Error("Ожидалось 312 сценариев");
   return catalog;
 }
 

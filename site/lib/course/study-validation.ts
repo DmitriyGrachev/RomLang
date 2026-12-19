@@ -131,7 +131,13 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
     const introduced = exercise.sinceSchedulePolicy ?? (importAnswerKey(chapter, exercise, 4) === null ? 3 : 2);
     if (p.schedulePolicy >= introduced) schedulePolicy = p.schedulePolicy;
   }
-  const training = p.intent === 'training' || (!replay && isRetiredExercise(exercise.id, Number(schedulePolicy)));
+  // Backups from the published v17 predate both stamps. Their key was
+  // validated above against the published catalog. A live answer, including
+  // one delivered from an old tab, is never eligible for this exception.
+  const publishedImport = context === 'import' && p.rules === undefined && p.schedulePolicy === undefined
+    && importAnswerKey(chapter, exercise, undefined) != null;
+  const training = p.intent === 'training'
+    || (!replay && !publishedImport && isRetiredExercise(exercise.id, Number(schedulePolicy)));
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);

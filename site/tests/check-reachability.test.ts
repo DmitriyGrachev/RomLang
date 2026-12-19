@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepChapters, deepCounts, studyLevels} from '../lib/course/deep.ts';
 import {bucharestDay} from '../lib/course/daily-event.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import {DAY_MS} from '../lib/course/review-schedules.ts';
 import {chapterProgress, controlSeries, nextStudyReview, retentionAccess, retentionSeries} from '../lib/course/deep-progress.ts';
 import {familiarWait} from '../lib/course/retention-schedule.ts';
@@ -16,7 +17,7 @@ function followQueue(chapter: DeepChapter, goal: string, failFirst: boolean) {
   const history = snapshot.study;
   const studyChapters = new Map([[chapter.id, chapter]]);
   const catalog = {studyChapters, wordIds: new Set<string>()};
-  const items = chapter.exercises.filter(e => e.objectiveId === goal && e.mode !== 'practice');
+  const items = chapter.exercises.filter(e => e.objectiveId === goal && e.mode !== 'practice' && !isRetiredExercise(e.id));
   const remaining = new Set(items.map(e => e.id));
   const firstDays = new Map<string, number>();
   let now = Date.parse('2026-01-10T12:00:00Z');
@@ -43,6 +44,7 @@ function followQueue(chapter: DeepChapter, goal: string, failFirst: boolean) {
       assert.equal(queued.exerciseId, draft.ids[draft.index]);
     }
     for (const id of draft.ids.slice(draft.index)) {
+      assert.equal(isRetiredExercise(id), false, id);
       const item = items.find(e => e.id === id)!;
       const access = retentionAccess(chapter, item, history, now);
       if (mode === 'retention') assert.ok(access.available, id);

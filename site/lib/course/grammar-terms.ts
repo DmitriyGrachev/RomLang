@@ -184,7 +184,7 @@ export const grammarTerms = [
   term("term-168", "именная группа", "grup nominal", ["именную группу", "группе существительных"]),
   term("term-169", "глагольная группа", "grup verbal", ["глагольную группу"]),
   term("term-170", "предложение", "propoziție", []),
-  term("term-171", "простое предложение", "propoziție simplă", []),
+  term("term-171", "простое нераспространённое предложение", "propoziție simplă", []),
   term("term-172", "сложное предложение", "frază", []),
   term("term-173", "главное предложение", "propoziție principală", ["главном предложении", "главной части"]),
   term("term-174", "придаточное предложение", "propoziție subordonată", ["придаточное"]),

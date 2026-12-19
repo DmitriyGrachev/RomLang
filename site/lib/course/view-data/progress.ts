@@ -6,7 +6,6 @@ import { chapterProgress } from '../deep-progress.ts';
 import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
 import { completedChapterCount } from '../next-action.ts';
-import { chapterPracticeProgress } from '../practice-progress.ts';
 import { listeningHistory } from '../listening-history.ts';
 import type { Snapshot } from '../types.ts';
 import { productiveWork } from './productive-work.ts';
@@ -174,7 +173,10 @@ export function progressViewData(
       goals.independent += objectives.filter(goal => goal.independent).length;
       goals.retained += objectives.filter(goal => goal.retained).length;
       const retained = objectives.length > 0 && objectives.every(goal => goal.retained);
-      if (!retained && chapterPracticeProgress(chapter, events, DEEP_VERSION).practiceAnswered > 0) studying++;
+      // History includes earlier editions, even when every answered task
+      // has since been replaced in the current practice series.
+      if (!retained && events.some(e => e.chapterVersion === DEEP_VERSION && e.action === 'attempt'
+        && e.mode === 'practice' && e.chapterId === chapter.id)) studying++;
     }
     return { id, total: chapters.length, retained: completedChapterCount(chapters, history, now), studying, productive };
   });

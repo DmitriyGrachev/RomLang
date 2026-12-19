@@ -130,13 +130,13 @@ test('Карта показывает перевод, звук и главу, с
 test('Путь сохраняет диалог при отказе импорта и заново загружает модуль по кнопке', async t => {
   const view = mount();
   t.after(() => view.unmount());
-  const module = await import('../app/screens/lesson-reading.tsx');
+  const readingModule = await import('../app/screens/lesson-reading.tsx');
   let calls = 0;
   const props = {
     id: 'G.A1.01', chapterTitles: new Map(), navigate: assert.fail, onClose: t.mock.fn(),
     load: async () => {
       if (++calls === 1) throw new TypeError('offline');
-      return module;
+      return readingModule;
     },
   };
   const render = () => view.render(PathReading, props);

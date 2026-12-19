@@ -17,6 +17,7 @@ function Article({ article, navigate }: { article: GrammarArticle; navigate: Nav
     <h1><MixedText text={title} /></h1>
     <p><MixedText text={summary} /></p>
     <GrammarSource source={article.source} />
+    {article.additionalSources?.map((source, i) => <GrammarSource key={i} source={source} />)}
     {tables.map(({ caption, columns, rows, note }, i) => <div key={i}>
       <table>
         <caption><MixedText text={caption} /></caption>
