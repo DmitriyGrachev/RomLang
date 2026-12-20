@@ -32,6 +32,19 @@
 .rl-wb-actions, .rl-wb-levels { margin: 20px 0 14px; }
 .rl-wb-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .rl-wb-levels .rl-ds-button { padding-inline: 5px; min-width: 0; }
+.rl-wb-search {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--rl-ds-surface);
+  color: var(--rl-ds-ink);
+  border: 1px solid var(--rl-ds-line);
+  border-radius: 14px;
+  font: inherit;
+}
+.rl-wb-search::placeholder { color: var(--rl-ds-ink-2); }
+.rl-wb-search:focus-visible { outline: 2px solid var(--rl-ds-blue); outline-offset: 2px; }
+.rl-wb-list h2 { margin-top: 12px; }
 .rl-wb-list { display: grid; margin: 10px 0 18px; gap: 10px; }
 .rl-wb-entry {
   display: grid;

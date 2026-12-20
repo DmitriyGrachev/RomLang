@@ -1,0 +1,2055 @@
+[
+  {
+    "id": "wb-b1-19",
+    "level": "B1",
+    "chapter": "G.B1.19",
+    "title": "Реши, ехать ли на пикник",
+    "topic": "Уступка",
+    "rule": "Скажи deși plouă, если дождь уже идёт, и chiar dacă plouă, если допускаешь такую возможность. Перед названием помехи используй în ciuda ploii — несмотря на дождь. Слово totuși значит «всё же».",
+    "examples": [
+      {
+        "ro": "Deși bate vântul, pe mal e cald.",
+        "ru": "Хотя дует ветер, на берегу тепло."
+      },
+      {
+        "ro": "Chiar dacă se răcește, tot vin cu voi.",
+        "ru": "Даже если похолодает, я всё равно поеду с вами."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Признай, что трава мокрая.",
+        "ro": "Deși iarba e udă, avem unde să stăm.",
+        "ru": "Хотя трава мокрая, нам есть где расположиться.",
+        "why": "После deși идёт целая фраза о помехе.",
+        "text": "___ iarba e udă, avem unde să stăm.",
+        "answers": [
+          "Deși"
+        ],
+        "options": [
+          "Deși",
+          "Fiindcă",
+          "În ciuda"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что сделают даже в случае дождя?",
+        "ro": "Chiar dacă începe să plouă, rămânem în parc până la prânz.",
+        "ru": "Даже если начнётся дождь, останемся в парке до обеда.",
+        "why": "Rămânem передаёт решение, а дождь пока под вопросом.",
+        "answers": [
+          "Останутся до обеда"
+        ],
+        "options": [
+          "Останутся до обеда",
+          "Сразу уедут",
+          "Отменят пикник"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Измени форму слова frigul после în ciuda.",
+        "ro": "În ciuda frigului, am mâncat afară.",
+        "ru": "Несмотря на холод, мы поели на улице.",
+        "why": "У слова frigul окончание меняется на -ului.",
+        "text": "În ciuda ___, am mâncat afară.",
+        "answers": [
+          "frigului"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери фразу о решении остаться ещё на час.",
+        "ro": "Era târziu, dar totuși am mai stat o oră.",
+        "ru": "Было поздно, но мы всё же остались ещё на час.",
+        "why": "Dar totuși подчёркивает, что время нас не остановило.",
+        "tiles": [
+          "Era târziu,",
+          "dar totuși",
+          "am mai stat",
+          "o oră."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Допусти, что автобус может опоздать.",
+        "ro": "Chiar dacă întârzie autobuzul, prindem apusul.",
+        "ru": "Даже если автобус опоздает, мы успеем к закату.",
+        "why": "Chiar dacă вводит возможную помеху.",
+        "text": "___ întârzie autobuzul, prindem apusul.",
+        "answers": [
+          "Chiar dacă"
+        ],
+        "options": [
+          "Chiar dacă",
+          "Cu toate",
+          "Ca să"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что не помешало найти стол?",
+        "ro": "În ciuda aglomerației, am găsit o masă lângă lac.",
+        "ru": "Несмотря на толпу, мы нашли стол у озера.",
+        "why": "Aglomerației указывает на скопление людей.",
+        "answers": [
+          "Много людей"
+        ],
+        "options": [
+          "Много людей",
+          "Сильный ветер",
+          "Поздний час"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Заверши оборот cu toate одним словом.",
+        "ro": "Cu toate că era soare, ne-a fost frig pe mal.",
+        "ru": "Хотя светило солнце, на берегу нам было холодно.",
+        "why": "Cu toate că вводит известный факт.",
+        "text": "Cu toate ___ era soare, ne-a fost frig pe mal.",
+        "answers": [
+          "că"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Соедини помеху с решением друзей.",
+        "ro": "Deși drumul a fost lung, nimeni nu a vrut să plece.",
+        "ru": "Хотя дорога была долгой, никто не захотел уходить.",
+        "why": "После запятой стоит итог с двойным отрицанием nimeni nu.",
+        "tiles": [
+          "Deși drumul",
+          "a fost lung,",
+          "nimeni nu",
+          "a vrut să plece."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Dacă plouă, mai mergem la picnic?",
+      "translation": "Если пойдёт дождь, мы всё-таки поедем на пикник?",
+      "ask": "Скажи, при каком условии ты всё равно поедешь, и объясни почему.",
+      "sample": "Chiar dacă plouă puțin, merg. Avem un cort.",
+      "meaning": "Даже если будет небольшой дождь, я поеду. У нас есть палатка."
+    }
+  },
+  {
+    "id": "wb-b1-20",
+    "level": "B1",
+    "chapter": "G.B1.20",
+    "title": "Напиши отзыв о читальном зале",
+    "topic": "Связки в абзаце",
+    "rule": "Начни с мысли и приведи пример через de exemplu. Добавь довод через în plus, а вывод начни с așadar. Слово sala женского рода, и его можно заменить словом aceasta — «этот зал».",
+    "examples": [
+      {
+        "ro": "Sala e liniștită. De exemplu, aici nimeni nu vorbește la telefon.",
+        "ru": "В зале тихо. Например, здесь никто не говорит по телефону."
+      },
+      {
+        "ro": "În plus, fiecare masă are o lampă.",
+        "ru": "К тому же на каждом столе есть лампа."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Приведи пример удобства для читателей.",
+        "ro": "Aici e comod. De exemplu, scaunele au spătar înalt.",
+        "ru": "Здесь удобно. Например, у стульев высокие спинки.",
+        "why": "Высокая спинка показывает, в чём удобство.",
+        "text": "Aici e comod. ___, scaunele au spătar înalt.",
+        "answers": [
+          "De exemplu"
+        ],
+        "options": [
+          "De exemplu",
+          "În schimb",
+          "Cu toate acestea"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Чем автор дополняет замечание о свете?",
+        "ro": "E multă lumină. În plus, de la geam se vede parcul.",
+        "ru": "Здесь много света. К тому же из окна виден парк.",
+        "why": "После în plus назван ещё один плюс зала.",
+        "answers": [
+          "Видом на парк"
+        ],
+        "options": [
+          "Видом на парк",
+          "Оценкой тишины",
+          "Описанием ламп"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Замени слово intrarea формой от acesta.",
+        "ro": "Am găsit intrarea. Aceasta dă spre curte.",
+        "ru": "Я нашёл вход. Он выходит во двор.",
+        "why": "Intrarea женского рода, поэтому нужна форма aceasta.",
+        "text": "Am găsit intrarea. ___ dă spre curte.",
+        "answers": [
+          "Aceasta"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери вывод из двух наблюдений.",
+        "ro": "E liniște și avem internet, așadar putem lucra aici.",
+        "ru": "Тихо и есть интернет, так что мы можем здесь работать.",
+        "why": "Așadar связывает условия с выводом о работе.",
+        "tiles": [
+          "E liniște și",
+          "avem internet,",
+          "așadar putem",
+          "lucra aici."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Сравни две части зала.",
+        "ro": "La geam e cald. În schimb, lângă ușă e frig.",
+        "ru": "У окна тепло. А вот у двери холодно.",
+        "why": "În schimb показывает разницу между местами.",
+        "text": "La geam e cald. ___, lângă ușă e frig.",
+        "answers": [
+          "În schimb"
+        ],
+        "options": [
+          "În schimb",
+          "Prin urmare",
+          "De aceea"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Какой вывод сделал читатель?",
+        "ro": "Sâmbăta sunt puține locuri libere. Prin urmare, o să vin mai devreme.",
+        "ru": "По субботам мало свободных мест. Поэтому я буду приходить пораньше.",
+        "why": "Prin urmare вводит план самого читателя.",
+        "answers": [
+          "Стоит приходить раньше"
+        ],
+        "options": [
+          "Стоит приходить раньше",
+          "Нужно сменить зал",
+          "Лучше забронировать место"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Укажи на уже названные столы формой от acesta.",
+        "ro": "Am verificat mesele. Acestea au câte două prize.",
+        "ru": "Я проверил столы. У каждого по две розетки.",
+        "why": "Mesele требует формы женского рода во множественном числе.",
+        "text": "Am verificat mesele. ___ au câte două prize.",
+        "answers": [
+          "Acestea"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Добавь оговорку к похвале.",
+        "ro": "Îmi place sala. Totuși, mi-ar prinde bine un program mai lung.",
+        "ru": "Мне нравится зал. И всё же мне было бы удобнее, если бы он работал подольше.",
+        "why": "Totuși открывает вторую мысль с оговоркой.",
+        "tiles": [
+          "Îmi place sala.",
+          "Totuși,",
+          "mi-ar prinde bine",
+          "un program mai lung."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Merită să învăț aici pentru examen?",
+      "translation": "Стоит мне здесь готовиться к экзамену?",
+      "ask": "Дай оценку залу, приведи пример и сделай вывод.",
+      "sample": "Da, e liniște. De exemplu, telefoanele sunt pe silențios. Așadar, te poți concentra.",
+      "meaning": "Да, здесь тихо. Например, телефоны на беззвучном режиме. Так что можно сосредоточиться."
+    }
+  },
+  {
+    "id": "wb-b1-21",
+    "level": "B1",
+    "chapter": "G.B1.21",
+    "title": "Обсуди с соседом место для велосипедов",
+    "topic": "Мнение и совет",
+    "rule": "Отдели мнение от факта словами după părerea mea — «по-моему». Для совета подойдёт te-aș sfătui să — «я бы тебе посоветовал». Если согласен лишь отчасти, уточни с чем именно и добавь dar — «но».",
+    "examples": [
+      {
+        "ro": "După părerea mea, în hol e prea puțin loc.",
+        "ru": "По-моему, в холле слишком мало места."
+      },
+      {
+        "ro": "Ai dreptate în privința prețului, dar curtea e mai sigură.",
+        "ru": "Насчёт цены ты прав, но во дворе безопаснее."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Скажи, что это твоё мнение.",
+        "ro": "În opinia mea, un suport pentru patru biciclete ar fi suficient.",
+        "ru": "По-моему, стойки на четыре велосипеда хватило бы.",
+        "why": "Слово opinia женского рода. С ним употреби mea.",
+        "text": "În opinia ___, un suport pentru patru biciclete ar fi suficient.",
+        "answers": [
+          "mea"
+        ],
+        "options": [
+          "mea",
+          "meu",
+          "mei"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "С чем согласен сосед?",
+        "ro": "Sunt de acord să cumpărăm un suport, dar nu vreau să blocăm intrarea.",
+        "ru": "Я согласен купить стойку, но не хочу, чтобы мы загородили вход.",
+        "why": "Покупку одобряют до dar, дальше звучит возражение.",
+        "answers": [
+          "Купить стойку"
+        ],
+        "options": [
+          "Купить стойку",
+          "Загородить вход",
+          "Оставить всё как есть"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Дай совет одному соседу с глаголом a măsura.",
+        "ro": "Te-aș sfătui să măsori ușa înainte.",
+        "ru": "Я бы посоветовал тебе сначала измерить дверь.",
+        "why": "Обращение te подсказывает форму для tu после să.",
+        "text": "Te-aș sfătui să ___ ușa înainte.",
+        "answers": [
+          "măsori"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери мягкое возражение.",
+        "ro": "Înțeleg ce spui, dar nu văd lucrurile la fel.",
+        "ru": "Понимаю, что ты говоришь, но я смотрю на это иначе.",
+        "why": "Сначала покажи, что услышал собеседника, затем возрази.",
+        "tiles": [
+          "Înțeleg ce",
+          "spui, dar",
+          "nu văd lucrurile",
+          "la fel."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Предложи общее действие.",
+        "ro": "Propun să întrebăm și vecinii de la parter.",
+        "ru": "Предлагаю спросить и соседей, которые живут на уровне входа.",
+        "why": "Здесь предлагаешь действовать вместе, поэтому нужно să и форма для noi.",
+        "text": "Propun ___ și vecinii de la parter.",
+        "answers": [
+          "să întrebăm"
+        ],
+        "options": [
+          "să întrebăm",
+          "că întrebăm",
+          "să întrebi"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что сосед видел своими глазами?",
+        "ro": "Am văzut trei biciclete pe scări. Cred că în curte ar încăpea zece.",
+        "ru": "Я видел на лестнице три велосипеда. Думаю, во дворе поместилось бы десять.",
+        "why": "Am văzut вводит наблюдение, а cred că выражает догадку.",
+        "answers": [
+          "Три велосипеда на лестнице"
+        ],
+        "options": [
+          "Три велосипеда на лестнице",
+          "Десять велосипедов во дворе",
+          "Пустой двор"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вставь предлог после de acord. Согласись только с частью предложения.",
+        "ro": "Sunt parțial de acord cu propunerea ta.",
+        "ru": "Я отчасти согласен с твоим предложением.",
+        "why": "После de acord поставь cu, чтобы уточнить, с чем ты согласен.",
+        "text": "Sunt parțial de acord ___ propunerea ta.",
+        "answers": [
+          "cu"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Признай один довод и добавь свой.",
+        "ro": "Ai dreptate că e ieftin, dar suportul e prea mic.",
+        "ru": "Ты прав, что это дёшево, но стойка слишком маленькая.",
+        "why": "Часть с că уточняет, с чем ты согласен.",
+        "tiles": [
+          "Ai dreptate",
+          "că e ieftin,",
+          "dar suportul",
+          "e prea mic."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Eu aș lăsa bicicletele în hol. Tu ce zici?",
+      "translation": "Я бы оставил велосипеды в холле. Что скажешь?",
+      "ask": "Признай одно удобство и предложи другое место.",
+      "sample": "Da, e comod, dar holul e îngust. Propun să folosim curtea.",
+      "meaning": "Да, это удобно, но холл узкий. Предлагаю использовать двор."
+    }
+  },
+  {
+    "id": "wb-b1-31",
+    "level": "B1",
+    "chapter": "G.B1.31",
+    "title": "Договорись о дате репетиции",
+    "topic": "Сомнение и выбор",
+    "rule": "Назови автора идеи словами la propunerea Anei — «по предложению Аны». Если сомневаешься, скажи nu sunt sigur că — «я не уверен, что». Обозначь, чего ждёшь, через până nu aflăm — «пока не узнаем».",
+    "examples": [
+      {
+        "ro": "La propunerea lui Vlad, repetăm în sala mică.",
+        "ru": "По предложению Влада репетируем в малом зале."
+      },
+      {
+        "ro": "Aș prefera să așteptăm răspunsul trupei.",
+        "ru": "Я бы предпочёл дождаться ответа группы."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Предложи всей группе попробовать другой вариант.",
+        "ro": "Ce-ar fi să încercăm și duminică?",
+        "ru": "Может, попробуем ещё и в воскресенье?",
+        "why": "Ce-ar fi să смягчает предложение, а încercăm включает всех.",
+        "text": "Ce-ar fi ___ și duminică?",
+        "answers": [
+          "să încercăm"
+        ],
+        "options": [
+          "să încercăm",
+          "că încercăm",
+          "să încerci"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кому принадлежала идея репетировать по утрам?",
+        "ro": "Ideea de a repeta dimineața a fost a Danei. Eu am găsit doar sala.",
+        "ru": "Утреннюю репетицию предложила Дана. Я только нашёл зал.",
+        "why": "A Danei указывает, кому принадлежала идея.",
+        "answers": [
+          "Дана"
+        ],
+        "options": [
+          "Дана",
+          "Говорящий",
+          "Хозяин зала"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Дай совет одному музыканту с глаголом a veni.",
+        "ro": "Îți recomand să vii înainte de opt.",
+        "ru": "Советую тебе прийти до восьми.",
+        "why": "Îți указывает на одного собеседника. Для tu после să нужна форма vii с двумя i.",
+        "text": "Îți recomand să ___ înainte de opt.",
+        "answers": [
+          "vii"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Вырази сомнение насчёт зала.",
+        "ro": "Nu sunt sigur că sala mai e liberă.",
+        "ru": "Я не уверен, что зал ещё свободен.",
+        "why": "После sigur că назови то, в чём сомневаешься.",
+        "tiles": [
+          "Nu sunt",
+          "sigur că",
+          "sala mai",
+          "e liberă."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Поддержи только часть плана.",
+        "ro": "Sunt de acord doar cu ora, nu și cu ziua.",
+        "ru": "Я согласен только со временем, но не с днём.",
+        "why": "Doar ограничивает согласие одним пунктом.",
+        "text": "Sunt de acord ___ ora, nu și cu ziua.",
+        "answers": [
+          "doar cu"
+        ],
+        "options": [
+          "doar cu",
+          "inclusiv cu",
+          "în loc de"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Когда группа примет решение?",
+        "ro": "Nu stabilim data până nu aflăm dacă poate veni și Dan.",
+        "ru": "Мы не выберем дату, пока не узнаем, сможет ли прийти и Дан.",
+        "why": "Până nu aflăm указывает, какой информации пока нет.",
+        "answers": [
+          "Когда узнает планы Дана"
+        ],
+        "options": [
+          "Когда узнает планы Дана",
+          "После репетиции",
+          "Когда оплатит зал"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вырази твёрдое намерение от лица девушки. Измени hotărât.",
+        "ro": "Sunt hotărâtă să cânt cu voi.",
+        "ru": "Я твёрдо решила петь с вами.",
+        "why": "Для одной девушки добавь к hotărât окончание -ă.",
+        "text": "Sunt ___ să cânt cu voi.",
+        "answers": [
+          "hotărâtă"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери ответ с предпочтением.",
+        "ro": "Dacă pot alege, aș prefera să repetăm seara.",
+        "ru": "Если можно выбрать, я бы предпочёл репетировать вечером.",
+        "why": "Aș prefera вводит желаемый вариант с să.",
+        "tiles": [
+          "Dacă pot alege,",
+          "aș prefera",
+          "să repetăm",
+          "seara."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Rezervăm sala pentru vineri?",
+      "translation": "Бронируем зал на пятницу?",
+      "ask": "Скажи, что поддерживаешь в плане и чьего ответа ждёшь.",
+      "sample": "Îmi convine sala, dar aș aștepta să răspundă și Dana.",
+      "meaning": "Зал меня устраивает, но я бы подождал, пока ответит и Дана."
+    }
+  },
+  {
+    "id": "wb-b1-30",
+    "level": "B1",
+    "chapter": "G.B1.30",
+    "title": "Проверь письмо о поездке класса",
+    "topic": "Буквы, дефисы и запятые",
+    "rule": "Сравни doi copii — «двое детей» и copiii noștri — «наши дети». В форме s-au întâlnit — «они встретились» нужен дефис. Пиши названия городов с большой буквы, а месяцы и языки с маленькой, как во фразе Pe 2 mai avem un tur în română la Brașov — «2 мая у нас экскурсия на румынском в Брашове».",
+    "examples": [
+      {
+        "ro": "Dragi părinți, vă rog să confirmați ora.",
+        "ru": "Дорогие родители, прошу вас подтвердить время."
+      },
+      {
+        "ro": "Copiii au primit programul. L-ați citit și voi?",
+        "ru": "Дети получили программу. Вы тоже её прочитали?"
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Выбери начало письма о детях из нашего класса.",
+        "ro": "Copiii noștri s-au înscris pentru excursie.",
+        "ru": "Наши дети записались на экскурсию.",
+        "why": "Перед noștri здесь нужны три i. В s-au дефис соединяет две части глагольной формы.",
+        "text": "___ înscris pentru excursie.",
+        "answers": [
+          "Copiii noștri s-au"
+        ],
+        "options": [
+          "Copiii noștri s-au",
+          "Copii noștri s-au",
+          "Copiii noștri sau"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кому адресована просьба в письме?",
+        "ro": "Dragi profesori, vă rog să le trimiteți părinților traseul.",
+        "ru": "Дорогие учителя, прошу вас отправить родителям маршрут.",
+        "why": "Обращение dragi profesori называет адресатов, родители получат маршрут.",
+        "answers": [
+          "Учителям"
+        ],
+        "options": [
+          "Учителям",
+          "Родителям",
+          "Детям"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вставь форму a putea для обращения на «вы» в настоящем времени.",
+        "ro": "Doamnă profesoară, puteți veni cu noi?",
+        "ru": "Госпожа учительница, вы можете поехать с нами?",
+        "why": "Вежливому обращению к одному человеку соответствует puteți.",
+        "text": "Doamnă profesoară, ___ veni cu noi?",
+        "answers": [
+          "puteți"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Отдели просьбу от вопроса.",
+        "ro": "Trimiteți lista până joi. Cine mai are nevoie de bilet?",
+        "ru": "Пришлите список до четверга. Кому ещё нужен билет?",
+        "why": "Точка закрывает просьбу, а с cine начинается вопрос.",
+        "tiles": [
+          "Trimiteți lista",
+          "până joi.",
+          "Cine mai",
+          "are nevoie de bilet?"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Проверь запятую, название города и месяц.",
+        "ro": "Dacă plecăm din București pe 2 mai, ajungem la timp?",
+        "ru": "Если мы выедем из Бухареста 2 мая, мы успеем?",
+        "why": "После всей начальной части с dacă ставь запятую. București пишется с большой буквы, mai с маленькой.",
+        "text": "___ ajungem la timp?",
+        "answers": [
+          "Dacă plecăm din București pe 2 mai,"
+        ],
+        "options": [
+          "Dacă plecăm din București pe 2 mai,",
+          "Dacă plecăm din bucurești pe 2 Mai,",
+          "Dacă, plecăm din București pe 2 mai"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "О чём автор спрашивает после сообщения?",
+        "ro": "Ghidul vorbește română. Aveți nevoie și de traducere?",
+        "ru": "Гид говорит по-румынски. Вам нужен ещё и перевод?",
+        "why": "Первое предложение сообщает факт, а aveți nevoie открывает вопрос.",
+        "answers": [
+          "Нужен ли перевод"
+        ],
+        "options": [
+          "Нужен ли перевод",
+          "Говорит ли гид по-румынски",
+          "Кто встретит группу"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Поставь a avea в настоящем времени для одного друга.",
+        "ro": "Mihai, tu ai lista copiilor?",
+        "ru": "Михай, у тебя есть список детей?",
+        "why": "После обращения через запятую стоит tu, поэтому нужна форма ai.",
+        "text": "Mihai, tu ___ lista copiilor?",
+        "answers": [
+          "ai"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери фразу с обращением и противопоставлением.",
+        "ro": "Ana, am primit harta, dar nu găsesc adresa.",
+        "ru": "Ана, я получил карту, но не могу найти адрес.",
+        "why": "Первая запятая отделяет имя, вторая стоит перед dar.",
+        "tiles": [
+          "Ana,",
+          "am primit harta,",
+          "dar nu găsesc",
+          "adresa."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Ce să le scriu părinților despre plecare?",
+      "translation": "Что мне написать родителям об отъезде?",
+      "ask": "Продиктуй обращение, время сбора и отдельный вопрос о билетах.",
+      "sample": "Dragi părinți, ne vedem la șapte. Aveți biletele?",
+      "meaning": "Дорогие родители, увидимся в семь. Билеты у вас?"
+    }
+  },
+  {
+    "id": "wb-b1-32",
+    "level": "B1",
+    "chapter": "G.B1.32",
+    "title": "Поддержи подругу после собеседования",
+    "topic": "Чувства и реакция",
+    "rule": "На плохую новость можно ответить îmi pare rău — «мне жаль». Для сильного чувства подойдёт extrem de tristă — «очень грустная». Говори о впечатлении через mi s-a părut — «мне показалось».",
+    "examples": [
+      {
+        "ro": "Îmi pare rău. Știu cât de tare îți doreai acest post.",
+        "ru": "Мне жаль. Знаю, как сильно ты хотела получить эту должность."
+      },
+      {
+        "ro": "Mi s-a părut atentă la ce spuneai.",
+        "ru": "Мне показалось, что она внимательно тебя слушала."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Поддержи подругу, которая боится новой попытки.",
+        "ro": "Am încredere în tine. Știu cât ai muncit.",
+        "ru": "Я в тебя верю. Я знаю, сколько ты трудилась.",
+        "why": "Încredere în tine передаёт веру в силы подруги.",
+        "text": "___. Știu cât ai muncit.",
+        "answers": [
+          "Am încredere în tine"
+        ],
+        "options": [
+          "Am încredere în tine",
+          "Nu mă bazez pe tine",
+          "Nu am timp de tine"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что больше всего задело девушку?",
+        "ro": "Am fost puțin dezamăgită de rezultat, dar m-a durut enorm că au râs de mine.",
+        "ru": "Результат меня немного разочаровал, но мне было ужасно обидно, что надо мной смеялись.",
+        "why": "Сравни puțin и enorm по силе чувства.",
+        "answers": [
+          "Насмешки"
+        ],
+        "options": [
+          "Насмешки",
+          "Сам результат",
+          "Долгое ожидание"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вставь предлог из шести букв, чтобы поблагодарить за поддержку.",
+        "ro": "Îți mulțumesc pentru sprijin.",
+        "ru": "Спасибо тебе за поддержку.",
+        "why": "Pentru вводит повод для благодарности.",
+        "text": "Îți mulțumesc ___ sprijin.",
+        "answers": [
+          "pentru"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Предложи выслушать подругу.",
+        "ro": "Dacă vrei să vorbești, sunt aici să te ascult.",
+        "ru": "Если хочешь поговорить, я готов тебя выслушать.",
+        "why": "Dacă vrei оставляет подруге выбор.",
+        "tiles": [
+          "Dacă vrei",
+          "să vorbești,",
+          "sunt aici",
+          "să te ascult."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Опиши впечатление от поведения директора.",
+        "ro": "Directorul mi s-a părut cam rece.",
+        "ru": "Директор показался мне немного холодным.",
+        "why": "Mi s-a părut передаёт личное впечатление, cam смягчает оценку.",
+        "text": "Directorul ___ cam rece.",
+        "answers": [
+          "mi s-a părut"
+        ],
+        "options": [
+          "mi s-a părut",
+          "mi-a părut rău",
+          "mi-a plăcut"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Какой поступок запомнился подруге?",
+        "ro": "Doamna de la recepție a fost tare drăguță. M-a condus până la lift.",
+        "ru": "Сотрудница на стойке регистрации была очень мила. Она проводила меня до лифта.",
+        "why": "M-a condus означает, что сотрудница прошла вместе с ней.",
+        "answers": [
+          "Проводила до лифта"
+        ],
+        "options": [
+          "Проводила до лифта",
+          "Позвонила директору",
+          "Предложила воды"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Согласуй emoționat с подругой Аной.",
+        "ro": "Ana era atât de emoționată, încât îi tremurau mâinile.",
+        "ru": "Ана так волновалась, что у неё дрожали руки.",
+        "why": "Форма emoționată относится к Ане. Atât de указывает на силу волнения.",
+        "text": "Ana era atât de ___, încât îi tremurau mâinile.",
+        "answers": [
+          "emoționată"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Поблагодари за то, что тебя не торопили.",
+        "ro": "Îți mulțumesc că mi-ai dat timp să mă liniștesc.",
+        "ru": "Спасибо, что дал мне время успокоиться.",
+        "why": "После mulțumesc că назови поступок собеседника.",
+        "tiles": [
+          "Îți mulțumesc",
+          "că mi-ai dat",
+          "timp să mă",
+          "liniștesc."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "N-am trecut de interviu și mi-e rușine să le spun alor mei.",
+      "translation": "Я не прошла собеседование, и мне стыдно сказать об этом родным.",
+      "ask": "Вырази сочувствие и предложи конкретную помощь без давления.",
+      "sample": "Îmi pare rău. Dacă vrei, putem să-i sunăm împreună.",
+      "meaning": "Мне жаль. Если хочешь, можем позвонить им вместе."
+    }
+  },
+  {
+    "id": "wb-b1-23",
+    "level": "B1",
+    "chapter": "G.B1.23",
+    "title": "Распредели роли на книжной ярмарке",
+    "topic": "Однокоренные слова",
+    "rule": "Сравни organizăm — «мы организуем», organizarea — «организация» и organizatorul — «организатор». Когда описываешь результат, согласуй признак с предметом, как в standuri bine organizate — «хорошо организованные стенды».",
+    "examples": [
+      {
+        "ro": "Organizarea târgului începe în martie.",
+        "ru": "Подготовка ярмарки начинается в марте."
+      },
+      {
+        "ro": "Organizatorii caută voluntari în București.",
+        "ru": "Организаторы ищут волонтёров в Бухаресте."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Назови человека, который ведёт встречу.",
+        "ro": "Prezentatorul îi invită pe autori pe scenă.",
+        "ru": "Ведущий приглашает авторов на сцену.",
+        "why": "По суффиксу -tor можно узнать название человека, который ведёт программу.",
+        "text": "___ îi invită pe autori pe scenă.",
+        "answers": [
+          "Prezentatorul"
+        ],
+        "options": [
+          "Prezentatorul",
+          "Prezentarea",
+          "Prezentat"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Чем займётся Ирина?",
+        "ro": "Irina nu participă la discuție. Se ocupă de organizarea ei.",
+        "ru": "Ирина не участвует в дискуссии. Она занимается её организацией.",
+        "why": "Organizarea называет работу по подготовке встречи.",
+        "answers": [
+          "Организацией дискуссии"
+        ],
+        "options": [
+          "Организацией дискуссии",
+          "Выступлением",
+          "Продажей книг"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Поставь a organiza в настоящем времени для noi.",
+        "ro": "Noi organizăm un schimb de cărți.",
+        "ru": "Мы организуем обмен книгами.",
+        "why": "Для noi глагол a organiza получает окончание -ăm.",
+        "text": "Noi ___ un schimb de cărți.",
+        "answers": [
+          "organizăm"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Опиши результат работы команды.",
+        "ro": "Întâlnirea cu cititorii a fost bine organizată.",
+        "ru": "Встреча с читателями была хорошо организована.",
+        "why": "Organizată согласуется с întâlnirea.",
+        "tiles": [
+          "Întâlnirea",
+          "cu cititorii",
+          "a fost bine",
+          "organizată."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Назови само действие при входе на ярмарку.",
+        "ro": "Verificarea biletelor durează puțin.",
+        "ru": "Проверка билетов занимает немного времени.",
+        "why": "Verificarea называет действие, а biletelor уточняет, что именно проверяют.",
+        "text": "___ biletelor durează puțin.",
+        "answers": [
+          "Verificarea"
+        ],
+        "options": [
+          "Verificarea",
+          "Verificăm",
+          "Verificat"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кого ещё ищут на ярмарку?",
+        "ro": "Avem deja traducerea poveștii, dar căutăm un cititor care să o citească pe scenă.",
+        "ru": "У нас уже есть перевод рассказа, но мы ищем чтеца, который прочитает его на сцене.",
+        "why": "Cititor обозначает человека, а citească передаёт действие.",
+        "answers": [
+          "Чтеца"
+        ],
+        "options": [
+          "Чтеца",
+          "Переводчика",
+          "Автора"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Согласуй prezentat со словом cărțile.",
+        "ro": "Cărțile prezentate azi se vând la intrare.",
+        "ru": "Книги, представленные сегодня, продаются у входа.",
+        "why": "К нескольким книгам относится форма prezentate.",
+        "text": "Cărțile ___ azi se vând la intrare.",
+        "answers": [
+          "prezentate"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери вопрос об ответственных.",
+        "ro": "Cine sunt organizatorii acestui târg?",
+        "ru": "Кто организаторы этой ярмарки?",
+        "why": "После sunt нужно название людей во множественном числе.",
+        "tiles": [
+          "Cine sunt",
+          "organizatorii",
+          "acestui târg?"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Tu ce faci la târg?",
+      "translation": "А ты чем занимаешься на ярмарке?",
+      "ask": "Назови свою роль и опиши действие словом с тем же корнем.",
+      "sample": "Sunt traducător. Traduc întrebările publicului.",
+      "meaning": "Я переводчик. Перевожу вопросы из зала."
+    }
+  },
+  {
+    "id": "wb-b1-24",
+    "level": "B1",
+    "chapter": "G.B1.24",
+    "title": "Подай заявку в клуб любителей кино",
+    "topic": "Устойчивые сочетания",
+    "rule": "Запоминай сочетания целиком. По-румынски iei o decizie значит «принимаешь решение», faci o cerere — «составляешь заявление», а depui actele — «подаёшь документы». Сравни particip la — «участвую в» и fac parte din — «вхожу в состав».",
+    "examples": [
+      {
+        "ro": "Am luat decizia de a intra în club.",
+        "ru": "Я решил вступить в клуб."
+      },
+      {
+        "ro": "Am făcut o cerere pentru două locuri.",
+        "ru": "Я составил заявление на два места."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Скажи, что сдаёшь документы.",
+        "ro": "Mâine depun documentele la sediul clubului.",
+        "ru": "Завтра я подам документы в офис клуба.",
+        "why": "Depun подходит для передачи документов на рассмотрение.",
+        "text": "Mâine ___ documentele la sediul clubului.",
+        "answers": [
+          "depun"
+        ],
+        "options": [
+          "depun",
+          "particip",
+          "fac parte"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что уже сделал кандидат?",
+        "ro": "Am completat cererea, dar n-am depus-o încă.",
+        "ru": "Я заполнил заявление, но пока его не подал.",
+        "why": "Completat означает заполнение. Отрицание перед depus исключает подачу.",
+        "answers": [
+          "Заполнил заявление"
+        ],
+        "options": [
+          "Заполнил заявление",
+          "Сдал заявление",
+          "Получил ответ"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Восстанови предлог после a participa.",
+        "ro": "Pot participa la prima întâlnire?",
+        "ru": "Могу я участвовать в первой встрече?",
+        "why": "Событие после particip вводится через la.",
+        "text": "Pot participa ___ prima întâlnire?",
+        "answers": [
+          "la"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Сообщи, кто входит в команду.",
+        "ro": "Și sora mea face parte din echipa clubului.",
+        "ru": "Моя сестра тоже входит в команду клуба.",
+        "why": "Face parte din говорит о составе команды.",
+        "tiles": [
+          "Și sora mea",
+          "face parte",
+          "din echipa",
+          "clubului."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Назови ответственного за билеты.",
+        "ro": "Cine răspunde de bilete?",
+        "ru": "Кто отвечает за билеты?",
+        "why": "В сочетании a răspunde de речь об обязанности.",
+        "text": "Cine răspunde ___ bilete?",
+        "answers": [
+          "de"
+        ],
+        "options": [
+          "de",
+          "din",
+          "cu"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Какую обязанность взял на себя Дан?",
+        "ro": "Dan ia parte la discuții, dar răspunde doar de sunet.",
+        "ru": "Дан участвует в обсуждениях, но отвечает только за звук.",
+        "why": "Ia parte la означает участие, а răspunde de указывает на обязанность.",
+        "answers": [
+          "Следить за звуком"
+        ],
+        "options": [
+          "Следить за звуком",
+          "Вести обсуждения",
+          "Проверять билеты"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Поставь a lua в настоящем времени для ei.",
+        "ro": "Când iau ei o decizie?",
+        "ru": "Когда они примут решение?",
+        "why": "Для ei выбирай форму iau в сочетании с o decizie.",
+        "text": "Când ___ ei o decizie?",
+        "answers": [
+          "iau"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Попроси разрешения составить заявление на месте.",
+        "ro": "Aș putea să fac o cerere chiar aici?",
+        "ru": "Могу я составить заявление прямо здесь?",
+        "why": "После aș putea ставь să fac, затем название документа.",
+        "tiles": [
+          "Aș putea",
+          "să fac",
+          "o cerere chiar aici?"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Vrei doar să vezi filme sau intri în echipă?",
+      "translation": "Ты хочешь только смотреть фильмы или войдёшь в команду?",
+      "ask": "Скажи, что хочешь войти в команду, и предложи взять на себя одну задачу.",
+      "sample": "Vreau să fac parte din echipă. Pot să răspund de bilete.",
+      "meaning": "Я хочу войти в команду. Могу отвечать за билеты."
+    }
+  },
+  {
+    "id": "wb-b1-25",
+    "level": "B1",
+    "chapter": "G.B1.25",
+    "title": "Уточни по телефону условия ремонта",
+    "topic": "Уточнение и поправка",
+    "rule": "Если не расслышал, скажи n-am auzit — «я не расслышал». О смысле спроси ce înseamnă — «что значит». Собственную ошибку поправь словами voiam să spun — «я хотел сказать».",
+    "examples": [
+      {
+        "ro": "N-am auzit ultima cifră din numărul comenzii.",
+        "ru": "Я не расслышал последнюю цифру номера заказа."
+      },
+      {
+        "ro": "Am spus joi? Scuze, voiam să spun vineri.",
+        "ru": "Я сказал «в четверг»? Извините, я хотел сказать «в пятницу»."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Спроси о значении незнакомого слова.",
+        "ro": "Ce înseamnă „manoperă”?",
+        "ru": "Что означает слово «manoperă»?",
+        "why": "Ce înseamnă помогает узнать значение слова. В смете manoperă означает стоимость работы мастера.",
+        "text": "Ce ___ „manoperă”?",
+        "answers": [
+          "înseamnă"
+        ],
+        "options": [
+          "înseamnă",
+          "se aude",
+          "repetați"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что именно клиент не расслышал?",
+        "ro": "Am auzit că veniți marți, dar n-am prins ora.",
+        "ru": "Я расслышал, что вы придёте во вторник, но не уловил время.",
+        "why": "N-am prins ora указывает на одну пропущенную деталь.",
+        "answers": [
+          "Час визита"
+        ],
+        "options": [
+          "Час визита",
+          "День визита",
+          "Цену"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Попроси повторить цену на «вы». Используй a repeta после să.",
+        "ro": "Puteți să repetați prețul, vă rog?",
+        "ru": "Повторите цену, пожалуйста.",
+        "why": "Форма repetați соответствует вежливому puteți.",
+        "text": "Puteți să ___ prețul, vă rog?",
+        "answers": [
+          "repetați"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Проверь, правильно ли понял сумму.",
+        "ro": "Dacă am înțeles bine, totalul este de trei sute de lei?",
+        "ru": "Если я правильно понял, всего триста леев?",
+        "why": "Сначала оговори, что проверяешь понимание, затем повтори сумму.",
+        "tiles": [
+          "Dacă am",
+          "înțeles bine,",
+          "totalul este",
+          "de trei sute de lei?"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Поправь собственную оговорку.",
+        "ro": "Nu frigiderul, ci mașina de spălat.",
+        "ru": "Не холодильник, а стиральную машину.",
+        "why": "В паре nu… ci второе название заменяет первое.",
+        "text": "Nu frigiderul, ___ mașina de spălat.",
+        "answers": [
+          "ci"
+        ],
+        "options": [
+          "ci",
+          "deci",
+          "fiindcă"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что на самом деле просит клиент?",
+        "ro": "Nu vă cer să schimbați piesa acum. Vreau doar să știu cât ar costa.",
+        "ru": "Я не прошу вас сейчас менять деталь. Хочу только узнать, сколько это стоило бы.",
+        "why": "После vreau doar клиент уточняет своё намерение.",
+        "answers": [
+          "Назвать цену"
+        ],
+        "options": [
+          "Назвать цену",
+          "Заменить деталь",
+          "Отменить заказ"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Исправь номер квартиры с помощью a spune после voiam să.",
+        "ro": "Am zis opt, dar voiam să spun optsprezece.",
+        "ru": "Я сказал «восемь», но хотел сказать «восемнадцать».",
+        "why": "Говорящий исправляет себя, поэтому нужна форма для eu.",
+        "text": "Am zis opt, dar voiam să ___ optsprezece.",
+        "answers": [
+          "spun"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Уточни, включена ли работа в цену.",
+        "ro": "Când spuneți „preț final”, includeți și manopera?",
+        "ru": "Когда вы говорите «окончательная цена», вы включаете и стоимость работы?",
+        "why": "Сначала повтори слова мастера, затем спроси о составе цены.",
+        "tiles": [
+          "Când spuneți",
+          "„preț final”,",
+          "includeți și",
+          "manopera?"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Vă trec pe listă pentru luni?",
+      "translation": "Записать вас на понедельник?",
+      "ask": "Объясни, что пока хотел узнать только цену, и переспроси сумму.",
+      "sample": "De fapt, voiam doar să aflu prețul. Ați spus două sute de lei?",
+      "meaning": "Вообще-то я хотел только узнать цену. Вы сказали двести леев?"
+    }
+  },
+  {
+    "id": "wb-b1-26",
+    "level": "B1",
+    "chapter": "G.B1.26",
+    "title": "Передай просьбу друга в пункте проката",
+    "topic": "Описание и чужая просьба",
+    "rule": "Забыл название вещи — скажи obiectul cu care… — «предмет, которым…». Для назначения подойдёт servește la — «служит для». Различай mă roagă să — «просит меня» и crede că — «думает, что».",
+    "examples": [
+      {
+        "ro": "Caut locul unde se închiriază biciclete.",
+        "ru": "Я ищу место, где дают велосипеды напрокат."
+      },
+      {
+        "ro": "Paul mă roagă să întreb dacă aveți căști.",
+        "ru": "Паул просит меня спросить, есть ли у вас шлемы."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Опиши замок через его применение.",
+        "ro": "Îmi trebuie ceva cu care să leg bicicleta.",
+        "ru": "Мне нужно что-нибудь, чем можно пристегнуть велосипед.",
+        "why": "Cu care указывает на средство для действия.",
+        "text": "Îmi trebuie ceva ___ să leg bicicleta.",
+        "answers": [
+          "cu care"
+        ],
+        "options": [
+          "cu care",
+          "unde",
+          "pe cine"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что друг попросил узнать?",
+        "ro": "Mara crede că prima oră e gratuită. M-a rugat să verific dacă se poate plăti cu cardul.",
+        "ru": "Мара думает, что первый час бесплатный. Она попросила меня проверить, можно ли платить картой.",
+        "why": "Просьба начинается с m-a rugat, до этого звучит предположение.",
+        "answers": [
+          "Можно ли платить картой"
+        ],
+        "options": [
+          "Можно ли платить картой",
+          "Бесплатный ли первый час",
+          "Есть ли свободный велосипед"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вставь предлог из двух букв после servește перед названием действия.",
+        "ro": "Pompa servește la umflarea roților.",
+        "ru": "Насос нужен для накачивания колёс.",
+        "why": "Перед названием действия здесь используй la.",
+        "text": "Pompa servește ___ umflarea roților.",
+        "answers": [
+          "la"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Передай вопрос о возврате.",
+        "ro": "Prietenul meu vrea să știe unde poate lăsa bicicleta.",
+        "ru": "Мой друг хочет узнать, где можно оставить велосипед.",
+        "why": "После vrea să știe сохрани вопросительное слово unde.",
+        "tiles": [
+          "Prietenul meu",
+          "vrea să știe",
+          "unde poate",
+          "lăsa bicicleta."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Передай догадку без обещания.",
+        "ro": "Ana crede că mai sunt două locuri.",
+        "ru": "Ана думает, что есть ещё два места.",
+        "why": "Crede că передаёт мнение Аны без гарантии.",
+        "text": "Ana ___ mai sunt două locuri.",
+        "answers": [
+          "crede că"
+        ],
+        "options": [
+          "crede că",
+          "garantează că",
+          "cere să"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Какой предмет описывает посетитель?",
+        "ro": "Aveți chestia aceea pe care o pun pe cap înainte să plec cu bicicleta?",
+        "ru": "У вас есть та штука, которую я надеваю на голову перед поездкой на велосипеде?",
+        "why": "Pe cap указывает, куда надевают вещь.",
+        "answers": [
+          "Шлем"
+        ],
+        "options": [
+          "Шлем",
+          "Насос",
+          "Замок"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Поставь a întreba после mă roagă să от лица говорящего.",
+        "ro": "Dan mă roagă să întreb cât costă o oră.",
+        "ru": "Дан просит меня спросить, сколько стоит час.",
+        "why": "Mă указывает, что спрашивать буду я.",
+        "text": "Dan mă roagă să ___ cât costă o oră.",
+        "answers": [
+          "întreb"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Объясни, для чего нужна корзина.",
+        "ro": "Aș vrea un coș în care să pun rucsacul.",
+        "ru": "Я бы хотел корзину, в которую смогу положить рюкзак.",
+        "why": "În care связывает корзину с тем, что будет внутри.",
+        "tiles": [
+          "Aș vrea",
+          "un coș",
+          "în care să pun",
+          "rucsacul."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Ce vrea să afle colega ta?",
+      "translation": "Что хочет узнать твоя коллега?",
+      "ask": "Передай её вопрос о вещи для накачивания колёс, не называя саму вещь.",
+      "sample": "Vrea să știe dacă aveți ceva cu care să umfle roțile.",
+      "meaning": "Она хочет узнать, есть ли у вас что-нибудь, чем можно накачать колёса."
+    }
+  },
+  {
+    "id": "wb-b1-33",
+    "level": "B1",
+    "chapter": "G.B1.33",
+    "title": "Объясни, как пользоваться принтером",
+    "topic": "Проверка понимания",
+    "rule": "Опиши сходство словами seamănă cu — «похоже на». Проверь пересказ через dacă am înțeles bine — «если я правильно понял». Если шаг неясен, попроси пример словами poți da un exemplu? — «можешь привести пример?»",
+    "examples": [
+      {
+        "ro": "Butonul seamănă cu o săgeată.",
+        "ru": "Кнопка похожа на стрелку."
+      },
+      {
+        "ro": "Dacă am înțeles bine, întâi aleg formatul.",
+        "ru": "Если я правильно понял, сначала я выбираю формат."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Уточни, какой значок имеет в виду коллега.",
+        "ro": "Te referi la semnul de lângă ceas?",
+        "ru": "Ты имеешь в виду значок рядом с часами?",
+        "why": "В сочетании a se referi la перед предметом нужен la.",
+        "text": "Te referi ___ semnul de lângă ceas?",
+        "answers": [
+          "la"
+        ],
+        "options": [
+          "la",
+          "din",
+          "pe"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Какую ошибку исправляет коллега?",
+        "ro": "Ai înțeles bine prima parte, dar hârtia se pune jos, nu sus.",
+        "ru": "Ты правильно понял первую часть, но бумагу кладут внизу, не наверху.",
+        "why": "После dar уточняют место словами jos и sus.",
+        "answers": [
+          "Куда класть бумагу"
+        ],
+        "options": [
+          "Куда класть бумагу",
+          "Как открыть файл",
+          "Когда включать принтер"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Восстанови предлог сравнения после seamănă.",
+        "ro": "Piesa asta seamănă cu un sertar.",
+        "ru": "Эта деталь похожа на ящик.",
+        "why": "Сходство с другим предметом выражает seamănă cu.",
+        "text": "Piesa asta seamănă ___ un sertar.",
+        "answers": [
+          "cu"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Проверь последовательность действий.",
+        "ro": "Deci deschid capacul și abia apoi scot foaia?",
+        "ru": "Значит, я открываю крышку и только потом достаю лист?",
+        "why": "Abia apoi значит «только потом». Сначала открой крышку и лишь затем достань лист.",
+        "tiles": [
+          "Deci deschid capacul",
+          "și abia",
+          "apoi scot",
+          "foaia?"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Добавь конкретный пример формата.",
+        "ro": "Alege un format, de exemplu A4.",
+        "ru": "Выбери формат, например А4.",
+        "why": "После de exemplu назван один из возможных форматов.",
+        "text": "Alege un format, ___ A4.",
+        "answers": [
+          "de exemplu"
+        ],
+        "options": [
+          "de exemplu",
+          "în schimb",
+          "din cauza"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что автору стоит добавить в инструкцию?",
+        "ro": "Textul e clar, dar la pasul doi ar prinde bine o poză cu butonul verde.",
+        "ru": "Текст понятный, но на втором шаге пригодилась бы фотография зелёной кнопки.",
+        "why": "Ar prinde bine выражает пожелание, а o poză называет нужное дополнение.",
+        "answers": [
+          "Фото кнопки"
+        ],
+        "options": [
+          "Фото кнопки",
+          "Номер модели",
+          "Размер бумаги"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Попроси коллегу уточнить шаг с глаголом a explica после să.",
+        "ro": "Poți să explici mai clar ultimul pas?",
+        "ru": "Можешь понятнее объяснить последний шаг?",
+        "why": "К poți подходит форма să explici для tu.",
+        "text": "Poți să ___ mai clar ultimul pas?",
+        "answers": [
+          "explici"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Свяжи совет с его причиной.",
+        "ro": "Nu se vede unde e butonul, așa că adaugă o fotografie.",
+        "ru": "Не видно, где кнопка, так что добавь фотографию.",
+        "why": "Așa că вводит совет, который следует из проблемы.",
+        "tiles": [
+          "Nu se vede",
+          "unde e butonul,",
+          "așa că adaugă",
+          "o fotografie."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Deci apăs pe butonul roșu?",
+      "translation": "Значит, я нажимаю красную кнопку?",
+      "ask": "Исправь цвет и объясни, на что похожа нужная кнопка.",
+      "sample": "Nu, apasă pe cel verde. Seamănă cu un triunghi.",
+      "meaning": "Нет, нажми зелёную. Она похожа на треугольник."
+    }
+  },
+  {
+    "id": "wb-b1-27",
+    "level": "B1",
+    "chapter": "G.B1.27",
+    "title": "Перескажи объявление о бассейне",
+    "topic": "Источник и оценка",
+    "rule": "Сошлись на текст словами conform anunțului — «согласно объявлению». Свою оценку начни с mi se pare că — «мне кажется, что». Если данных нет, скажи nu se precizează — «не уточняется».",
+    "examples": [
+      {
+        "ro": "Conform anunțului, bazinul se deschide la șase.",
+        "ru": "Согласно объявлению, бассейн открывается в шесть."
+      },
+      {
+        "ro": "Mi se pare că ora e potrivită pentru mine.",
+        "ru": "Мне кажется, это время мне подходит."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Сошлись на опубликованный график.",
+        "ro": "Potrivit programului afișat, vinerea se închide mai devreme.",
+        "ru": "Согласно вывешенному расписанию, по пятницам закрываются раньше.",
+        "why": "Potrivit сочетается с формой programului.",
+        "text": "___ programului afișat, vinerea se închide mai devreme.",
+        "answers": [
+          "Potrivit"
+        ],
+        "options": [
+          "Potrivit",
+          "Din",
+          "În"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что прямо указано в объявлении?",
+        "ro": "Pe afiș scrie că intrarea costă treizeci de lei. Cred că prosopul se plătește separat.",
+        "ru": "На плакате написано, что вход стоит тридцать леев. Думаю, за полотенце платят отдельно.",
+        "why": "Pe afiș scrie că вводит факт из текста, cred că оставляет вторую часть догадкой.",
+        "answers": [
+          "Стоимость входа"
+        ],
+        "options": [
+          "Стоимость входа",
+          "Цена полотенца",
+          "Условия возврата денег"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Измени anunțul после conform.",
+        "ro": "Conform anunțului, copiii intră gratuit.",
+        "ru": "Согласно объявлению, дети проходят бесплатно.",
+        "why": "После conform у anunțul появляется окончание -ului.",
+        "text": "Conform ___, copiii intră gratuit.",
+        "answers": [
+          "anunțului"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Отметь, какой детали не хватает.",
+        "ro": "În text nu se spune cât durează o ședință.",
+        "ru": "В тексте не сказано, сколько длится одно занятие.",
+        "why": "Nu se spune вводит вопрос, оставшийся без ответа.",
+        "tiles": [
+          "În text",
+          "nu se spune",
+          "cât durează",
+          "o ședință."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Ограничь действие скидки одним днём.",
+        "ro": "Reducerea e valabilă numai luni.",
+        "ru": "Скидка действует только в понедельник.",
+        "why": "Numai исключает остальные дни.",
+        "text": "Reducerea e valabilă ___ luni.",
+        "answers": [
+          "numai"
+        ],
+        "options": [
+          "numai",
+          "inclusiv",
+          "și"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что здесь является личной оценкой?",
+        "ro": "Site-ul anunță două ore de înot pe zi. După mine, e prea puțin.",
+        "ru": "На сайте сообщают о двух часах плавания в день. По-моему, этого слишком мало.",
+        "why": "După mine обозначает мнение о длительности.",
+        "answers": [
+          "Двух часов мало"
+        ],
+        "options": [
+          "Двух часов мало",
+          "На плавание отведено два часа",
+          "Занятия проходят ежедневно"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вставь a preciza в настоящем времени после nu se.",
+        "ro": "Nu se precizează dacă trebuie rezervare.",
+        "ru": "Не уточняется, нужна ли бронь.",
+        "why": "В безличной фразе nu se precizează источник оставляет вопрос открытым.",
+        "text": "Nu se ___ dacă trebuie rezervare.",
+        "answers": [
+          "precizează"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Отдели свой вывод от текста.",
+        "ro": "Eu cred că e scump, dar asta e părerea mea.",
+        "ru": "Я думаю, это дорого, но это моё мнение.",
+        "why": "Părerea mea показывает, кому принадлежит оценка.",
+        "tiles": [
+          "Eu cred",
+          "că e scump,",
+          "dar asta e",
+          "părerea mea."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Scrie ceva despre abonamente?",
+      "translation": "Там что-нибудь написано про абонементы?",
+      "ask": "Сошлись на объявление и скажи, что известна только цена одного входа.",
+      "sample": "Potrivit anunțului, o intrare costă treizeci de lei. Nu se spune cât costă un abonament.",
+      "meaning": "Согласно объявлению, один вход стоит тридцать леев. Цена абонемента не указана."
+    }
+  },
+  {
+    "id": "wb-b1-35",
+    "level": "B1",
+    "chapter": "G.B1.35",
+    "title": "Проверь новость о перекрытии улицы",
+    "topic": "Сводка и прогноз",
+    "rule": "Отдели наблюдение strada este închisă — «улица закрыта» от прогноза s-ar putea să se deschidă — «возможно, откроется». Укажи источник словами potrivit aplicației — «по данным приложения». Если ждёшь подтверждения, скажи încă nu știm sigur — «мы пока точно не знаем».",
+    "examples": [
+      {
+        "ro": "Titlul anunță un blocaj în tot cartierul.",
+        "ru": "В заголовке сообщают о пробке во всём районе."
+      },
+      {
+        "ro": "În buletin apare doar o stradă din București.",
+        "ru": "В сводке упоминается лишь одна улица Бухареста."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Сверь пересказ со сводкой «Se circulă doar spre centru».",
+        "ro": "Este închis un singur sens.",
+        "ru": "Движение закрыто в одном направлении.",
+        "why": "Машины едут только к центру. Значит, перекрыто одно направление.",
+        "text": "Este închis ___.",
+        "answers": [
+          "un singur sens"
+        ],
+        "options": [
+          "un singur sens",
+          "tot cartierul",
+          "întregul drum"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кто сообщил о сломанном автобусе?",
+        "ro": "Un șofer a anunțat că s-a stricat un autobuz. Eu am văzut doar coada.",
+        "ru": "Водитель сообщил, что сломался автобус. Я видел только очередь машин.",
+        "why": "Un șofer стоит перед a anunțat и называет источник.",
+        "answers": [
+          "Один из водителей"
+        ],
+        "options": [
+          "Один из водителей",
+          "Сам рассказчик",
+          "Пассажир автобуса"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Поставь aplicația в нужную форму после potrivit.",
+        "ro": "Potrivit aplicației, traficul e lent.",
+        "ru": "По данным приложения, движение медленное.",
+        "why": "Для приложения как источника нужна форма aplicației.",
+        "text": "Potrivit ___, traficul e lent.",
+        "answers": [
+          "aplicației"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Передай прогноз осторожно.",
+        "ro": "S-ar putea să se reia circulația după prânz.",
+        "ru": "Возможно, движение возобновится после обеда.",
+        "why": "S-ar putea să указывает на возможность без обещания.",
+        "tiles": [
+          "S-ar putea",
+          "să se reia",
+          "circulația",
+          "după prânz."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "В приложении написано «În curs de verificare». Уточни статус.",
+        "ro": "Informația se verifică.",
+        "ru": "Сведения проверяют.",
+        "why": "În curs означает, что проверка продолжается.",
+        "text": "Informația ___.",
+        "answers": [
+          "se verifică"
+        ],
+        "options": [
+          "se verifică",
+          "a fost confirmată",
+          "a fost retrasă"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что уже произошло к девяти часам?",
+        "ro": "La nouă, autobuzul era deja la garaj. Strada urma să fie redeschisă la zece.",
+        "ru": "В девять автобус уже был в гараже. Улицу планировали вновь открыть в десять.",
+        "why": "Deja указывает на свершившийся факт, а urma să передаёт план.",
+        "answers": [
+          "Автобус уже был в гараже"
+        ],
+        "options": [
+          "Автобус уже был в гараже",
+          "Улицу открыли",
+          "Пробка исчезла"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Вырази сомнение от лица группы с a ști в настоящем времени.",
+        "ro": "Încă nu știm sigur dacă trece tramvaiul.",
+        "ru": "Мы пока точно не знаем, ходит ли трамвай.",
+        "why": "От лица группы скажи știm, а încă nu отмечает, что ответ пока неизвестен.",
+        "text": "Încă nu ___ sigur dacă trece tramvaiul.",
+        "answers": [
+          "știm"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Исправь пересказ сводки.",
+        "ro": "Buletinul menționează o întârziere, nu anularea cursei.",
+        "ru": "В сводке говорится о задержке, а не об отмене рейса.",
+        "why": "После nu укажи, что ошибочно добавили при пересказе.",
+        "tiles": [
+          "Buletinul menționează",
+          "o întârziere,",
+          "nu anularea",
+          "cursei."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "E sigur că putem trece pe acolo la zece?",
+      "translation": "Мы точно сможем там проехать в десять?",
+      "ask": "Сошлись на прогноз в приложении и оговори, чего пока не знаешь.",
+      "sample": "Aplicația indică ora zece, dar încă nu știm sigur când se deschide strada.",
+      "meaning": "В приложении указано десять часов, но мы ещё точно не знаем, когда откроют улицу."
+    }
+  },
+  {
+    "id": "wb-b1-28",
+    "level": "B1",
+    "chapter": "G.B1.28",
+    "title": "Расскажи, как прошёл сбор одежды",
+    "topic": "Рассказ и следующий шаг",
+    "rule": "Покажи фон через sortam — «я сортировал», а событие через a sosit — «прибыл». Для замысла подойдёт ca să — «чтобы», для результата așa că — «так что». Заверши рассказ предложением propun să — «предлагаю».",
+    "examples": [
+      {
+        "ro": "Sortam hainele când a sosit prima familie.",
+        "ru": "Я сортировал одежду, когда пришла первая семья."
+      },
+      {
+        "ro": "Am adus cutii ca să separăm hainele de pantofi.",
+        "ru": "Я принёс коробки, чтобы отделить одежду от обуви."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Опиши, что происходило в момент звонка.",
+        "ro": "Când a sunat telefonul, eu scriam adresele pe cutii.",
+        "ru": "Когда зазвонил телефон, я писал адреса на коробках.",
+        "why": "Scriam показывает действие в процессе в момент звонка.",
+        "text": "Când a sunat telefonul, eu ___ adresele pe cutii.",
+        "answers": [
+          "scriam"
+        ],
+        "options": [
+          "scriam",
+          "voi scrie",
+          "aș scrie"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Для чего позвали ещё двух соседей?",
+        "ro": "Am chemat încă doi vecini ca să terminăm mai repede, dar tot am stat până seara.",
+        "ru": "Мы позвали ещё двух соседей, чтобы закончить быстрее, но всё равно провозились до вечера.",
+        "why": "Ca să указывает на замысел, а после dar слышен реальный итог.",
+        "answers": [
+          "Чтобы закончить быстрее"
+        ],
+        "options": [
+          "Чтобы закончить быстрее",
+          "Чтобы поработать до вечера",
+          "Чтобы найти коробки"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Передай разовое событие с a ajunge в разговорном прошедшем времени.",
+        "ro": "În timp ce lucram, a ajuns mașina.",
+        "ru": "Пока мы работали, приехала машина.",
+        "why": "К фону lucram добавь событие с a и формой ajuns.",
+        "text": "În timp ce lucram, ___ mașina.",
+        "answers": [
+          "a ajuns"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Соедини причину с результатом.",
+        "ro": "Nu mai aveam cutii, așa că am folosit saci.",
+        "ru": "Коробок больше не было, так что мы использовали мешки.",
+        "why": "Așa că вводит то, что сделали в итоге.",
+        "tiles": [
+          "Nu mai aveam",
+          "cutii, așa că",
+          "am folosit",
+          "saci."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Оговори предел своей оценки.",
+        "ro": "Din câte știu, toate hainele au ajuns la familii.",
+        "ru": "Насколько я знаю, вся одежда дошла до семей.",
+        "why": "Din câte știu ограничивает вывод тем, что известно говорящему.",
+        "text": "___, toate hainele au ajuns la familii.",
+        "answers": [
+          "Din câte știu"
+        ],
+        "options": [
+          "Din câte știu",
+          "Fără îndoială",
+          "În orice caz"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Как команда собирается проверить результат?",
+        "ro": "Cred că ne-am descurcat bine. Propun să sunăm mâine la centru și să întrebăm câte cutii au primit.",
+        "ru": "Думаю, мы хорошо справились. Предлагаю завтра позвонить в центр и спросить, сколько коробок они получили.",
+        "why": "После propun să названы способ проверки и конкретный вопрос.",
+        "answers": [
+          "Позвонить в центр и узнать число коробок"
+        ],
+        "options": [
+          "Позвонить в центр и узнать число коробок",
+          "Пересчитать одежду дома",
+          "Спросить у соседей про мешки"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Предложи всей команде проверить список с a verifica.",
+        "ro": "Propun să verificăm lista împreună.",
+        "ru": "Предлагаю нам вместе проверить список.",
+        "why": "Для совместного шага нужна форма verificăm.",
+        "text": "Propun să ___ lista împreună.",
+        "answers": [
+          "verificăm"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Задай уточняющий вопрос о следующем сборе.",
+        "ro": "Câte cutii ar trebui să pregătim pentru sâmbătă?",
+        "ru": "Сколько коробок нам стоит подготовить к субботе?",
+        "why": "Câte cutii запрашивает число, а ar trebui смягчает вопрос.",
+        "tiles": [
+          "Câte cutii",
+          "ar trebui",
+          "să pregătim",
+          "pentru sâmbătă?"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Cum a mers colecta și ce mai avem de făcut?",
+      "translation": "Как прошёл сбор и что нам ещё нужно сделать?",
+      "ask": "Назови одно событие, оцени итог и задай вопрос о проверке.",
+      "sample": "Am trimis zece cutii. Cred că e un început bun. Cine sună să verifice dacă au ajuns?",
+      "meaning": "Мы отправили десять коробок. Думаю, это хорошее начало. Кто позвонит проверить, дошли ли они?"
+    }
+  },
+  {
+    "id": "wb-b1-34",
+    "level": "B1",
+    "chapter": "G.B1.34",
+    "title": "Согласуй работу на стажировке",
+    "topic": "Обсуждение в команде",
+    "rule": "После перебивания вернись к мысли словами cum spuneam — «как я говорил». Передай слово коллеге через îți dau cuvântul — «передаю тебе слово». Чтобы взять ответственность за свою часть, скажи mă ocup de — «я займусь».",
+    "examples": [
+      {
+        "ro": "Cum spuneam, caut un stagiu plătit în București.",
+        "ru": "Как я говорил, я ищу оплачиваемую стажировку в Бухаресте."
+      },
+      {
+        "ro": "Eu mă ocup de raport. Îți dau cuvântul, Ana.",
+        "ru": "Я займусь отчётом. Передаю тебе слово, Ана."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Выбери вариант для оплачиваемой стажировки во второй половине дня.",
+        "ro": "Am ales programul plătit de după-amiază.",
+        "ru": "Я выбрал оплачиваемую программу во второй половине дня.",
+        "why": "Plătit указывает на оплату, а de după-amiază уточняет время.",
+        "text": "Am ales programul ___.",
+        "answers": [
+          "plătit de după-amiază"
+        ],
+        "options": [
+          "plătit de după-amiază",
+          "plătit de dimineață",
+          "neplătit de după-amiază"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "На какой вопрос ещё нет ответа?",
+        "ro": "Am aflat că începem luni și lucrăm în perechi. Încă așteptăm să ne spună cine ne verifică rapoartele.",
+        "ru": "Мы узнали, что начинаем в понедельник и работаем в парах. Ещё ждём, когда нам скажут, кто проверяет наши отчёты.",
+        "why": "После încă așteptăm названы сведения, которых пока нет.",
+        "answers": [
+          "Кто проверяет отчёты"
+        ],
+        "options": [
+          "Кто проверяет отчёты",
+          "Когда начало",
+          "Будут ли работать в парах"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Возобнови прерванную мысль. Используй a spune в форме для eu на -am.",
+        "ro": "Cum spuneam, nu pot deschide fișierul.",
+        "ru": "Как я говорил, я не могу открыть файл.",
+        "why": "Cum spuneam напоминает о начатой ранее мысли.",
+        "text": "Cum ___, nu pot deschide fișierul.",
+        "answers": [
+          "spuneam"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Смягчи замечание об ошибке.",
+        "ro": "Mi se pare că lipsește o pagină din raport.",
+        "ru": "Мне кажется, в отчёте не хватает страницы.",
+        "why": "Mi se pare că оставляет возможность перепроверить замечание.",
+        "tiles": [
+          "Mi se pare",
+          "că lipsește",
+          "o pagină",
+          "din raport."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Уточни, в чём доверяешь коллеге.",
+        "ro": "Mă bazez pe tine pentru calcule.",
+        "ru": "В расчётах я полагаюсь на тебя.",
+        "why": "После a se baza человек вводится через pe.",
+        "text": "Mă bazez ___ tine pentru calcule.",
+        "answers": [
+          "pe"
+        ],
+        "options": [
+          "pe",
+          "de",
+          "din"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Как разделили работу после ошибки?",
+        "ro": "Am greșit data, așa că refac eu tabelul. Tu verifici cifrele înainte să trimitem raportul.",
+        "ru": "Я ошибся с датой, так что сам переделаю таблицу. Ты проверишь цифры, прежде чем мы отправим отчёт.",
+        "why": "Eu и tu показывают, кто за что отвечает.",
+        "answers": [
+          "Автор ошибки переделает таблицу, коллега проверит цифры"
+        ],
+        "options": [
+          "Автор ошибки переделает таблицу, коллега проверит цифры",
+          "Коллега переделает таблицу, автор проверит цифры",
+          "Оба сразу отправят отчёт"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Скажи от лица команды, что выбора нет. Поставь a avea в настоящем времени.",
+        "ro": "Nu avem de ales, trebuie să refacem pagina.",
+        "ru": "У нас нет выбора, придётся переделать страницу.",
+        "why": "В обороте a nu avea de ales для noi нужна форма avem.",
+        "text": "Nu ___ de ales, trebuie să refacem pagina.",
+        "answers": [
+          "avem"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Попроси слово и пообещай дать высказаться коллеге.",
+        "ro": "Pot să termin ideea? Apoi îți dau cuvântul.",
+        "ru": "Можно я закончу мысль? Потом передам тебе слово.",
+        "why": "Apoi показывает, когда сможет заговорить коллега.",
+        "tiles": [
+          "Pot să termin",
+          "ideea? Apoi",
+          "îți dau",
+          "cuvântul."
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Avem două versiuni ale raportului. Cum procedăm?",
+      "translation": "У нас две версии отчёта. Как поступим?",
+      "ask": "Вернись к своей мысли, назови свою часть работы и передай слово коллеге.",
+      "sample": "Cum spuneam, eu compar cele două versiuni. Dan, îți dau cuvântul.",
+      "meaning": "Как я говорил, я сравню обе версии. Дан, передаю тебе слово."
+    }
+  }
+]

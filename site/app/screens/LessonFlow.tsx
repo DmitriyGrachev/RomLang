@@ -27,6 +27,7 @@ import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
 import {lessonPresentation, lessonQuestion, stressMarker} from '../../lib/course/exercise-presentation.ts';
+import {workbookChapters} from '../../lib/course/workbook-index.ts';
 import {plainAsk, plainChoice, plainTask} from '../../lib/course/plain-task.ts';
 import {lessonHighlights, lessonOutcome, lessonNext, lessonSpeech, lessonDetail, lessonReason, shownLessonAnswer} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
@@ -604,6 +605,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const nextId = lessonNeighbours(route, chapter.id)?.next
     ?? (confirmed && today ? courseContinuation({study: snapshot.study}, today)?.chapter.id : undefined);
   const destination = confirmed && navigate ? lessonNext(chapter, nextId) : undefined;
+  const workbookId = confirmed && navigate ? workbookChapters.get(chapter.id) : undefined;
   const go = (page: string, id: string) => {
     if (!confirmed || !navigate) return;
     if (!keepSummaryCheckpoint) finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
@@ -816,6 +818,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         {status === 'error' && <Button onClick={() => void learning.retry()}>Повторить синхронизацию</Button>}
         {confirmed && navigate && destination?.page !== 'check' &&
           <Button className="rl-lesson-more" onClick={() => go('check', chapter.id)}>Проверить себя</Button>}
+        {workbookId && <Button className="rl-lesson-more" onClick={() => go('workbook', workbookId)}>
+          Задания из тетради
+        </Button>}
         {isPhrase && confirmed && <details>
           <summary>Ещё по теме</summary>
           {chapter.speaking.model && <section className="rl-lesson-scene">

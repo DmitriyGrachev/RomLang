@@ -247,7 +247,7 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
     <button className="rl-path-workbook" type="button" onClick={() => navigate('workbook', level.id)}>
       <NotebookPen size={21} aria-hidden="true" />
       <strong>Рабочая тетрадь</strong>
-      <span>{level.id} · {workbookCount(level.id)} урока</span>
+      <span>{level.id} · {workbookCount(level.id)} уроков</span>
       <ChevronRight size={18} aria-hidden="true" />
     </button>
     <div>

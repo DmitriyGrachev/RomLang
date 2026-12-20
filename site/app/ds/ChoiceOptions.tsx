@@ -25,10 +25,10 @@ export function ChoiceOptions({
     if (!element || checked) return;
 
     const lesson = element.closest<HTMLDialogElement>("dialog.rl-ds-lesson");
-    const scope: HTMLElement = lesson ?? element;
+    const scope = lesson ?? element.closest<HTMLElement>("[data-choice-shortcuts]") ?? element;
     const handleKey = (event: KeyboardEvent) => {
       const target = event.target;
-      if (!(target instanceof Element) || (lesson && target.closest("dialog") !== lesson)) return;
+      if (!(target instanceof Element) || target.closest("dialog") !== element.closest("dialog")) return;
       if (target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
 
       const index = choiceShortcut(event, options.length);

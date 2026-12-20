@@ -104,6 +104,7 @@ test('the phrase summary waits for sync and offers the exact spoken model withou
   const pending = render();
   assert.notEqual(pending.props.feedback.actionLabel, 'Проверить себя');
   assert.notEqual(pending.props.feedback.actionLabel, 'Разговор · 2 мин');
+  assert.equal(nodes(pending).some(node => node.props.children === 'Задания из тетради'), false);
   assert.equal(nodes(pending).some(node => node.props.children === 'Проверить себя' || node.type === AudioRecorder), false);
   assert.ok(nodes(pending).some(node => node.props.children === 'Следующий шаг откроется после сохранения ответов.'));
   learning.status = 'saved';
@@ -121,5 +122,9 @@ test('the phrase summary waits for sync and offers the exact spoken model withou
   assert.deepEqual(navigate.mock.calls[0].arguments, ['check', chapter.id]);
   summary.props.feedback.onAction();
   assert.deepEqual(navigate.mock.calls[1].arguments, ['talk', chapter.id]);
+  const workbook = nodes(summary).find(node => node.props.children === 'Задания из тетради');
+  assert.ok(workbook);
+  (workbook.props.onClick as () => void)();
+  assert.deepEqual(navigate.mock.calls[2].arguments, ['workbook', 'wb-hello']);
   screen.unmount();
 });

@@ -113,7 +113,8 @@ test('P5c — звуки без записи в общей карте досту
   assert.equal(measure().total, 1);
   const rows = chapterRows({...chapter, optional:true, legacyLessonIds:[], academyIds:[]} as unknown as PathChapter,
     {lessons:[], academy:[]});
-  assert.deepEqual(rows.map(row => row.actions[0].page), ['learn','check','session']);
+  assert.deepEqual(rows.map(row => row.actions[0].page), ['learn','check','workbook','session']);
+  assert.equal(rows.find(row => row.key === 'workbook')?.actions[0].id, 'wb-a0-01');
 });
 
 test('P1-01 — дополнительные уроки сохраняют завершение старой и текущей серии', () => {
