@@ -3,7 +3,7 @@ import {readdirSync, readFileSync} from 'node:fs';
 import test from 'node:test';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import {gradeDeepAnswer} from '../lib/course/deep-grading.ts';
-import {plainTask} from '../lib/course/plain-task.ts';
+import {plainChoice, plainTask} from '../lib/course/plain-task.ts';
 import {lookupRomanianWord} from '../lib/course/romanian-glossary.ts';
 
 const root = new URL('../content/', import.meta.url);
@@ -32,8 +32,37 @@ test('the two lessons that teach floors explain the Romanian count', () => {
   assert.match(text('G.A0.13'), /parter, румыны не считают, поэтому etajul doi — по-нашему третий/u);
   assert.match(text('G.A0.14'), /Parter — нижний этаж, по-нашему первый, кнопка P/u);
   assert.match(text('G.A0.14'), /Кнопка 1 в лифте — la etajul unu, этаж над parter/u);
+  assert.match(text('G.A0.14'), /над parter\. По-нашему второй/u);
+  for (const id of ['G.A0.13', 'G.A0.14']) {
+    const chapter = deepChapterMap.get(id)!;
+    const displayed = [text(id), ...chapter.examples.map(example => example.ru),
+      ...chapter.exercises.flatMap(item => (item.choices ?? []).map(choice => plainChoice(item.id, choice)))];
+    assert.doesNotMatch(displayed.join(' '), /(?:втор|пят)[а-яё]+ этаж/iu);
+  }
+  assert.equal(plainChoice('G.A0.14.practice.07', 'На пятый этаж'), 'На этаж 5');
   assert.equal(lookupRomanianWord('parter', 'G.A0.14')?.ru, 'нижний этаж');
   assert.match(lookupRomanianWord('parter')!.note, /По-нашему первый/u);
+});
+
+test('dialogues and review cards use the same lift numbers as the lesson summary', () => {
+  const phrases: {ro: string; ru: string}[] = JSON.parse(readFileSync(new URL('lexicon/phrases/A0.json', root), 'utf8'));
+  const dialogs = JSON.parse(readFileSync(new URL('dialogues/A0.json', root), 'utf8')) as {lines: {ro: string; ru: string}[]}[];
+  const rows = dialogs.flatMap(d => d.lines);
+  for (const [id, ro, ru] of [
+    ['G.A0.13', 'Apartamentul zece, etajul doi.', 'Квартира десять, этаж 2.'],
+    ['G.A0.14', 'Locuiesc la etajul cinci.', 'Я живу на этаже 5.'],
+  ]) {
+    for (const source of [phrases, rows, deepChapterMap.get(id)!.examples]) {
+      assert.equal(source.find(line => line.ro === ro)?.ru, ru, id);
+    }
+  }
+});
+
+test('the B1 neighbour who lives on the ground floor uses the same floor convention', () => {
+  const audio = deepChapterMap.get('G.B1.21')!.listening;
+  const question = [...audio.questions, ...audio.transferQuestions].find(q => q.prompt.includes('возражает соседка'));
+  assert.ok(question);
+  assert.match(question.prompt, /с нижнего этажа/u);
 });
 
 test('an A0 task names a floor by the number on the lift button', () => {

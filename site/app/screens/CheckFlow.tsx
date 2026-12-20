@@ -14,7 +14,7 @@ import {answerSentence} from '../../lib/course/exercise-feedback.ts';
 import {normalizeRomanianDiacritics} from '../../lib/course/engine.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import {stressMarker} from '../../lib/course/exercise-presentation.ts';
-import {plainTask} from '../../lib/course/plain-task.ts';
+import {plainChoice, plainTask} from '../../lib/course/plain-task.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/learning-event.ts';
 import {
@@ -322,7 +322,11 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
           {tiles.selectedIndices === null && <p>{receipt ? 'Твой ответ' : 'Собери фразу заново. Прежний черновик'} — <span lang="ro">{answer}</span></p>}
         </> : choices ? <fieldset disabled={!!receipt} className="rl-check-options">
           <legend className="rl-ds-visually-hidden">Выбери ответ</legend>
+          {answer && !receipt && !choices.includes(answer) && <p>
+            Ты начал писать «{answer}». Теперь выбери подходящий ответ.
+          </p>}
           <ChoiceOptions name={item.id} choices={choices} answer={answer} lang={audioChoiceLanguage(item)}
+            renderChoice={choice => plainChoice(item.id, choice)}
             onChange={value => update({answer: value})}
             gradeChoice={result ? value => value === answer ? result.status
               : value === result.canonical ? 'correct' : 'incorrect' : undefined}/>

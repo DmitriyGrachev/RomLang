@@ -70,6 +70,9 @@ test('the day count is a lower bound only when the streak remembers a day withou
   assert.deepEqual(studyDays(state, '2026-12-12', env), {count: 12, minimum: false});
   const first = envelopeFromEvents(catalog, rows.slice(0, 3));
   assert.deepEqual(studyDays({...first.state, events: []}, '2026-12-03', first), {count: 3, minimum: false});
+  delete env.derived.studyDates;
+  delete first.derived.studyDates;
+  assert.deepEqual(studyDays({...first.state, events: []}, '2026-12-03', first), {count: 3, minimum: false});
   // An answer to a card rewritten later disappears from the summary, but not from the streak.
   const endingActivity = {...state.endingActivity};
   delete endingActivity['2026-12-03'];

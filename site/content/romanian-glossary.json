@@ -1391,7 +1391,7 @@
   {
     "word": "etajul",
     "ru": "этаж",
-    "note": "Etaj с определённым артиклем -ul. La etajul doi — на втором этаже.",
+    "note": "Etaj с определённым артиклем -ul. La etajul doi — на этаже 2.",
     "source": "A0: curated word/form",
     "lemma": "etaj"
   },
@@ -1544,7 +1544,7 @@
   {
     "word": "stau",
     "ru": "я живу; я нахожусь; я остаюсь",
-    "note": "Eu stau la etajul doi — Я живу на втором этаже. Та же форма у ei и ele.",
+    "note": "Eu stau la etajul doi — Я живу на этаже 2. Та же форма у ei и ele.",
     "source": "A0: curated word/form",
     "lemma": "a sta"
   },
@@ -3957,7 +3957,7 @@
   {
     "word": "parter",
     "ru": "нижний этаж",
-    "note": "По-нашему первый, в лифте кнопка P. Etajul unu — уже над ним.",
+    "note": "По-нашему первый, в лифте кнопка P. Etajul unu — этаж над ним, по-нашему второй.",
     "source": "Course: conversation words"
   },
   {
@@ -3987,7 +3987,7 @@
   {
     "word": "fete",
     "ru": "девочки; девушки",
-    "note": "O fată, două fete.",
+    "note": "Două fete — две девочки. В сочетании acestei fete речь об одной девочке.",
     "source": "Course: conversation words"
   },
   {
@@ -4017,7 +4017,7 @@
   {
     "word": "lucra",
     "ru": "работать",
-    "note": "A lucra — работать. Lucrez — я работаю.",
+    "note": "A lucra — работать. El lucra — он работал, ea lucra — она работала.",
     "source": "Course: conversation words"
   },
   {

@@ -1,3 +1,4 @@
+import {studyDates} from './study-days.ts';
 import {exerciseReport, independentMissionId} from './activity.ts';
 import {bucharestDay, dailyEventKey, dailyRetentionStart, dialogueActivityKey, shiftCalendarDay, type ActivityKey} from './daily-event.ts';
 import {createAccumulator, emptySnapshot, validateEvent, type GradingCatalog} from './record-engine.ts';
@@ -20,6 +21,8 @@ export type LearningEnvelope = {
   derived: {
     missionDone: Record<string, true>;
     daily: Record<string, Record<string, string[]>>;
+    // Lifetime calendar dates survive card edits and gaps beyond the daily window.
+    studyDates?: {dates: string[]; minimum: boolean};
     // Number of consecutive active days ending immediately before the retention window.
     streakBefore: number;
     reports: {id: string; exerciseId: string; text: string}[];
@@ -35,6 +38,9 @@ export function toWire<T>(value: T): T {
 
 function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state'>, history?: {lastKey?: OrderKey}) {
   const {derived} = env;
+  const {days, minimum} = derived.studyDates
+    ? {days: new Set(derived.studyDates.dates), minimum: derived.studyDates.minimum}
+    : studyDates(snapshot, history ? undefined : env);
   const missionDone = new Set(Object.keys(derived.missionDone));
   const daily = new Map(Object.entries(derived.daily).map(([day, categories]) => [
     day, new Map(Object.entries(categories).map(([kind, keys]) => [kind, new Set(keys)])),
@@ -45,14 +51,11 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
   const finalDay = history?.lastKey ? bucharestDay(history.lastKey.at) : watermarkDay;
   let firstDay = finalDay && dailyRetentionStart(finalDay);
   let {streakBefore} = derived;
-  // Calendar days can arrive out of order. Only their presence is needed before the final window.
-  const olderActivity = history ? new Set<string>() : undefined;
 
-  function recordActivity(action: ActivityKey | undefined, activityDay: string | undefined, olderActivity?: Set<string>) {
-    const expired = activityDay && firstDay && Date.parse(activityDay) < Date.parse(firstDay);
-    if (action && activityDay && expired) {
-      olderActivity?.add(activityDay);
-    } else if (action && activityDay) {
+  function recordActivity(action: ActivityKey | undefined, activityDay: string | undefined) {
+    if (!action || !activityDay) return;
+    days.add(activityDay);
+    if (!firstDay || Date.parse(activityDay) >= Date.parse(firstDay)) {
       const [kind, id] = action;
       let categories = daily.get(activityDay);
       if (!categories) daily.set(activityDay, categories = new Map());
@@ -79,7 +82,7 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
     }
   }
 
-  function apply(event: LearningEvent, key: OrderKey, day: string | undefined, activityDay: string | undefined, olderActivity?: Set<string>) {
+  function apply(event: LearningEvent, key: OrderKey, day: string | undefined, activityDay: string | undefined) {
     accumulator.append(event);
     const missionId = independentMissionId(event);
     if (missionId !== undefined) missionDone.add(missionId);
@@ -87,7 +90,7 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
     if (report) reports.push(report);
 
     const action = dailyEventKey(event);
-    recordActivity(action, activityDay, olderActivity);
+    recordActivity(action, activityDay);
     revision++;
     watermark = {...key};
     watermarkDay = day;
@@ -114,7 +117,7 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
 
   function appendStored({event, key}: OrderedEvent) {
     const day = key.at === watermark?.at ? watermarkDay : bucharestDay(key.at);
-    apply(event, key, day, event.at === key.at ? day : bucharestDay(event.at), olderActivity);
+    apply(event, key, day, event.at === key.at ? day : bucharestDay(event.at));
   }
 
   function append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild' {
@@ -134,7 +137,8 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
   function envelope(): LearningEnvelope {
     let streak = streakBefore;
     let day = firstDay && shiftCalendarDay(firstDay, -1);
-    while (day && olderActivity?.has(day)) {
+    // Replay can receive dates out of order. Resume already carries the preceding streak.
+    while (history && day && days.has(day)) {
       streak++;
       day = shiftCalendarDay(day, -1);
     }
@@ -148,6 +152,7 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
         daily: Object.fromEntries([...daily].map(([day, categories]) => [
           day, Object.fromEntries([...categories].map(([kind, keys]) => [kind, [...keys].sort()])),
         ])),
+        studyDates: {dates: [...days].sort(), minimum},
         streakBefore: streak,
         reports,
       },

@@ -1,3 +1,5 @@
+import {studyDays} from '../app/shell/study-days.ts';
+import {progressViewData} from '../lib/course/view-data/progress.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {gzipSync} from 'node:zlib';
@@ -333,6 +335,47 @@ for (const {day, before, after, next} of transitions) {
     });
   });
 }
+
+test('edited custom cards keep isolated study days across replay and resume', () => {
+  const wordId = 'custom.fruit';
+  const acc = createAccumulator(catalog);
+  const events: LearningEvent[] = [];
+  for (const [day, ro, ru] of [['01', 'mere', 'яблоки'], ['16', 'pere', 'груши']]) {
+    const at = '2026-12-' + day + 'T09:00:00Z';
+    events.push(
+      {id: 'edit-' + day, type: 'customCard', at, payload: {action: 'upsert', cardId: wordId, ro, ru}},
+      {id: 'answer-' + day, type: 'wordReview', at, payload: {wordId, mode: 'recall', answer: ro}},
+    );
+  }
+  const journal = ordered(events.map(input => {
+    const event = validateEvent(input, catalog, acc.snapshot);
+    acc.append(event);
+    return event;
+  }));
+  function check(snapshot: Snapshot, count: number, minimum: boolean, env?: LearningEnvelope) {
+    assert.deepEqual(studyDays(snapshot, '2026-12-16', env), {count, minimum});
+    const {activity} = progressViewData({chapters: []}, snapshot, new Date('2026-12-16T12:00:00Z'), env);
+    assert.equal(activity.activeDays, count);
+    assert.equal(activity.activeDaysAreMinimum, minimum);
+  }
+  check(reduceEvents(journal.map(row => row.event), catalog), 2, false);
+  const env = envelopeFromEvents(catalog, journal);
+  assert.equal(env.state.wordAttempts[wordId].length, 1);
+  assert.equal(env.derived.streakBefore, 0);
+  assert.deepEqual(Object.keys(env.derived.daily), ['2026-12-16']);
+  const compact = {...env.state, events: []};
+  check(compact, 2, false, env);
+  assert.deepEqual(studyDays(compact, '2026-12-15', env), {count: 1, minimum: false});
+  const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, journal.slice(0, 2)));
+  for (const {event, key} of journal.slice(2)) assert.equal(resumed.append(event, key), 'applied');
+  assert.deepEqual(resumed.envelope(), env);
+  check(resumed.snapshot(), 2, false, resumed.envelope());
+
+  delete env.derived.studyDates;
+  check(compact, 1, true, env);
+  const legacy = resumeEnvelope(catalog, env);
+  check(legacy.snapshot(), 1, true, legacy.envelope());
+});
 
 test('daily retention drops days across gaps and keeps a streak longer than the window', () => {
   const at = (day: number) => new Date(Date.UTC(2026, 0, day, 12)).toISOString();

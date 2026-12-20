@@ -2000,7 +2000,7 @@
         "forms": "un etaj; etaje",
         "example": {
           "ro": "Locuiesc la etajul doi.",
-          "ru": "Я живу на втором этаже."
+          "ru": "Я живу на этаже 2."
         },
         "answers": [
           "etaj"
@@ -2799,7 +2799,7 @@
             "answers": [
               "opt"
             ],
-            "explanation": "Клиентка уточняет: apartamentul… numărul opt, на втором этаже.",
+            "explanation": "Клиентка уточняет: apartamentul… numărul opt, на этаже 2.",
             "hint": "В тексте «Уточнение визита» найдите фразу, относящуюся к вопросу: Номер квартиры словами:",
             "tag": "практика",
             "skill": "reading",

@@ -310,7 +310,7 @@
     },
     "example": {
       "ro": "Vecina de la etajul doi se numește Ana.",
-      "ru": "Соседку со второго этажа зовут Ана."
+      "ru": "Соседку с этажа 2 зовут Ана."
     },
     "chapterIds": [
       "G.A1.03",

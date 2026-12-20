@@ -68,3 +68,51 @@ test('a tapped word shows a short meaning without service text', () => {
   assert.equal(form.meaning, 'Форма слова «a mânca» — есть; принимать пищу');
   assert.match(form.note, /^В словаре: /u);
 });
+
+test('the pop-up and card draft keep the same reading of each visible occurrence', () => {
+  const index = JSON.parse(readFileSync(new URL('../content/course-language-index.json', import.meta.url), 'utf8'));
+  const matcher = createGlossaryMatcher(romanianGlossary, index);
+  const cases = [
+    ['acestei fete', 'fete', 'девочке; девочки (ед. ч.)'],
+    ['el lucra', 'lucra', 'работал'],
+    ['Îmi place și mie.', 'mie', 'мне'],
+    ['De când vă dor?', 'dor', 'болят'],
+    ['ea lucra', 'lucra', 'работала'],
+    ['Aici e ora de română?', 'ora', 'урок'],
+    ['în al doilea rând', 'al', 'в сочетании al doilea — второй'],
+    ['în al treilea rând', 'al', 'в сочетании al treilea — третий'],
+    ['pisica bunicii', 'bunicii', 'бабушки'],
+    ['Nu te schimbi mai întâi?', 'schimbi', 'переодеваешься'],
+    ['Sunt cam strâmți.', 'cam', 'немного'],
+    ['Sunt cam strâmți.', 'strâmți', 'тесные'],
+    ['Îmi vin bine.', 'vin', 'сидят'],
+    ['Cum vă vin blugii?', 'vin', 'сидят'],
+    ['Cum vă vin aceștia?', 'vin', 'сидят'],
+    ['Cum vă vine tricoul?', 'vine', 'сидит; подходит'],
+    ['Pentru aici sau la pachet?', 'pachet', 'с собой (la pachet)'],
+    ['La pachet, vă rog.', 'La', 'в выражении la pachet — с собой'],
+    ['Ba da, știu să înot.', 'Ba', 'да, ещё как!'],
+    ['Ba da, știu să înot.', 'înot', 'плаваю'],
+    ['Mergeți drept înainte.', 'drept', 'прямо'],
+    ['Sper să fie geanta mea.', 'fie', 'быть'],
+    ['Îți plac trandafirii roșii?', 'roșii', 'красные'],
+    ['Mie îmi plac.', 'Mie', 'мне'],
+    ['Mă dor genunchii.', 'dor', 'болят'],
+    ['Ar trebui să vină.', 'vină', 'прийти'],
+    ['Și nouă ne e dor de tine.', 'nouă', 'нам'],
+    ['Trebuie să fiu aici.', 'fiu', 'быть'],
+    ['Pentru prima dată?', 'dată', 'раз'],
+  ];
+  for (const [line, surface, meaning] of cases) {
+    const tapped = tapSegments(matcher, line, '').find(segment => segment.text === surface)?.word;
+    assert.equal(tapped?.meaning, meaning, line);
+    assert.equal(tapped?.draft.ru, meaning, line);
+    assert.equal(tapped?.draft.ro, normalizeRomanianWord(surface), line);
+  }
+  const forms = tapSegments(matcher, 'el lucra и ea lucra, a lucra', 'G.A2.10');
+  assert.deepEqual(forms.filter(s => s.text === 'lucra').map(s => s.word?.draft.ru), ['работал', 'работала', 'работать']);
+  assert.equal(tapSegments(matcher, 'acestei fete', 'G.A1.08', ['fete']).at(-1)?.word, undefined);
+  for (const line of ['două fete', 'acestei. Fete', 'acestei, fete']) {
+    assert.equal(romanianTextSegments(line).at(-1)?.entry?.ru, 'девочки; девушки');
+  }
+});

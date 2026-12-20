@@ -3026,7 +3026,7 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
     words: languageIndex.words.filter(entry => !addedBatches.has(entry.source)),
     phrases: languageIndex.phrases.filter(entry => !addedBatches.has(entry.source) &&
       entry.source !== 'content/lexicon/phrases/A0.json' && !phraseIds.has(entry.scope ?? '')),
-  });
+  }, segments => segments); // This edition did not yet have phrase-specific readings.
   const legacyOutput = [];
   let authored = 0;
   let empty = 0;

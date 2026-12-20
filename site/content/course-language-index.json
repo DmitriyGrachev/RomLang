@@ -93763,7 +93763,7 @@
     },
     {
       "word": "Sunt vecinul de la trei.",
-      "ru": "Я сосед с третьего этажа.",
+      "ru": "Я сосед с этажа 3.",
       "note": "",
       "scope": "ACA.A1.01",
       "source": "content/academy/A1.json"
@@ -94379,7 +94379,7 @@
     },
     {
       "word": "Locuiesc la etajul doi, în apartamentul opt.",
-      "ru": "Я живу на втором этаже, в квартире восемь.",
+      "ru": "Я живу на этаже 2, в квартире восемь.",
       "note": "",
       "scope": "ACA.A1.05",
       "source": "content/academy/A1.json"
@@ -94456,7 +94456,7 @@
     },
     {
       "word": "Sunt la etajul trei.",
-      "ru": "Я на третьем этаже.",
+      "ru": "Я на этаже 3.",
       "note": "",
       "scope": "ACA.A1.05",
       "source": "content/academy/A1.json"
@@ -97123,7 +97123,7 @@
     },
     {
       "word": "Locuiesc la etajul doi.",
-      "ru": "Я живу на втором этаже.",
+      "ru": "Я живу на этаже 2.",
       "note": "",
       "scope": "ACA.A2.04",
       "source": "content/academy/A2.json"
@@ -102877,7 +102877,7 @@
     },
     {
       "word": "Întâlnirea se mută joi. Noua sală este la etajul doi.",
-      "ru": "Встреча переносится на четверг. Новый зал находится на втором этаже.",
+      "ru": "Встреча переносится на четверг. Новый зал находится на этаже 2.",
       "note": "",
       "scope": "ACA.B1.19",
       "source": "content/academy/B1.json"
@@ -108848,7 +108848,7 @@
     },
     {
       "word": "Apartamentul zece, etajul doi.",
-      "ru": "Квартира десять, второй этаж.",
+      "ru": "Квартира десять, этаж 2.",
       "note": "Нейтрально.",
       "scope": "G.A0.13",
       "source": "content/deep/A0.json"
@@ -108932,7 +108932,7 @@
     },
     {
       "word": "Locuiesc la etajul cinci.",
-      "ru": "Я живу на пятом этаже.",
+      "ru": "Я живу на этаже 5.",
       "note": "Нейтрально.",
       "scope": "G.A0.14",
       "source": "content/deep/A0.json"
@@ -109898,7 +109898,7 @@
     },
     {
       "word": "etajul doi",
-      "ru": "второй этаж",
+      "ru": "этаж 2",
       "note": "",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
@@ -139947,7 +139947,7 @@
     },
     {
       "word": "Corect, două nopți. Camera este la etajul doi. Mai aveți o întrebare?",
-      "ru": "Верно, две ночи. Номер на втором этаже. Есть ещё вопрос?",
+      "ru": "Верно, две ночи. Номер на этаже 2. Есть ещё вопрос?",
       "note": "",
       "source": "content/depth-A1.json"
     },
@@ -141072,7 +141072,7 @@
     },
     {
       "word": "Camera este la etajul trei.",
-      "ru": "Номер на третьем этаже.",
+      "ru": "Номер на этаже 3.",
       "note": "",
       "source": "content/depth-A1.json"
     },
@@ -142541,7 +142541,7 @@
     },
     {
       "word": "Cabinetul este la etajul doi.",
-      "ru": "Кабинет находится на втором этаже.",
+      "ru": "Кабинет находится на этаже 2.",
       "note": "",
       "scope": "A2.42",
       "source": "content/depth-A2.json"
@@ -154546,7 +154546,7 @@
     },
     {
       "word": "Vecina de la etajul doi se numește Ana.",
-      "ru": "Соседку со второго этажа зовут Ана.",
+      "ru": "Соседку с этажа 2 зовут Ана.",
       "note": "",
       "source": "content/lexicon/A1-04.json"
     },
@@ -173074,7 +173074,7 @@
     },
     {
       "word": "Vecinul meu locuiește la etajul doi.",
-      "ru": "Мой сосед живёт на втором этаже.",
+      "ru": "Мой сосед живёт на этаже 2.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -175900,7 +175900,7 @@
     },
     {
       "word": "Apartamentul zece, etajul doi.",
-      "ru": "Квартира десять, второй этаж.",
+      "ru": "Квартира десять, этаж 2.",
       "note": "Нейтрально.",
       "source": "content/lexicon/phrases/A0.json"
     },
@@ -175960,7 +175960,7 @@
     },
     {
       "word": "Locuiesc la etajul cinci.",
-      "ru": "Я живу на пятом этаже.",
+      "ru": "Я живу на этаже 5.",
       "note": "Нейтрально.",
       "source": "content/lexicon/phrases/A0.json"
     },

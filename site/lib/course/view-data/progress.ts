@@ -1,6 +1,6 @@
 import type { TodayProjection } from '../content-client.ts';
-import { dailyEventKey, dailyRetentionStart, studyActivityKey, wordActivityKey } from '../daily-event.ts';
-import { bucharestDay, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
+import { studyDays } from '../study-days.ts';
+import { dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
 import { DEEP_VERSION } from '../deep-grading.ts';
 import { chapterProgress } from '../deep-progress.ts';
 import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
@@ -98,36 +98,7 @@ function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attemp
 function activityData(snapshot: ProgressSnapshot, now: Date, projection?: ActivityProjection) {
   const activity = dailyStudyActivity(snapshot, now, projection);
   const today = activity.today.date;
-  const days = new Set<string>();
-  let forgotten = false;
-  function addDay(day: string | undefined) {
-    if (day && day <= today) days.add(day);
-  }
-  function add(at: string) {
-    addDay(bucharestDay(at));
-  }
-
-  for (const event of snapshot.events) if (dailyEventKey(event)) add(event.at);
-  for (const event of snapshot.study) if (studyActivityKey(event)) add(event.at);
-  for (const attempts of Object.values(snapshot.attempts)) for (const attempt of attempts) add(attempt.at);
-  for (const [id, attempts] of Object.entries(snapshot.wordAttempts)) {
-    for (const attempt of attempts) if (wordActivityKey(attempt.wordId || id, attempt.mode)) add(attempt.at);
-  }
-
-  const latestDay = projection?.watermark && bucharestDay(projection.watermark.at);
-  const boundary = latestDay && dailyRetentionStart(latestDay);
-  if (projection) {
-    for (const [day, bucket] of Object.entries(projection.derived.daily)) {
-      if (Object.values(bucket).some(keys => keys.length > 0)) addDay(day);
-    }
-    // The old streak and dates still represented in the snapshot may overlap.
-    for (let offset = 1; boundary && offset <= projection.derived.streakBefore; offset++) {
-      const day = shiftCalendarDay(boundary, -offset);
-      if (day && !days.has(day)) forgotten = true;
-      addDay(day);
-    }
-  }
-
+  const days = studyDays(snapshot, today, projection);
   const weekday = (new Date(today).getUTCDay() + 6) % 7;
   const week = Array.from({ length: 7 }, (_, index) => {
     const date = shiftCalendarDay(today, index - weekday)!;
@@ -136,10 +107,8 @@ function activityData(snapshot: ProgressSnapshot, now: Date, projection?: Activi
   return {
     streak: activity.streak,
     week,
-    activeDays: days.size,
-    // Answers to a card rewritten later survive only in the pruned activity buckets. A day known
-    // from the streak alone shows that the summary has forgotten some dates.
-    activeDaysAreMinimum: forgotten,
+    activeDays: days.count,
+    activeDaysAreMinimum: days.minimum,
   };
 }
 

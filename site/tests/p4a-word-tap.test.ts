@@ -104,3 +104,59 @@ test('dictionary glosses may include explanations and linked lesson cards take p
   assert.equal(lookup('ușă', 'дверь'), 'A1.d109');
   assert.equal(lookup('usa', 'дверь'), undefined);
 });
+
+test('homonyms never get the exposure or context of a different sense', () => {
+  const cases = [
+    ['ba', 'наоборот', 'то… то…', 'Ba da!'],
+    ['înot', 'я плаваю', 'плавание', 'Eu înot.'],
+    ['drept', 'прямо; в качестве', 'в качестве', 'Mergeți drept.'],
+    ['fie', 'чтобы был', 'либо, или', 'Trebuie să fie.'],
+    ['roșii', 'красные; помидоры', 'помидоры', 'Îmi plac trandafirii roșii.'],
+    ['mie', 'мне', 'тысяча', 'Și mie.'],
+    ['dor', 'болят; тоска', 'тоска', 'Mă dor genunchii.'],
+    ['vină', 'чтобы пришёл', 'вина', 'Poate să vină.'],
+    ['nouă', 'нам', 'девять', 'Și nouă ne e dor.'],
+    ['fiu', 'чтобы я был', 'сын', 'Vreau să fiu medic.'],
+    ['dată', 'раз', 'дата', 'E prima dată.'],
+  ];
+  for (const [ro, ru, wrong, example] of cases) {
+    const {snapshot, send} = session();
+    const words = [{id: 'w1', word: ro, ru: wrong, examples: []}];
+    const tapped = {...word, draft: {ro, ru, example}, meaning: ru, exampleRu: ''};
+    const lookup = () => tapCardId(tapped.draft, words, snapshot);
+    send('word', {wordId: 'w1', saved: true});
+    assert.equal(lookup(), undefined, ro);
+    saveTapWord(tapped, lookup(), snapshot, send);
+    const id = lookup()!;
+    assert.ok(id.startsWith('custom.'), ro);
+    saveTapWord(tapped, id, snapshot, send);
+    saveTapWord(tapped, undefined, snapshot, send);
+    const replay = reduceEvents(snapshot.events, catalog);
+    assert.deepEqual(replay.savedWords, ['w1', id]);
+    assert.deepEqual(Object.keys(replay.customCards), [id]);
+    assert.equal(replay.customCards[id].ru, ru);
+    assert.equal(replay.customCards[id].example, example);
+    assert.equal(replay.wordContexts[id].ro, example);
+    assert.deepEqual(Object.keys(replay.wordExposures).sort(), [id + ':recall', id + ':recognition']);
+  }
+});
+
+test('a saved alias cannot displace the matching translation', () => {
+  const {snapshot} = session();
+  const words = [
+    {id: 'A1.d109', word: 'dor', ru: 'тоска', lexiconId: 'dor', examples: []},
+    {id: 'A1.d2094', word: 'dor', ru: 'болят', lexiconId: 'dor', examples: []},
+  ];
+  snapshot.savedWords.push('A1.d109');
+  assert.equal(tapCardId({ro: 'dor', ru: 'болят', example: ''}, words, snapshot), 'A1.d2094');
+});
+
+test('personal cards keep the displayed translation and the original example', () => {
+  const glossary = createGlossaryMatcher([{word: 'pungă', ru: 'пакет / пакет', note: ''}], {words: [], phrases: []});
+  const tapped = tapSegments(glossary, 'O pungă?', '').find(part => part.word)!.word!;
+  const {snapshot, send} = session();
+  saveTapWord(tapped, undefined, snapshot, send);
+  const card = snapshot.customCards[snapshot.savedWords[0]];
+  assert.equal(card.ru, tapped.meaning);
+  assert.equal(card.example, 'O pungă?');
+});

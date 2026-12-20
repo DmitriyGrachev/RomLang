@@ -112,7 +112,7 @@
         "forms": "vecină; vecini, vecine",
         "example": {
           "ro": "Sunt vecinul de la trei.",
-          "ru": "Я сосед с третьего этажа."
+          "ru": "Я сосед с этажа 3."
         },
         "answers": [
           "vecin"
@@ -2428,7 +2428,7 @@
         "examples": [
           {
             "ro": "Locuiesc la etajul doi, în apartamentul opt.",
-            "ru": "Я живу на втором этаже, в квартире восемь."
+            "ru": "Я живу на этаже 2, в квартире восемь."
           },
           {
             "ro": "Apartament mobilat, la parter, fără balcon.",
@@ -2569,7 +2569,7 @@
         "forms": "etajul; etaje",
         "example": {
           "ro": "Sunt la etajul trei.",
-          "ru": "Я на третьем этаже."
+          "ru": "Я на этаже 3."
         },
         "answers": [
           "etaj"

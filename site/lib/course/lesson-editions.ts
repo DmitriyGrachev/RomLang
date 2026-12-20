@@ -67,10 +67,11 @@ export const lessonEditions = new Map([...stageFourEditions, ...stageFiveEdition
 export const equivalentLessons = new Map<string, [hash: string, length: number, draftHash: string, draftLength: number]>([
   ['G.B2.12', ['93e79ae6', 117546, '7d1b6c9c', 117549]], // retention.a207, instruction only
   // Parter is the lowest floor and etajul unu the one above it. Teaching text and translations only.
-  ['G.A0.13', ['2f35276c', 21089, 'd78ef773', 21008]],
-  ['G.A0.14', ['3ce38c44', 20517, 'a93dd1e6', 20483]],
+  ['G.A0.13', ['b9e916d7', 21074, 'd78ef773', 21008]],
+  ['G.A0.14', ['f7b9ae7c', 20504, 'a93dd1e6', 20483]],
   ['G.A1.10', ['2e62f25d', 193315, 'ab5d8c8d', 104878]],
   ['G.B1.04', ['de0778a', 84714, '8385f879', 81376]],
   ['G.B1.16', ['78d98abd', 105123, '3fed42c3', 101661]],
+  ['G.B1.21', ['2d0221a4', 102340, 'e23c269e', 99792]],
   ['G.B1.33', ['db2f024c', 49188, '9abf9a64', 47629]],
 ]);

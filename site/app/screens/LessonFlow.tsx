@@ -27,7 +27,7 @@ import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
 import {lessonPresentation, lessonQuestion, stressMarker} from '../../lib/course/exercise-presentation.ts';
-import {plainAsk, plainTask} from '../../lib/course/plain-task.ts';
+import {plainAsk, plainChoice, plainTask} from '../../lib/course/plain-task.ts';
 import {lessonHighlights, lessonOutcome, lessonNext, lessonSpeech, lessonDetail, lessonReason, shownLessonAnswer} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
 import {LessonShell} from '../ds/LessonShell.tsx';
@@ -718,7 +718,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             <p><LessonPrompt tap={tap} text={shown.explanation} /></p>
             {!session.revisitId && <p>Задание вернётся в конце урока.</p>}
           </div> : choices ? (
-            <ChoiceOptions options={choices} selectedIndex={receipt ? choices.indexOf(answer) : selected[0] ?? null}
+            <ChoiceOptions options={choices.map(choice => plainChoice(exercise.id, choice))} selectedIndex={receipt ? choices.indexOf(answer) : selected[0] ?? null}
               romanian={romanianChoices}
               correctIndex={result && (result.status === 'correct' ? choices.indexOf(answer)
                 : choices.findIndex(choice => choice !== answer && (displayedAnswer

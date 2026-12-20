@@ -1,5 +1,5 @@
 import {
-  contextCardDraft, CUSTOM_CARD_LIMIT, findMatchingCard, lookupSentence,
+  contextCardDraft, CUSTOM_CARD_LIMIT, lookupSentence,
   newCustomCardId, validateCardDraft, type CardCatalogEntry, type CardDraft,
 } from './context-cards.ts';
 import { normalizeRomanianWord, type createGlossaryMatcher } from './glossary-match.ts';
@@ -34,6 +34,7 @@ export function tapSegments(
     const exampleRu = entry.context?.ro === draft.example ? entry.context.ru : '';
     const ru = shownMeaning(entry.ru);
     const meaning = entry.meaningKind === 'lemma' && entry.lemma ? `Форма слова «${entry.lemma}» — ${ru}` : ru;
+    if (entry.meaningKind !== 'lemma' || entry.lemma) draft.ru = meaning;
     return { text: surface, word: {
       draft, meaning: mask.text(meaning), note: mask.text(shownNote(entry.note)),
       exampleRu: exampleRu.length <= 2000 ? mask.text(exampleRu) : '',
@@ -43,24 +44,40 @@ export function tapSegments(
 
 type PersonalWords = Pick<Snapshot, 'customCards' | 'savedWords'>;
 
-function meanings(text: string) {
-  return text.toLowerCase().split(/\s*(?:;|\/|,)\s*/u)
-    .map(part => part.replace(/\s*\([^()]*\)/gu, '').trim()).filter(Boolean);
+function translationKey(text: string) {
+  return shownMeaning(text).normalize('NFC').toLocaleLowerCase('ru').replace(/\s+/gu, ' ').trim();
 }
 
 type TapEntry = CardCatalogEntry & {lexiconId?: string};
 
 export function tapCardId(draft: CardDraft, words: readonly TapEntry[], profile: PersonalWords) {
   const spelling = normalizeRomanianWord(draft.ro);
-  const candidates = words.filter(word => normalizeRomanianWord(word.word) === spelling);
-  const alternatives = new Set(meanings(draft.ru));
-  const exact = candidates.filter(word => word.ru === draft.ru);
-  const related = candidates.filter(word => meanings(word.ru).some(part => alternatives.has(part)));
-  const pool = exact.length ? exact : related.length ? related : candidates;
-  const match = pool.find(word => profile.savedWords.includes(word.id)) ?? pool[0];
-  if (!match) return findMatchingCard(draft, [], profile.customCards)?.id;
-  const linked = match.lexiconId ? words.filter(word => word.lexiconId === match.lexiconId) : [match];
-  return preferredWord(lessonWordGroup(match.id, linked.map(word => word.id)), profile);
+  const translation = translationKey(draft.ru);
+  const personal = Object.values(profile.customCards).find(card => !card.deleted
+    && normalizeRomanianWord(card.ro) === spelling && translationKey(card.ru) === translation);
+  if (personal && profile.savedWords.includes(personal.id)) return personal.id;
+
+  const exact: TapEntry[] = [];
+  const expanded: TapEntry[] = [];
+  for (const word of words) {
+    if (normalizeRomanianWord(word.word) !== spelling) continue;
+    const gloss = translationKey(word.ru);
+    // Allow a dictionary explanation after the entire displayed translation.
+    // A shared alternative («болят; тоска» vs «тоска») cannot identify the sense.
+    if (gloss === translation) exact.push(word);
+    else if (gloss.startsWith(translation + '; ')) expanded.push(word);
+  }
+  const pool = exact.length ? exact : expanded;
+  const saved = pool.find(word => profile.savedWords.includes(word.id));
+  if (saved) return saved.id;
+  const match = pool[0];
+  if (!match) return personal?.id;
+
+  // Lesson aliases can include other senses. Keep only the verified cards.
+  const linked = match.lexiconId ? pool.filter(word => word.lexiconId === match.lexiconId) : [match];
+  const ids = linked.map(word => word.id);
+  const group = lessonWordGroup(match.id, ids).filter(id => ids.includes(id));
+  return preferredWord(group, profile);
 }
 
 type Send = (type: LearningEvent['type'], payload: LearningEvent['payload']) => void;
@@ -71,8 +88,9 @@ export function exposeTapWord(id: string, send: Send) {
 }
 
 export function saveTapWord(word: TapWord, id: string | undefined, profile: PersonalWords, send: Send) {
-  if (id && profile.savedWords.includes(id)) return;
   const { draft, exampleRu } = word;
+  id ??= tapCardId(draft, [], profile);
+  if (id && profile.savedWords.includes(id)) return;
   if (!id) {
     if (validateCardDraft(draft).length) throw new Error('Проверь длину слова и перевода.');
     if (Object.values(profile.customCards).filter(card => !card.deleted).length >= CUSTOM_CARD_LIMIT) {

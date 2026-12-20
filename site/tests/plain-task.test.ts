@@ -37,6 +37,16 @@ test('a condition of one particular task stays next to the meaning', () => {
     '«Матей приглашает Ирину в театр.» Впиши дополнение с именем Irina.');
 });
 
+test('short prompts preserve the lesson rule, original examples and the person in the task', () => {
+  const name = task('G.A2.01.practice.o2.2');
+  assert.match(name.context ?? '', /Имя отвечает на вопрос «кого/u);
+  assert.doesNotMatch(name.context ?? '', /вещи|артиклем/u);
+  assert.match(task('G.A2.01.practice.o2.1').context ?? '', /артиклем/u);
+  for (const id of ['G.A2.04.practice.o2.4', 'G.B1.02.practice.o1.4']) {
+    assert.match(task(id).prompt, /Не копируй примеры.*В первой используй правило урока.*роль участника/u);
+  }
+});
+
 test('a question in Russian does not end with a blank', () => {
   assert.equal(task('G.A0.09.o1.recovery').prompt, 'Hotel Central • Mircea • Ora 7. Как сказать «Доброе утро, Мирча»?');
   // Here the blank belongs to the Romanian line.

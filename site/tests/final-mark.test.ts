@@ -65,6 +65,44 @@ test('missing Romanian letters still need a look when the mark is missing too', 
   assert.equal(gradeDeepAnswer('Citeșți mesajul', item).status, 'incorrect');
 });
 
+test('a period can soften an exclamation without adding emphasis or turning a statement into a question', () => {
+  const commands = typed.filter(item => item.answers.some(answer => answer.endsWith('!')));
+  assert.equal(commands.length, 10);
+  for (const item of commands) for (const expected of item.answers.filter(value => value.endsWith('!'))) {
+    const answer = bare(expected) + '.';
+    const result = gradeDeepAnswer(answer, item);
+    assert.equal(result.status, 'correct', item.id);
+    assert.match(punctuationSlip(answer, item, {...result, exerciseId: item.id}) ?? '', /восклицательный знак/u);
+    assert.equal(gradeDeepAnswer(bare(expected) + '?', item).status, 'incorrect', item.id);
+  }
+  const {item} = find('G.A1.24.control.a283');
+  assert.equal(gradeDeepAnswer('Nu cumpăr mere, ci pere și prune!', item).status, 'incorrect');
+  const demo = {kind: 'transform' as const, answers: ['Ana este aici?'], punctuationSensitive: true};
+  assert.equal(gradeDeepAnswer('Ana este aici', demo).status, 'incorrect');
+  assert.equal(gradeDeepAnswer('Ana este aici?', demo).status, 'correct');
+});
+
+test('legacy typed replies from the 12 A0 checks accept an omitted last mark on import, never on replay', () => {
+  for (const source of [catalog, serverCatalog()]) for (let number = 9; number <= 20; number++) {
+    const id = 'G.A0.' + String(number).padStart(2, '0') + '.control.01';
+    const {item} = find(id);
+    const answer = bare(item.answers[0]);
+    const old = attempt(id, answer, {chapterVersion: DEEP_VERSION, rules: 11, status: 'incorrect'});
+    const saved = validateEvent(old, source, emptySnapshot(), true);
+    assert.equal(saved.payload.status, 'incorrect');
+    const imported = validateEvent(old, source, emptySnapshot(), 'import');
+    assert.equal(imported.payload.status, 'correct', id);
+    assert.equal(imported.payload.canonical, item.answers[0], id);
+    for (const option of item.choices!) {
+      assert.equal(gradeDeepAnswer(option, item).status === 'correct', item.answers.includes(option));
+    }
+  }
+  const {item} = find('G.A0.10.control.01');
+  assert.equal(gradeDeepAnswer('Nu știu', item).status, 'correct');
+  assert.equal(gradeDeepAnswer('Nu știu?', item).status, 'incorrect');
+  assert.equal(gradeDeepAnswer('Nu știu', {...item, id: undefined}).status, 'incorrect');
+});
+
 test('a wrong mark, a wrong word and an unfinished sentence stay errors', () => {
   const {item} = find('G.A1.17.control.03');
   for (const answer of ['Unde e Radu.', 'Unde e Radu!', 'Unde e Radu,', 'Unde e Maria', 'Unde e', '']) {

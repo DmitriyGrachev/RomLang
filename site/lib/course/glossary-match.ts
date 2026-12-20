@@ -1,3 +1,5 @@
+import { contextualSegments } from './glossary-context.ts';
+
 /**
  * Curated meanings and explicit alternative uses for spellings with several roles.
  * Lookup does not infer a grammatical role from the chapter or a sentence answer.
@@ -40,6 +42,7 @@ export type RomanianPhraseMatch={start:number;end:number;ro:string;ru:string};
 export function createGlossaryMatcher(
   romanianGlossary: readonly RomanianGlossaryEntry[],
   index: {words: readonly IndexedEntry[]; phrases: readonly IndexedEntry[]},
+  resolveContext = contextualSegments,
 ) {
   const exactEntries = new Map(romanianGlossary.map(entry => [normalizeRomanianWord(entry.word), entry]));
   const scopedEntries=new Map<string,RomanianGlossaryEntry>();
@@ -151,7 +154,7 @@ export function createGlossaryMatcher(
       cursor = start + surface.length;
     }
     if (cursor < text.length) segments.push({text: text.slice(cursor)});
-    return segments.length ? segments : [{text}];
+    return segments.length ? resolveContext(segments, normalizeRomanianWord) : [{text}];
   }
 
   return {lookupRomanianWord, findRomanianPhraseMatches, visibleLanguageSupport, romanianTextSegments};

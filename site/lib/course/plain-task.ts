@@ -38,7 +38,8 @@ const replacements: [RegExp, string][] = [
   [pattern(`Новая задача: составьте собственную пару коротких румынских фраз для умения (${quoted})\\. `
     + 'В первой фразе используйте изученную модель, во второй измените роль участника, лицо, число или логическую связь так, '
     + 'чтобы выбор формы стал другим\\. Объясните по-русски, что именно изменилось и почему\\. Не повторяйте готовые примеры\\.'),
-  'Потренируйте умение $1. Придумайте две короткие фразы по-румынски. Во второй поменяйте лицо, число или смысл так, '
+  'Потренируйте умение $1. Придумайте две короткие фразы по-румынски. Не копируйте примеры. '
+    + 'В первой используйте правило урока. Во второй измените роль участника, лицо, число или связь между событиями так, '
     + 'чтобы понадобилась другая форма. Объясните по-русски, что изменилось и почему.'],
   [pattern('Приведите собственный пример и объяснение\\.'), 'Приведите свой пример и объясните.'],
   [pattern('Исправьте (?:только )?выделенн(?:ый фрагмент|ое|ую часть)(?: и запишите (?:всю фразу|фразу целиком|всё предложение)'
@@ -121,6 +122,11 @@ const floorNumbers = ['перв', 'втор', 'трет', 'четвёрт', 'п�
 const floorByButton = (text: string) =>
   text.replace(floor, (_, ordinal: string, noun: string) => `${noun} ${floorNumbers.indexOf(ordinal) + 1}`);
 
+/** Preserve the original value for grading and drafts, including older multiple-choice replies. */
+export function plainChoice(id: string, value: string) {
+  return id.startsWith('G.A0.') ? floorByButton(value) : value;
+}
+
 const isFormal = (text: string) => formal.test(text.split(quotes).filter((_, i) => i % 2 === 0).join(' '));
 
 function plainPrompt(source: string) {
@@ -141,7 +147,10 @@ function plainPrompt(source: string) {
   return text.replace('СЛОВА', single ? (mixed ? 'румынское слово' : 'слово') : (mixed ? 'румынские слова' : 'слова')).trim();
 }
 
-function plainContext(source: string) {
+function plainContext(source: string, id?: string) {
+  if (id === 'G.A2.01.practice.o2.2' && source.startsWith('Каждый предмет-вещь')) {
+    return 'Ты ищешь человека. Имя отвечает на вопрос «кого?».';
+  }
   let text = source;
   for (const [rule, replacement] of contexts) text = text.replace(rule, replacement);
   return text.replace(/ {2,}/gu, ' ').trim();
@@ -160,7 +169,7 @@ export function plainTask<T extends TaskText>(item: T): T {
   // Elsewhere «второй этаж» asks for the ordinal itself: al doilea etaj.
   const floors = item.id?.startsWith('G.A0.') ? floorByButton : (text: string) => text;
   const prompt = plainPrompt(floors(item.prompt));
-  const context = item.context && plainContext(item.context);
+  const context = item.context && plainContext(item.context, item.id);
   const tone = (field: string, text: string, group = text) =>
     formalTexts.has(item.id + ' ' + field) || isFormal(group) ? text : informal(text);
   const question = prompt + '\n' + (context ?? '');

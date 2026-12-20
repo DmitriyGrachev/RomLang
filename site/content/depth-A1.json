@@ -10726,7 +10726,7 @@
               "id": "node3",
               "speaker": "Собеседник",
               "ro": "Corect, două nopți. Camera este la etajul doi. Mai aveți o întrebare?",
-              "ru": "Верно, две ночи. Номер на втором этаже. Есть ещё вопрос?",
+              "ru": "Верно, две ночи. Номер на этаже 2. Есть ещё вопрос?",
               "options": [
                 {
                   "text": "La ce oră pot intra în cameră?",
@@ -13467,7 +13467,7 @@
         },
         {
           "ro": "Corect, două nopți. Camera este la etajul doi. Mai aveți o întrebare?",
-          "ru": "Верно, две ночи. Номер на втором этаже. Есть ещё вопрос?"
+          "ru": "Верно, две ночи. Номер на этаже 2. Есть ещё вопрос?"
         },
         {
           "ro": "La ce oră pot intra în cameră?",
@@ -13475,7 +13475,7 @@
         },
         {
           "ro": "Camera este la etajul trei.",
-          "ru": "Номер на третьем этаже."
+          "ru": "Номер на этаже 3."
         }
       ],
       "notes": [

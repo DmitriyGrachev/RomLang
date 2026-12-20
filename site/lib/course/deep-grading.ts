@@ -41,7 +41,7 @@ function commaVariant(value: string, expected: string, item: DeepAnswerKey) {
 }
 
 // Here the mark is the answer: the words alone still say the original statement.
-const questionMarkTasks: ReadonlySet<string | undefined> = new Set([
+const questionMarkTasks: ReadonlySet<string> = new Set([
  'G.A0.01.practice.11', 'G.A0.01.control.05', 'G.A1.01.control.03', 'G.A1.01.retention.02',
  'G.A1.10.control.05', 'G.A1.12.control.03', 'G.A1.12.retention.02',
 ]);
@@ -51,23 +51,30 @@ const finalMarks: Readonly<Record<string, string>> = {
  '!': 'Пропущен восклицательный знак в конце.',
 };
 
-const swappedMarks: Readonly<Record<string, string>> = {
- '.': 'В конце здесь точка.',
- '!': 'В конце здесь восклицательный знак.',
-};
-
-// A whole sentence typed without its last mark, or with . and ! swapped. A question mark changes the
-// meaning, so nothing replaces it. Tasks on punctuation check case too and stay exact.
+// A statement can end in a period even when the example uses an exclamation
+// mark. Never infer a question from a period or let a command add emphasis
+// to an explicitly requested statement. Standalone punctuation demos have no ID.
 function finalMarkVariant(value: string, answers: readonly string[], item: DeepAnswerKey) {
- if (!item.punctuationSensitive || item.caseSensitive || item.kind === 'choice' || item.kind === 'explain'
-     || questionMarkTasks.has(item.id)) return;
- const words = value.replace(/[.!]$/, '');
+ if (!item.id || item.caseSensitive || item.kind === 'explain' || questionMarkTasks.has(item.id)) return;
+ // The first checks in these 12 phrase lessons used to require a typed reply.
+ // Accept an otherwise exact saved draft without its last mark on import.
+ if (item.kind === 'choice') {
+  if (!/^G\.A0\.(?:09|1\d|20)\.control\.01$/u.test(item.id)) return;
+  for (const canonical of answers) {
+   const expected = normalizeForAnswerKey(canonical, item);
+   const note = finalMarks[expected.slice(-1)];
+   if (note && value && value === expected.slice(0, -1)) return {canonical, note, marks: false};
+  }
+  return;
+ }
+ if (!item.punctuationSensitive) return;
+ const words = value.replace(/\.$/u, '');
  if (!/[\p{L}\p{N}]$/u.test(words)) return;
  const swapped = words !== value;
  const matches = answers.flatMap(canonical => {
   const expected = normalizeForAnswerKey(canonical, item);
   const mark = expected.slice(-1);
-  const note = (swapped ? swappedMarks : finalMarks)[mark];
+  const note = swapped ? (mark === '!' ? 'В конце образца стоит восклицательный знак.' : undefined) : finalMarks[mark];
   const exact = words + mark === expected;
   if (!note || value === expected || (!exact && !omitsRomanianMarks(words + mark, expected))) return [];
   return [{canonical, note, marks: !exact}];
