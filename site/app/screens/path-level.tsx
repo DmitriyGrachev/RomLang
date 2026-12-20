@@ -221,7 +221,7 @@ function ChapterBody({ chapter, rows, onJump, onAction }: {
     check: chapter.credited || chapter.status === 'pending-delayed-check'
       ? chapter.statusLabel : lesson?.check ? taskCount(lesson.check) : 'Без подсказок',
   };
-  const more = rows.filter(row => !['lesson', 'talk', 'check', 'topic', 'explanation', 'extra'].includes(row.key));
+  const more = rows.filter(row => !['lesson', 'talk', 'check', 'topic', 'explanation', 'extra', 'workbook'].includes(row.key));
   function link(row: PathRow) {
     const id = pathTargetId(chapter.id, row.key);
     const explanation = row.key === 'explanation';
@@ -243,7 +243,7 @@ function ChapterBody({ chapter, rows, onJump, onAction }: {
         </li>;
       })}
     </ul>
-    {rows.filter(row => row.key === 'explanation' || row.key === 'extra').map(link)}
+    {rows.filter(row => row.key === 'explanation' || row.key === 'extra' || row.key === 'workbook').map(link)}
     {!!(more.length || chapter.missing.length || productive.work || productive.assessment) && <details key={chapter.id}>
       <summary>Ещё к уроку</summary>
       {productive.work && <p>{productive.work}</p>}

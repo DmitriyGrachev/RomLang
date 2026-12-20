@@ -1,5 +1,6 @@
 import { fastLessonIds, routeLessonIds } from '../speaking-route.ts';
 import { dialogueCompleted } from '../dialogues.ts';
+import { workbookChapters } from '../workbook-index.ts';
 import { topicAfter, topicDone } from '../topics.ts';
 import { chapterPracticeProgress } from '../practice-progress.ts';
 import { DEEP_VERSION } from '../deep-grading.ts';
@@ -164,6 +165,8 @@ export function chapterRows(
   const topic = topicAfter(chapter.id);
   if (topic) rows.push(actionRow('topic', topic.title, 'topic', topic.id));
   rows.push(...skillRows(chapter));
+  const workbookId = workbookChapters.get(chapter.id);
+  if (workbookId) rows.push(actionRow('workbook', 'Задания из тетради', 'workbook', workbookId));
   if (chapter.optional) rows.push(actionRow('session', 'Короткая практика', 'session', chapter.id, 'по желанию',
     'Здесь можно продолжить сохранённый подход по этой теме.'));
   const practice = chapter.legacyLessonIds.flatMap(id => index.lessons.filter(lesson => lesson.id === id));

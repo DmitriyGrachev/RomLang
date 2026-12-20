@@ -14,7 +14,7 @@ export function orderedOptions<T>(options: readonly T[], seed: string): T[] {
   return result;
 }
 
-export function orderedTokens(item: ExerciseItem, seed: string) {
+export function orderedTokens<T extends Pick<ExerciseItem, 'tokens' | 'answers'>>(item: T, seed: string) {
   const tokens = orderedOptions(item.tokens ?? [], seed);
   if (!grade(tokens.join(' '), item).correct) return tokens;
   // A permutation can land on the key, including when several tokens are identical.

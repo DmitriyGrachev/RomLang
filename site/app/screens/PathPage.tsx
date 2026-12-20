@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { NotebookPen, ChevronRight } from 'lucide-react';
+import { workbookCount } from '../../lib/course/workbook-index.ts';
 import { ContentLoadError, loadSearch } from '../../lib/course/content-client.ts';
 import { connectionMessage } from '../../lib/course/learning-transport.ts';
 import { loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath, type PathAction, type PathSection, type PathReturn, type PathSearchResult } from '../../lib/course/view-data/path.ts';
@@ -242,6 +244,12 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
     <p className="rl-p-note">{mode === 'fast'
       ? 'Сначала уроки, без которых трудно говорить. Остальные никуда не денутся: их можно пройти потом.'
       : 'Все уроки подряд, от первой фразы до B2.'}</p>
+    <button className="rl-path-workbook" type="button" onClick={() => navigate('workbook', level.id)}>
+      <NotebookPen size={21} aria-hidden="true" />
+      <strong>Рабочая тетрадь</strong>
+      <span>{level.id} · {workbookCount(level.id)} урока</span>
+      <ChevronRight size={18} aria-hidden="true" />
+    </button>
     <div>
       <PathLevel mode={mode} key={mode + level.id + ':' + visit.revision} level={level.id} sections={sections} nextId={next?.id}
         accountScope={learning.accountScope} levelId={levelId} onAction={openAction} restore={visit.restore}

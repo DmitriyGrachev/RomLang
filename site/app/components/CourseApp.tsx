@@ -31,6 +31,7 @@ const DeepChapterView=lazy(()=>import('./DeepCourse').then(m=>({default:m.DeepCh
 const CheckFlow = lazy(() => import('../screens/CheckFlow').then(m => ({ default: m.CheckFlow })));
 const TopicLesson = lazy(() => import('../screens/TopicLesson').then(m => ({ default: m.TopicLesson })));
 const TalkPage = lazy(() => import('../screens/TalkPage').then(m => ({ default: m.TalkPage })));
+const Workbook = lazy(() => import('../screens/Workbook'));
 const ExtraPractice = lazy(() => import('../screens/ExtraPractice').then(m => ({ default: m.ExtraPractice })));
 const StudyProgress=lazy(()=>import('./DeepCourse').then(m=>({default:m.StudyProgress})));
 const ListeningStudio=lazy(()=>import('./StudyStudio').then(m=>({default:m.ListeningStudio})));
@@ -196,6 +197,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'check':return <CheckFlow legacy={loc.page === 'deep-practice'} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'talk':return <TalkPage key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'topic':return <TopicLesson key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'workbook':return <Workbook key={accountScope + ':' + loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'extra':return <ExtraPractice key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'speaking':return <SpeakingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;

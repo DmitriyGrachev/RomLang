@@ -2,7 +2,7 @@ import {
   contextCardDraft, CUSTOM_CARD_LIMIT, lookupSentence,
   newCustomCardId, validateCardDraft, type CardCatalogEntry, type CardDraft,
 } from './context-cards.ts';
-import { normalizeRomanianWord, type createGlossaryMatcher } from './glossary-match.ts';
+import { normalizeRomanianWord, type createGlossaryMatcher, type RomanianGlossaryEntry } from './glossary-match.ts';
 import { preferredWord, lessonWordGroup } from './lesson-words.ts';
 import { lessonAnswerMask } from './lesson-word-help.ts';
 import { shownMeaning, shownNote } from './word-meaning.ts';
@@ -18,13 +18,18 @@ export type TapWord = {
 export function tapSegments(
   matcher: ReturnType<typeof createGlossaryMatcher>, text: string, chapterId: string,
   answers: readonly string[] = [],
+  meanings?: Readonly<Record<string, string>>,
 ): { text: string; word?: TapWord }[] {
   const mask = lessonAnswerMask(answers);
   let offset = 0;
   return matcher.romanianTextSegments(text, { chapterId, maskedWords: answers }).map(segment => {
     const start = offset;
     offset += segment.text.length;
-    const { entry, text: surface } = segment;
+    const surface = segment.text;
+    // Extra meanings apply only to an unmasked line of the current workbook lesson.
+    const key = normalizeRomanianWord(surface);
+    const local = !answers.length && meanings && Object.hasOwn(meanings, key) ? meanings[key] : undefined;
+    const entry: RomanianGlossaryEntry | undefined = local ? {word: surface, ru: local, note: ''} : segment.entry;
     if (!entry?.ru.trim() || mask.text(surface) !== surface || mask.text(entry.word) !== entry.word) {
       return { text: surface };
     }

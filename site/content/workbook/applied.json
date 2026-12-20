@@ -1,0 +1,330 @@
+[
+  {
+    "id": "wb-register",
+    "level": "B1",
+    "chapter": "G.B1.22",
+    "title": "Попроси перенести занятие",
+    "topic": "Обращение на «ты» и «вы»",
+    "rule": "С другом можно начать с «Ai putea…?» — «Ты мог бы…?». С сотрудником школы на «вы» скажи «Ați putea…?» — «Не могли бы вы…?». Если меняешь время занятия, укажи прежнее и новое. Дождись подтверждения.",
+    "examples": [
+      {
+        "ro": "Iulia, ai putea să vii la curs la șase în loc de cinci?",
+        "ru": "Юля, ты могла бы прийти на занятие в шесть вместо пяти?"
+      },
+      {
+        "ro": "Ați putea să mutați cursul de joi pe vineri?",
+        "ru": "Не могли бы вы перенести занятие с четверга на пятницу?"
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Попроси знакомого о помощи на «ты».",
+        "text": "Vlad, ___ putea să mă înlocuiești la repetiție?",
+        "answers": [
+          "ai"
+        ],
+        "options": [
+          "aș",
+          "ați",
+          "ai"
+        ],
+        "ro": "Vlad, ai putea să mă înlocuiești la repetiție?",
+        "ru": "Влад, ты мог бы заменить меня на репетиции?",
+        "why": "Здесь ты с Владом на «ты». С формой înlocuiești сочетается ai putea."
+      },
+      {
+        "kind": "gap",
+        "ask": "Обратись к преподавателю на «вы». Впиши форму глагола a putea в настоящем времени.",
+        "text": "Doamnă Ionescu, ___ să ne primiți mai devreme?",
+        "answers": [
+          "puteți"
+        ],
+        "ro": "Doamnă Ionescu, puteți să ne primiți mai devreme?",
+        "ru": "Госпожа Ионеску, вы можете принять нас пораньше?",
+        "why": "При вежливом обращении к одному человеку ставь глагол в ту же форму, что при обращении к нескольким. Получится puteți."
+      },
+      {
+        "kind": "listen",
+        "ask": "На какой день занятие уже перенесли?",
+        "ro": "Ați cerut să mutăm ora de pictură pe joi. Joi nu mai avem locuri, așa că am trecut-o în program pentru sâmbătă.",
+        "ru": "Вы просили перенести урок рисования на четверг. На четверг мест уже нет, поэтому мы поставили его в расписание на субботу.",
+        "options": [
+          "На четверг",
+          "На субботу",
+          "Пока только попросили перенести"
+        ],
+        "answers": [
+          "На субботу"
+        ],
+        "why": "Ați cerut передаёт просьбу. О новом дне в расписании говорят слова am trecut-o în program pentru sâmbătă."
+      },
+      {
+        "kind": "order",
+        "ask": "Собери вежливую просьбу подтвердить время.",
+        "tiles": [
+          "Mi-ați putea",
+          "confirma",
+          "ora de începere",
+          "a atelierului?"
+        ],
+        "ro": "Mi-ați putea confirma ora de începere a atelierului?",
+        "ru": "Не могли бы вы подтвердить время начала мастер-класса?",
+        "why": "Mi-ați putea означает «не могли бы вы мне». Дальше идёт действие confirma."
+      },
+      {
+        "kind": "choice",
+        "ask": "В письме сотруднику школы сохрани обращение на «вы».",
+        "text": "___ mulțumesc pentru răspunsul atât de rapid.",
+        "answers": [
+          "Vă"
+        ],
+        "options": [
+          "Vă",
+          "Îți",
+          "Te"
+        ],
+        "ro": "Vă mulțumesc pentru răspunsul atât de rapid.",
+        "ru": "Спасибо вам за такой быстрый ответ.",
+        "why": "Mulțumesc требует ответа на вопрос «кому?». Вежливое «вам» здесь передаёт vă."
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши форму глагола a anunța после să. Обратись к подруге на «ты».",
+        "text": "Emilia, te rog să mă ___ dacă se schimbă sala.",
+        "answers": [
+          "anunți"
+        ],
+        "ro": "Emilia, te rog să mă anunți dacă se schimbă sala.",
+        "ru": "Эмилия, пожалуйста, сообщи мне, если поменяется аудитория.",
+        "why": "Просишь Эмилию сообщить тебе. В форме для tu в конце стоит ț с буквой i."
+      },
+      {
+        "kind": "listen",
+        "ask": "Что организатор обещает сделать до обеда?",
+        "ro": "Încă nu știm dacă e liber studioul la cinci. Vă sun până la prânz ca să vă spun ce am aflat.",
+        "ru": "Мы пока не знаем, свободна ли студия в пять. Я позвоню вам до обеда и расскажу, что удалось узнать.",
+        "options": [
+          "Забронировать студию на пять",
+          "Провести занятие",
+          "Позвонить и сообщить результат"
+        ],
+        "answers": [
+          "Позвонить и сообщить результат"
+        ],
+        "why": "Vă sun — «я вам позвоню». Студию ещё не подтвердили."
+      },
+      {
+        "kind": "choice",
+        "ask": "Закончи фразу в сообщении секретарю на «вы».",
+        "text": "V-aș ruga să-mi ___ noul orar pe e-mail.",
+        "answers": [
+          "trimiteți"
+        ],
+        "options": [
+          "trimiți",
+          "trimiteți",
+          "trimit"
+        ],
+        "ro": "V-aș ruga să-mi trimiteți noul orar pe e-mail.",
+        "ru": "Я попросил бы вас прислать мне новое расписание по электронной почте.",
+        "why": "В начале V-aș ruga уже есть обращение к собеседнику на «вы». Эту же форму сохраняй в trimiteți."
+      },
+      {
+        "kind": "order",
+        "ask": "Назови сначала прежнее время, затем новое.",
+        "tiles": [
+          "Vă rog",
+          "să mutați ora de dans",
+          "de la șase",
+          "la șapte."
+        ],
+        "ro": "Vă rog să mutați ora de dans de la șase la șapte.",
+        "ru": "Прошу вас перенести урок танцев с шести на семь.",
+        "why": "Конструкция de la … la … задаёт направление переноса. Сначала идёт прежний час."
+      },
+      {
+        "kind": "gap",
+        "ask": "Подтверди участие от своего имени. Впиши форму глагола a confirma в настоящем времени.",
+        "text": "Vă ___ că pot ajunge vineri la ora stabilită.",
+        "answers": [
+          "confirm"
+        ],
+        "ro": "Vă confirm că pot ajunge vineri la ora stabilită.",
+        "ru": "Подтверждаю, что могу прийти в пятницу в назначенное время.",
+        "why": "Говоришь о себе, поэтому confirm. Слово vă показывает, кому ты отвечаешь."
+      }
+    ],
+    "talk": {
+      "cue": "Putem muta întâlnirea pe miercuri, dar numai după ora patru. Vă convine?",
+      "translation": "Мы можем перенести встречу на среду, но только после четырёх. Вам подходит?",
+      "ask": "Ответь на «вы». Согласись на среду и попроси подтвердить встречу на пять.",
+      "sample": "Da, miercuri îmi convine. Îmi puteți confirma întâlnirea pentru ora cinci?",
+      "meaning": "Да, среда мне подходит. Можете подтвердить встречу на пять?"
+    }
+  },
+  {
+    "id": "wb-deal",
+    "level": "B2",
+    "chapter": "G.B2.23",
+    "title": "Договорись о сроке и цене печати",
+    "topic": "Условия, уступки и договорённости",
+    "rule": "Уточни, на что соглашаешься и при каком условии. Cu condiția să означает «при условии, что», а chiar dacă — «даже если». Фраза «Am putea…» передаёт предложение. Проверь окончательные условия словами «Rămâne stabilit că…?» — «Итак, мы договорились, что…?»",
+    "examples": [
+      {
+        "ro": "Am putea livra joi, cu condiția să primim macheta azi.",
+        "ru": "Мы могли бы доставить заказ в четверг при условии, что получим макет сегодня."
+      },
+      {
+        "ro": "Prețul rămâne același, chiar dacă schimbați coperta.",
+        "ru": "Цена останется прежней, даже если вы поменяете обложку."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Скажи, что скидка зависит от тиража.",
+        "text": "Vă acordăm reducerea ___ comandați cel puțin două sute de exemplare.",
+        "answers": [
+          "cu condiția să"
+        ],
+        "options": [
+          "deși",
+          "cu condiția să",
+          "chiar dacă"
+        ],
+        "ro": "Vă acordăm reducerea cu condiția să comandați cel puțin două sute de exemplare.",
+        "ru": "Мы предоставим вам скидку при условии, что вы закажете не меньше двухсот экземпляров.",
+        "why": "Cu condiția să вводит обязательное условие. Chiar dacă означало бы, что тираж не мешает получить скидку."
+      },
+      {
+        "kind": "listen",
+        "ask": "Что типография уже включила в предложение?",
+        "ro": "Am inclus în ofertă tipărirea și ambalarea broșurilor. Pentru transport vă trimit un deviz separat, dacă mai aveți nevoie de el.",
+        "ru": "В предложение мы включили печать и упаковку брошюр. Если доставка ещё нужна, я пришлю вам отдельный расчёт.",
+        "options": [
+          "Только печать",
+          "Упаковка и доставка",
+          "Печать и упаковка"
+        ],
+        "answers": [
+          "Печать и упаковка"
+        ],
+        "why": "Отдельный расчёт за доставку обозначен словами un deviz separat."
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши форму глагола a primi после să. Заказчик говорит от лица команды.",
+        "text": "Acceptăm hârtia mai subțire, cu condiția să ___ o probă înainte de tipărire.",
+        "answers": [
+          "primim"
+        ],
+        "ro": "Acceptăm hârtia mai subțire, cu condiția să primim o probă înainte de tipărire.",
+        "ru": "Мы согласны на более тонкую бумагу при условии, что получим образец до печати.",
+        "why": "Условие касается той же команды, которая принимает предложение. Для noi нужна форма să primim."
+      },
+      {
+        "kind": "order",
+        "ask": "Начни с уступки и сохрани прежний срок.",
+        "tiles": [
+          "Chiar dacă",
+          "renunțăm la coperta lucioasă,",
+          "termenul de livrare",
+          "rămâne neschimbat."
+        ],
+        "ro": "Chiar dacă renunțăm la coperta lucioasă, termenul de livrare rămâne neschimbat.",
+        "ru": "Даже если мы откажемся от глянцевой обложки, срок доставки останется прежним.",
+        "why": "Chiar dacă вводит возможное изменение. Во второй части назови то, на что оно не влияет."
+      },
+      {
+        "kind": "choice",
+        "ask": "Уточни, что пробный экземпляр нужен до запуска тиража.",
+        "text": "Trimiteți-ne exemplarul de probă ___ începeți tipărirea întregului tiraj.",
+        "answers": [
+          "înainte să"
+        ],
+        "options": [
+          "înainte să",
+          "după ce",
+          "în timp ce"
+        ],
+        "ro": "Trimiteți-ne exemplarul de probă înainte să începeți tipărirea întregului tiraj.",
+        "ru": "Пришлите нам пробный экземпляр до того, как начнёте печатать весь тираж.",
+        "why": "Înainte să задаёт порядок действий. Сначала клиент получает образец, потом типография запускает тираж."
+      },
+      {
+        "kind": "gap",
+        "ask": "Предложи вариант от лица типографии. Впиши форму a putea для noi в настоящем условном наклонении.",
+        "text": "___ păstra prețul inițial dacă ați ridica personal comanda.",
+        "answers": [
+          "Am putea"
+        ],
+        "ro": "Am putea păstra prețul inițial dacă ați ridica personal comanda.",
+        "ru": "Мы могли бы сохранить первоначальную цену, если бы вы сами забрали заказ.",
+        "why": "Для noi поставь am перед putea. Это возможный вариант, который клиент ещё не принял."
+      },
+      {
+        "kind": "listen",
+        "ask": "Какой срок типография готова подтвердить без дополнительных условий?",
+        "ro": "Vineri v-am putea da primele cincizeci de afișe, dacă ajunge hârtia la timp. Pentru restul tirajului vă garantăm livrarea marți, indiferent de situație.",
+        "ru": "В пятницу мы могли бы выдать первые пятьдесят афиш, если бумага придёт вовремя. Доставку остального тиража во вторник гарантируем в любом случае.",
+        "options": [
+          "Остальную часть тиража доставят во вторник",
+          "Первые пятьдесят афиш выдадут в пятницу",
+          "Весь тираж доставят во вторник"
+        ],
+        "answers": [
+          "Остальную часть тиража доставят во вторник"
+        ],
+        "why": "Гарантия относится к остатку тиража. У пятничной выдачи есть условие, которое начинается с dacă."
+      },
+      {
+        "kind": "choice",
+        "ask": "Подчеркни, что цена не зависит от возможной задержки.",
+        "text": "Nu vom percepe nicio taxă în plus, ___ ne trimiteți fișierul abia luni.",
+        "answers": [
+          "chiar dacă"
+        ],
+        "options": [
+          "numai dacă",
+          "cu condiția să",
+          "chiar dacă"
+        ],
+        "ro": "Nu vom percepe nicio taxă în plus, chiar dacă ne trimiteți fișierul abia luni.",
+        "ru": "Мы не возьмём никакой доплаты, даже если вы пришлёте файл только в понедельник.",
+        "why": "Chiar dacă сохраняет обещание при возможной задержке. Другие варианты сделали бы задержку обязательным условием."
+      },
+      {
+        "kind": "order",
+        "ask": "Собери вопрос для сверки итоговой договорённости.",
+        "tiles": [
+          "Rămâne stabilit",
+          "că livrați",
+          "ambele loturi",
+          "la același preț pe exemplar?"
+        ],
+        "ro": "Rămâne stabilit că livrați ambele loturi la același preț pe exemplar?",
+        "ru": "Итак, мы договорились, что вы поставите обе партии по одной и той же цене за экземпляр?",
+        "why": "Вопрос Rămâne stabilit că…? помогает проверить итог. Pe exemplar уточняет, за какую единицу названа цена."
+      },
+      {
+        "kind": "gap",
+        "ask": "Напиши о подтверждённом решении. Впиши глагол a conveni в форме perfect compus для noi.",
+        "text": "___ să achităm diferența la primirea broșurilor.",
+        "answers": [
+          "Am convenit"
+        ],
+        "ro": "Am convenit să achităm diferența la primirea broșurilor.",
+        "ru": "Мы договорились доплатить разницу при получении брошюр.",
+        "why": "В значении «договориться» употреби am convenit. Решение уже принято, а оплата ещё впереди."
+      }
+    ],
+    "talk": {
+      "cue": "Putem să vi le aducem luni fără costuri suplimentare. Pentru vineri ar trebui să plătiți în plus.",
+      "translation": "Мы можем привезти их вам в понедельник без доплаты. За пятницу пришлось бы доплатить.",
+      "ask": "Ответь от лица заказчика. Согласись на понедельник при условии доставки до полудня и попроси подтвердить итоговую сумму.",
+      "sample": "Suntem de acord cu livrarea de luni, cu condiția să ajungă broșurile până la prânz. Ne puteți confirma suma totală?",
+      "meaning": "Мы согласны на доставку в понедельник при условии, что брошюры привезут до полудня. Можете подтвердить общую сумму?"
+    }
+  }
+]

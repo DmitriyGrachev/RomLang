@@ -13,9 +13,10 @@ type Props = {
   learning: Learning;
   onHelp?: () => void;
   mask?: string[];
+  meanings?: Readonly<Record<string, string>>;
 };
 
-export function WordTap({ text, chapterId, learning, onHelp, mask }: Props) {
+export function WordTap({ text, chapterId, learning, onHelp, mask, meanings }: Props) {
   const [matcher, setMatcher] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
   useEffect(() => {
     let active = true;
@@ -25,8 +26,8 @@ export function WordTap({ text, chapterId, learning, onHelp, mask }: Props) {
     return () => { active = false; };
   }, [chapterId]);
 
-  const segments = useMemo(() => matcher && tapSegments(matcher, text, chapterId, mask),
-    [matcher, text, chapterId, mask]);
+  const segments = useMemo(() => matcher && tapSegments(matcher, text, chapterId, mask, meanings),
+    [matcher, text, chapterId, mask, meanings]);
   if (!segments) return <>{text}</>;
   return <>{segments.map(({ text: part, word }, index) => word
     ? <Trigger key={JSON.stringify([index, learning.accountScope, chapterId, text, mask])}

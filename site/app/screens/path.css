@@ -4,6 +4,24 @@
   max-width: 1120px;
 }
 
+.rl-path-workbook {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 48px;
+  margin: 0 0 18px;
+  padding: 10px 15px;
+  border: 1px solid var(--rl-ds-line-2);
+  background: var(--rl-ds-surface);
+  border-radius: 15px;
+  font-size: 15px;
+  color: var(--rl-ds-ink);
+}
+.rl-path-workbook svg { color: var(--rl-ds-blue); }
+.rl-path-workbook span { color: var(--rl-ds-ink-2); }
+.rl-path-workbook:hover { border-color: var(--rl-ds-blue); }
+
 .rl-path h1 {
   font: 650 clamp(26px, 4vw, 36px)/1.15 var(--rl-ds-display);
   letter-spacing: -.01em;

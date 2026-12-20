@@ -71,7 +71,7 @@ export function hasLessonAudio(item: DeepExercise) {
 }
 
 type LessonAudioProps = {
-  item: DeepExercise;
+  item: Pick<DeepExercise, 'id' | 'audio'>;
   answered: boolean;
   busy?: boolean;
   enabled?: boolean;

@@ -86,7 +86,7 @@ function visit(dir) {
   for (const name of fs.readdirSync(dir).sort()) {
     // Practice phrases and dialogue turns are complete tasks, not dictionary
     // definitions. Keep them with their own translations and attribution.
-    if (dir === content && ['dialogues', 'topics.json', 'extra-practice.json'].includes(name)) continue;
+    if (dir === content && ['dialogues', 'topics.json', 'extra-practice.json', 'workbook', 'workbook-words'].includes(name)) continue;
     const file=path.join(dir,name);
     if (fs.statSync(file).isDirectory()) {if(name!=='visuals' && name!=='exams')visit(file);continue;}
     if (!name.endsWith('.json') || file===target || name==='romanian-glossary.json') continue;

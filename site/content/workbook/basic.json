@@ -1,0 +1,978 @@
+[
+  {
+    "id": "wb01",
+    "level": "A1",
+    "chapter": "G.A1.11",
+    "title": "Распредели дела перед ужином",
+    "topic": "Настоящее время",
+    "rule": "Скажи, что делаешь сам, и спроси друга о его планах. Сравни eu gătesc «я готовлю», tu gătești «ты готовишь» и ea gătește «она готовит». Если берётесь за дело вместе, скажи noi gătim «мы готовим».",
+    "examples": [
+      {
+        "ro": "Eu fac supa, tu ce faci?",
+        "ru": "Я варю суп, а ты что делаешь?"
+      },
+      {
+        "ro": "Noi spălăm legumele pentru salată.",
+        "ru": "Мы моем овощи для салата."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Выбери форму для себя.",
+        "ro": "Eu gătesc pentru șase persoane.",
+        "ru": "Я готовлю на шестерых.",
+        "why": "С eu говори gătesc, а с tu — gătești.",
+        "text": "Eu ___ pentru șase persoane.",
+        "options": [
+          "gătești",
+          "gătesc",
+          "gătim"
+        ],
+        "answers": [
+          "gătesc"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кто готовит суп?",
+        "ro": "Eu fac salata, iar tata face supa.",
+        "ru": "Я делаю салат, а папа варит суп.",
+        "why": "Tata face supa означает «папа варит суп».",
+        "options": [
+          "Мама",
+          "Говорящий",
+          "Папа"
+        ],
+        "answers": [
+          "Папа"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши глагол для друга (a face).",
+        "ro": "Tu faci și desertul?",
+        "ru": "Ты ещё и десерт делаешь?",
+        "why": "В вопросе с tu у глагола a face форма faci.",
+        "text": "Tu ___ și desertul?",
+        "answers": [
+          "faci"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери предложение о совместном деле.",
+        "ro": "Noi punem masa.",
+        "ru": "Мы накрываем на стол.",
+        "why": "Punem masa целиком значит «накрываем на стол».",
+        "tiles": [
+          "Noi",
+          "punem",
+          "masa."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Спроси друзей, что они моют.",
+        "ro": "Voi ce spălați?",
+        "ru": "А вы что моете?",
+        "why": "Когда обращаешься к нескольким друзьям, используй voi и spălați.",
+        "text": "Voi ce ___?",
+        "options": [
+          "spălați",
+          "spălăm",
+          "spală"
+        ],
+        "answers": [
+          "spălați"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Скажи, что готовит брат (a găti).",
+        "ro": "Fratele meu gătește pește.",
+        "ru": "Мой брат готовит рыбу.",
+        "why": "Fratele meu можно заменить на el, поэтому нужна форма gătește.",
+        "text": "Fratele meu ___ pește.",
+        "answers": [
+          "gătește"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что ещё принесёт собеседник?",
+        "ro": "Avem apă, dar mai aduc eu niște suc.",
+        "ru": "Вода у нас есть, а я принесу ещё немного сока.",
+        "why": "После dar слышно, что говорящий берётся принести suc.",
+        "options": [
+          "Воду",
+          "Сок",
+          "Хлеб"
+        ],
+        "answers": [
+          "Сок"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Выбери форму для двух человек.",
+        "ro": "Irina și Vlad aduc scaune de pe balcon.",
+        "ru": "Ирина и Влад приносят стулья с балкона.",
+        "why": "Ирина и Влад вместе — это ei. Скажи ei aduc.",
+        "text": "Irina și Vlad ___ scaune de pe balcon.",
+        "options": [
+          "aduce",
+          "aducem",
+          "aduc"
+        ],
+        "answers": [
+          "aduc"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Спроси друга о салате.",
+        "ro": "Tu unde pui salata?",
+        "ru": "Куда ты ставишь салат?",
+        "why": "После tu unde нужна форма pui от a pune.",
+        "tiles": [
+          "Tu unde",
+          "pui",
+          "salata?"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Скажи за всех, что вы делаете после ужина (a spăla).",
+        "ro": "După cină, noi spălăm vasele.",
+        "ru": "После ужина мы моем посуду.",
+        "why": "В форме для noi у a spăla на конце слышно -ăm.",
+        "text": "După cină, noi ___ vasele.",
+        "answers": [
+          "spălăm"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Eu tai pâinea. Tu ce faci?",
+      "translation": "Я режу хлеб. А ты что делаешь?",
+      "ask": "Ответь вслух от своего лица. Назови два дела, которые берёшь на себя.",
+      "sample": "Eu spăl roșiile și fac salata.",
+      "meaning": "Я мою помидоры и делаю салат."
+    }
+  },
+  {
+    "id": "wb02",
+    "level": "A1",
+    "chapter": "G.A1.06",
+    "title": "Найди свои вещи в гардеробе",
+    "topic": "Артикль и число",
+    "rule": "Когда говоришь о знакомой вещи, добавь артикль в конце слова. Сравни o geacă «какая-то куртка» и geaca mea «моя куртка». Для нескольких курток возьми geci и добавь -le, получится gecile mele «мои куртки». Когда описываешь одну вещь, используй este или e, а для нескольких возьми sunt.",
+    "examples": [
+      {
+        "ro": "Paltonul meu este gri.",
+        "ru": "Моё пальто серое."
+      },
+      {
+        "ro": "Mănușile mele sunt în buzunar.",
+        "ru": "Мои перчатки в кармане."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Укажи на свою куртку.",
+        "ro": "Asta e geaca mea.",
+        "ru": "Это моя куртка.",
+        "why": "Перед mea у geacă последняя буква ă меняется на a.",
+        "text": "Asta e ___ mea.",
+        "options": [
+          "geacă",
+          "gecile",
+          "geaca"
+        ],
+        "answers": [
+          "geaca"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери вопрос о пальто.",
+        "ro": "Unde este paltonul meu?",
+        "ru": "Где моё пальто?",
+        "why": "У palton появляется -ul, затем идёт meu.",
+        "tiles": [
+          "Unde este",
+          "paltonul",
+          "meu?"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши слово с артиклем (fular).",
+        "ro": "Unde e fularul meu albastru?",
+        "ru": "Где мой синий шарф?",
+        "why": "Для одного знакомого шарфа добавь -ul к fular.",
+        "text": "Unde e ___ meu albastru?",
+        "answers": [
+          "fularul"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что осталось в гардеробе?",
+        "ro": "Am geaca, dar mănușile sunt încă la garderobă.",
+        "ru": "Куртка у меня, а перчатки всё ещё в гардеробе.",
+        "why": "Mănușile — это перчатки. После dar говорят, где они сейчас.",
+        "options": [
+          "Перчатки",
+          "Куртка",
+          "Шарф"
+        ],
+        "answers": [
+          "Перчатки"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Выбери слово для нескольких вещей.",
+        "ro": "Aici sunt paltoanele noastre.",
+        "ru": "Здесь наши пальто.",
+        "why": "Sunt и noastre подсказывают, что пальто несколько. К paltoane добавь -le.",
+        "text": "Aici sunt ___ noastre.",
+        "options": [
+          "paltonul",
+          "paltoanele",
+          "paltoane"
+        ],
+        "answers": [
+          "paltoanele"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши слово с артиклем (geantă).",
+        "ro": "Acolo este geanta ta?",
+        "ru": "Там твоя сумка?",
+        "why": "Речь об одной сумке. В geantă замени -ă на -a.",
+        "text": "Acolo este ___ ta?",
+        "answers": [
+          "geanta"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Скажи, какого цвета перчатки.",
+        "ro": "Mănușile mele sunt roșii.",
+        "ru": "Мои перчатки красные.",
+        "why": "К mănuși добавь -le. Mănușile — женский род, множественное число, поэтому mele.",
+        "tiles": [
+          "Mănușile",
+          "mele sunt",
+          "roșii."
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Сколько шарфов нашли?",
+        "ro": "Am găsit ambele fulare, dar numai o mănușă.",
+        "ru": "Нашлись оба шарфа, но только одна перчатка.",
+        "why": "Ambele значит «оба». Слово o относится к перчатке.",
+        "options": [
+          "Один",
+          "Три",
+          "Два"
+        ],
+        "answers": [
+          "Два"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Выбери форму для одной шапки.",
+        "ro": "Unde e căciula copilului?",
+        "ru": "Где шапка ребёнка?",
+        "why": "E указывает на одну шапку. У căciulă с артиклем в конце будет -a.",
+        "text": "Unde e ___ copilului?",
+        "options": [
+          "căciula",
+          "căciulile",
+          "căciulă"
+        ],
+        "answers": [
+          "căciula"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Назови куртки с артиклем (geci).",
+        "ro": "Uite, aici sunt gecile voastre!",
+        "ru": "Смотрите, вот ваши куртки!",
+        "why": "К форме для нескольких курток geci добавь -le.",
+        "text": "Uite, aici sunt ___ voastre!",
+        "answers": [
+          "gecile"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Cum arată geaca ta?",
+      "translation": "Как выглядит твоя куртка?",
+      "ask": "Опиши вслух свою куртку и скажи, что лежит в кармане.",
+      "sample": "Geaca mea e verde. În buzunar am un bilet.",
+      "meaning": "Моя куртка зелёная. В кармане у меня билет."
+    }
+  },
+  {
+    "id": "wb03",
+    "level": "A2",
+    "chapter": "G.A2.08",
+    "title": "Расскажи, как пропал рюкзак",
+    "topic": "Прошедшее время · perfect compus",
+    "rule": "Чтобы восстановить события, начни с того, кто что сделал. Сравни am văzut «я видел» или «мы видели», ai văzut «ты видел», a văzut «он видел», ați văzut «вы видели» и au văzut «они видели». Меняй первое слово, а văzut оставляй как есть.",
+    "examples": [
+      {
+        "ro": "Am lăsat rucsacul sub scaun.",
+        "ru": "Я оставил рюкзак под стулом."
+      },
+      {
+        "ro": "Colegii mei au întrebat la bar.",
+        "ru": "Мои коллеги спросили у барной стойки."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Скажи, где вы сидели.",
+        "ro": "Noi am stat lângă fereastră.",
+        "ru": "Мы сидели у окна.",
+        "why": "Для noi первое слово — am. Второе, stat, передаёт само действие.",
+        "text": "Noi ___ stat lângă fereastră.",
+        "options": [
+          "ați",
+          "am",
+          "au"
+        ],
+        "answers": [
+          "am"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши два слова в прошедшем времени (a pune).",
+        "ro": "Eu am pus rucsacul pe scaunul liber.",
+        "ru": "Я положил рюкзак на свободный стул.",
+        "why": "С eu начни с am. У a pune вторая часть — pus.",
+        "text": "Eu ___ rucsacul pe scaunul liber.",
+        "answers": [
+          "am pus"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Когда заметили пропажу?",
+        "ro": "Am plecat la șase, dar abia la șapte am observat că lipsește rucsacul.",
+        "ru": "Я ушёл в шесть, но только в семь заметил, что рюкзака нет.",
+        "why": "La șase относится к уходу, а abia la șapte — к моменту, когда заметили пропажу.",
+        "options": [
+          "В пять",
+          "В шесть",
+          "В семь"
+        ],
+        "answers": [
+          "В семь"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Собери вопрос другу.",
+        "ro": "Tu ai văzut cine a luat rucsacul?",
+        "ru": "Ты видел, кто взял рюкзак?",
+        "why": "С tu говори ai văzut, а после cine — a luat.",
+        "tiles": [
+          "Tu ai",
+          "văzut",
+          "cine a luat",
+          "rucsacul?"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Спроси сотрудника на «вы».",
+        "ro": "Ați găsit cumva un rucsac galben?",
+        "ru": "Вы случайно не находили жёлтый рюкзак?",
+        "why": "При вежливом обращении к одному человеку подходит ați găsit.",
+        "text": "___ găsit cumva un rucsac galben?",
+        "options": [
+          "Ați",
+          "Ai",
+          "Au"
+        ],
+        "answers": [
+          "Ați"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Расскажи о действиях официанта (a verifica).",
+        "ro": "Ospătarul a verificat toate mesele.",
+        "ru": "Официант проверил все столики.",
+        "why": "Официант один, поэтому перед verificat поставь a.",
+        "text": "Ospătarul ___ toate mesele.",
+        "answers": [
+          "a verificat"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кто позвонил?",
+        "ro": "Am lăsat numărul meu la bar și m-a sunat managerul.",
+        "ru": "Я оставил свой номер у барной стойки, и мне позвонил управляющий.",
+        "why": "В m-a sunat managerul тот, кто звонил, назван в конце.",
+        "options": [
+          "Бармен",
+          "Управляющий",
+          "Посетитель"
+        ],
+        "answers": [
+          "Управляющий"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Скажи, где сотрудники нашли рюкзак.",
+        "ro": "Angajații au găsit rucsacul după perdea.",
+        "ru": "Сотрудники нашли рюкзак за шторой.",
+        "why": "Angajații означает несколько сотрудников, с ними используй au.",
+        "text": "Angajații ___ rucsacul după perdea.",
+        "options": [
+          "a găsit",
+          "am găsit",
+          "au găsit"
+        ],
+        "answers": [
+          "au găsit"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Поблагодари за звонок.",
+        "ro": "Vă mulțumesc că m-ați sunat!",
+        "ru": "Спасибо, что вы мне позвонили!",
+        "why": "Că связывает благодарность с её причиной. M-ați sunat значит «вы мне позвонили».",
+        "tiles": [
+          "Vă mulțumesc",
+          "că",
+          "m-ați sunat!"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Скажи, когда ты вернулся (a se întoarce).",
+        "ro": "Eu m-am întors la cafenea după zece minute.",
+        "ru": "Я вернулся в кафе через десять минут.",
+        "why": "В рассказе о себе соедини m- с am через дефис и добавь întors.",
+        "text": "Eu ___ la cafenea după zece minute.",
+        "answers": [
+          "m-am întors"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Unde ai văzut ultima dată rucsacul?",
+      "translation": "Где ты в последний раз видел рюкзак?",
+      "ask": "Ответь вслух от своего лица. Уточни, где ты оставил рюкзак и когда заметил пропажу.",
+      "sample": "Am lăsat rucsacul pe terasă. Abia acasă am văzut că lipsește.",
+      "meaning": "Я оставил рюкзак на террасе. Только дома я заметил, что его нет."
+    }
+  },
+  {
+    "id": "wb04",
+    "level": "A2",
+    "chapter": "G.A2.12",
+    "title": "Подготовь сюрприз для друга",
+    "topic": "Как меняется глагол после să",
+    "rule": "После să укажи, кто что сделает. Vreau să cânt значит «я хочу спеть», а vreau să cânți — «я хочу, чтобы ты спел». Когда говоришь о нём или о них, форма совпадает. Сравни el să cânte и ei să cânte.",
+    "examples": [
+      {
+        "ro": "Vreau să facem o surpriză pentru Radu.",
+        "ru": "Хочу, чтобы мы устроили Раду сюрприз."
+      },
+      {
+        "ro": "Poți să aduci chitara ta?",
+        "ru": "Можешь принести свою гитару?"
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Предложи вместе украсить комнату.",
+        "ro": "Hai să decorăm camera!",
+        "ru": "Давай украсим комнату!",
+        "why": "Предложение касается нас обоих, поэтому после să нужна форма для noi.",
+        "text": "Hai să ___ camera!",
+        "options": [
+          "decoreze",
+          "decorați",
+          "decorăm"
+        ],
+        "answers": [
+          "decorăm"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Кому поручают музыку?",
+        "ro": "Eu aduc baloanele, iar Oana trebuie să aleagă muzica.",
+        "ru": "Я принесу шарики, а Оана должна выбрать музыку.",
+        "why": "После имени Oana звучит trebuie să aleagă muzica — «должна выбрать музыку».",
+        "options": [
+          "Оане",
+          "Раду",
+          "Говорящему"
+        ],
+        "answers": [
+          "Оане"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Попроси друга захватить свечи (a lua).",
+        "ro": "Poți să iei și niște lumânări?",
+        "ru": "Можешь купить ещё и свечи?",
+        "why": "Poți обращено к другу, и после să тоже нужна форма для tu — iei.",
+        "text": "Poți să ___ și niște lumânări?",
+        "answers": [
+          "iei"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Скажи, что берёшь торт на себя.",
+        "ro": "Vreau să comand eu tortul.",
+        "ru": "Торт хочу заказать я.",
+        "why": "Местоимение eu после să comand подчёркивает, что заказ сделаю именно я.",
+        "tiles": [
+          "Vreau",
+          "să comand",
+          "eu tortul."
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Уточни, что должна сделать сестра.",
+        "ro": "Sora mea trebuie să aducă farfuriile.",
+        "ru": "Моя сестра должна принести тарелки.",
+        "why": "О сестре скажи ea aduce, а после să — să aducă.",
+        "text": "Sora mea trebuie să ___ farfuriile.",
+        "options": [
+          "aduce",
+          "aducă",
+          "aduci"
+        ],
+        "answers": [
+          "aducă"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Скажи, что надеешься на ранний приход гостей (a ajunge).",
+        "ro": "Sper să ajungă toți invitații înainte de Radu.",
+        "ru": "Надеюсь, все гости придут раньше Раду.",
+        "why": "Для toți после să нужна та же форма, что и для одного гостя, — ajungă.",
+        "text": "Sper să ___ toți invitații înainte de Radu.",
+        "answers": [
+          "ajungă"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Что нужно сделать до прихода Раду?",
+        "ro": "Trebuie să stingem lumina înainte să intre Radu.",
+        "ru": "Нам нужно выключить свет до того, как войдёт Раду.",
+        "why": "Să stingem lumina означает «выключить свет». Înainte указывает, что это надо сделать заранее.",
+        "options": [
+          "Зажечь свечи",
+          "Выключить свет",
+          "Открыть дверь"
+        ],
+        "answers": [
+          "Выключить свет"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Попроси нескольких друзей подождать.",
+        "ro": "Puteți să așteptați în bucătărie?",
+        "ru": "Можете подождать на кухне?",
+        "why": "Puteți задаёт форму для voi. После să тоже обращайся ко всем друзьям.",
+        "text": "Puteți să ___ în bucătărie?",
+        "options": [
+          "așteptați",
+          "așteptăm",
+          "aștepte"
+        ],
+        "answers": [
+          "așteptați"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Предложи вместе спеть для Раду.",
+        "ro": "Hai să-i cântăm lui Radu!",
+        "ru": "Давай споём для Раду!",
+        "why": "После hai предложи общее действие через să. Короткое -i указывает, кому поём.",
+        "tiles": [
+          "Hai",
+          "să-i cântăm",
+          "lui Radu!"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Скажи, что хочешь сделать сам (a filma).",
+        "ro": "Vreau să filmez reacția lui Radu.",
+        "ru": "Хочу снять реакцию Раду на видео.",
+        "why": "Ты говоришь о своём желании и своём действии, поэтому бери форму eu filmez.",
+        "text": "Vreau să ___ reacția lui Radu.",
+        "answers": [
+          "filmez"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Cum facem cu tortul pentru Radu?",
+      "translation": "Как поступим с тортом для Раду?",
+      "ask": "Ответь вслух от своего лица. Предложи взять одно дело на себя и попроси друга помочь с другим.",
+      "sample": "Pot să comand tortul. Poți să treci tu pe la cofetărie?",
+      "meaning": "Я могу заказать торт. Можешь ты зайти в кондитерскую?"
+    }
+  },
+  {
+    "id": "wb-shop",
+    "level": "A1",
+    "chapter": "G.A1.15",
+    "title": "Купи продукты и проверь сдачу",
+    "topic": "Числа, цены и сдача",
+    "rule": "На рынке Обор в Бухаресте попроси doi ardei «два перца» или două pere «две груши». Когда называешь цену, сравни doi lei «два лея», doisprezece lei «двенадцать леев» и douăzeci de lei «двадцать леев». С числами от 20 до 99 перед lei ставь de. Сдача по-румынски — restul.",
+    "examples": [
+      {
+        "ro": "Mai vreau două mere verzi.",
+        "ru": "Хочу ещё два зелёных яблока."
+      },
+      {
+        "ro": "Din zece lei primiți trei lei rest.",
+        "ru": "С десяти леев вы получите три лея сдачи."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "ask": "Попроси два огурца.",
+        "ro": "Vreau doi castraveți, vă rog.",
+        "ru": "Дайте мне два огурца, пожалуйста.",
+        "why": "Один огурец — un castravete, два — doi castraveți.",
+        "text": "Vreau ___ castraveți, vă rog.",
+        "options": [
+          "două",
+          "doi",
+          "doi de"
+        ],
+        "answers": [
+          "doi"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Добавь к покупке груши.",
+        "ro": "Mai iau două pere.",
+        "ru": "Я возьму ещё две груши.",
+        "why": "Скажи o pară про одну грушу и două pere про две.",
+        "tiles": [
+          "Mai iau",
+          "două",
+          "pere."
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши число 12 словом.",
+        "ro": "Perele costă doisprezece lei kilogramul.",
+        "ru": "Груши стоят двенадцать леев за килограмм.",
+        "why": "Считаешь леи, поэтому выбирай форму с doi — doisprezece.",
+        "text": "Perele costă ___ lei kilogramul.",
+        "answers": [
+          "doisprezece"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Сколько стоят оба контейнера вместе?",
+        "ro": "O caserolă e opt lei, dar două sunt cincisprezece lei.",
+        "ru": "Один контейнер стоит восемь леев, а два — пятнадцать.",
+        "why": "После dar продавец называет цену за два контейнера — cincisprezece lei.",
+        "options": [
+          "Восемь леев",
+          "Шестнадцать леев",
+          "Пятнадцать леев"
+        ],
+        "answers": [
+          "Пятнадцать леев"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Назови сумму всей покупки.",
+        "ro": "În total sunt douăzeci de lei.",
+        "ru": "Всего двадцать леев.",
+        "why": "Между двадцатью и названием валюты нужно de.",
+        "text": "În total sunt douăzeci ___ lei.",
+        "options": [
+          "de",
+          "la",
+          "din"
+        ],
+        "answers": [
+          "de"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Впиши число 2 словом.",
+        "ro": "Mai am două bancnote de zece lei.",
+        "ru": "У меня осталось две купюры по десять леев.",
+        "why": "Считаешь купюры, а не леи. Скажи o bancnotă и două bancnote.",
+        "text": "Mai am ___ bancnote de zece lei.",
+        "answers": [
+          "două"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Уточни размер сдачи.",
+        "ro": "Cât rest primesc din cincizeci de lei?",
+        "ru": "Сколько сдачи я получу с пятидесяти леев?",
+        "why": "Cât rest спрашивает о размере сдачи, а din вводит сумму, которую ты даёшь.",
+        "tiles": [
+          "Cât rest",
+          "primesc din",
+          "cincizeci de lei?"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Сколько сдачи обещает продавец?",
+        "ro": "Mi-ați dat cincizeci de lei. Vă dau treizeci de lei rest.",
+        "ru": "Вы дали мне пятьдесят леев. Я дам вам тридцать леев сдачи.",
+        "why": "Сумма после vă dau — то, что продавец отдаст тебе.",
+        "options": [
+          "Тридцать леев",
+          "Двадцать леев",
+          "Пятьдесят леев"
+        ],
+        "answers": [
+          "Тридцать леев"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Уточни, сколько денег не хватает.",
+        "ro": "Scuzați, lipsesc doi lei din rest.",
+        "ru": "Извините, в сдаче не хватает двух леев.",
+        "why": "Для двух леев говори doi lei без de.",
+        "text": "Scuzați, lipsesc ___ lei din rest.",
+        "options": [
+          "două",
+          "doi",
+          "doi de"
+        ],
+        "answers": [
+          "doi"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Покупка стоит 17 леев. Ты даёшь 20. Запиши сдачу словом.",
+        "ro": "Primesc trei lei rest.",
+        "ru": "Я получаю три лея сдачи.",
+        "why": "От двадцати отними семнадцать. Остаётся три, по-румынски trei.",
+        "text": "Primesc ___ lei rest.",
+        "answers": [
+          "trei"
+        ],
+        "promptRu": "Моя сдача — ___ лея."
+      }
+    ],
+    "talk": {
+      "cue": "Aveți cumva bani mai mărunți?",
+      "translation": "У вас случайно нет денег помельче?",
+      "ask": "Ответь вслух от своего лица. Скажи, какая у тебя купюра, и спроси, есть ли сдача.",
+      "sample": "Am doar o bancnotă de cincizeci de lei. Aveți să-mi dați rest?",
+      "meaning": "У меня только купюра в пятьдесят леев. Сможете дать сдачу?"
+    }
+  },
+  {
+    "id": "wb-trip",
+    "level": "A2",
+    "chapter": "G.A2.26",
+    "title": "Измени маршрут после отмены рейса",
+    "topic": "Как уточнить детали поездки",
+    "rule": "Если услышишь cursa s-a anulat «рейс отменили», уточни, есть ли другой вариант. Спроси о прямом рейсе словами Aveți o cursă directă? Чтобы узнать, где пересесть на другой автобус, скажи Unde schimb autocarul? При подтверждении повтори время и место отправления.",
+    "examples": [
+      {
+        "ro": "Am o rezervare pentru cursa de seară spre Brașov.",
+        "ru": "У меня бронь на вечерний рейс до Брашова."
+      },
+      {
+        "ro": "Prefer varianta cu schimbare la Ploiești.",
+        "ru": "Я предпочитаю вариант с пересадкой в Плоешти."
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "listen",
+        "ask": "Что случилось с утренним рейсом?",
+        "ro": "Cursa de dimineață s-a anulat. Cea de seară pleacă la timp.",
+        "ru": "Утренний рейс отменили. Вечерний отправится вовремя.",
+        "why": "S-a anulat относится к первому рейсу, de dimineață.",
+        "options": [
+          "Он задерживается",
+          "Его отменили",
+          "Он отправится вовремя"
+        ],
+        "answers": [
+          "Его отменили"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Спроси о поездке без пересадок.",
+        "ro": "Mai aveți azi o cursă directă spre Brașov?",
+        "ru": "У вас сегодня есть ещё прямой рейс до Брашова?",
+        "why": "Cursă directă означает поездку без пересадок. Окончание -ă подходит к o cursă.",
+        "text": "Mai aveți azi o cursă ___ spre Brașov?",
+        "options": [
+          "directe",
+          "direct",
+          "directă"
+        ],
+        "answers": [
+          "directă"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Узнай, где тебе пересесть (a schimba).",
+        "ro": "Unde trebuie să schimb autocarul?",
+        "ru": "Где мне нужно пересесть на другой автобус?",
+        "why": "Ты спрашиваешь о себе, поэтому после să нужна форма eu schimb.",
+        "text": "Unde trebuie să ___ autocarul?",
+        "answers": [
+          "schimb"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Уточни, сколько ждать пересадки.",
+        "ro": "Cât timp am între cele două curse?",
+        "ru": "Сколько у меня времени между двумя рейсами?",
+        "why": "Între означает «между», а cele două curse обозначает оба рейса.",
+        "tiles": [
+          "Cât timp",
+          "am între",
+          "cele două",
+          "curse?"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Уточни, откуда уходит второй автобус.",
+        "ro": "Al doilea autocar pleacă din aceeași autogară?",
+        "ru": "Второй автобус отправляется с того же автовокзала?",
+        "why": "Скажи din aceeași autogară. Перед aceeași не нужно добавлять un или o.",
+        "text": "Al doilea autocar pleacă ___ aceeași autogară?",
+        "options": [
+          "dintr-un",
+          "din",
+          "dintr-o"
+        ],
+        "answers": [
+          "din"
+        ]
+      },
+      {
+        "kind": "listen",
+        "ask": "Где теперь вас ждут?",
+        "ro": "Nu ne mai întâlnim la casa de bilete. Vă aștept la peronul trei, lângă chioșc.",
+        "ru": "Мы больше не встречаемся у кассы. Я жду вас на третьей платформе, рядом с киоском.",
+        "why": "Nu mai отменяет прежнюю договорённость. Новое место названо после vă aștept.",
+        "options": [
+          "На третьей платформе",
+          "У билетной кассы",
+          "У главного входа"
+        ],
+        "answers": [
+          "На третьей платформе"
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Попроси перенести бронь, используй слово «бронь» с артиклем (rezervare).",
+        "ro": "Puteți muta rezervarea pe cursa de la nouă?",
+        "ru": "Можете перенести бронь на рейс в девять?",
+        "why": "Для уже оформленной брони к rezervare добавь -a.",
+        "text": "Puteți muta ___ pe cursa de la nouă?",
+        "answers": [
+          "rezervarea"
+        ]
+      },
+      {
+        "kind": "choice",
+        "ask": "Уточни, подходит ли прежний билет.",
+        "ro": "Biletul meu mai este valabil?",
+        "ru": "Мой билет ещё действителен?",
+        "why": "Bilet — среднего рода. Сравни un bilet valabil — «действительный билет» и bilete valabile — «действительные билеты».",
+        "text": "Biletul meu mai este ___?",
+        "options": [
+          "valabil",
+          "valabilă",
+          "valabile"
+        ],
+        "answers": [
+          "valabil"
+        ]
+      },
+      {
+        "kind": "order",
+        "ask": "Подтверди выбранный маршрут.",
+        "ro": "Confirm rezervarea pentru cursa de la nouă cu schimbare la Ploiești.",
+        "ru": "Подтверждаю бронь на рейс в девять с пересадкой в Плоешти.",
+        "why": "После confirm назови бронь, затем укажи рейс и место пересадки.",
+        "tiles": [
+          "Confirm",
+          "rezervarea pentru",
+          "cursa de la nouă",
+          "cu schimbare la Ploiești."
+        ]
+      },
+      {
+        "kind": "gap",
+        "ask": "Попроси прислать новый билет, обратись на «вы» (a trimite).",
+        "ro": "Puteți să-mi trimiteți noul bilet pe e-mail?",
+        "ru": "Можете прислать мне новый билет на электронную почту?",
+        "why": "После puteți să-mi сохрани вежливое обращение и используй trimiteți.",
+        "text": "Puteți să-mi ___ noul bilet pe e-mail?",
+        "answers": [
+          "trimiteți"
+        ]
+      }
+    ],
+    "talk": {
+      "cue": "Vă rezerv un loc la nouă, cu plecare din București?",
+      "translation": "Забронировать вам место на девять с отправлением из Бухареста?",
+      "ask": "Подтверди вслух от своего лица время и город отправления. Уточни, где будет пересадка.",
+      "sample": "Da, plec din București la nouă. Unde schimb autocarul?",
+      "meaning": "Да, я выезжаю из Бухареста в девять. Где мне пересесть на другой автобус?"
+    }
+  }
+]
