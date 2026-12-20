@@ -5,6 +5,7 @@ import {
 import { normalizeRomanianWord, type createGlossaryMatcher } from './glossary-match.ts';
 import { preferredWord, lessonWordGroup } from './lesson-words.ts';
 import { lessonAnswerMask } from './lesson-word-help.ts';
+import { shownMeaning, shownNote } from './word-meaning.ts';
 import type { LearningEvent, Snapshot } from './types.ts';
 
 export type TapWord = {
@@ -31,11 +32,10 @@ export function tapSegments(
     const draft = contextCardDraft(entry, surface, sentence);
     if (draft.example.length > 1000 || mask.text(draft.example) !== draft.example) draft.example = '';
     const exampleRu = entry.context?.ro === draft.example ? entry.context.ru : '';
-    const meaning = entry.meaningKind === 'lemma'
-      ? 'Значение основы' + (entry.lemma ? ' «' + entry.lemma + '»' : '') + ' — ' + entry.ru
-      : entry.ru;
+    const ru = shownMeaning(entry.ru);
+    const meaning = entry.meaningKind === 'lemma' && entry.lemma ? `Форма слова «${entry.lemma}» — ${ru}` : ru;
     return { text: surface, word: {
-      draft, meaning: mask.text(meaning), note: mask.text(entry.note),
+      draft, meaning: mask.text(meaning), note: mask.text(shownNote(entry.note)),
       exampleRu: exampleRu.length <= 2000 ? mask.text(exampleRu) : '',
     } };
   });

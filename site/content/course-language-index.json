@@ -45898,7 +45898,7 @@
     {
       "word": "parter",
       "ru": "этаж на уровне земли",
-      "note": "de la parter — на первом этаже, считая с уровня земли.",
+      "note": "de la parter — на нижнем этаже, по-нашему на первом.",
       "scope": "G.B1.04",
       "source": "content/deep/B1.json"
     },
@@ -84765,14 +84765,14 @@
     },
     {
       "word": "În scenariul nostru veniți la recepția de la parter. Programarea este mâine la trei.",
-      "ru": "В нашем сценарии нужно прийти в регистратуру на первом этаже. Запись завтра в три.",
+      "ru": "В нашем сценарии нужно прийти в регистратуру на нижнем этаже. Запись завтра в три.",
       "note": "Recepția — «регистратура, стойка приёма»; parter — этаж на уровне земли; mâine la trei — «завтра в три».",
       "source": "content/A2-mission-support.json"
     },
     {
       "word": "Mulțumesc. Voi veni mâine la trei, la recepția de la parter.",
-      "ru": "Спасибо. Я приду завтра в три, в регистратуру на первом этаже.",
-      "note": "Voi veni — «я приду»; recepția — «регистратура, стойка приёма»; parter — уровень земли, обычно первый этаж по русскому счёту.",
+      "ru": "Спасибо. Я приду завтра в три, в регистратуру на нижнем этаже.",
+      "note": "Voi veni — «я приду»; recepția — «регистратура, стойка приёма»; parter — нижний этаж, по-нашему первый.",
       "source": "content/A2-mission-support.json"
     },
     {
@@ -98838,7 +98838,7 @@
     },
     {
       "word": "Cabinetul este la parter.",
-      "ru": "Кабинет на первом этаже.",
+      "ru": "Кабинет на нижнем этаже.",
       "note": "",
       "scope": "ACA.A2.13",
       "source": "content/academy/A2.json"
@@ -98908,7 +98908,7 @@
     },
     {
       "word": "la parter",
-      "ru": "на первом этаже",
+      "ru": "на нижнем этаже",
       "note": "",
       "scope": "ACA.A2.13",
       "source": "content/academy/A2.json"
@@ -99650,7 +99650,7 @@
     },
     {
       "word": "de la parter",
-      "ru": "на первом этаже",
+      "ru": "на нижнем этаже",
       "note": "",
       "scope": "ACA.A2.17",
       "source": "content/academy/A2.json"
@@ -111599,8 +111599,8 @@
     },
     {
       "word": "la parter",
-      "ru": "на первом этаже или на первый этаж",
-      "note": "В Voi coborâți la parter — «Вы спускаетесь на первый этаж».",
+      "ru": "на нижнем этаже или на нижний этаж",
+      "note": "В Voi coborâți la parter — «Вы спускаетесь на нижний этаж».",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -122960,7 +122960,7 @@
     },
     {
       "word": "Dintre săli, o prefer pe cea de la parter.",
-      "ru": "Из залов я предпочитаю тот, что на первом этаже.",
+      "ru": "Из залов я предпочитаю тот, что на нижнем этаже.",
       "note": "",
       "scope": "G.B1.04",
       "source": "content/deep/B1.json"
@@ -128651,7 +128651,7 @@
     },
     {
       "word": "Nu la etaj, ci la parter.",
-      "ru": "Не наверху, а на первом этаже.",
+      "ru": "Не наверху, а на нижнем этаже.",
       "note": "",
       "scope": "G.B1.33",
       "source": "content/deep/B1.json"
@@ -157300,7 +157300,7 @@
     },
     {
       "word": "Fereastra de la parter are grilaj.",
-      "ru": "На окне первого этажа есть решётка.",
+      "ru": "На окне нижнего этажа есть решётка.",
       "note": "",
       "source": "content/lexicon/A2-03.json"
     },
@@ -170482,7 +170482,7 @@
     },
     {
       "word": "Locuiesc la parter.",
-      "ru": "Я живу на первом этаже.",
+      "ru": "Я живу на нижнем этаже.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -170776,7 +170776,7 @@
     },
     {
       "word": "Cabinetul medicului este la parter.",
-      "ru": "Кабинет врача на первом этаже.",
+      "ru": "Кабинет врача на нижнем этаже.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },

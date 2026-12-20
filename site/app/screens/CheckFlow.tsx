@@ -4,8 +4,8 @@ import {useEffect, useRef, useState} from 'react';
 import {X} from 'lucide-react';
 import {loadChapter} from '../../lib/course/content-client.ts';
 import {
-  awaitingCheck, checkChoices, checkFeedback, checkMode, checkRoute, checkSummary, completedReceipts, writtenAlternatives,
-  checkReplyMeaning, needsSavedReview, nextCheckExample, previousCheck,
+  awaitingCheck, checkChoices, checkFeedback, checkMode, checkRoute, checkSummary, completedReceipts,
+  needsSavedReview, nextCheckExample, previousCheck,
 } from '../../lib/course/check-flow.ts';
 import type {DeepChapter} from '../../lib/course/deep-types.ts';
 import {retentionAccess, nextStudyReview} from '../../lib/course/deep-progress.ts';
@@ -14,6 +14,7 @@ import {answerSentence} from '../../lib/course/exercise-feedback.ts';
 import {normalizeRomanianDiacritics} from '../../lib/course/engine.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import {stressMarker} from '../../lib/course/exercise-presentation.ts';
+import {plainTask} from '../../lib/course/plain-task.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/learning-event.ts';
 import {
@@ -28,6 +29,7 @@ import {WordBank} from '../ds/WordBank.tsx';
 import {LessonAudio, audioChoiceLanguage, savedMarksNote} from './lesson-audio.tsx';
 import type {Learning} from '../components/useLearning';
 import type {Navigate} from '../components/CourseApp';
+import './lesson-audio.css';
 import './check-flow.css';
 
 type Props = {learning: Learning; navigate: Navigate; id?: string; legacy?: boolean};
@@ -108,14 +110,11 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
   const access = item && retentionAccess(chapter, item, history, now, assisted);
   const waiting = mode === 'retention' && !receipt && !assisted && !access?.available;
   const tiles = item && mode === 'practice' && practiceTiles(item, answer, selected);
-  const [typing, setTyping] = useState(false);
-  const options = item && !typing && checkChoices(item, mode, answer);
-  const alternatives = item && writtenAlternatives(item, mode);
-  const seed = item?.id + ':' + (draft.choiceRun ?? history.length);
+  const options = item && checkChoices(item, answer, !!receipt);
   const choices = item && options
-    ? orderedOptions(options, seed) : undefined;
+    ? orderedOptions(options, item.id + ':' + (draft.choiceRun ?? history.length)) : undefined;
   const blocked = !!receipt || busy || !answer.trim() || (!!item?.audio && !played)
-    || (!!tiles && tiles.selectedIndices === null);
+    || (!!tiles && tiles.selectedIndices === null) || (!!choices && !choices.includes(answer));
   const close = () => navigate('course', chapter.level);
 
   useEffect(() => {
@@ -141,7 +140,6 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
     setLiveReceipt('');
     const next = changePracticeItem(draft, {mode, ids: nextIds, index: nextIndex});
     setDraft({...next, runReceipts: result ? completedReceipts(draft) : draft.runReceipts, choiceRun: draft.choiceRun});
-    setTyping(false);
     setRestore(needsDraftChoice(next));
     setPlayed(false);
     setSelected(undefined);
@@ -215,7 +213,6 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
     if (!input || receipt) return;
     const start = input.selectionStart;
     const next = insertPracticeLetter(answer, letter, start, input.selectionEnd);
-    setTyping(true);
     update({answer: next});
     requestAnimationFrame(() => { input.focus(); input.setSelectionRange(start + 1, start + 1); });
   }
@@ -250,13 +247,13 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
   const reviewPanel = previous && prior && earlier && <details key={JSON.stringify([prior.id, index, item?.id])}>
     <summary>Предыдущий разбор</summary>
     <SavedStudyAnswer chapter={chapter} exerciseId={earlier.id} learning={learning} receipt={prior}>
-      <p>{earlier.prompt}</p>
+      <p>{plainTask(earlier).prompt}</p>
       <p>Твой ответ — {prior.answer}</p>
       <p>{prior.status === 'correct' ? 'Верно' : prior.status === 'spelling' ? 'Проверь написание'
         : prior.status === 'incorrect' ? 'Неверно' : 'Для самопроверки'}</p>
       {previous.canonical && <p lang="ro">{previous.canonical}</p>}
       {savedMarksNote(earlier, prior)}
-      <p>{earlier.explanation}</p>
+      <p>{plainTask(earlier).explanation}</p>
     </SavedStudyAnswer>
   </details>;
 
@@ -283,11 +280,11 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
     </section>;
   }
 
+  const shown = plainTask(item);
   const training = assisted || access?.role === 'training';
   const alternative = mode === 'retention' && (result?.status === 'incorrect' || result?.status === 'spelling')
     ? nextCheckExample(chapter, item, history, now) : undefined;
   const next = () => move(index + 1);
-  const meaning = checkReplyMeaning(item, mode);
   const protect = result && needsSavedReview(item, result.receipt, liveReceipt, now);
   return <section className="rl-ds rl-check" ref={top} tabIndex={-1} aria-label={title}>
     {header}
@@ -314,14 +311,11 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
       </p>}
       {(!receipt || result) && <SavedStudyAnswer key={receipt} chapter={chapter} learning={learning}
         exerciseId={protect ? item.id : undefined} receipt={result?.receipt} skip={next}>
-      {item.context && <div className="rl-check-bubble" lang={/[а-яё]/i.test(item.context) ? 'ru' : 'ro'}>{item.context}</div>}
-      <h1>{item.prompt}{stressMarker(item) && <span className="rl-ds-visually-hidden">{stressMarker(item)}</span>}</h1>
+      {shown.context && <div className="rl-check-bubble" lang={/[а-яё]/i.test(shown.context) ? 'ru' : 'ro'}>{shown.context}</div>}
+      <h1>{shown.prompt}{stressMarker(item) && <span className="rl-ds-visually-hidden">{stressMarker(item)}</span>}</h1>
       {item.audio && <LessonAudio key={item.id} item={item} answered={!!result}
         onPlayback={setPlayed} onDefer={receipt ? undefined : defer}/>}
       <form onSubmit={event => submitAnswer(event, submit)}>
-        {meaning && <p className="rl-check-options-text">Составь фразу по образцу урока. Передай по-румынски «{meaning}»
-          {item.id === 'G.A0.11.control.01' && ' Используй сокращённое отрицание.'}
-          {item.id === 'G.A0.14.control.01' && ' Задай вопрос с глаголом a chema.'}</p>}
         {tiles ? <>
           <WordBank tokens={tiles.tokens} selectedIndices={tiles.selectedIndices ?? []} checked={!!receipt}
             onChange={positions => { setSelected(positions); update({answer: tiles.phrase(positions)}); }}/>
@@ -333,18 +327,11 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
             gradeChoice={result ? value => value === answer ? result.status
               : value === result.canonical ? 'correct' : 'incorrect' : undefined}/>
         </fieldset> : <>
-          {alternatives ? <p className="rl-check-options-text">
-            Напиши подходящий вариант.
-            {orderedOptions(alternatives, seed).map(value => <span key={value} lang="ro"><br/>{value}</span>)}
-          </p> : item.kind === 'choice' && <p className="rl-check-options-text">Учитывай заглавные буквы, знаки препинания и диакритику.</p>}
           <textarea aria-label="Твой ответ" placeholder={item.kind === 'explain' ? 'Объясни своими словами' : 'Твой ответ'}
             lang={item.kind === 'explain' ? 'ru' : 'ro'} ref={field} disabled={!!receipt}
             rows={item.kind === 'explain' ? 5 : 2} autoComplete="off" autoCorrect="off" spellCheck={false}
             maxLength={PRACTICE_ANSWER_LIMIT} value={answer}
-            onChange={event => {
-              setTyping(true);
-              update({answer: event.target.value.slice(0, PRACTICE_ANSWER_LIMIT)});
-            }}
+            onChange={event => update({answer: event.target.value.slice(0, PRACTICE_ANSWER_LIMIT)})}
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                 if (event.repeat) event.preventDefault();
@@ -370,7 +357,7 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
             {result.canonical && <p lang="ro">{normalizeRomanianDiacritics(answerSentence(item, result.canonical))}</p>}
             {savedMarksNote(item, result.receipt)}
             <AnswerDetail chapter={chapter} item={item} receipt={result.receipt} learning={learning}/>
-            <p>{item.explanation}</p>
+            <p>{shown.explanation}</p>
             {(result.receipt.assisted || result.receipt.intent === 'training') && <p>Этот ответ — только для тренировки.</p>}
           </div>
           <button className="rl-check-main" onClick={next}>{index + 1 === ids.length ? 'Итог' : 'Дальше'}</button>

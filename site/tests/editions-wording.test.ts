@@ -18,12 +18,13 @@ test('A2 feedback changes preserve drafts, keys and recorded grades through rule
   const before11 = {hint: 'Старая подсказка', explanation: 'Старый разбор'};
   const owner = {...chapter, editionIndex: {[item.id]: {before11: true as const}}};
   const archive = {exercises: {[item.id]: {before11}}, productive: {}};
-  for (const rules of [undefined, 2, 4, 5, 6, 7, 8, 9, 10, 11]) {
+  for (const rules of [undefined, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
     const receipt = {rules, answer: item.answers[0], status: 'incorrect', canonical: 'saved'} as StudyEvidence;
     const review = attemptReview(item, receipt, archive);
-    assert.deepEqual(review.exercise, rules === 11 ? item : {...item, ...before11});
+    const current = rules === 11 || rules === 12;
+    assert.deepEqual(review.exercise, current ? item : {...item, ...before11});
     assert.deepEqual(review.result, {status: 'incorrect', canonical: 'saved'});
-    assert.equal(previousExerciseText(owner, item.id, rules), rules !== 11);
+    assert.equal(previousExerciseText(owner, item.id, rules), !current);
     assert.equal(previousExercise(owner, item.id, rules), false);
     assert.equal(importAnswerKey(owner, item, rules), item);
   }

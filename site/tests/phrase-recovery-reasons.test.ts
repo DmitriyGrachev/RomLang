@@ -52,9 +52,9 @@ test('у каждого из 24 резервов есть свой коротк�
   }
 });
 
-test('вне профиля фраз сохраняются прежние ключи, разборы и обязательный знак вопроса', () => {
+test('вне профиля фраз сохраняются прежние ключи и разборы, другой знак вместо вопроса остаётся ошибкой', () => {
   const source: Record<string, string[]> = recovery;
-  let strict = 0;
+  let questions = 0;
   for (const chapter of deepChapters) {
     if (chapter.profile === 'phrase') continue;
     for (const [index, template] of source[chapter.id].entries()) {
@@ -68,10 +68,12 @@ test('вне профиля фраз сохраняются прежние кл�
       const question = answers.every(answer => answer.endsWith('?'));
       assert.equal(item.punctuationSensitive, question, item.id);
       if (question) {
-        strict++;
-        assert.equal(gradeDeepAnswer(answers[0].slice(0, -1), item).status, 'incorrect', item.id);
+        questions++;
+        const words = answers[0].slice(0, -1);
+        assert.equal(gradeDeepAnswer(words, item).status, 'correct', item.id);
+        assert.equal(gradeDeepAnswer(words + '.', item).status, 'incorrect', item.id);
       }
     }
   }
-  assert.ok(strict > 0);
+  assert.ok(questions > 0);
 });

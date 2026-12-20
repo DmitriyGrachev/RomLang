@@ -1470,8 +1470,8 @@
   },
   {
     "word": "n-am",
-    "ru": "у меня нет; у нас нет",
-    "note": "Сокращение nu am. N-am card — У меня нет карты. Перед причастием отрицает действие в прошлом.",
+    "ru": "у меня нет; у нас нет; я не",
+    "note": "Сокращение nu am. N-am card — У меня нет карты. N-am auzit — Я не слышал или не слышала.",
     "source": "A0: curated word/form",
     "lemma": "a avea"
   },
@@ -1961,5 +1961,2129 @@
     "note": "Название языка rusă с определённым артиклем. Înțeleg rusa. — Я понимаю русский.",
     "source": "A0: curated word/form",
     "lemma": "rusă"
+  },
+  {
+    "word": "uite",
+    "ru": "смотри; вот",
+    "note": "Uite! — Смотри! Uite telefonul! — Вот телефон! В să nu uite это форма a uita: чтобы он не забыл, чтобы она не забыла.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "uitați",
+    "ru": "смотрите; вот",
+    "note": "Uitați, e aici. — Смотрите, он здесь. Nu uitați! — Не забудьте!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "uite-l",
+    "ru": "вот он",
+    "note": "Uite-l! — Вот он! Uite-o! — Вот она!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tine",
+    "ru": "тебя; тебе; тобой",
+    "note": "Стоит после предлога: pentru tine — для тебя, la tine — у тебя, cu tine — с тобой.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mine",
+    "ru": "меня; мне; мной",
+    "note": "Стоит после предлога: pentru mine — для меня, la mine — у меня, cu mine — со мной.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "schimb",
+    "ru": "меняю; обмен",
+    "note": "Vreau să schimb ora — я хочу поменять время. Mă schimb — я переодеваюсь. Un schimb — обмен.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "perfect",
+    "ru": "отлично; идеальный",
+    "note": "Perfect! — Отлично! Perfect compus — название прошедшего времени.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "roșii",
+    "ru": "красные; помидоры",
+    "note": "Trandafiri roșii — красные розы. Un kilogram de roșii — килограмм помидоров.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "roșiile",
+    "ru": "помидоры",
+    "note": "Помидоры, о которых уже говорили. Без артикля: roșii.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "data",
+    "ru": "дата; раз",
+    "note": "Data — дата. Data trecută — в прошлый раз. Data viitoare — в следующий раз.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dată",
+    "ru": "раз; дата",
+    "note": "Prima dată — в первый раз. Încă o dată — ещё раз. În ce dată suntem? — Какое сегодня число?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "drept",
+    "ru": "прямо; правый; право",
+    "note": "Mergeți drept înainte — идите прямо. Piciorul drept — правая нога.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dor",
+    "ru": "болят; тоска",
+    "note": "Mă dor picioarele — у меня болят ноги. Mi-e dor de tine — я скучаю по тебе.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tricoul",
+    "ru": "футболка",
+    "note": "Футболка, о которой уже говорят. Без артикля: un tricou.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "colege",
+    "ru": "коллеги; однокурсницы",
+    "note": "O colegă, două colege — о женщинах. Telefonul unei colege — телефон одной коллеги.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fel",
+    "ru": "вид; способ",
+    "note": "La fel — так же. La fel! в ответ на пожелание — и тебе того же, и вам того же!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "schimbat",
+    "ru": "поменял; поменяла; поменяли",
+    "note": "Am schimbat data — я поменял или поменяла дату. S-a schimbat — он изменился.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dus",
+    "ru": "отнёс; отнесла; в одну сторону",
+    "note": "Am dus geaca acasă — я отнёс или отнесла куртку домой. Un bilet dus — билет в одну сторону.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "să",
+    "ru": "чтобы; часто не переводится",
+    "note": "Vreau să vin — я хочу прийти. O să vin — я приду. Să mergem! — Пойдём!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vă",
+    "ru": "вас; вам",
+    "note": "Vă rog — пожалуйста. Vă sun mâine — я позвоню вам завтра. Vă spălați — вы моетесь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "te",
+    "ru": "тебя",
+    "note": "Te rog — пожалуйста. Te aștept — я жду тебя. Te speli — ты моешься. Te doare capul? — У тебя болит голова?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mă",
+    "ru": "меня",
+    "note": "Mă cheamă Ana — меня зовут Ана. Mă doare capul — у меня болит голова. Mă spăl — я моюсь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ne",
+    "ru": "нас; нам",
+    "note": "Ne vedem mâine! — Увидимся завтра! Ne place parcul — нам нравится парк. Ne spălăm — мы моемся.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "se",
+    "ru": "себя; «-ся» в глаголе",
+    "note": "Se spală — он моется, она моется, они моются. Se poate? — Можно?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "îi",
+    "ru": "ему; ей; их",
+    "note": "Îi place — ему нравится, ей нравится. Îi văd — я вижу их.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "îmi",
+    "ru": "мне",
+    "note": "Îmi place — мне нравится. Îmi dați apă? — Дадите мне воды?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "îți",
+    "ru": "тебе",
+    "note": "Îți place? — Тебе нравится? Îți scriu — я тебе пишу.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "îl",
+    "ru": "его",
+    "note": "Îl văd — я вижу его. Îl dor ochii — у него болят глаза.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "le",
+    "ru": "их; им",
+    "note": "Le văd — я вижу их. Le place — им нравится.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "al",
+    "ru": "показывает, чей предмет",
+    "note": "Telefonul e al meu — телефон мой. Al doilea — второй.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "aș",
+    "ru": "я бы",
+    "note": "Aș vrea un ceai — я бы хотел или хотела чаю. Aș dori… — мне хотелось бы…",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ați",
+    "ru": "прошедшее время или «бы» для «вы»",
+    "note": "Ați văzut? — Вы видели? Ați vrea? — Вы бы хотели?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ar",
+    "ru": "бы: он, она, они",
+    "note": "Ar vrea — он хотел бы, она хотела бы, они хотели бы. Ar trebui să plec — мне надо бы уйти.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "va",
+    "ru": "будущее время: он, она",
+    "note": "Va veni — он придёт, она придёт.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "veți",
+    "ru": "будущее время: вы",
+    "note": "Veți vedea — вы увидите.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mai",
+    "ru": "ещё; больше; май",
+    "note": "Mai vreau — хочу ещё. Mai mare — больше. Mai târziu — позже. În mai — в мае.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "păi",
+    "ru": "ну",
+    "note": "Так начинают ответ: Păi, nu știu. — Ну, не знаю.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "hai",
+    "ru": "давай; пойдём",
+    "note": "Hai! — Давай! Hai la masă! — Пойдём за стол! Hai să mergem! — Пойдём!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "niște",
+    "ru": "несколько; немного",
+    "note": "Niște bilete — несколько билетов. Niște pâine — немного хлеба.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cel",
+    "ru": "тот",
+    "note": "Cel de acolo — тот, что там. Cel mai bun — самый лучший.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cea",
+    "ru": "та",
+    "note": "Cea de acolo — та, что там. Cea mai bună — самая лучшая.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cele",
+    "ru": "те",
+    "note": "Cele de acolo — те, что там. Cele mai bune — самые лучшие.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lui",
+    "ru": "его; ему",
+    "note": "Cartea lui — его книга. Sora lui Dan — сестра Дана. Îi scriu lui Dan — я пишу Дану.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mie",
+    "ru": "мне; тысяча",
+    "note": "Mie îmi place — мне нравится. O mie de lei — тысяча леев.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "că",
+    "ru": "что",
+    "note": "Cred că vine — думаю, что он придёт. Pentru că — потому что.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dacă",
+    "ru": "если; ли",
+    "note": "Dacă plouă, stau acasă — если идёт дождь, я сижу дома. Nu știu dacă vine — не знаю, придёт ли он.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pentru",
+    "ru": "для; за; на",
+    "note": "Pentru mine — для меня. Pentru că — потому что. Un bilet pentru mâine — билет на завтра.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "unde",
+    "ru": "где; куда",
+    "note": "Unde ești? — Где ты? Unde mergi? — Куда ты идёшь? De unde ești? — Откуда ты?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cât",
+    "ru": "сколько",
+    "note": "Cât costă? — Сколько стоит? Cât timp? — Сколько времени?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "câtă",
+    "ru": "сколько",
+    "note": "Câtă apă? — Сколько воды?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "câți",
+    "ru": "сколько",
+    "note": "Câți ani ai? — Сколько тебе лет?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "câte",
+    "ru": "сколько; по",
+    "note": "Câte bilete? — Сколько билетов? Câte unul — по одному.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "care",
+    "ru": "который; какой; кто",
+    "note": "Care e geanta ta? — Какая сумка твоя? Cel care vine — тот, кто идёт.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dumneavoastră",
+    "ru": "Вы; Ваш",
+    "note": "Вежливое обращение. Și dumneavoastră? — А Вы? Numele dumneavoastră — Ваше имя.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mea",
+    "ru": "моя",
+    "note": "Sora mea — моя сестра. Geanta e a mea — сумка моя.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "meu",
+    "ru": "мой",
+    "note": "Fratele meu — мой брат. Telefonul e al meu — телефон мой.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ta",
+    "ru": "твоя",
+    "note": "Sora ta — твоя сестра. Geanta e a ta? — Сумка твоя?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tău",
+    "ru": "твой",
+    "note": "Fratele tău — твой брат. Telefonul e al tău? — Телефон твой?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sa",
+    "ru": "его; её",
+    "note": "Sora sa — его сестра или её сестра.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "unul",
+    "ru": "один",
+    "note": "Mai e unul — есть ещё один. Unul dintre ei — один из них.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "doua",
+    "ru": "вторая",
+    "note": "A doua oară — во второй раз. A doua zi — на следующий день.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "treilea",
+    "ru": "третий",
+    "note": "Al treilea rând — третий ряд.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "întâi",
+    "ru": "сначала; первое",
+    "note": "Mai întâi — сначала. Întâi iunie — первое июня.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "niciun",
+    "ru": "ни один; никакой",
+    "note": "N-am niciun bilet — у меня нет ни одного билета.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ba",
+    "ru": "нет, наоборот",
+    "note": "Так возражают: Nu vii? — Ba da, vin! — Не придёшь? — Приду!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "n-ai",
+    "ru": "у тебя нет; ты не",
+    "note": "N-ai timp? — У тебя нет времени? N-ai văzut? — Ты не видел или не видела?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "n-a",
+    "ru": "он не; она не",
+    "note": "N-a venit — он не пришёл, она не пришла.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "l-am",
+    "ru": "я его",
+    "note": "L-am văzut — я его видел или видела.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "l-ați",
+    "ru": "вы его",
+    "note": "L-ați găsit? — Вы его нашли?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "le-am",
+    "ru": "я их; я им",
+    "note": "Le-am găsit — я их нашёл или нашла. Le-am scris — я им написал или написала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "m-a",
+    "ru": "он меня; она меня",
+    "note": "M-a văzut — он меня видел, она меня видела. M-a sunat — он мне позвонил, она мне позвонила.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "m-am",
+    "ru": "я: прошедшее время глагола на «-ся»",
+    "note": "M-am trezit — я проснулся или проснулась.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "te-am",
+    "ru": "я тебя",
+    "note": "Te-am văzut — я тебя видел или видела. Te-am sunat — я тебе звонил или звонила.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "te-ai",
+    "ru": "ты: прошедшее время глагола на «-ся»",
+    "note": "Te-ai trezit? — Ты проснулся или проснулась?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mi-a",
+    "ru": "он мне; она мне",
+    "note": "Mi-a scris — он мне написал, она мне написала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mi-am",
+    "ru": "я: прошедшее время, речь о своём",
+    "note": "Mi-am uitat telefonul — я забыл или забыла свой телефон.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mi-i",
+    "ru": "мне их",
+    "note": "Mi-i dați? — Дадите мне их?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mi-e",
+    "ru": "мне",
+    "note": "Mi-e frig — мне холодно. Mi-e foame — я хочу есть. Mi-e teamă — я боюсь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ți-am",
+    "ru": "я тебе",
+    "note": "Ți-am scris — я тебе написал или написала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "v-am",
+    "ru": "я вас; я вам",
+    "note": "V-am sunat — я вам звонил или звонила. V-am programat — я вас записал или записала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "v-a",
+    "ru": "он вас; он вам; она вам",
+    "note": "V-a sunat cineva? — Вам кто-нибудь звонил?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "v-ați",
+    "ru": "вы: прошедшее время глагола на «-ся»",
+    "note": "V-ați schimbat? — Вы переоделись?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trimis-o",
+    "ru": "отправил её; отправила её",
+    "note": "Am trimis-o ieri — я отправил или отправила её вчера.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "găsit-o",
+    "ru": "нашёл её; нашла её",
+    "note": "Am găsit-o — я её нашёл или нашла.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lăsat-o",
+    "ru": "оставил её; оставила её",
+    "note": "Am lăsat-o acasă — я оставил или оставила её дома.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "așteaptă-mă",
+    "ru": "подожди меня",
+    "note": "Așteaptă-mă la intrare! — Подожди меня у входа!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "rog",
+    "ru": "прошу",
+    "note": "Te rog, vă rog — пожалуйста. Te rog говорят на «ты», vă rog — на «вы».",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "iau",
+    "ru": "беру; берут",
+    "note": "Îl iau — я беру его. Iau trenul — я еду на поезде.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "luăm",
+    "ru": "берём",
+    "note": "Luăm un taxi — мы берём такси. Luăm prânzul — мы обедаем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "luat",
+    "ru": "взял; взяла; взяли",
+    "note": "Am luat pâine — я взял или взяла хлеб.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pot",
+    "ru": "могу; могут",
+    "note": "Pot să intru? — Можно войти?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "poate",
+    "ru": "может; возможно",
+    "note": "Poate să vină — он может прийти. Poate că da — возможно, да.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "putea",
+    "ru": "мочь",
+    "note": "Aș putea — я бы мог или могла. A putea — мочь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trebuie",
+    "ru": "нужно; надо",
+    "note": "Trebuie să plec — мне нужно уйти. Îmi trebuie apă — мне нужна вода.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vreau",
+    "ru": "хочу",
+    "note": "Vreau apă — я хочу воды. Vreau să plec — я хочу уйти.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vrea",
+    "ru": "хочет; хотеть",
+    "note": "Vrea să vină — он хочет прийти, она хочет прийти. A vrea — хотеть.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "veni",
+    "ru": "прийти; приехать",
+    "note": "Va veni — он придёт, она придёт. A veni — приходить.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vină",
+    "ru": "прийти (после să); вина",
+    "note": "Vrea să vină — он хочет прийти, она хочет прийти. Să vină! — Пусть придёт!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vina",
+    "ru": "вина",
+    "note": "E vina mea — это моя вина.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ajung",
+    "ru": "приезжаю; добираюсь",
+    "note": "Ajung la cinci — я приеду в пять. Cum ajung la gară? — Как мне добраться до вокзала?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ajunge",
+    "ru": "приезжает; добирается; хватит",
+    "note": "Trenul ajunge la opt — поезд приходит в восемь. Ajunge! — Хватит!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ajuns",
+    "ru": "приехал; приехала; добрались",
+    "note": "Am ajuns! — Я на месте! A ajuns — он приехал, она приехала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "găsit",
+    "ru": "нашёл; нашла; нашли",
+    "note": "Am găsit cheia — я нашёл или нашла ключ.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "primit",
+    "ru": "получил; получила; получили",
+    "note": "Am primit mesajul — я получил или получила сообщение.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "făcut",
+    "ru": "сделал; сделала; сделали",
+    "note": "Ce ai făcut? — Что ты сделал или сделала?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sunat",
+    "ru": "позвонил; позвонила; позвонили",
+    "note": "Am sunat ieri — я звонил или звонила вчера.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trimis",
+    "ru": "отправил; отправила; отправили",
+    "note": "Am trimis mesajul — я отправил или отправила сообщение.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "citit",
+    "ru": "прочитал; прочитала; прочитали",
+    "note": "Am citit cartea — я прочитал или прочитала книгу.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "rezervat",
+    "ru": "забронировал; забронировала; забронирован",
+    "note": "Am rezervat o masă — я забронировал или забронировала столик.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "uitat",
+    "ru": "забыл; забыла; забыли",
+    "note": "Am uitat — я забыл или забыла. M-am uitat — я посмотрел или посмотрела.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "auzit",
+    "ru": "услышал; услышала; услышали",
+    "note": "N-am auzit — я не слышал или не слышала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cerut",
+    "ru": "попросил; попросила; попросили",
+    "note": "Am cerut un ceai — я попросил или попросила чай.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "înțeles",
+    "ru": "понял; поняла; поняли",
+    "note": "Am înțeles! — Понял! Поняла!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lucrat",
+    "ru": "работал; работала; работали",
+    "note": "Am lucrat ieri — я работал или работала вчера.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pierdut",
+    "ru": "потерял; потеряла; потеряли",
+    "note": "Am pierdut cheia — я потерял или потеряла ключ. Am pierdut trenul — я опоздал или опоздала на поезд.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "plecat",
+    "ru": "ушёл; ушла; уехали",
+    "note": "A plecat — он ушёл, она ушла; он уехал, она уехала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "răspuns",
+    "ru": "ответ; ответил; ответила",
+    "note": "Un răspuns — ответ. Am răspuns — я ответил или ответила.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "spus",
+    "ru": "сказал; сказала; сказали",
+    "note": "Ce ai spus? — Что ты сказал или сказала?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vorbit",
+    "ru": "говорил; говорила; говорили",
+    "note": "Am vorbit cu ea — я говорил или говорила с ней.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fost",
+    "ru": "был; была; были",
+    "note": "Am fost acolo — я был или была там.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "stat",
+    "ru": "был; сидел; жил; государство",
+    "note": "Am stat acasă — я был или была дома. Un stat — государство.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trecut",
+    "ru": "прошлый; прошёл; прошла",
+    "note": "Anul trecut — в прошлом году. V-am trecut pe listă — я внёс или внесла вас в список.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "deschis",
+    "ru": "открыто; открыт; открыл",
+    "note": "E deschis? — Открыто? Am deschis ușa — я открыл или открыла дверь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "face",
+    "ru": "делает; делать",
+    "note": "Ce face Ana? — Что делает Ана? Как дела у Аны? A face — делать.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lucrează",
+    "ru": "работает; работают",
+    "note": "Ana lucrează aici — Ана работает здесь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "plec",
+    "ru": "ухожу; уезжаю",
+    "note": "Trebuie să plec — мне нужно уйти. Plec mâine — я уезжаю завтра.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "meargă",
+    "ru": "идти; ехать (после să)",
+    "note": "Vrea să meargă — он хочет пойти, она хочет пойти. Să meargă! — Пусть идёт!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fie",
+    "ru": "быть (после să)",
+    "note": "Vreau să fie bine — я хочу, чтобы было хорошо. Să fie! — Пусть будет!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fii",
+    "ru": "быть (после să); будь",
+    "note": "Vreau să fii aici — я хочу, чтобы ты был или была здесь. Fii atent! — Будь внимателен!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fiu",
+    "ru": "сын; быть (после să)",
+    "note": "Un fiu — сын. Vreau să fiu acolo — я хочу быть там.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "numesc",
+    "ru": "называю; называют",
+    "note": "Mă numesc Ana — меня зовут Ана.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "oră",
+    "ru": "час; время",
+    "note": "La ce oră? — Во сколько? O oră — один час.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ora",
+    "ru": "час; время",
+    "note": "Cât e ora? — Который час? Ora programării — время приёма.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "jumătate",
+    "ru": "половина",
+    "note": "La șase și jumătate — в половине седьмого, 6:30. O jumătate de oră — полчаса.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sfert",
+    "ru": "четверть",
+    "note": "Un sfert de oră — четверть часа. La opt și un sfert — в четверть девятого, 8:15.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lei",
+    "ru": "леи",
+    "note": "Деньги Румынии: un leu, doi lei, zece lei.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "luni",
+    "ru": "понедельник; в понедельник; месяцы",
+    "note": "Pe luni! — До понедельника! Două luni — два месяца.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "nouă",
+    "ru": "девять; новая; нам",
+    "note": "La nouă — в девять. O carte nouă — новая книга. Nouă ne place — нам нравится.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "noua",
+    "ru": "новая",
+    "note": "Noua colegă — новая коллега.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "înainte",
+    "ru": "вперёд; прямо; раньше",
+    "note": "Drept înainte — прямо. Înainte de masă — перед едой.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "jos",
+    "ru": "вниз; внизу",
+    "note": "Pe jos — пешком. Jos — внизу.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sală",
+    "ru": "зал; спортзал",
+    "note": "La sală — в спортзале или в спортзал. O sală, două săli.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "programare",
+    "ru": "запись на приём",
+    "note": "Am o programare — я записан или записана на приём.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "coletul",
+    "ru": "посылка",
+    "note": "Посылка, о которой уже говорят. Без артикля: un colet.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "birou",
+    "ru": "офис; письменный стол",
+    "note": "La birou — в офисе. Pe birou — на письменном столе.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mese",
+    "ru": "столы",
+    "note": "O masă — стол, două mese — два стола. Mese — ещё и «приёмы пищи».",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "douăsprezece",
+    "ru": "двенадцать",
+    "note": "La douăsprezece — в двенадцать. Două — для женского рода: douăsprezece ore.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sigur",
+    "ru": "конечно; уверен",
+    "note": "Sigur! — Конечно! Ești sigur? Ești sigură? — Ты уверен? Ты уверена?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "gata",
+    "ru": "готово; всё",
+    "note": "Gata! — Готово! Cina e gata — ужин готов.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mare",
+    "ru": "большой; большая; море",
+    "note": "O casă mare — большой дом. La mare — на море.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fața",
+    "ru": "лицо; перёд",
+    "note": "În fața casei — перед домом. Fața — лицо.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "legătură",
+    "ru": "связь; пересадка",
+    "note": "În legătură cu… — по поводу… Ținem legătura! — Будем на связи!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "plăcere",
+    "ru": "удовольствие",
+    "note": "Cu plăcere! — Пожалуйста! Так отвечают на «спасибо».",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lia",
+    "ru": "Лия",
+    "note": "Женское имя: Lia e sora mea — Лия моя сестра.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ina",
+    "ru": "Ина",
+    "note": "Женское имя: Ea e Ina — это Ина.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "anna",
+    "ru": "Анна",
+    "note": "Имя Anna. Чаще по-румынски пишут Ana.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "matei",
+    "ru": "Матей",
+    "note": "Мужское имя: El e Matei — это Матей.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "paris",
+    "ru": "Париж",
+    "note": "La Paris — в Париже или в Париж.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "buletinul",
+    "ru": "удостоверение личности",
+    "note": "Un buletin — внутренний документ с фотографией.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "buletinului",
+    "ru": "удостоверения личности",
+    "note": "Copia buletinului — копия удостоверения личности.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fermoar",
+    "ru": "молния, застёжка",
+    "note": "Un fermoar, două fermoare.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "punem",
+    "ru": "кладём; ставим",
+    "note": "От a pune. Unde punem masa? — Куда поставим стол?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ajuți",
+    "ru": "помогаешь",
+    "note": "От a ajuta. Mă ajuți? — Поможешь мне?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "bucătar",
+    "ru": "повар",
+    "note": "Un bucătar, doi bucătari.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cartofii",
+    "ru": "картошка",
+    "note": "Un cartof, doi cartofi; cartofii — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "castraveți",
+    "ru": "огурцы",
+    "note": "Un castravete, doi castraveți.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "clipă",
+    "ru": "мгновение; секунда",
+    "note": "O clipă! — Секундочку!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dai",
+    "ru": "даёшь",
+    "note": "От a da. Îmi dai apa? — Дашь мне воду?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dați",
+    "ru": "даёте; дайте",
+    "note": "От a da. Îmi dați numărul? — Дадите мне номер?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "departamentul",
+    "ru": "отдел",
+    "note": "Un departament, două departamente.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "diseară",
+    "ru": "сегодня вечером",
+    "note": "Ne vedem diseară! — Увидимся вечером!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "drag",
+    "ru": "милый; дорогой",
+    "note": "Cu drag! — С удовольствием! Dragă Ana! — Дорогая Ана!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "duc",
+    "ru": "несу; отвожу",
+    "note": "От a duce. Duc gunoiul — я выношу мусор. Mă duc acasă — я иду домой.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "duci",
+    "ru": "несёшь; отвозишь",
+    "note": "От a duce. Unde te duci? — Куда ты идёшь?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "încap",
+    "ru": "помещаются",
+    "note": "От a încăpea — помещаться. Cărțile încap — книги помещаются.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "încape",
+    "ru": "помещается",
+    "note": "От a încăpea — помещаться. Nu încape — не помещается.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "înot",
+    "ru": "плаваю",
+    "note": "От a înota. Știu să înot — я умею плавать.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "înoți",
+    "ru": "плаваешь",
+    "note": "От a înota. Știi să înoți? — Ты умеешь плавать?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mail",
+    "ru": "электронная почта; письмо",
+    "note": "Pe mail — по электронной почте.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mamei",
+    "ru": "мамы; маме",
+    "note": "Geanta mamei — сумка мамы. Mamei îi place — маме нравится.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mulți",
+    "ru": "многие; много",
+    "note": "Mulți oameni — много людей. La mulți ani! — С днём рождения!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "oprește",
+    "ru": "останавливает; останавливается",
+    "note": "От a opri. Autobuzul oprește aici — автобус останавливается здесь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "scuze",
+    "ru": "извинения",
+    "note": "Scuze! — Извини! Îmi cer scuze — прошу прощения.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "serios",
+    "ru": "серьёзный; серьёзно",
+    "note": "Serios? — Правда?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sute",
+    "ru": "сотни",
+    "note": "Două sute — двести, trei sute — триста.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "știi",
+    "ru": "знаешь; умеешь",
+    "note": "От a ști. Știi unde e? — Ты знаешь, где это?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tabloul",
+    "ru": "картина",
+    "note": "Un tablou, două tablouri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trandafiri",
+    "ru": "розы",
+    "note": "Un trandafir, doi trandafiri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trandafirii",
+    "ru": "розы",
+    "note": "Розы, о которых уже говорят. Без артикля: trandafiri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ador",
+    "ru": "обожаю",
+    "note": "От a adora. Ador cărțile — я обожаю книги.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "aduci",
+    "ru": "приносишь",
+    "note": "От a aduce. Îmi aduci apă? — Принесёшь мне воды?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ajungeți",
+    "ru": "добираетесь; приезжаете",
+    "note": "От a ajunge. Când ajungeți? — Когда вы приедете?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "amintesc",
+    "ru": "помню; вспоминаю",
+    "note": "Îmi amintesc — я помню, я вспоминаю.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "anulați",
+    "ru": "отменяете; отмените",
+    "note": "От a anula. Vreți să anulați? — Хотите отменить?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "apare",
+    "ru": "появляется; указано",
+    "note": "От a apărea. Pe bon apare prețul — в чеке указана цена.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "aseară",
+    "ru": "вчера вечером",
+    "note": "Aseară am fost acasă — вчера вечером я был или была дома.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "atașați",
+    "ru": "прикрепляете; приложите",
+    "note": "От a atașa. Atașați o fotografie — приложите фотографию.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "blocului",
+    "ru": "дома",
+    "note": "Un bloc — многоквартирный дом. În fața blocului — перед домом.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "buchet",
+    "ru": "букет",
+    "note": "Un buchet de flori — букет цветов.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "buchetul",
+    "ru": "букет",
+    "note": "Букет, о котором уже говорят. Без артикля: un buchet.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "caiete",
+    "ru": "тетради",
+    "note": "Un caiet, două caiete.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "călătorească",
+    "ru": "путешествовать (после să)",
+    "note": "От a călători. Îi place să călătorească — ей нравится путешествовать.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "câine",
+    "ru": "собака",
+    "note": "Un câine, doi câini.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "chelneri",
+    "ru": "официанты",
+    "note": "Un chelner, doi chelneri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "clinica",
+    "ru": "клиника",
+    "note": "O clinică, două clinici.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "coletului",
+    "ru": "посылки",
+    "note": "Numărul coletului — номер посылки.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "completați",
+    "ru": "заполняете; заполните",
+    "note": "От a completa. Completați formularul — заполните бланк.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "curăț",
+    "ru": "чищу",
+    "note": "От a curăța. Curăț cartofii — я чищу картошку.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dentară",
+    "ru": "зубная; стоматологическая",
+    "note": "Clinică dentară — стоматологическая клиника.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "deosebim",
+    "ru": "отличаем",
+    "note": "От a deosebi. Cum le deosebim? — Как их отличить?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "expoziția",
+    "ru": "выставка",
+    "note": "O expoziție, două expoziții.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fratelui",
+    "ru": "брата; брату",
+    "note": "Numărul fratelui meu — номер моего брата.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "gândit",
+    "ru": "подумал; подумала; подумали",
+    "note": "M-am gândit — я подумал или подумала. Te-ai gândit? — Ты подумал или подумала?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "geci",
+    "ru": "куртки",
+    "note": "O geacă, două geci.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "genunchii",
+    "ru": "колени",
+    "note": "Un genunchi, doi genunchi; genunchii — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "glugă",
+    "ru": "капюшон",
+    "note": "O glugă, două glugi.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "grupul",
+    "ru": "группа",
+    "note": "Un grup, două grupuri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "guști",
+    "ru": "пробуешь",
+    "note": "От a gusta. Vrei să guști? — Хочешь попробовать?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "intram",
+    "ru": "входил; входила; входили",
+    "note": "От a intra. Înainte intram pe aici — раньше мы входили здесь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "intrăm",
+    "ru": "входим",
+    "note": "От a intra. Pe unde intrăm? — Где нам войти?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "îmbraci",
+    "ru": "надеваешь; одеваешь",
+    "note": "Te îmbraci — ты одеваешься. Cu ce te îmbraci? — Что ты наденешь?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "îmbrăcat",
+    "ru": "одет",
+    "note": "Cum e îmbrăcat? — Как он одет?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "încep",
+    "ru": "начинаю; начинают",
+    "note": "От a începe. Eu încep — я начинаю.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "înfundat",
+    "ru": "заложен; засорён",
+    "note": "Am nasul înfundat — у меня заложен нос.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lași",
+    "ru": "оставляешь",
+    "note": "От a lăsa. Îmi lași cheia? — Оставишь мне ключ?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "nasul",
+    "ru": "нос",
+    "note": "Un nas, două nasuri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "norii",
+    "ru": "тучи; облака",
+    "note": "Un nor, doi nori; norii — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "paltonul",
+    "ru": "пальто",
+    "note": "Un palton, două paltoane.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pașapoartele",
+    "ru": "паспорта",
+    "note": "Un pașaport, două pașapoarte.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "păcat",
+    "ru": "жаль; грех",
+    "note": "Ce păcat! — Как жаль!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pereche",
+    "ru": "пара",
+    "note": "O pereche, două perechi.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "perechi",
+    "ru": "пары",
+    "note": "O pereche, două perechi.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pernă",
+    "ru": "подушка",
+    "note": "O pernă, două perne.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "piscină",
+    "ru": "бассейн",
+    "note": "O piscină, două piscine.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pisică",
+    "ru": "кошка",
+    "note": "O pisică, două pisici.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pisica",
+    "ru": "кошка",
+    "note": "O pisică, două pisici; pisica — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "plătite",
+    "ru": "оплачены; оплаченные",
+    "note": "Biletele sunt plătite — билеты оплачены.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "prânzul",
+    "ru": "обед",
+    "note": "Luăm prânzul la unu — мы обедаем в час.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "prietenilor",
+    "ru": "друзей; друзьям",
+    "note": "Le scriu prietenilor — я пишу друзьям.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "primărie",
+    "ru": "мэрия",
+    "note": "O primărie, două primării.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "probați",
+    "ru": "примеряете; примерьте",
+    "note": "От a proba. Vreți să probați? — Хотите примерить?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "programat",
+    "ru": "записал; записала; записан",
+    "note": "V-am programat — я вас записал или записала на приём.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "programării",
+    "ru": "записи на приём",
+    "note": "Ora programării — время приёма.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "robinetul",
+    "ru": "кран",
+    "note": "Un robinet, două robinete.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sandviș",
+    "ru": "бутерброд",
+    "note": "Un sandviș, două sandvișuri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sandvișuri",
+    "ru": "бутерброды",
+    "note": "Un sandviș, două sandvișuri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sălii",
+    "ru": "зала; залу",
+    "note": "Numărul sălii — номер зала.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "schimbați",
+    "ru": "меняете; поменяйте",
+    "note": "От a schimba. Vreți să schimbați? — Хотите поменять?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sper",
+    "ru": "надеюсь",
+    "note": "От a spera. Sper că da — надеюсь, что да.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "stați",
+    "ru": "стоите; сидите; подождите",
+    "note": "От a sta. Stați puțin! — Подождите немного!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sunați",
+    "ru": "звоните; позвоните",
+    "note": "От a suna. Mă sunați mâine? — Вы позвоните мне завтра?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "surorii",
+    "ru": "сестры; сестре",
+    "note": "Numărul surorii mele — номер моей сестры.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tort",
+    "ru": "торт",
+    "note": "Un tort, două torturi.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trecem",
+    "ru": "проходим; переходим",
+    "note": "От a trece. Trecem strada — мы переходим улицу.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "umbră",
+    "ru": "тень",
+    "note": "La umbră — в тени.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "urcăm",
+    "ru": "поднимаемся; садимся",
+    "note": "От a urca. Urcăm în autobuz — мы садимся в автобус.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "urechea",
+    "ru": "ухо",
+    "note": "O ureche, două urechi; urechea — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ușori",
+    "ru": "лёгкие",
+    "note": "Ușor — лёгкий, ușoară — лёгкая, ușori и ușoare — лёгкие.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vasele",
+    "ru": "посуда",
+    "note": "Spăl vasele — я мою посуду.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vorba",
+    "ru": "речь; слово",
+    "note": "Despre ce e vorba? — О чём речь?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "suna",
+    "ru": "звонить; звучать",
+    "note": "A suna — звонить. Sună telefonul — звонит телефон.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "afla",
+    "ru": "узнать; находиться",
+    "note": "A afla — узнать. A se afla — находиться.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "par",
+    "ru": "кажутся; кажусь",
+    "note": "От a părea — казаться. Cum ți se par? — Как они тебе?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "intre",
+    "ru": "войти (после să)",
+    "note": "Vrea să intre — он хочет войти, она хочет войти. Să intre! — Пусть войдёт!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ocupa",
+    "ru": "занимать",
+    "note": "A ocupa — занимать. A se ocupa de ceva — заниматься чем-то.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "continua",
+    "ru": "продолжать",
+    "note": "A continua — продолжать. Continuă! — Продолжай!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tai",
+    "ru": "режу; режешь",
+    "note": "От a tăia — резать. Eu tai, tu tai — я режу, ты режешь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "uitam",
+    "ru": "забывал; забывала; забывали",
+    "note": "От a uita. Mă uitam — я смотрел или смотрела: это a se uita.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "repara",
+    "ru": "чинить",
+    "note": "A repara — чинить. Repară — он чинит, она чинит.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "afirma",
+    "ru": "утверждать",
+    "note": "A afirma — утверждать. Afirmă — он утверждает, она утверждает.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "bucura",
+    "ru": "радовать",
+    "note": "A se bucura — радоваться. Mă bucur! — Я рад! Я рада!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "saluta",
+    "ru": "здороваться",
+    "note": "A saluta — здороваться. Salută — он здоровается, она здоровается.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "merita",
+    "ru": "заслуживать; стоить",
+    "note": "A merita — заслуживать. Merită! — Это того стоит!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "costa",
+    "ru": "стоить",
+    "note": "A costa — стоить. Cât costă? — Сколько стоит?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "luam",
+    "ru": "брал; брала; брали",
+    "note": "От a lua. Eu luam — я брал или брала, noi luam — мы брали.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "uda",
+    "ru": "поливать; мочить",
+    "note": "A uda florile — поливать цветы.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dansul",
+    "ru": "танец",
+    "note": "Un dans, două dansuri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "dansa",
+    "ru": "танцевать",
+    "note": "A dansa — танцевать. Dansăm? — Потанцуем?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "plimba",
+    "ru": "выгуливать",
+    "note": "A se plimba — гулять. A plimba câinele — выгуливать собаку.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "repetam",
+    "ru": "повторял; повторяла; повторяли",
+    "note": "От a repeta. Eu repetam — я повторял или повторяла, noi repetam — мы повторяли.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "discutam",
+    "ru": "обсуждал; обсуждала; обсуждали",
+    "note": "От a discuta. Noi discutam — мы обсуждали.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "coboram",
+    "ru": "спускался; спускалась; спускались",
+    "note": "От a coborî. Noi coboram — мы спускались.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "calculam",
+    "ru": "считал; считала; считали",
+    "note": "От a calcula. Noi calculam — мы считали.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "exista",
+    "ru": "существовать",
+    "note": "A exista — существовать. Există — есть, существует.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "obliga",
+    "ru": "обязывать",
+    "note": "A obliga — обязывать. Obligă — он обязывает, она обязывает.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "rezulta",
+    "ru": "следовать; вытекать",
+    "note": "A rezulta — следовать. Rezultă că… — следует, что…",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "stand",
+    "ru": "стенд; прилавок",
+    "note": "Un stand, două standuri.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "invitata",
+    "ru": "гостья",
+    "note": "O invitată, două invitate; invitata — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "finala",
+    "ru": "финал; окончательная",
+    "note": "Finala — финал. Forma finală — окончательный вид.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "comuna",
+    "ru": "коммуна",
+    "note": "O comună — сельский округ из нескольких сёл.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "autobuzul",
+    "ru": "автобус",
+    "note": "Un autobuz, două autobuze. Cu autobuzul — на автобусе.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "trenul",
+    "ru": "поезд",
+    "note": "Un tren, două trenuri. Cu trenul — на поезде.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "metroul",
+    "ru": "метро",
+    "note": "Cu metroul — на метро. Без артикля: metrou.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "recepție",
+    "ru": "стойка регистрации",
+    "note": "La recepție — у стойки регистрации, на ресепшене.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cursul",
+    "ru": "занятие; курс",
+    "note": "Un curs, două cursuri. La curs — на занятии.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cheia",
+    "ru": "ключ",
+    "note": "O cheie, două chei; cheia — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cheile",
+    "ru": "ключи",
+    "note": "O cheie, două chei; cheile — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "repetați",
+    "ru": "повторяете; повторите",
+    "note": "От a repeta. Repetați, vă rog! — Повторите, пожалуйста!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "liber",
+    "ru": "свободен; свободный",
+    "note": "E liber? — Свободно? Un loc liber — свободное место.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "libere",
+    "ru": "свободные; свободны",
+    "note": "Un loc liber — свободное место, două locuri libere — два свободных места.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "adică",
+    "ru": "то есть",
+    "note": "Adică nu vii? — То есть ты не придёшь?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "într-o",
+    "ru": "в; в одной; в одну",
+    "note": "Это în + o: într-o cutie — в коробке, într-o zi — однажды.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "bancă",
+    "ru": "банк; скамейка",
+    "note": "O bancă, două bănci. La bancă — в банке. Pe bancă — на скамейке.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "sută",
+    "ru": "сто; сотня",
+    "note": "O sută — сто, două sute — двести. Zece la sută — десять процентов.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "bilet",
+    "ru": "билет",
+    "note": "Un bilet, două bilete.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "biletul",
+    "ru": "билет",
+    "note": "Un bilet, două bilete; biletul — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "biletele",
+    "ru": "билеты",
+    "note": "Un bilet, două bilete; biletele — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "gară",
+    "ru": "вокзал",
+    "note": "O gară, două gări. La gară — на вокзале.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "despre",
+    "ru": "о; об; про",
+    "note": "Despre ce vorbiți? — О чём вы говорите?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "mergem",
+    "ru": "идём; едем",
+    "note": "От a merge. Mergem la piață? — Идём на рынок?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "pleacă",
+    "ru": "уходит; уезжает; отправляется",
+    "note": "От a pleca. Trenul pleacă la opt — поезд отправляется в восемь.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "scaun",
+    "ru": "стул",
+    "note": "Un scaun, două scaune.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "anei",
+    "ru": "Аны; Ане",
+    "note": "Geanta Anei — сумка Аны. Anei îi place — Ане нравится.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "acesta",
+    "ru": "этот; это",
+    "note": "Стоит без существительного: Acesta e fratele meu — это мой брат.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "aceasta",
+    "ru": "эта; это",
+    "note": "Стоит без существительного: Aceasta e sora mea — это моя сестра.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "adresa",
+    "ru": "адрес",
+    "note": "O adresă, două adrese; adresa — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "albastru",
+    "ru": "синий; голубой",
+    "note": "Un tricou albastru — синяя футболка. Albastru, albastră, albaștri, albastre.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "albastră",
+    "ru": "синяя; голубая",
+    "note": "O geacă albastră — синяя куртка. Albastru, albastră, albaștri, albastre.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "arăt",
+    "ru": "показываю",
+    "note": "От a arăta. Vă arăt camera — я показываю вам комнату.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cumpăr",
+    "ru": "покупаю",
+    "note": "От a cumpăra. Trebuie să cumpăr pâine — мне нужно купить хлеба.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "același",
+    "ru": "тот же; тот же самый",
+    "note": "Același autobuz — тот же автобус.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lunea",
+    "ru": "по понедельникам",
+    "note": "Lunea lucrez — по понедельникам я работаю. Luni — в понедельник.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ședință",
+    "ru": "совещание; собрание",
+    "note": "O ședință, două ședințe.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "vorbim",
+    "ru": "говорим",
+    "note": "От a vorbi. Vorbim mâine! — Поговорим завтра!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "destinatarul",
+    "ru": "получатель",
+    "note": "Un destinatar, doi destinatari; destinatarul — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "chiar",
+    "ru": "даже; именно",
+    "note": "Chiar acum — прямо сейчас. Chiar așa? — Правда?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "urma",
+    "ru": "след; следовать",
+    "note": "Urma — след. A urma — следовать. În cele din urmă — в конце концов.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "grupa",
+    "ru": "группа",
+    "note": "O grupă, două grupe; grupa — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "tata",
+    "ru": "папа; отец",
+    "note": "Un tată, doi tați. Tata — ещё и обращение «папа».",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "geaca",
+    "ru": "куртка",
+    "note": "O geacă, două geci; geaca — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "salata",
+    "ru": "салат",
+    "note": "O salată, două salate; salata — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "umbrela",
+    "ru": "зонт",
+    "note": "O umbrelă, două umbrele; umbrela — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "parter",
+    "ru": "нижний этаж",
+    "note": "По-нашему первый, в лифте кнопка P. Etajul unu — уже над ним.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "etaj",
+    "ru": "этаж",
+    "note": "Un etaj, două etaje. Счёт идёт от этажа над входом: etajul unu — над parter.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "apă",
+    "ru": "вода",
+    "note": "Vreau apă — я хочу воды. Un pahar cu apă — стакан воды.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "cine",
+    "ru": "кто",
+    "note": "Cine e? — Кто это? Pe cine cauți? — Кого ты ищешь?",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "camera",
+    "ru": "комната; номер в гостинице",
+    "note": "O cameră, două camere; camera — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "fete",
+    "ru": "девочки; девушки",
+    "note": "O fată, două fete.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "acestea",
+    "ru": "эти; это",
+    "note": "Стоит без существительного: Acestea sunt cheile mele — это мои ключи.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "puțin",
+    "ru": "немного; мало",
+    "note": "Vorbesc puțin românește — я немного говорю по-румынски. Puțin timp — мало времени.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "verde",
+    "ru": "зелёный; зелёная",
+    "note": "O geacă verde — зелёная куртка. Форма одна для мужского и женского рода.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "poștă",
+    "ru": "почта",
+    "note": "La poștă — на почте или на почту.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "lucra",
+    "ru": "работать",
+    "note": "A lucra — работать. Lucrez — я работаю.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "încă",
+    "ru": "ещё; всё ещё",
+    "note": "Încă o dată — ещё раз. Nu încă — ещё нет.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "numai",
+    "ru": "только",
+    "note": "Numai azi — только сегодня.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "serviciu",
+    "ru": "работа; услуга",
+    "note": "La serviciu — на работе. Un serviciu, două servicii.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "văzut",
+    "ru": "видел; видела; видели",
+    "note": "Am văzut filmul — я видел или видела этот фильм.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "era",
+    "ru": "был; была; было",
+    "note": "Era frig — было холодно. Ana era acasă — Ана была дома.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "formularul",
+    "ru": "бланк",
+    "note": "Un formular, două formulare; formularul — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "imediat",
+    "ru": "сразу; сейчас",
+    "note": "Vin imediat! — Сейчас приду!",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ca",
+    "ru": "как; чтобы",
+    "note": "Ca mine — как я. Ca să — чтобы.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "confirmarea",
+    "ru": "подтверждение",
+    "note": "O confirmare, două confirmări; confirmarea — с артиклем.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "brașov",
+    "ru": "Брашов",
+    "note": "Город в Румынии: La Brașov — в Брашове или в Брашов.",
+    "source": "Course: conversation words"
+  },
+  {
+    "word": "ambele",
+    "ru": "обе; оба",
+    "note": "Ambele camere — обе комнаты. Ambele bilete — оба билета.",
+    "source": "Course: conversation words"
   }
 ]

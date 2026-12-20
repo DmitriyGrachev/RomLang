@@ -7,6 +7,7 @@ import {AnswerDetail} from './AnswerDetail.tsx';
 import {answerSentence} from '../../lib/course/exercise-feedback';
 import {attemptAlternatives} from '../../lib/course/answer-notes/index';
 import {exercisePresentation, exerciseRuleTable, phraseInstruction, stressMarker} from '../../lib/course/exercise-presentation';
+import {plainTask} from '../../lib/course/plain-task';
 import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility';
 import {orderedOptions} from '../../lib/course/exercise-order';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -31,6 +32,7 @@ import {RomanianText} from './RomanianText';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
 import StudyStages from './StudyStages';
 import ChoiceOptions from './ChoiceOptions';
+import '../screens/lesson-audio.css';
 
 type Props = {id?: string; learning: Learning; navigate: Navigate; sessionMemory:ActiveStudySession};
 const sizes: StudySessionSize[] = [5, 10, 15];
@@ -374,19 +376,20 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
             const owner = deepChapterMap.get(reference.chapterId);
             const exercise = owner?.exercises.find(value => value.id === reference.exerciseId);
             if (!owner || !exercise) return null;
+            const shownExercise = plainTask(exercise);
             const answers = round.attempts.filter(value => value.exerciseId === reference.exerciseId);
             const last = answers.at(-1);
             const label = !last ? 'Пока без ответа' : last.status === 'pending' ? 'Самопроверка' : last.status !== 'correct' ? 'Нужно повторить' : last.pass === 'repair' ? 'Исправлено после разбора' : last.assisted ? 'Верно с помощью' : 'Верно без помощи';
             return <details key={reference.exerciseId} className={'session-report-item ' + (last?.status ?? 'unanswered')}>
               <summary><span className="session-report-number">{index + 1}</span><span>{owner.title}<small>{phraseInstruction(exercise.template) ?? kindLabels[exercise.kind]}</small></span><strong>{label}</strong></summary>
-              <div className="session-report-content"><p className="session-report-prompt"><RomanianText text={exercise.prompt} chapterId={owner.id} navigate={navigate}/></p>
-                {exercise.context && <p><RomanianText text={exercise.context} chapterId={owner.id} navigate={navigate}/></p>}
+              <div className="session-report-content"><p className="session-report-prompt"><RomanianText text={shownExercise.prompt} chapterId={owner.id} navigate={navigate}/></p>
+                {shownExercise.context && <p><RomanianText text={shownExercise.context} chapterId={owner.id} navigate={navigate}/></p>}
                 <SavedStudyAnswer learning={learning} chapter={owner} exerciseId={last?.exerciseId}>
                 {answers.map((answer, answerIndex) => <p key={answer.eventId}><strong>{answerIndex ? 'Повторный ответ' : 'Первый ответ'}:</strong> <span className="session-saved-answer">{answer.answer}</span>{answer.assisted && <small className="session-help-label">с помощью</small>}</p>)}
                 {last?.canonical && <p><strong>Принятый вариант:</strong> <RomanianText text={answerSentence(exercise, last.canonical)} chapterId={owner.id} navigate={navigate}/></p>}
                 {last && savedMarksNote(exercise, receiptFor(last))}
                 {last && <AnswerDetail learning={learning} chapter={owner} item={exercise} receipt={receiptFor(last)}/>}
-                {last && <p><RomanianText text={exercise.explanation} chapterId={owner.id} navigate={navigate}/></p>}
+                {last && <p><RomanianText text={shownExercise.explanation} chapterId={owner.id} navigate={navigate}/></p>}
                 </SavedStudyAnswer>
                 {last?.status === 'pending' && <p className="session-fine-print">Сопоставь своё объяснение с ориентиром выше. Автоматическая правильность здесь не выставляется.</p>}
                 <button className="text-button" onClick={() => navigate('deep', owner.id + '~study')}><BookOpen size={16}/>Полный разбор темы<ArrowRight size={16}/></button>
@@ -438,9 +441,10 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     && !round.attempts.some(answer => answer.eventId === evidence.id));
   const progress = step.position - (feedback ? 0 : 1);
   const nextLabel = step.position < step.total ? 'Дальше' : step.pass === 'first' && report.repairRemaining ? 'К повтору ошибок' : 'Посмотреть результат';
+  const shown = plainTask(item);
   const presentation = tiles
-    ? {instruction: 'Собери фразу', conditions: item.prompt, context: item.context, task: '', translation: '', gap: undefined, input: 'long'}
-    : exercisePresentation(item);
+    ? {instruction: 'Собери фразу', conditions: shown.prompt, context: shown.context, task: '', translation: '', gap: undefined, input: 'long'}
+    : exercisePresentation(shown);
   const ruleTable = exerciseRuleTable(chapter, item);
   const ruleObjective = feedback && objectiveMarker(chapter, item.objectiveId, true);
   const shortField = <input ref={element => {answerRef.current = element;}} id="session-answer" type="text" lang="ro" className={'session-short-input' + (presentation.gap?.fragment ? ' is-fragment' : '')} maxLength={4000} autoComplete="off" autoCapitalize="off" spellCheck={false} value={round.draft} disabled={!!feedback} aria-label={presentation.gap?.fragment ? 'Пропущенный фрагмент' : 'Твой ответ'} onChange={event => editDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter' && !event.nativeEvent.isComposing) {event.preventDefault(); check();}}}/>;
@@ -499,7 +503,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
               }}>Подсказка</button>}
               <button ref={ruleToggleRef} className="text-button" type="button" aria-expanded={ruleOpen} aria-controls="session-rule" onClick={() => ruleOpen ? closeRule() : openRule()}>{ruleOpen ? 'Скрыть правило' : 'Посмотреть правило'}</button>
             </div>
-            {hintOpen && <aside id="session-hint" className="session-hint"><strong>Подсказка</strong><p>{translatedText(item.hint)}</p></aside>}
+            {hintOpen && <aside id="session-hint" className="session-hint"><strong>Подсказка</strong><p>{translatedText(shown.hint)}</p></aside>}
             {!feedback && <div className="session-submit"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||invalidTiles||!round.draft.trim()}>{item.kind === 'explain' ? 'Сохранить и сверить' : 'Проверить'}</button></div>}
           </form>
           {!feedback && <p className="session-help-note" role={helped ? 'status' : undefined}>{helped ? step.pass === 'repair' ? 'Повтор после разбора учитывается как практика с опорой.' : 'Для этого ответа открыта помощь. Он учитывается как практика с опорой.' : 'Ответ с подсказкой учитывается как практика с опорой.'}</p>}
@@ -509,7 +513,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
             {feedback.canonical && <div className="session-canonical"><span>{feedbackText === feedback.canonical ? 'Возможный ответ' : 'Фраза целиком'}</span><strong><RomanianText text={feedbackText} chapterId={chapter.id} navigate={helpNavigate}/></strong></div>}
             {savedMarksNote(item, feedbackReceipt)}
             <AnswerDetail learning={learning} chapter={chapter} item={item} receipt={feedbackReceipt}/>
-            <div className="session-explanation"><strong>{feedback.status === 'pending' ? 'Ориентир для самопроверки' : 'Почему так'}</strong><p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={helpNavigate}/></p></div>
+            <div className="session-explanation"><strong>{feedback.status === 'pending' ? 'Ориентир для самопроверки' : 'Почему так'}</strong><p><RomanianText text={shown.explanation} chapterId={chapter.id} navigate={helpNavigate}/></p></div>
             {alternatives.length > 0 && <details className="session-accepted"><summary>Другие допустимые варианты</summary><ul>{alternatives.map(answer => <li key={answer}><RomanianText text={answer} chapterId={chapter.id} navigate={helpNavigate}/></li>)}</ul></details>}
             <p className="session-feedback-note" role="status">{feedback.status === 'pending' ? 'Свободное объяснение требует проверки по смыслу и не получает автоматическую оценку.' : feedback.status !== 'correct' ? step.pass === 'first' ? 'Этот пример вернётся ещё один раз в конце подхода.' : 'Пример остаётся в отчёте. К нему можно вернуться после чтения правила.' : step.pass === 'repair' ? 'Исправление отмечено отдельно от первого ответа.' : feedback.assisted ? 'Верный ответ отмечен как практика с помощью.' : 'Верно с первого ответа в этом подходе.'}</p>
             <div className="session-feedback-actions"><button className="button green" onClick={advance}>{nextLabel}<ArrowRight size={18}/></button></div>

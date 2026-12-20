@@ -11,7 +11,9 @@ import {Children, cloneElement, createElement, isValidElement, type ReactElement
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapters, deepSources} from '../lib/course/deep.ts';
+import {gradeDeepAnswer} from '../lib/course/deep-grading.ts';
 import {loadChapter, loadIndex} from '../lib/course/content-client.ts';
+import {plainTask} from '../lib/course/plain-task.ts';
 import {loadDictionaryWords} from '../lib/course/word-lookup.ts';
 import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
@@ -33,6 +35,7 @@ import {objectiveProgress, objectiveReviewSchedules, retentionAccess} from '../l
 import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
 import {romanianGlossary, visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
 import {createGlossaryMatcher} from '../lib/course/glossary-match.ts';
+import {shownNote} from '../lib/course/word-meaning.ts';
 import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import languageIndex from '../content/course-language-index.json' with {type: 'json'};
 import type {LearningEvent} from '../lib/course/types.ts';
@@ -46,6 +49,7 @@ const {AnswerDetail} = await import('../app/components/AnswerDetail.tsx');
 const {default: LearningSession} = await import('../app/components/LearningSession.tsx');
 const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
 const {CheckRun} = await import('../app/screens/CheckFlow.tsx');
+const {LessonAudio} = await import('../app/screens/lesson-audio.tsx');
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
 const {LessonArticle, LessonBrief} = await import('../app/screens/lesson-article.tsx');
@@ -634,6 +638,7 @@ test('CheckRun hides objective clues and shows the explanation only with its res
     await t.test(id, () => {
       const chapter = deepChapters.find(c => id.startsWith(c.id + '.'))!;
       const item = chapter.exercises.find(e => e.id === id)!;
+      const shown = plainTask(item);
       const goal = chapter.objectives.find(o => o.id === item.objectiveId)!;
       const prior = item.mode === 'control' ? [] : chapter.exercises.slice(0, chapter.exercises.indexOf(item))
         .filter(e => e.objectiveId === goal.id && e.mode !== 'practice');
@@ -643,18 +648,41 @@ test('CheckRun hides objective clues and shows the explanation only with its res
       })));
       const screen = openPractice(learning, [chapter.id, item.mode, goal.id].join('~'));
       const tree = screen.render();
-      find(tree, node => node.type === 'h1' && Children.toArray(node.props.children as ReactNode).includes(item.prompt));
+      find(tree, node => node.type === 'h1' && Children.toArray(node.props.children as ReactNode).includes(shown.prompt));
       const text = checkMarkup(tree).replace(/<details\b[^]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       assert.doesNotMatch(text, /(?<!\p{L})(?:ceea ce|de)(?!\p{L})/iu, id);
       assert.doesNotMatch(text, /цель|Подсказка|Перевод|Правило|Не знаю|О режиме/iu, id);
       assert.ok(!text.includes(escaped(goal.label)), id);
-      assert.ok(!text.includes(escaped(item.explanation)), id);
+      assert.ok(!text.includes(escaped(shown.explanation)), id);
       submitPractice(screen, item.answers[0]);
       publish();
       const result = find(screen.render(), node => node.props['data-grade'] === 'correct');
-      assert.ok(renderToStaticMarkup(result).includes(escaped(item.explanation)), id);
+      assert.ok(renderToStaticMarkup(result).includes(escaped(shown.explanation)), id);
       screen.unmount();
     });
+  }
+});
+
+test('CheckRun lets the learner pick a reply in the first question of every phrase lesson', () => {
+  storage();
+  const lessons = deepChapters.filter(chapter => /^G\.A0\.(09|1\d|20)$/.test(chapter.id));
+  assert.equal(lessons.length, 12);
+  for (const chapter of lessons) {
+    const item = chapter.exercises.find(exercise => exercise.id === chapter.id + '.control.01')!;
+    const {learning, publish} = driver(chapter);
+    const screen = openPractice(learning, chapter.id + '~control');
+    const options = find(screen.render(), node => node.props.name === item.id);
+    assert.deepEqual((options.props.choices as string[]).toSorted(), item.choices!.toSorted(), item.id);
+    assert.ok(!descendants(screen.render()).some(node => node.type === 'textarea'), item.id);
+    const submit = () => find(screen.render(), node => node.type === 'button' && node.props.type === 'submit').props.disabled;
+    assert.equal(submit(), true);
+    (find(screen.render(), node => node.type === LessonAudio).props.onPlayback as (ok: boolean) => void)(true);
+    (options.props.onChange as (value: string) => void)(item.answers[0]);
+    assert.equal(submit(), false);
+    submitPractice(screen);
+    publish();
+    find(screen.render(), node => node.props['data-grade'] === 'correct');
+    screen.unmount();
   }
 });
 
@@ -698,14 +726,14 @@ test('F1d P1-1: skewed and equal-time local training leaves every known check an
     assert.equal(before.independent, !wrong);
     assert.equal(before.retained, !short && !wrong);
     const draft = readPracticeDraft(learning.accountScope, route, checks, 'control', learning.snapshot.study, c2.objectiveId);
-    const answer = 'Ana este acolo.';
+    const answer = c2.choices!.find(choice => gradeDeepAnswer(choice, c2).status === 'incorrect')!;
     savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer});
     const screen = openPractice(learning, route, checks);
     submitPractice(screen);
     if (skew === 60000) {
       assert.equal(sent.length, 0);
       assert.match(String(find(screen.render(), n => n.props.role === 'alert').props.children), /через минуту/);
-      assert.equal(find(screen.render(), n => n.type === 'textarea').props.value, answer);
+      assert.equal(find(screen.render(), n => n.props.name === c2.id).props.answer, answer);
       t.mock.timers.tick(1);
       submitPractice(screen);
     }
@@ -3078,7 +3106,8 @@ test('all practice help triggers match the glossary and the panel shows authored
       assert.equal(definitions.length, legacy.words.length, id);
       for (const [position, {entry}] of legacy.words.entries()) {
         const note = definitions[position][1].match(/<p class="ro-lookup-note">([\s\S]*?)<\/p>/)?.[1];
-        assert.equal(note, entry.note ? escaped(entry.note) : undefined, `${id} · ${legacy.words[position].surface}`);
+        const shown = shownNote(entry.note);
+        assert.equal(note, shown ? escaped(shown) : undefined, `${id} · ${legacy.words[position].surface}`);
       }
       if (legacy.phrases.length) {
         if (chapter.profile === 'phrase') phraseChapterAuthored++;

@@ -45,10 +45,17 @@ export function answerSentence(item: GapFeedback, canonical: string) {
 
 /** Explain the specific mark when the sentence otherwise matches an accepted form. */
 export function punctuationFeedback(item: Pick<DeepExercise,'punctuationSensitive'|'answers'|'caseSensitive'>, answer: string) {
-  if(!item.punctuationSensitive) return;
   const stem=(text:string) => normalizeForAnswerKey(text, {...item,kind:'gap',punctuationSensitive:false});
   const words=stem(answer);
   if(!words)return;
+  const bare = (text: string) => stem(text).replace(/,(?= )/g, '');
+  if (item.answers.every(value => stem(value) !== words) && item.answers.some(value => bare(value) === bare(answer))) {
+    const asked = item.answers.some(value => bare(value) === bare(answer) && value.trim().endsWith('?'));
+    return item.punctuationSensitive && asked !== answer.trim().endsWith('?')
+      ? 'Слова верные. Сравни с образцом запятые и знак в конце.'
+      : 'Слова верные. Ошибка только в запятых, сравни с образцом.';
+  }
+  if(!item.punctuationSensitive) return;
   const matches=item.answers.filter(value=>stem(value)===words);
   if(new Set(matches.map(value=>value.trim().at(-1))).size!==1)return;
   const key=matches[0];

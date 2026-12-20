@@ -66,6 +66,9 @@ test('следующий урок берётся из каталога, вклю
   const screen = readFileSync(new URL('../app/screens/TalkPage.tsx', import.meta.url), 'utf8');
   assert.match(screen, /chapters: index\.deep\.map/);
   assert.match(screen, /speakingPath\(chapters, snapshot\.preferences\)\.required/);
+  // «На слух» without a lesson used to open an empty page.
+  assert.match(screen, /navigate\('listening', listening\)/);
+  assert.doesNotMatch(screen, /navigate\('listening'\)/);
   const ids = ['G.A1.03', 'G.A1.25', 'G.A1.04', 'G.A2.10', 'G.A2.12', 'G.A2.11', 'G.B1.01'];
   for (const route of ['fast', 'full'] as const) {
     const order = speakingPath(ids, {route}).required;

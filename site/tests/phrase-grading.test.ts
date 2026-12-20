@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
-import {commaFeedback, DEEP_VERSION, gradeDeepAnswer, studyAnswerFeedback} from '../lib/course/deep-grading.ts';
+import {DEEP_VERSION, gradeDeepAnswer, punctuationSlip, studyAnswerFeedback} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
 import {objectiveProgress} from '../lib/course/deep-progress.ts';
 import {attemptReview} from '../lib/course/editions.ts';
@@ -52,7 +52,7 @@ test('a compact answer key preserves the explicit flag and leaves older keys unt
 });
 
 test('live, queued and imported attempts use the catalog flag and return the matched spelling', () => {
-  assert.equal(GRADING_RULES, 11);
+  assert.equal(GRADING_RULES, 12);
   for (const mode of ['practice', 'control', 'retention'] as const) {
     const item = phrase(mode);
     for (const source of sources(item)) {
@@ -192,7 +192,7 @@ test('missing commas get feedback on new A0 attempts while stored grades survive
     const replay = validateEvent(event, source, emptySnapshot(), true);
     const [old] = reduceEvents([replay], source).study;
     assert.equal(studyAnswerFeedback(answer, item, old).status, 'incorrect');
-    assert.equal(commaFeedback(answer, item, old), undefined);
+    assert.equal(punctuationSlip(answer, item, old), undefined);
     const imported = validateEvent(event, source, emptySnapshot(), 'import');
     assert.equal(imported.payload.status, 'correct');
     assert.equal(imported.payload.rules, 8);
@@ -200,10 +200,10 @@ test('missing commas get feedback on new A0 attempts while stored grades survive
     const [receipt] = reduceEvents([saved], source).study;
     assert.equal(receipt.status, 'correct');
     assert.equal(receipt.canonical, 'La revedere, Dan!');
-    assert.equal(commaFeedback(answer, item, receipt), 'Пропущена запятая.');
+    assert.equal(punctuationSlip(answer, item, receipt), 'Пропущена запятая.');
     const [rechecked] = reduceEvents([imported], source).study;
-    assert.equal(commaFeedback(answer, item, rechecked), 'Пропущена запятая.');
-    assert.equal(commaFeedback(receipt.canonical, item, receipt), undefined);
+    assert.equal(punctuationSlip(answer, item, rechecked), 'Пропущена запятая.');
+    assert.equal(punctuationSlip(receipt.canonical, item, receipt), undefined);
   }
 });
 

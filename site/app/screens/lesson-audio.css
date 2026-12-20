@@ -1,0 +1,13 @@
+/* The player is shown in lessons, in checks and in the older practice session. */
+.rl-lesson-listen, .rl-lesson-listen > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .625rem;
+}
+
+.rl-lesson-listen > p, .rl-lesson-listen > div:not(:empty) { flex-basis: 100%; }
+.rl-lesson-listen > div:empty { display: none; }
+@media (pointer: coarse), (hover: none), (max-width: 640px) {
+  .rl-lesson-listen .rl-lesson-shortcut { display: none; }
+}

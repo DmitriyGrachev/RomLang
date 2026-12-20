@@ -297,6 +297,11 @@ test('Progress activity uses the Bucharest calendar and preserves the known life
   assert.equal(activity.activeDaysAreMinimum, true);
   assert.deepEqual(activity.week.map(day => day.total), [1, 1, 1, 1, 1, 1, undefined]);
   assert.equal(activity.week[0].date, '2026-11-30');
+  const known = [...study, evidence('known', { action: 'writing', at: '2026-11-26T09:00:00Z' })];
+  assert.equal(progressViewData(today, { ...snapshot, study: known }, now, {
+    derived: { daily, streakBefore: 2, missionDone: {}, reports: [] },
+    watermark: { id: 'present', at, createdAt: at },
+  }).activity.activeDaysAreMinimum, false);
   const raw = progressViewData(today, { ...snapshot, study }, now).activity;
   assert.equal(raw.activeDays, 3);
   assert.equal(raw.activeDaysAreMinimum, false);

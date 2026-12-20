@@ -7538,7 +7538,7 @@
         "forms": "un cabinet; cabinete",
         "example": {
           "ro": "Cabinetul este la parter.",
-          "ru": "Кабинет на первом этаже."
+          "ru": "Кабинет на нижнем этаже."
         },
         "answers": [
           "cabinet"
@@ -7618,7 +7618,7 @@
           },
           {
             "ro": "la parter",
-            "ru": "на первом этаже"
+            "ru": "на нижнем этаже"
           },
           {
             "ro": "menționat",
@@ -10097,7 +10097,7 @@
           },
           {
             "ro": "de la parter",
-            "ru": "на первом этаже"
+            "ru": "на нижнем этаже"
           }
         ],
         "questions": [

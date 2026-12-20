@@ -1041,6 +1041,23 @@ test('phrase count uses distinct confirmed Romanian responses in situation lesso
   assert.equal(data.phrases, 1);
 });
 
+test('two sample phrases are different even when several lessons share a greeting', () => {
+  const examples = [
+    [{ ro: 'Mulțumesc!', ru: 'Спасибо!' }, { ro: 'Bună ziua!', ru: 'Добрый день!' }],
+    [{ ro: 'Bună ziua.', ru: 'Здравствуйте.' }],
+  ];
+  const chapters = ['G.A0.09', 'G.A0.13'].map((id, i) => ({ ...first, id, examples: examples[i] }));
+  const attempt = studyAttempt(chapters[0], first.exercises[0]);
+  const snapshot = request([visit(chapters[0]), { ...attempt, canonical: 'Bună ziua!' },
+    { ...attempt, id: 'thanks', canonical: 'Mulțumesc!' }]).snapshot;
+  const data = todayViewData({ snapshot, now, content: {
+    index, projection: { ...projection, chapters }, continuation: undefined,
+    savedSession: false, bookmarked: false, example: undefined, review: null,
+  } });
+  assert.equal(data.phrases, 2);
+  assert.deepEqual(data.samples.map(({ ro }) => ro), ['Mulțumesc!', 'Bună ziua!']);
+});
+
 test('a late hint, even while queued, prevents an independent phrase without regrading', () => {
   const chapter = { ...first, id: 'G.A0.09' };
   const item = chapter.exercises.find(item => item.mode === 'practice')!;

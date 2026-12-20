@@ -7,6 +7,7 @@ import {useGlossary} from './useGlossary';
 import {loadDictionaryWords,lookupLexiconGrammar} from '../../lib/course/word-lookup';
 import type {WordEntry} from '../../lib/course/types';
 import {contextCardDraft,CUSTOM_CARD_LIMIT,findMatchingCard,lookupSentence,newCustomCardId,validateCardDraft} from '../../lib/course/context-cards';
+import {shownMeaning,shownNote} from '../../lib/course/word-meaning';
 import type {Learning} from './useLearning';
 import '../romanian-text.css';
 
@@ -131,6 +132,7 @@ function WordDialog({lookup, dialogId, onClose, learning, panelHost}: {lookup: L
   }, [lookup,onClose,panelHost]);
   if (!lookup || typeof document === 'undefined') return null;
   const {entry, surface} = lookup;
+  const note = shownNote(entry.note);
   const inferredDraft=contextCardDraft(entry,surface,lookup.sentence);
   const draft=lookup.authoredSentence&&lookup.sentence?{...inferredDraft,example:lookup.sentence.normalize('NFC').trim()}:inferredDraft;
   const duplicate=learning&&lookup.words?findMatchingCard(draft,lookup.words,learning.snapshot.customCards):undefined;
@@ -180,15 +182,15 @@ function WordDialog({lookup, dialogId, onClose, learning, panelHost}: {lookup: L
   >
     <div className="ro-lookup-content">
       <div className="ro-lookup-topline">
-        <span className="ro-lookup-kicker">{entry.meaningKind==='lemma'?'Значение основы':draft.example?'Слово в примере':'Слово в тексте'}</span>
+        <span className="ro-lookup-kicker">{entry.meaningKind==='lemma'?'Значение начальной формы':draft.example?'Слово в примере':'Слово в тексте'}</span>
         <button ref={closeRef} type="button" className="ro-lookup-close" aria-label="Закрыть перевод" onClick={onClose}>×</button>
       </div>
       <h2 id={headingId} lang="ro">{surface}</h2>
       {surface.normalize('NFC').toLocaleLowerCase('ro') !== entry.word.toLocaleLowerCase('ro') && <p className="ro-lookup-spelling">Словарное написание: <span lang="ro">{entry.word}</span>.</p>}
-      <p id={meaningId} className="ro-lookup-meaning">{entry.ru}</p>
+      <p id={meaningId} className="ro-lookup-meaning">{shownMeaning(entry.ru)}</p>
       {entry.lemma && <p className="ro-lookup-lemma">Начальная форма: <strong lang="ro">{entry.lemma}</strong></p>}
       {lookup.grammar && <p className="ro-lookup-lemma">{lookup.grammar}</p>}
-      <p className="ro-lookup-note">{entry.note}</p>
+      {note && <p className="ro-lookup-note">{note}</p>}
       {draft.example&&<div className="ro-lookup-context"><p lang="ro">{draft.example}</p>{phraseTranslation&&<p>{phraseTranslation}</p>}</div>}
       {entry.context&&!sameText(entry.context.ro,draft.example)&&<details className="ro-lookup-phrase"><summary>Перевод фрагмента</summary><p lang="ro">{entry.context.ro}</p><p>{entry.context.ru}</p></details>}
       {learning&&<div className="ro-lookup-save">

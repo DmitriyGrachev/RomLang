@@ -4,25 +4,6 @@ import {studyAnswerFeedback} from './deep-grading.ts';
 import type {PracticeDraft} from './practice-draft.ts';
 import {familiarWait} from './retention-schedule.ts';
 
-const replyMeanings: Readonly<Record<string, string>> = {
-  'G.A0.09.control.01': 'Доброе утро, Мария!',
-  'G.A0.10.control.01': 'Не знаю.',
-  'G.A0.11.control.01': 'У меня нет карты.',
-  'G.A0.12.control.01': 'Сколько всего выходит?',
-  'G.A0.13.control.01': 'Квартира пять.',
-  'G.A0.14.control.01': 'Как вас зовут?',
-  'G.A0.15.control.01': 'Трамвай идёт до вокзала?',
-  'G.A0.16.control.01': 'Один кофе с молоком, пожалуйста.',
-  'G.A0.17.control.01': 'Сейчас пять часов.',
-  'G.A0.18.control.01': 'Мне лучше.',
-  'G.A0.19.control.01': 'Домофон не работает.',
-  'G.A0.20.control.01': 'Сейчас я вас хорошо слышу.',
-};
-
-export function checkReplyMeaning(item: DeepExercise, mode: DeepExercise['mode']) {
-  if (mode !== 'practice' && item.template === 'T2') return replyMeanings[item.id];
-}
-
 // Only the submission made on this screen may reveal feedback automatically.
 export function needsSavedReview(item: DeepExercise, receipt: StudyEvidence, liveId: string, now: number) {
   return item.mode !== 'practice' && (receipt.id !== liveId || now >= Date.parse(receipt.at) + familiarWait);
@@ -37,19 +18,12 @@ export function checkRoute(id: string, legacy = false) {
   };
 }
 
-export function checkChoices(item: DeepExercise, mode: DeepExercise['mode'], answer: string) {
+/** These tasks list one of several possible replies, so typing would fail right answers. */
+export function checkChoices(item: DeepExercise, answer: string, answered: boolean) {
   if (item.kind !== 'choice' || !item.choices?.length) return;
-  if (mode !== 'practice') return;
-  // Keep partial answers in old keyboard drafts editable.
-  if (!answer || item.choices.includes(answer)) return item.choices;
-}
-
-export function writtenAlternatives(item: DeepExercise, mode: DeepExercise['mode']) {
-  if (mode === 'practice' || item.kind !== 'choice' || !item.choices?.length
-    || item.template === 'T2' || item.id.startsWith('G.A0.')) return;
-  const prompt = item.prompt;
-  // An incomplete list could make a distractor look like the only possible answer.
-  return item.choices.every(choice => prompt.includes(choice)) ? [] : item.choices;
+  // One earlier version asked to type the reply. Show such an answer as it was given.
+  if (answered && !item.choices.includes(answer)) return;
+  return item.choices;
 }
 
 export function awaitingCheck(scope: string | null, id: string, pending: ReadonlySet<string> | undefined,

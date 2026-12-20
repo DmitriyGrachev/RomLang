@@ -40,13 +40,52 @@ function commaVariant(value: string, expected: string, item: DeepAnswerKey) {
  if (omitsRomanianMarks(restored, expected)) return {count, marks: true};
 }
 
-export function commaFeedback(answer: string, item: DeepAnswerKey, receipt?: Pick<StudyEvidence, 'status' | 'canonical' | 'rules' | 'exerciseId'>) {
+// Here the mark is the answer: the words alone still say the original statement.
+const questionMarkTasks: ReadonlySet<string | undefined> = new Set([
+ 'G.A0.01.practice.11', 'G.A0.01.control.05', 'G.A1.01.control.03', 'G.A1.01.retention.02',
+ 'G.A1.10.control.05', 'G.A1.12.control.03', 'G.A1.12.retention.02',
+]);
+const finalMarks: Readonly<Record<string, string>> = {
+ '.': 'Пропущена точка в конце.',
+ '?': 'Пропущен вопросительный знак в конце.',
+ '!': 'Пропущен восклицательный знак в конце.',
+};
+
+const swappedMarks: Readonly<Record<string, string>> = {
+ '.': 'В конце здесь точка.',
+ '!': 'В конце здесь восклицательный знак.',
+};
+
+// A whole sentence typed without its last mark, or with . and ! swapped. A question mark changes the
+// meaning, so nothing replaces it. Tasks on punctuation check case too and stay exact.
+function finalMarkVariant(value: string, answers: readonly string[], item: DeepAnswerKey) {
+ if (!item.punctuationSensitive || item.caseSensitive || item.kind === 'choice' || item.kind === 'explain'
+     || questionMarkTasks.has(item.id)) return;
+ const words = value.replace(/[.!]$/, '');
+ if (!/[\p{L}\p{N}]$/u.test(words)) return;
+ const swapped = words !== value;
+ const matches = answers.flatMap(canonical => {
+  const expected = normalizeForAnswerKey(canonical, item);
+  const mark = expected.slice(-1);
+  const note = (swapped ? swappedMarks : finalMarks)[mark];
+  const exact = words + mark === expected;
+  if (!note || value === expected || (!exact && !omitsRomanianMarks(words + mark, expected))) return [];
+  return [{canonical, note, marks: !exact}];
+ });
+ return matches.find(match => !match.marks) ?? matches[0];
+}
+
+/** What an accepted answer still lacks in writing: a comma or the last mark. */
+export function punctuationSlip(answer: string, item: DeepAnswerKey, receipt?: Pick<StudyEvidence, 'status' | 'canonical' | 'rules' | 'exerciseId'>) {
  // Imported attempts keep their edition stamp. Show a note for the saved accepted pair only.
  if (!receipt || receipt.exerciseId !== item.id || !receipt.canonical
      || (receipt.status !== 'correct' && receipt.status !== 'spelling')) return;
- const match = commaVariant(normalizeForAnswerKey(answer, item), normalizeForAnswerKey(receipt.canonical, item), item);
+ const value = normalizeForAnswerKey(answer, item);
+ const comma = commaVariant(value, normalizeForAnswerKey(receipt.canonical, item), item);
+ const final = comma ? undefined : finalMarkVariant(value, [receipt.canonical], item);
+ const match = comma ?? final;
  if (!match) return;
- const note = match.count === 1 ? 'Пропущена запятая.' : 'Пропущены запятые.';
+ const note = final ? final.note : comma?.count === 1 ? 'Пропущена запятая.' : 'Пропущены запятые.';
  return match.marks ? note + ' Обрати внимание и на диакритику.' : note;
 }
 
@@ -62,6 +101,10 @@ export function gradeDeepAnswer(answer:string,item:DeepAnswerKey):{status:'corre
   if (!candidate.includes(',')) continue;
   const match = commaVariant(value, normalizeForAnswerKey(candidate, item), item);
   if (match) return {status: match.marks && !item.acceptMissingMarks ? 'spelling' : 'correct', canonical: candidate};
+ }
+ const unfinished = finalMarkVariant(value, item.answers, item);
+ if (unfinished) {
+  return {status: unfinished.marks && !item.acceptMissingMarks ? 'spelling' : 'correct', canonical: unfinished.canonical};
  }
  return {status:'incorrect',canonical:item.answers[0]??''};
 }

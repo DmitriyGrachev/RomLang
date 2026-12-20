@@ -61,6 +61,21 @@ test('older dates survive a gap, compaction and resume from a legacy envelope', 
   assert.deepEqual(fold.snapshot().endingActivity?.['2026-12-01'], []);
 });
 
+test('the day count is a lower bound only when the streak remembers a day without its answers', () => {
+  const day = 1440 * minute;
+  const rows = journal(Array.from({length: 12}, (_, i) => review(i, start + i * day)));
+  const env = envelopeFromEvents(catalog, rows);
+  const state = {...env.state, events: []};
+  assert.equal(env.derived.streakBefore, 4);
+  assert.deepEqual(studyDays(state, '2026-12-12', env), {count: 12, minimum: false});
+  const first = envelopeFromEvents(catalog, rows.slice(0, 3));
+  assert.deepEqual(studyDays({...first.state, events: []}, '2026-12-03', first), {count: 3, minimum: false});
+  // An answer to a card rewritten later disappears from the summary, but not from the streak.
+  const endingActivity = {...state.endingActivity};
+  delete endingActivity['2026-12-03'];
+  assert.deepEqual(studyDays({...state, endingActivity}, '2026-12-12', env), {count: 12, minimum: true});
+});
+
 test('legacy lastAt remains usable when the next review replaces it', () => {
   const rows = journal([0, 1, 2, 3].map(i => review(i, start + i * minute)));
   const old = envelopeFromEvents(catalog, rows.slice(0, 3));

@@ -53,6 +53,9 @@ function checkAvailability(chapter: Pick<Chapter, 'id' | 'exercises'>, history: 
   return { available: false, next };
 }
 
+const phraseKey = (text: string) => text.normalize('NFC').toLowerCase()
+  .replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' ');
+
 // Count distinct Romanian responses in the A0 situation lessons, never translation
 // choices, model views or assisted attempts. Use the grade saved with the answer.
 function confirmedPhrases(chapters: readonly Chapter[], history: ReadonlyMap<string, StudyEvidence[]>) {
@@ -62,10 +65,8 @@ function confirmedPhrases(chapters: readonly Chapter[], history: ReadonlyMap<str
     if (!events || !/^G\.A0\.(09|1\d|20)$/.test(chapter.id)) continue;
     for (const event of chapterProgress(chapter, events).attempts) {
       if (event.status !== 'correct' || event.assisted) continue;
-      const phrase = (event.canonical || event.answer || '').normalize('NFC').toLowerCase();
-      if (/\p{Script=Latin}/u.test(phrase) && !/\p{Script=Cyrillic}/u.test(phrase)) {
-        phrases.add(phrase.replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' '));
-      }
+      const phrase = event.canonical || event.answer || '';
+      if (/\p{Script=Latin}/u.test(phrase) && !/\p{Script=Cyrillic}/u.test(phrase)) phrases.add(phraseKey(phrase));
     }
   }
   return phrases;
@@ -235,8 +236,10 @@ export function todayViewData({
   }
   const confirmed = confirmedPhrases(projection.chapters, history);
   const phrases = confirmed.size;
-  const samples = projection.chapters.flatMap(c => c.examples ?? []).filter(e =>
-    confirmed.has(e.ro.normalize('NFC').toLowerCase().replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' '))).slice(-2);
+  // Several lessons repeat the same greeting. Show the two latest different phrases.
+  const known = new Map(projection.chapters.flatMap(c => c.examples ?? []).reverse()
+    .filter(e => confirmed.has(phraseKey(e.ro))).map(e => [phraseKey(e.ro), e]));
+  const samples = [...known.values()].slice(0, 2).reverse();
   // Word, ending and legacy aggregates have no receipt IDs in a compact snapshot.
   const activityKnown = pending.size === 0;
   const awaitingResults = pendingStudy || !activityKnown;

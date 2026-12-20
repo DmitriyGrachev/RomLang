@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { chapterCode } from '../../lib/course/exercise-visibility.ts';
+import { plainTask } from '../../lib/course/plain-task.ts';
 import { requiredPath } from '../../lib/course/learner-path.ts';
 import { controlSeries } from '../../lib/course/deep-progress.ts';
 import { orderedOptions } from '../../lib/course/exercise-order.ts';
@@ -148,6 +149,7 @@ export function DiagnosticPage({ learning, navigate, levelId, id }: Props) {
   }
 
   const { chapter, exercise } = item;
+  const shown = plainTask(exercise);
   const position = `Задание ${index + 1} из ${questions.length}`;
   return (
     <section className="rl-diagnostic rl-diag-task">
@@ -162,8 +164,8 @@ export function DiagnosticPage({ learning, navigate, levelId, id }: Props) {
         <span>{chapterCode(chapter)}</span>
       </div>
       <h1 className="sr-only" ref={heading} tabIndex={-1}>Проверка {level}. {position}</h1>
-      {exercise.context && <blockquote lang="ro">{exercise.context}</blockquote>}
-      <h2 id="rl-diag-prompt">{exercise.prompt}</h2>
+      {shown.context && <blockquote lang="ro">{shown.context}</blockquote>}
+      <h2 id="rl-diag-prompt">{shown.prompt}</h2>
       <form key={exercise.id} onSubmit={event => { event.preventDefault(); next(); }}>
         {exercise.kind === 'choice' ? (
           <fieldset aria-describedby="rl-diag-prompt">

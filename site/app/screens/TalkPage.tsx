@@ -7,7 +7,7 @@ import { ChatTask, DialogueTrainer } from './DialogueTrainer';
 import { chooseDialogue, dialogueStep, loadDialogues, type Dialogue } from '../../lib/course/dialogues';
 import { loadIndex } from '../../lib/course/content-client';
 import { listeningLevels, resourcesForLevel } from '../../lib/course/talk-resources';
-import { lessonCompletions } from '../../lib/course/lesson-words';
+import { lessonCompletions, listeningLesson } from '../../lib/course/lesson-words';
 import { speakingPath } from '../../lib/course/speaking-route';
 import { topicDone, topics } from '../../lib/course/topics';
 import './talk.css';
@@ -71,6 +71,7 @@ function Catalogue({ id, learning, navigate, list, chapters }: Props & { list: D
   const withDialogue = new Set(list.map(d => d.chapterId));
   const firstChapter = order.find(key => withDialogue.has(key));
   const next = chooseDialogue(snapshot, available) ?? list.find(d => d.chapterId === firstChapter) ?? list[0];
+  const listening = listeningLesson(completed, order);
   const label = (d: Dialogue) => {
     const saved = snapshot.dialogues?.[d.id];
     if (!saved) return 'Начать';
@@ -91,7 +92,8 @@ function Catalogue({ id, learning, navigate, list, chapters }: Props & { list: D
     </details>}
     <div className="rl-talk-panel">
       <button className="rl-talk-link" onClick={() => navigate('life')}>17 жизненных ситуаций →</button>
-      <button className="rl-talk-link" onClick={() => navigate('listening')}>На слух →</button>
+      {listening && <button className="rl-talk-link" onClick={() => navigate('listening', listening)}>
+        На слух · урок {listening.slice(2)} →</button>}
     </div>
     {next && <ChatTask key={next.id} dialogue={next} level={topicLevel(next)}/>}
     <OutsideCourse/>

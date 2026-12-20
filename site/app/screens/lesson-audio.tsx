@@ -6,7 +6,7 @@ import {isReplayKey, playSignal, soundEnabled, toggleSound, watchSound} from '..
 import {SayButton} from '../ds/SayButton.tsx';
 import {Button} from '../ds/Button.tsx';
 import type {DeepExercise, StudyEvidence} from '../../lib/course/deep-types.ts';
-import {commaFeedback, normalizeForAnswerKey} from '../../lib/course/deep-grading.ts';
+import {normalizeForAnswerKey, punctuationSlip} from '../../lib/course/deep-grading.ts';
 import {omitsRomanianMarks} from '../../lib/course/engine.ts';
 
 function useSoundSetting() {
@@ -179,7 +179,7 @@ export function audioChoiceLanguage(item: DeepExercise) {
 }
 
 export function savedMarksNote(item: DeepExercise, receipt?: Pick<StudyEvidence, 'status' | 'answer' | 'canonical' | 'rules' | 'exerciseId'>) {
-  const punctuation = receipt?.answer && commaFeedback(receipt.answer, item, receipt);
+  const punctuation = receipt?.answer && punctuationSlip(receipt.answer, item, receipt);
   if (punctuation) return <p>{punctuation}</p>;
   if (receipt?.status !== 'correct' || !receipt.canonical || !receipt.answer) return null;
   const entered = normalizeForAnswerKey(receipt.answer, item);

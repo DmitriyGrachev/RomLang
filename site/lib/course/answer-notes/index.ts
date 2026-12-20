@@ -113,7 +113,7 @@ export function attemptAlternatives(
 export function answerNote(chapter: Chapter, item: DeepExercise, receipt?: StudyEvidence): Detail | undefined {
   if (receipt?.action !== 'attempt' || receipt.chapterId !== chapter.id || receipt.exerciseId !== item.id
     || receipt.chapterVersion !== DEEP_VERSION
-    || (receipt.rules !== 5 && receipt.rules !== 6 && receipt.rules !== 7 && receipt.rules !== 8 && receipt.rules !== 9 && receipt.rules !== 10 && receipt.rules !== GRADING_RULES)
+    || typeof receipt.rules !== 'number' || receipt.rules < 5 || receipt.rules > GRADING_RULES
     || (receipt.status !== 'incorrect' && receipt.status !== 'spelling')
     || item.kind === 'explain' || !item.answers.length || !receipt.answer) return;
 

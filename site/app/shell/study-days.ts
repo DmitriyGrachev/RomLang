@@ -8,6 +8,7 @@ type History = Pick<Snapshot, 'study' | 'events' | 'attempts' | 'wordAttempts'> 
 // Count each calendar day once, including dates still known only to the compact history.
 export function studyDays(history: History, today: string, projection?: Pick<LearningEnvelope, 'derived' | 'watermark'>) {
   const days = new Set<string>();
+  let forgotten = false;
   const add = (day?: string) => {
     if (day && day <= today) days.add(day);
   };
@@ -40,7 +41,13 @@ export function studyDays(history: History, today: string, projection?: Pick<Lea
     for (const [date, bucket] of Object.entries(projection.derived.daily)) {
       if (Object.values(bucket).some(keys => keys.length)) add(date);
     }
-    for (let i = 1; boundary && i <= projection.derived.streakBefore; i++) add(shiftCalendarDay(boundary, -i));
+    for (let i = 1; boundary && i <= projection.derived.streakBefore; i++) {
+      const day = shiftCalendarDay(boundary, -i);
+      // Answers keep their dates, except for a card rewritten later. If only the streak remembers
+      // a day, other old days may be lost too, and the count is a lower bound.
+      if (day && !days.has(day)) forgotten = true;
+      add(day);
+    }
   }
-  return { count: days.size, minimum: Boolean(boundary) };
+  return { count: days.size, minimum: forgotten };
 }

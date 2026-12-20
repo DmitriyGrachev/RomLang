@@ -99,6 +99,7 @@ function activityData(snapshot: ProgressSnapshot, now: Date, projection?: Activi
   const activity = dailyStudyActivity(snapshot, now, projection);
   const today = activity.today.date;
   const days = new Set<string>();
+  let forgotten = false;
   function addDay(day: string | undefined) {
     if (day && day <= today) days.add(day);
   }
@@ -121,7 +122,9 @@ function activityData(snapshot: ProgressSnapshot, now: Date, projection?: Activi
     }
     // The old streak and dates still represented in the snapshot may overlap.
     for (let offset = 1; boundary && offset <= projection.derived.streakBefore; offset++) {
-      addDay(shiftCalendarDay(boundary, -offset));
+      const day = shiftCalendarDay(boundary, -offset);
+      if (day && !days.has(day)) forgotten = true;
+      addDay(day);
     }
   }
 
@@ -134,8 +137,9 @@ function activityData(snapshot: ProgressSnapshot, now: Date, projection?: Activi
     streak: activity.streak,
     week,
     activeDays: days.size,
-    // Old ending reviews and deleted cards can survive only in the pruned activity buckets.
-    activeDaysAreMinimum: !!boundary,
+    // Answers to a card rewritten later survive only in the pruned activity buckets. A day known
+    // from the streak alone shows that the summary has forgotten some dates.
+    activeDaysAreMinimum: forgotten,
   };
 }
 

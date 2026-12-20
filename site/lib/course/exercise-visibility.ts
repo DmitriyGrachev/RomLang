@@ -1,5 +1,6 @@
 import type {DeepChapter, DeepExercise} from './deep-types.ts';
 import {exercisePresentation} from './exercise-presentation.ts';
+import {plainTask} from './plain-task.ts';
 
 type Chapter = {id: string; objectives: readonly {id: string; label: string}[]};
 
@@ -52,9 +53,10 @@ export function practiceStatus(access: Access) {
 // Default task copy, excluding navigation, position counters and input controls.
 // Optional glossaries and rules require opening help. Only the session splits
 // an already visible translation out of the prompt. LessonFlow is practice-only.
-export function visibleExerciseText(chapter: DeepChapter, item: DeepExercise,
+export function visibleExerciseText(chapter: DeepChapter, authored: DeepExercise,
   screen: 'practice' | 'session' | 'diagnostic' | 'review' | 'today',
   access: Access = {role: 'evidence', retained: false}) {
+  const item = plainTask(authored);
   const marker = objectiveMarker(chapter, item.objectiveId);
   if (screen === 'review') return [checkTitle(chapter), marker];
   if (screen === 'today') return [chapter.level, checkTitle(chapter), checkGoal(chapter, item.objectiveId), checkGoal(chapter)];

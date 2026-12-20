@@ -56,7 +56,8 @@ test('newly authored variants preserve person, meaning, and explicit punctuation
   for (const e of copy) {
     for (const answer of e.answers) {
       assert.equal(gradeDeepAnswer(answer,e).status,'correct',e.id);
-      assert.equal(gradeDeepAnswer(answer.replace(/[?.!]$/,''),e).status,'incorrect',e.id);
+      // Since rules 12 a dropped last mark is a slip, a different mark is still an error.
+      assert.equal(gradeDeepAnswer(answer.replace(/[?.!]$/,''),e).status,'correct',e.id);
       assert.equal(gradeDeepAnswer(answer.slice(0,-1)+(answer.endsWith('?')?'.':'?'),e).status,'incorrect',e.id);
     }
   }

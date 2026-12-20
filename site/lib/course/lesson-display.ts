@@ -33,8 +33,12 @@ export function lessonReason(item: DeepExercise, answer: string, canonical: stri
   }
   if (item.id === 'G.A0.03.practice.01') return 'В слове da после d слышно открытое a.';
   if (item.id.startsWith('G.A1.')) return item.explanation;
-  const sentences = sentenceBreaks.segment(item.explanation);
-  const first = sentences.containing(0)?.segment.trim();
+  const sentences = [...sentenceBreaks.segment(item.explanation)];
+  const russian = (text: string) => /\p{Script=Cyrillic}/u.test(text);
+  // An explanation can open with a Romanian example. The reason in Russian must not stay hidden behind it.
+  if (sentences.length && !russian(sentences[0].segment) && item.explanation.length <= 200) return item.explanation;
+  const statement = sentences.find(({segment}) => russian(segment) && !/\?\s*$/u.test(segment)) ?? sentences[0];
+  const first = statement && item.explanation.slice(0, statement.index + statement.segment.length).trim();
   return first && first.split(/\s+/u).length >= 4 ? first : item.explanation;
 }
 

@@ -33,7 +33,7 @@ const jsx = new Set([
   'components/StudyDiagnostic.tsx',
 ].map(path => new URL(path, app).href));
 const css = new Set([
-  'screens/today/plan.css', 'screens/check-flow.css', 'screens/diagnostic.css',
+  'screens/today/plan.css', 'screens/check-flow.css', 'screens/diagnostic.css', 'screens/lesson-audio.css',
   'ds/tokens.css', 'screens/today.css', 'screens/today/mission.css', 'screens/lesson.css', 'screens/path.css', 'screens/path-route.css',
   'screens/progress.css', 'screens/review.css', 'screens/lesson-reading.css',
 ].map(path => new URL(path, app).href));

@@ -12,6 +12,7 @@ import {InvalidEventError} from '../../lib/course/learning-errors.ts';
 import {relatedWordHelp} from '../../lib/course/review-queue.ts';
 import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
 import {isPhraseAudio} from '../../lib/course/word-memory.ts';
+import {recallQuestion} from '../../lib/course/word-ui.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
   deferWordBundle, gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, preparePhraseReveal, prepareReviewAnswer,
@@ -435,7 +436,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
       const recall = new Map(shard.recall.map(item => [item.wordId, item]));
       for (const entry of shard.words) {
         const ro = 'ro' in entry ? entry.ro : entry.word;
-        words.set(entry.id, {ro, ru: entry.ru, recall: recall.get(entry.id)});
+        const question = recall.get(entry.id);
+        words.set(entry.id, {ro, ru: entry.ru, recall: question && {...question, prompt: recallQuestion(question.prompt)}});
       }
       setWordLoad({level, contents: words});
     }).catch(() => {
@@ -598,7 +600,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
       <h2>{checkTitle(objective)}</h2>
       <p>{current.reason === 'maintenance' ? 'Поддерживающая проверка'
         : current.reason === 'failed-recently' ? 'Повторная проверка после ошибки'
-        : `Проверка через ${russianCount(days, ['день', 'дня', 'дней'])} после ${lastCheck ? 'предыдущей проверки' : 'изучения'}`}</p>
+        : lastCheck ? `Проверка через ${russianCount(days, ['день', 'дня', 'дней'])} после предыдущей проверки`
+        : 'Первая проверка после урока'}</p>
       <Button variant="primary" data-autofocus="" onClick={openObjective}>Проверить</Button>
     </>;
   } else if (target.kind === 'legacy') {

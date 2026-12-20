@@ -90,6 +90,12 @@ export function lessonCompletions(snapshot: Snapshot, onlyChapter?: string, chap
   return completed;
 }
 
+/** Listening opened without a lesson: the last finished one, or the first lesson of the route. */
+export function listeningLesson(completed: ReadonlyMap<string, number>, route: readonly string[]): string | undefined {
+  const [latest] = [...completed].sort(([, a], [, b]) => b - a);
+  return latest?.[0] ?? route[0];
+}
+
 export function completedLesson(snapshot: Snapshot, chapterId: string): boolean {
   return lessonCompletions(snapshot, chapterId).has(chapterId);
 }

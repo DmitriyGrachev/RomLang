@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {selectWordWindow,preparationIds,recentWordHelp,wordIsAssisted} from '../lib/course/word-ui.ts';
+import {wordRecallMap} from '../lib/course/data.ts';
+import {recallQuestion,selectWordWindow,preparationIds,recentWordHelp,wordIsAssisted} from '../lib/course/word-ui.ts';
 
 const words=Array.from({length:14},(_,i)=>({id:'w'+i}));
 const at='2026-10-28T12:00:00.000Z';
@@ -15,6 +16,13 @@ test('due deck always consumes the earliest remaining six after a shrinking queu
  // A helped answer may remain due; the session's checked IDs let the next deck skip it.
  assert.deepEqual(selectWordWindow(words.filter(w=>!new Set(first).has(w.id)),'due',6).map(w=>w.id),eight.slice(0,6).map(w=>w.id));
  assert.deepEqual(selectWordWindow(words,'level',6).map(w=>w.id),words.slice(6,12).map(w=>w.id));
+});
+
+test('a word question is the meaning alone, and an authored question stays whole',()=>{
+ for(const {wordId,prompt} of wordRecallMap.values())assert.doesNotMatch(recallQuestion(prompt),/форму карточки/u,wordId);
+ assert.equal(recallQuestion('дверь · Введите форму карточки; синонимы не проверяются.'),'дверь');
+ const authored='Напишите «имя»: одно существительное в единственном числе, без артикля.';
+ assert.equal(recallQuestion(authored),authored);
 });
 
 test('first preparation includes unseen words only, while explicit restart can prepare the whole deck',()=>{

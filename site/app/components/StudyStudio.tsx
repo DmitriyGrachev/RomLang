@@ -15,6 +15,8 @@ import {draftEditionNote, previousEditionNote, previousWork, productiveHelp, wor
 import {EditionHistory} from './EditionHistory';
 import {writingAssignment} from '../../lib/course/deep-writing';
 import {speakingTurn} from '../../lib/course/speaking-turn';
+import {speakingPath} from '../../lib/course/speaking-route';
+import {lessonCompletions, listeningLesson} from '../../lib/course/lesson-words';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
 import '../screens/study-studio.css';
@@ -156,7 +158,11 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
 }
 export function NativeListeningResources({level}:{level:string}){const ids=level==='A0'||level==='A1'||level==='A2'?['myro','ubb-a1a2']:level==='B1'?['ubb-b1','roexam']:['ubb-b2','roexam'];return <section className="deep-external"><h2>Записи носителей</h2><p>Добавляй естественную речь к тренировке. Материалы открываются на сайтах авторов; условия доступа и использования указаны там.</p><div className="deep-resource-list">{ids.map(id=><a key={id} href={deepSources[id].url} target="_blank" rel="noopener noreferrer"><strong>{deepSources[id].title} ↗</strong><span>{deepSources[id].use}</span></a>)}</div>{level==='B2'&&<details className="deep-related"><summary>Послушать официальный образец RoExam</summary><p>Запись носителей с сайта RoExam. Вопросы, расшифровка и ключ доступны в официальном образце по ссылке выше. Если плеер недоступен, открой страницу источника.</p><audio controls preload="none" src="https://roexam.com/wp-content/uploads/2022/12/modelB2.mp3" aria-label="Официальный аудиообразец RoExam B2"/><p className="fine-print">Аудиофайл воспроизводится с сервера автора. После разбора этот образец становится знакомым учебным материалом.</p></details>}<p className="fine-print">Порядок работы: первое прослушивание без текста → краткий пересказ → повтор → сверка с расшифровкой или ключом → новое аудио.</p></section>}
 
-export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
+export function ListeningStudio({id: requested,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
+ // The address may name no lesson. Keep the one chosen on opening while the learner answers.
+ const [suggested] = useState(() => requested ? undefined : listeningLesson(lessonCompletions(learning.snapshot),
+  speakingPath(deepChapters.map(c => c.id), learning.snapshot.preferences).required));
+ const id = requested ?? suggested;
  const chapter = deepChapterMap.get(id ?? '');
  const freshAttempt = (scenario: 'main' | 'transfer', generation = 0) => ({
   id, scenario, generation, answers: [] as string[], notes: '', played: false, details: false,

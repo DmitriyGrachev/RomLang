@@ -409,7 +409,7 @@
       "ro": "Urc un etaj pe scări.",
       "ru": "Я поднимаюсь по лестнице на один этаж."
     },
-    "note": "Этаж на уровне земли называют parter. Над ним идут etajul unu, etajul doi, etajul trei."
+    "note": "Нижний этаж, по-нашему первый, называют parter. Над ним идут etajul unu, etajul doi, etajul trei."
   },
   {
     "id": "ACA.A1.13.w7",
@@ -724,7 +724,7 @@
     "id": "ACA.A1.05.w11",
     "lemma": "parter",
     "stress": "partér",
-    "ru": "первый этаж (на уровне земли)",
+    "ru": "нижний этаж (по-нашему первый)",
     "pos": "noun",
     "level": "A1",
     "theme": "home",
@@ -735,7 +735,7 @@
     },
     "example": {
       "ro": "Locuiesc la parter.",
-      "ru": "Я живу на первом этаже."
+      "ru": "Я живу на нижнем этаже."
     }
   },
   {
@@ -1662,7 +1662,7 @@
     },
     "example": {
       "ro": "Cabinetul medicului este la parter.",
-      "ru": "Кабинет врача на первом этаже."
+      "ru": "Кабинет врача на нижнем этаже."
     }
   },
   {

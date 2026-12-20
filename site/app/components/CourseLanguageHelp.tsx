@@ -3,6 +3,7 @@ import {useMemo} from 'react';
 import {useGlossary} from './useGlossary';
 import type {GlossaryMatcher} from '../../lib/course/glossary-runtime';
 import {RomanianText} from './RomanianText';
+import {shownMeaning} from '../../lib/course/word-meaning';
 import type {Navigate} from './CourseApp';
 import type {DeepChapter} from '../../lib/course/deep-types';
 
@@ -16,7 +17,7 @@ export function ExerciseLanguageHelp({texts,chapterId,translation,onHelp,navigat
     <p className="fine-print">Если откроешь перевод, ответ будет с помощью.</p>
     {translation&&<div className="course-task-translation"><strong>Смысл задания</strong><p>{translation}</p></div>}
     {support.phrases.length>0&&<div className="course-phrase-translations"><h3>Фразы, которые видны в задании</h3>{support.phrases.map(phrase=><div key={phrase.ro}><p lang="ro"><RomanianText text={phrase.ro} chapterId={chapterId} onLookup={onHelp} navigate={navigate}/></p><p>{phrase.ru}</p></div>)}</div>}
-    {support.words.length>0&&<><h3>Слова · нажми для разбора формы</h3><dl className="course-vocabulary-list">{support.words.map(({surface,entry})=><div key={surface}><dt><RomanianText text={surface} chapterId={chapterId} onLookup={onHelp} navigate={navigate}/></dt><dd>{entry.ru}{entry.meaningKind==='lemma'&&<small>Значение основы «{entry.lemma}»; точную форму разбираем по контексту.</small>}</dd></div>)}</dl></>}
+    {support.words.length>0&&<><h3>Слова · нажми для разбора формы</h3><dl className="course-vocabulary-list">{support.words.map(({surface,entry})=><div key={surface}><dt><RomanianText text={surface} chapterId={chapterId} onLookup={onHelp} navigate={navigate}/></dt><dd>{shownMeaning(entry.ru)}{entry.meaningKind==='lemma'&&<small>Форма слова «{entry.lemma}»</small>}</dd></div>)}</dl></>}
     <p className="fine-print">Здесь используются переводы из материалов курса. Целая фраза переводится отдельно от значений отдельных слов.</p>
   </details>;
 }

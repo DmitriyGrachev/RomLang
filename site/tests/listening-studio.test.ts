@@ -3,6 +3,7 @@ import {register} from 'node:module';
 import test from 'node:test';
 import {Children, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {deepChapterMap} from '../lib/course/deep.ts';
+import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {withGradingData} from '../lib/course/records.ts';
 import {contactSync} from './fixtures/contact-sync.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
@@ -16,6 +17,7 @@ const catalog = withGradingData({
 const id = 'G.B2.01';
 const chapter = deepChapterMap.get(id)!;
 type Element = ReactElement<{
+  chapter?:{id:string};
   children?:ReactNode;
   onChange?:(e:{target:{value:string}}) => void;
   onClick?:() => Promise<void>;
@@ -26,6 +28,27 @@ function elements(tree: ReactNode): Element[] {
   return Children.toArray(tree).flatMap(node => isValidElement<Element['props']>(node)
     ? [node, ...elements(node.props.children)] : []);
 }
+
+test('без урока в адресе «На слух» открывает последний пройденный урок или первый урок пути', t => {
+  const open = (study: unknown[], requested?: string) => {
+    const renderer = mount();
+    t.after(() => renderer.unmount());
+    const learning = {snapshot: {study, preferences: {}}, send() {}};
+    const tree = elements(renderer.render(ListeningStudio, {id: requested, learning, navigate: () => {}}));
+    assert.ok(tree.some(e => e.type === RomanianAudio), 'есть запись');
+    return tree.find(e => e.props.chapter)!.props.chapter!.id;
+  };
+  const finished = (chapterId: string, day: number) => deepChapterMap.get(chapterId)!.exercises
+    .filter(item => item.mode === 'practice').map((item, i) => ({
+      id: item.id, chapterId, chapterVersion: DEEP_VERSION, action: 'attempt', mode: 'practice', exerciseId: item.id,
+      objectiveId: item.objectiveId, status: 'correct', answer: item.answers[0], assisted: false,
+      practiceRevision: item.practiceRevision, at: new Date(Date.UTC(2026, 11, day, 10, i)).toISOString(),
+    }));
+  assert.equal(open([]), 'G.A0.09');
+  const study = [...finished('G.A0.10', 14), ...finished('G.A0.09', 12)];
+  assert.equal(open(study), 'G.A0.10');
+  assert.equal(open(study, id), id);
+});
 
 test('Позднее завершение повтора не засчитывается в новой попытке того же сценария', t => {
   const renderer = mount();

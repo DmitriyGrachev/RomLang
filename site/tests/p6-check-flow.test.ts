@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkReplyMeaning, needsSavedReview, writtenAlternatives} from '../lib/course/check-flow.ts';
+import {needsSavedReview} from '../lib/course/check-flow.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
 import {needsDraftChoice} from '../lib/course/practice-draft.ts';
 import {awaitingCheck, checkChoices, completedReceipts, nextCheckExample, previousCheck, checkFeedback, checkMode, checkRoute, checkSummary} from '../lib/course/check-flow.ts';
-import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
+import {DEEP_VERSION, gradeDeepAnswer} from '../lib/course/deep-grading.ts';
 import {objectiveProgress, retentionAccess} from '../lib/course/deep-progress.ts';
 import {unfinishedCheckMode, changePracticeItem, savePracticeDraft, preparePracticeAttempt, readPracticeDraft, practiceSelection} from '../lib/course/practice-draft.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
@@ -85,37 +85,22 @@ test('P6 · гость видит местную оценку, вход треб
   assert.equal(awaitingCheck('scope', event.id, undefined, true), true);
 });
 
-test('P6 · клавиатура без ответа, составные варианты остаются отдельными', () => {
-  const choice: DeepExercise = {...item, prompt: 'Сравни пары', kind: 'choice', choices: ['A / B', 'B / A']};
-  const audio: DeepExercise = {...choice, template: 'T2', audio: 'Bună!'};
-  for (const mode of ['control', 'retention'] as const) {
-    assert.equal(checkChoices(audio, mode, ''), undefined);
-    assert.equal(writtenAlternatives(audio, mode), undefined);
-    assert.equal(checkChoices(choice, mode, ''), undefined);
-    assert.deepEqual(writtenAlternatives(choice, mode), choice.choices);
-    assert.deepEqual(writtenAlternatives({...choice, prompt: 'A / B или B / A?'}, mode), []);
-    assert.deepEqual(writtenAlternatives({...choice, prompt: 'a / b или b / a?'}, mode), choice.choices);
-    assert.equal(checkChoices(choice, mode, 'B /'), undefined);
-  }
-  assert.deepEqual(checkChoices(audio, 'practice', ''), audio.choices);
-  assert.equal(checkChoices(choice, 'practice', 'B /'), undefined);
-  assert.equal(writtenAlternatives(choice, 'practice'), undefined);
+test('P6 · в вопросе с вариантами ответ выбирают, напечатанный раньше остаётся виден', () => {
+  const choice: DeepExercise = {...item, prompt: 'Ответь прохожему.', kind: 'choice', choices: ['Nu știu.', 'Scuzați-mă!']};
+  for (const answer of ['', 'Nu ști', 'Nu știu.']) assert.deepEqual(checkChoices(choice, answer, false), choice.choices);
+  assert.deepEqual(checkChoices(choice, 'Nu știu.', true), choice.choices);
+  assert.equal(checkChoices(choice, 'Nu știu', true), undefined);
+  assert.equal(checkChoices(item, '', false), undefined);
 });
 
-test('P6 · A1–B2 требуют письменного ответа и сохраняют условие с вариантами', () => {
-  const items = ['A1', 'A2', 'B1', 'B2'].flatMap(chapters).flatMap(c => c.exercises)
+test('P6 · в каждой проверке с вариантами есть верный ответ и отвлекающий', () => {
+  const items = ['A0', 'A1', 'A2', 'B1', 'B2'].flatMap(chapters).flatMap(c => c.exercises)
     .filter(e => e.mode !== 'practice' && e.kind === 'choice');
+  assert.ok(items.filter(e => e.template === 'T2').length >= 12);
   for (const e of items) {
-    assert.equal(checkChoices(e, e.mode, ''), undefined, e.id);
-    assert.equal(checkChoices(e, e.mode, e.answers[0]), undefined, e.id);
-    const alternatives = writtenAlternatives(e, e.mode);
-    assert.ok(alternatives, e.id);
-    for (const value of e.choices!) {
-      assert.ok(alternatives.includes(value) || e.prompt.includes(value), e.id);
-    }
+    const grades = new Set(checkChoices(e, '', false)?.map(option => gradeDeepAnswer(option, e).status));
+    assert.deepEqual(grades, new Set(['correct', 'incorrect']), e.id);
   }
-  const story = items.find(e => e.id === 'G.B1.33.control.c12')!;
-  assert.deepEqual(writtenAlternatives(story, 'control'), story.choices);
 });
 
 test('P6 · разбор сохраняет ошибку и показывает образец даже без canonical', () => {
@@ -159,25 +144,6 @@ test('P6 · после ошибки доступен только открыты
   assert.equal(nextCheckExample(extended, delayed, [event], now), undefined);
   assert.equal(nextCheckExample(extended, delayed, [event, wrong], due + 1000)?.id, extra.id);
   assert.equal(nextCheckExample(chapter, delayed, [event, wrong], due + 1000), undefined);
-});
-
-test('P6 · A0 без выбора, для 12 реплик дан только русский смысл', () => {
-  const meanings = new Set<string>();
-  for (const c of chapters('A0')) {
-    for (const e of c.exercises.filter(e => e.mode !== 'practice')) {
-      assert.equal(checkChoices(e, e.mode, ''), undefined, e.id);
-      assert.equal(writtenAlternatives(e, e.mode), undefined, e.id);
-      if (e.template !== 'T2') continue;
-      const meaning = checkReplyMeaning(e, e.mode);
-      assert.ok(meaning, e.id);
-      assert.doesNotMatch(meaning, /\p{Script=Latin}/u);
-      assert.equal(checkReplyMeaning(e, 'retention'), meaning);
-      assert.equal(checkReplyMeaning(e, 'practice'), undefined);
-      if (c.id === 'G.A0.20') assert.equal(meaning, 'Сейчас я вас хорошо слышу.');
-      meanings.add(meaning);
-    }
-  }
-  assert.equal(meanings.size, 12);
 });
 
 test('P6 · восстановленный разбор через 22 дня закрыт, после открытия ответ с помощью', () => {

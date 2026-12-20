@@ -10,6 +10,11 @@ export function preparationIds(ids:string[],history:Record<string,SeenAttempt[]>
  return explicitRestart?ids:ids.filter(id=>!(history[id]?.length));
 }
 
+/** The review heading already says «Напиши по-румынски», so the general instruction is left out. */
+export function recallQuestion(prompt: string) {
+ return prompt.replace(/ · Введите форму карточки[^·]*$/u, '');
+}
+
 /** Re-entry after a miss or a helped answer is still prompted by recent exposure. */
 export function recentWordHelp(history:SeenAttempt[],mode:SeenAttempt['mode'],now:number):boolean{
  const day=86_400_000;

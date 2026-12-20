@@ -51,7 +51,7 @@ test('reading a rule keeps the gap draft, records help before opening and closes
   };
   render().props.feedback.onAction();
   const html = renderToStaticMarkup(render().props.children);
-  assert.match(html, /lang="ro"[^>]*>d___.*пропущенный фрагмент.*· да</);
+  assert.match(html, /lang="ro"[^>]*>d___.*Впиши только пропущенное.*· да</);
   assert.match(html, /aria-label="Твой ответ".*Подсказка/);
   (control(TypedAnswer)!.props.onChange as (value: string) => void)('a');
   click('Правило');

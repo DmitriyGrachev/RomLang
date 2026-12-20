@@ -7,7 +7,7 @@ import {lessonWordIds} from '../../lib/course/lesson-words.ts';
 import {routeLessonIds} from '../../lib/course/speaking-route.ts';
 import {isOptionalChapter, pathPrerequisites, lessonNeighbours} from '../../lib/course/learner-path.ts';
 import {courseContinuation} from '../../lib/course/next-action.ts';
-import {commaFeedback, DEEP_VERSION, gradeDeepAnswer, normalizeForAnswerKey} from '../../lib/course/deep-grading.ts';
+import {DEEP_VERSION, gradeDeepAnswer, normalizeForAnswerKey, punctuationSlip} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {explainKeyTerms} from '../../lib/course/explain-check.ts';
 import {gapWord} from '../../lib/course/gap-word.ts';
@@ -27,6 +27,7 @@ import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
 import {lessonPresentation, lessonQuestion, stressMarker} from '../../lib/course/exercise-presentation.ts';
+import {plainAsk, plainTask} from '../../lib/course/plain-task.ts';
 import {lessonHighlights, lessonOutcome, lessonNext, lessonSpeech, lessonDetail, lessonReason, shownLessonAnswer} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
 import {LessonShell} from '../ds/LessonShell.tsx';
@@ -42,6 +43,7 @@ import {ExplainChecklist} from './explain-checklist.tsx';
 import {LessonBrief, LessonExample} from './lesson-article.tsx';
 import {LessonWords, LessonControls, lessonLanguageHelp, LessonLanguageHelp, type LessonTap, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
 import '../ds/tokens.css';
+import './lesson-audio.css';
 import './lesson.css';
 
 type ChapterBundle = Awaited<ReturnType<typeof loadChapter>>;
@@ -226,6 +228,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const practice = step?.kind === 'practice' ? step : undefined;
   const draft = (practice && session.drafts[practice.id]) ?? emptyLessonDraft;
   const exercise = practice?.exercise;
+  // Words on the screen. Grading, sound and saved answers keep the authored task.
+  const shown = useMemo(() => exercise && plainTask(exercise), [exercise]);
   const needsPlayback = !!exercise?.audio && played !== practice?.id;
   const receipt = practice && attempts.get(practice.id);
   const result = receipt && exercise ? lessonFeedback(receipt, exercise) : undefined;
@@ -289,8 +293,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (exposureId) ids.add(exposureId);
     if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
   }, [accountScope, base, exposureId, exposureKey, saved]);
-  const ask = textOnly || (overlay?.as === 'listen' && !listen) ? undefined : overlay?.ask;
-  const presentation = exercise ? lessonPresentation(exercise, ask) : undefined;
+  const ask = textOnly || (overlay?.as === 'listen' && !listen) ? undefined : overlay?.ask && plainAsk(overlay.ask);
+  const presentation = shown ? lessonPresentation(shown, ask) : undefined;
   const singleWordGap = overlay?.as === 'listen' && !listen && presentation?.task
     && /^Вставьте только пропущенный фрагмент:/u.test(exercise?.prompt ?? '')
     && exercise?.answers.every(answer => !/\s/u.test(answer));
@@ -536,7 +540,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     const reportSaved = savedReports.has(entry.id);
     const budget = lessonReportBudget((previous.reportContext ?? reportContext(entry, previous)).answer);
     const remaining = budget - report.length;
-    const prompt = lessonStepIncluded(entry, session) ? entry.exercise.prompt : 'Вопрос к прежнему заданию';
+    const prompt = lessonStepIncluded(entry, session) ? plainTask(entry.exercise).prompt : 'Вопрос к прежнему заданию';
     const label = inSummary ? <LessonPrompt text={prompt.length > 120 ? prompt.slice(0, 119).trimEnd() + '…' : prompt} />
       : 'Почему ответ может быть верным';
     const reportPending = reportEvent && (remote?.queuedEventIds.has(reportEvent.id)
@@ -605,9 +609,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (!keepSummaryCheckpoint) finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
     navigate(page, id);
   };
-  const reason = result && exercise
-    ? commaFeedback(answer, exercise, receipt) ?? lessonReason(exercise, answer, displayedAnswer ?? result.canonical, result.status) : '';
-  const detail = exercise && result ? lessonDetail(exercise, reason) : '';
+  const reason = result && exercise && shown
+    ? punctuationSlip(answer, exercise, receipt) ?? lessonReason(shown, answer, displayedAnswer ?? result.canonical, result.status) : '';
+  const detail = shown && result ? lessonDetail(shown, reason) : '';
   const feedback: FeedbackBarProps = result && practice ? {
     state: result.status === 'pending' ? 'idle' : marks[result.status],
     title: result.status === 'pending' ? 'Ответ сохранён для самопроверки' : undefined,
@@ -686,7 +690,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           <Button className="rl-lesson-more" onClick={() => setReadingOpen(true)}>Полное объяснение</Button>
         </section>
       )}
-      {practice && exercise && (
+      {practice && exercise && shown && (
         <section className="rl-lesson-scene" ref={scene}>
           {(practice.repair || session.revisitId || exercise.audio || listen) &&
             <p className="rl-lesson-label">{practice.repair || session.revisitId ? 'Повтор задания' : 'На слух'}</p>}
@@ -697,12 +701,12 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             </RomanianText>
           </div>}
           <h2 className="rl-lesson-prompt">
-            <LessonPrompt tap={questionTap} text={singleWordGap ? 'Впиши одно слово.' : lessonQuestion(exercise, ask, presentation)} />
+            <LessonPrompt tap={questionTap} text={singleWordGap ? 'Впиши одно слово.' : lessonQuestion(shown, ask, presentation)} />
             {stressMarker(exercise) && <span className="rl-ds-visually-hidden">{stressMarker(exercise)}</span>}
             {presentation?.task && presentation.translation && <span> · {presentation.translation}</span>}
           </h2>
           {!presentation?.task && promptSpeech && <SayButton text={promptSpeech} />}
-          {exercise.context && (!presentation?.task || presentation.context) && <p><LessonPrompt tap={questionTap} text={exercise.context} /></p>}
+          {shown.context && (!presentation?.task || presentation.context) && <p><LessonPrompt tap={questionTap} text={shown.context} /></p>}
           {listen && <LessonAudio key={`listen:${practice.id}`} item={{...exercise, audio: fullSpeech || listen}} answered={!!result || showingAnswer} />}
           {exercise.audio && <LessonAudio key={`audio:${practice.id}`} item={exercise} answered={!!result || showingAnswer} busy={savingHelp}
             onPlayback={ok => setPlayed(ok ? practice.id : undefined)}
@@ -711,7 +715,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           {needsPlayback && !result && !waiting && !showingAnswer && <p>Перед проверкой прослушай запись.</p>}
           {showingAnswer ? <div role="status" className="rl-lesson-sticker">
             {modelAnswer && <LessonPrompt tap={tap} text={modelAnswer} />}
-            <p><LessonPrompt tap={tap} text={exercise.explanation} /></p>
+            <p><LessonPrompt tap={tap} text={shown.explanation} /></p>
             {!session.revisitId && <p>Задание вернётся в конце урока.</p>}
           </div> : choices ? (
             <ChoiceOptions options={choices} selectedIndex={receipt ? choices.indexOf(answer) : selected[0] ?? null}
@@ -765,7 +769,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             {practice === visibleSteps.find(entry => entry.kind === 'practice') && !session.revisitId &&
               <p className="rl-lesson-selfcheck-note">С помощью ответ не считается верным с первого раза.</p>}
             {panel === 'hint' && hint && <div role="status" className="rl-lesson-sticker">
-              <p className="rl-lesson-hint"><LessonPrompt tap={questionTap} text={exercise.hint} /></p>
+              <p className="rl-lesson-hint"><LessonPrompt tap={questionTap} text={shown.hint} /></p>
             </div>}
             {panel === 'languageHelp' && languageHelp && help && <div className="rl-lesson-sticker" aria-live="polite">
               <LessonLanguageHelp help={help} exercise={exercise} options={maskedOptions}
@@ -896,7 +900,7 @@ function GapAnswer({prompt, canonical, speech, tap}: {prompt: string; canonical:
     <span className="rl-lesson-phrase">
       <RomanianText><LessonWords {...tap} text={speech ?? word ?? canonical} /></RomanianText>
       {speech && <SayButton text={speech} />}
-      {(word || (speech && speech !== canonical)) && <small className="rl-lesson-gap-fill">вставка: <span lang="ro">{canonical}</span></small>}
+      {(word || (speech && speech !== canonical)) && <small className="rl-lesson-gap-fill">в пропуске: <span lang="ro">{canonical}</span></small>}
     </span>
   );
 }
