@@ -5,7 +5,7 @@ import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
 import {DAY_MS} from './review-schedules.ts';
 import type {Snapshot} from './types.ts';
-import {wordReviewKey} from './word-memory.ts';
+import {pairedPhraseExposure, wordReviewKey} from './word-memory.ts';
 
 type Chapter = Parameters<typeof chapterPracticeProgress>[0] & {phraseIds?: string[]};
 type PhraseCatalog = {
@@ -30,7 +30,15 @@ function firstCompletion(chapter: Chapter, study: StudyEvidence[]) {
   }
 }
 
-export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog) {
+/**
+ * Every answer shows the whole phrase, so its two cards take turns: one card per Bucharest study day, and never
+ * while the other card still counts as help. The card that has waited longer goes first. The other one is left out
+ * until that answer. By then it has the older deadline, so it goes next.
+ */
+export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now: number) {
+  const today = bucharestDay(now);
+  if (!today) return [];
+  const tomorrow = midnight(shiftCalendarDay(today, 1)!);
   const first = new Map<string, number>();
   const chapters: Iterable<Chapter> = catalog.phraseChapters ?? catalog.studyChapters?.values() ?? [];
   for (const chapter of chapters) {
@@ -42,12 +50,21 @@ export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog) {
       if (catalog.wordIds.has(id)) first.set(id, Math.min(first.get(id) ?? Infinity, completed + DAY_MS));
     }
   }
-  return [...first].flatMap(([id, start]) => (['recognition', 'recall'] as const).map(mode => {
-    const key = wordReviewKey(id, mode);
-    const state = snapshot.wordReviews[key];
-    const due = state && Date.parse(state.due) >= start ? state.due : new Date(start).toISOString();
-    return {id, key, mode, state, due};
-  }));
+  return [...first].flatMap(([id, start]) => {
+    const [next, other] = (['recognition', 'recall'] as const).map(mode => {
+      const key = wordReviewKey(id, mode);
+      const state = snapshot.wordReviews[key];
+      const due = state && Date.parse(state.due) >= start ? state.due : new Date(start).toISOString();
+      return {id, key, mode, state, due, availableAt: undefined as string | undefined};
+    }).sort((a, b) => Date.parse(a.due) - Date.parse(b.due));
+    const answered = other.state && bucharestDay(other.state.lastAt) === today ? other.state : undefined;
+    const shownAt = pairedPhraseExposure(snapshot, id, next.mode, next.state?.lastAt);
+    const opensAt = Math.max(shownAt + DAY_MS, answered || bucharestDay(shownAt) === today ? tomorrow : -Infinity);
+    if (opensAt > Date.parse(next.due)) next.availableAt = new Date(opensAt).toISOString();
+    // Only a wrong answer is due at the moment it was given. It still comes back today, the next card waits.
+    const failed = answered && Date.parse(answered.due) <= Date.parse(answered.lastAt);
+    return failed ? [next, other] : [next];
+  });
 }
 
 const newWordLimit = 10;

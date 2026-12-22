@@ -81,8 +81,9 @@ export function reviewWordIds(items: readonly ReviewItem[]): string[] {
 export const wordSource: ReviewSource = {
   kind: 'word',
   items(snapshot, now, catalog) {
-    const phrases = phraseSchedules(snapshot, catalog).flatMap(({id, key, mode, state, due}) =>
-      dueItem('word', id, due, now, mode === 'recall' ? 20 : 10, state ? cardReason(state) : 'due', key));
+    const phrases = phraseSchedules(snapshot, catalog, now).flatMap(({id, key, mode, state, due, availableAt}) =>
+      availableAt && Date.parse(availableAt) > now ? []
+        : dueItem('word', id, due, now, mode === 'recall' ? 20 : 10, state ? cardReason(state) : 'due', key));
     const lessons = catalog.lessonSchedule ?? lessonWordSchedules(snapshot, catalog, now);
     const fresh = lessons.items.flatMap(({id, key, due}) => dueItem('word', id, due, now, 10, 'due', key));
     return phrases.concat(fresh, Object.entries(snapshot.wordReviews).flatMap(([key, state]) => {

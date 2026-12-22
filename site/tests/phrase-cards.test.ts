@@ -47,15 +47,21 @@ test('Два направления через сутки после перво�
   const before = queue(start + DAY_MS - 1);
   assert.equal(before.nextDue, start + DAY_MS);
   assert.equal(before.totalDue, 0);
-  assert.equal(queue(start + DAY_MS).breakdown.word, 2);
+  // Two cards of one phrase never share a study day: listening goes first, writing waits for the next day.
+  assert.deepEqual(queue(start + DAY_MS).dueItems.map(item => item.key), ['word:' + id + ':recognition']);
   assert.deepEqual(snapshot.wordReviews, {});
-  for (const [day, step] of [[1, 1], [2, 3], [5, 7], [12, 14], [26, 30]]) {
-    append(validateEvent({type: 'wordReview', id: 'check.' + day, at: at(day),
-      payload: {wordId: id, mode: 'recognition', recalled: true}}, catalog, snapshot));
-    const data = queue(Date.parse(at(day)));
-    assert.deepEqual(data.items.map(item => item.key), ['word:' + id + ':recall']);
-    assert.equal(data.nextDue, Date.parse(at(day + step)));
+  for (const [day, step] of [[1, 1], [3, 3], [6, 7], [13, 14], [27, 30]]) {
+    const check = (mode: string, day: number, answer: object) => {
+      assert.deepEqual(queue(Date.parse(at(day))).items.map(item => item.key), ['word:' + id + ':' + mode]);
+      append(validateEvent({type: 'wordReview', id: 'check.' + day, at: at(day),
+        payload: {wordId: id, mode, ...answer}}, catalog, snapshot));
+      assert.equal(queue(Date.parse(at(day))).totalDue, 0);
+      assert.equal(snapshot.wordReviews[id + ':' + mode].due, at(day + step));
+    };
+    check('recognition', day, {recalled: true});
+    check('recall', day + 1, {answer: 'Bună ziua!'});
   }
+  assert.equal(queue(Date.parse(at(28))).nextDue, Date.parse(at(57)));
 });
 
 test('Фразы не меняют старые колоды и не открываются по одному импортированному ответу', () => {
@@ -92,12 +98,16 @@ test('Ошибочный импорт до практики не обходит 
   }
   const due = queue(boundary);
   assert.equal(due.nextDue, Infinity);
-  assert.equal(due.totalDue, 2);
+  assert.deepEqual(due.dueItems.map(item => item.key), ['word:' + id + ':recognition']);
   assert.ok(due.dueItems.every(item => item.due === at(1) && item.overdueDays === 0));
   assert.equal(snapshot.wordReviews[id + ':recall'].due, at(-5));
+  const heard = snapshot.wordReviews[id + ':recognition'] = {due: at(2), lastAt: at(1), attempts: 1, streak: 1};
+  const writing = queue(start + 2 * DAY_MS).dueItems;
+  assert.deepEqual(writing.map(item => [item.key, item.due]), [['word:' + id + ':recall', at(1)]]);
   snapshot.wordReviews[id + ':recall'].due = at(3);
-  assert.equal(queue(boundary).nextDue, Date.parse(at(3)));
-  assert.deepEqual(queue(boundary).items.map(item => item.key), ['word:' + id + ':recognition']);
+  assert.deepEqual(queue(start + 2 * DAY_MS).items.map(item => item.key), ['word:' + id + ':recognition']);
+  heard.due = at(8);
+  assert.equal(queue(start + 2 * DAY_MS).nextDue, Date.parse(at(3)));
 });
 
 test('Фиксированная история выбирает прежние слова в том же порядке без LX и фраз', () => {

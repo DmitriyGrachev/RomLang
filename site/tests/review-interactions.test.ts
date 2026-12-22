@@ -23,7 +23,7 @@ import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {wordIsAssisted} from '../lib/course/word-ui.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
-import {loadReviewQueueData, parseReviewCheckpoint} from '../lib/course/view-data/review.ts';
+import {loadReviewQueueData, newReviewCheckpoint, parseReviewCheckpoint} from '../lib/course/view-data/review.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
 const {default: ReviewPage} = await import('../app/screens/ReviewPage.tsx');
@@ -330,10 +330,14 @@ test('Фраза: фиксируем перевод до раскрытия, с�
   await first.settle();
   assert.equal(learning.snapshot.wordReviews[phrase.id + ':recognition'].streak, 1);
   first.close();
+  const waiting = await openReview(props);
+  find(waiting.render(), node => node.props.children === 'На сегодня всё');
+  waiting.close();
+  t.mock.timers.tick(86_400_000);
   const second = await openReview(props);
   check(second.render(), phrase.ro, second.render);
   await second.settle();
-  assert.equal(learning.snapshot.wordReviews[phrase.id + ':recall'].streak, 0);
+  assert.equal(learning.snapshot.wordReviews[phrase.id + ':recall'].streak, 1);
   assert.deepEqual(calls.map(c => c.type), ['wordExposure', 'wordExposure', 'wordReview', 'wordReview', 'wordExposure']);
   assert.deepEqual(calls.slice(0, 2).map(c => c.payload.mode), ['recall', 'recognition']);
   assert.equal(calls[4].payload.mode, 'recognition');
@@ -355,6 +359,11 @@ for (const help of ['текст', 'звук', 'прерванный звук']) 
     first.close();
     storage.clear();
     t.mock.timers.tick(120_000);
+    // The queue offers one card per phrase and day. A portion saved before that rule can still hold the other one.
+    storage.set(reviewCheckpointKey(learning.accountScope!), JSON.stringify({...newReviewCheckpoint(), portion: {
+      startedAt: Date.now(), updatedAt: Date.now(), keys: ['word:' + phrase.id + ':recognition'],
+      previousKeys: [], shownWordIds: [], index: 0, pendingIds: [], feedback: [],
+    }}));
     const second = await openReview(props);
     const tree = second.render();
     if (help === 'текст') press(tree, 'Без звука · показать текст');
@@ -563,7 +572,7 @@ test('Сбой пакета фраз не блокирует слово A1 и л
   find(page.render(), node => node.props.children === 'привет');
   check(page.render(), 'bună', page.render);
   advance(await page.settle());
-  const more = find(page.render(), node => Array.isArray(node.props.children) && node.props.children.join('') === 'Ещё 2');
+  const more = find(page.render(), node => Array.isArray(node.props.children) && node.props.children.join('') === 'Ещё 1');
   (more.props.onClick as () => void)();
   const retry = await page.settle();
   assert.ok(writes.every(event => event.payload.wordId !== phrase.id));

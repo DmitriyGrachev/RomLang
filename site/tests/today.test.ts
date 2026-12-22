@@ -341,12 +341,16 @@ test('exhausting every control closes the portion until phrase review and shows 
   assert.match(render(data), /Начать разговор/);
   assert.doesNotMatch(render(data), /Проверить себя/);
 
-  // The first lesson also schedules both directions of each phrase after one day.
+  // The first lesson also schedules its phrases after one day, one card of each phrase per day.
   assert.ok(first.phraseIds?.length);
   const review = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot, now: phrasesDue });
   assert.deepEqual(review.dueItems.map(item => item.key).sort(),
-    first.phraseIds.flatMap(id => [`word:${id}:recognition`, `word:${id}:recall`]).sort());
+    first.phraseIds.map(id => `word:${id}:recognition`).sort());
   const tomorrow = view(snapshot, new Date(phrasesDue));
+  const step = tomorrow.speaking.steps.find(item => item.page === 'review');
+  assert.equal(step?.title, `Повторить ${review.items.length} фраз`);
+  assert.equal(step?.minutes, Math.ceil(review.minutes));
+  assert.equal(tomorrow.plan.find(item => item.destination.page === 'review')?.minutes, Math.ceil(review.minutes));
   assert.equal(tomorrow.nextReviewDue, controlDue);
   assert.ok(tomorrow.plan.some(item => item.destination.page === 'review' && !item.done));
   assert.equal(tomorrow.plan.some(item => item.destination.page === 'deep-practice'), false);

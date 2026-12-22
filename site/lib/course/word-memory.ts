@@ -53,6 +53,25 @@ export function hasPhraseHelp(
   });
 }
 
+/**
+ * When the opposite card last showed this phrase. The writing card only ever adds its solution, every other
+ * exposure comes from the listening card. Old envelopes keep the time without an ID, so there a card's own
+ * answer is recognized by its time.
+ */
+export function pairedPhraseExposure(
+  snapshot: PhraseMemory, wordId: string, mode: WordReviewMode, ownAnswerAt?: string,
+) {
+  const answeredAt = ownAnswerAt ? Date.parse(ownAnswerAt) : undefined;
+  const entries = snapshot.phraseExposures?.[wordId]
+    ?? [{id: '', at: snapshot.wordExposures[wordReviewKey(wordId, 'recall')] ?? -Infinity}];
+  let latest = -Infinity;
+  for (const {id, at} of entries) {
+    const solution = id.endsWith(phraseSolutionId(''));
+    if (mode === 'recognition' ? solution : !solution && at !== answeredAt) latest = Math.max(latest, at);
+  }
+  return latest;
+}
+
 export function copyPhraseMemory(snapshot: PhraseMemory) {
   return snapshot.phraseExposures ? {phraseExposures: Object.fromEntries(
     Object.entries(snapshot.phraseExposures).map(([id, entries]) => [id, [...entries]]),

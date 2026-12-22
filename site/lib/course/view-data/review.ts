@@ -82,7 +82,7 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
     const time = Date.parse(due);
     if (time > now) nextDue = Math.min(nextDue, time);
   }
-  for (const {due} of phraseSchedules(snapshot, catalog)) consider(due);
+  for (const {due, availableAt} of phraseSchedules(snapshot, catalog, now)) consider(availableAt ?? due);
   for (const [key, state] of Object.entries(snapshot.wordReviews)) {
     if (key.startsWith('phrase.A0.')) continue;
     const target = reviewTarget(`word:${key}`);
