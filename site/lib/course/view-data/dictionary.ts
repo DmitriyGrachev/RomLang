@@ -3,7 +3,7 @@ import { bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay } from '../daily-
 import { fold } from '../engine.ts';
 import type { LexLevel, LexTheme } from '../lexicon.ts';
 import type { Level, Snapshot, WordEntry } from '../types.ts';
-import { wordReviewKey } from '../word-memory.ts';
+import { wordTurn } from '../word-schedules.ts';
 
 export const dictionaryLevels = ['A1', 'A2', 'B1', 'B2'] as const satisfies readonly Level[];
 
@@ -47,14 +47,15 @@ export function collectDictionaryRows(
   ];
 }
 
-export function dictionaryDeadlines(wordId: string, reviews: Snapshot['wordReviews']) {
-  const recognition = Date.parse(reviews[wordReviewKey(wordId, 'recognition')]?.due ?? '');
-  const recall = Date.parse(reviews[wordReviewKey(wordId, 'recall')]?.due ?? '');
-  const earliest = Math.min(
-    Number.isFinite(recognition) ? recognition : Infinity,
-    Number.isFinite(recall) ? recall : Infinity,
-  );
-  return { recognition, recall, earliest };
+/** Only the direction that is reviewed next has a date. */
+export function dictionaryDeadlines(wordId: string, history: Pick<Snapshot, 'wordReviews' | 'wordAttempts'>) {
+  const turn = wordTurn(wordId, history);
+  const earliest = turn ? Date.parse(turn.due) : Infinity;
+  return {
+    recognition: turn?.mode === 'recognition' ? earliest : Infinity,
+    recall: turn?.mode === 'recall' ? earliest : Infinity,
+    earliest,
+  };
 }
 
 const dateTime = new Intl.DateTimeFormat('ru-RU', {
@@ -81,7 +82,7 @@ export function dictionaryDueLabel(due: number, now: number) {
 
 export function filterDictionaryRows(
   rows: readonly DictionaryRow[],
-  { savedWords, wordReviews }: Pick<Snapshot, 'savedWords' | 'wordReviews'>,
+  { savedWords, ...history }: Pick<Snapshot, 'savedWords' | 'wordReviews' | 'wordAttempts'>,
   { query, filter, moduleId }: { query: string; filter: DictionaryFilter; moduleId?: string },
   now: number,
 ) {
@@ -91,7 +92,7 @@ export function filterDictionaryRows(
     if (moduleId && row.moduleId !== moduleId) return false;
     if (filter === 'saved' && !saved.has(row.id)) return false;
     if (filter === 'custom' && !row.custom) return false;
-    if (filter === 'due' && dictionaryDeadlines(row.id, wordReviews).earliest > now) return false;
+    if (filter === 'due' && dictionaryDeadlines(row.id, history).earliest > now) return false;
     return !folded || fold([row.word, row.ru, row.en, row.productive].join(' ')).includes(folded);
   });
 }

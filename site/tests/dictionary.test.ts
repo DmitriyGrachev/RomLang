@@ -17,8 +17,9 @@ const customCards = {
 const now = Date.parse('2026-03-28T21:59:00Z');
 const review = (due: string) => ({ due, lastAt: due, attempts: 1, streak: 1 });
 const rows = collectDictionaryRows([word], customCards);
-const snapshot: Pick<Snapshot, 'savedWords' | 'wordReviews'> = {
+const snapshot: Pick<Snapshot, 'savedWords' | 'wordReviews' | 'wordAttempts'> = {
   savedWords: ['custom.live'],
+  wordAttempts: {},
   wordReviews: { [word.id + ':recall']: review('2026-03-28T20:00:00Z') },
 };
 
@@ -65,7 +66,7 @@ test('dictionary counts a cross-shard A0 word by its level and combines theme wi
 
 test('dictionary labels nearest deadlines using Bucharest days across midnight and DST', () => {
   const label = (due: string) => dictionaryDueLabel(Date.parse(due), now);
-  assert.equal(dictionaryDueLabel(dictionaryDeadlines(word.id, {}).earliest, now), '—');
+  assert.equal(dictionaryDueLabel(dictionaryDeadlines(word.id, { wordReviews: {}, wordAttempts: {} }).earliest, now), '—');
   assert.equal(label('2026-03-28T21:59:00Z'), 'сейчас');
   assert.equal(label('2026-03-28T22:00:00Z'), 'завтра');
   assert.equal(label('2026-03-29T21:00:00Z'), 'через 2 дн.');
@@ -74,11 +75,14 @@ test('dictionary labels nearest deadlines using Bucharest days across midnight a
 
   const recognition = '2026-04-12T21:00:00Z';
   const recall = '2026-03-28T22:00:00Z';
-  const due = dictionaryDeadlines(word.id, {
-    [word.id + ':recognition']: review(recognition),
-    [word.id + ':recall']: review(recall),
-  });
-  assert.deepEqual(due, { recognition: Date.parse(recognition), recall: Date.parse(recall), earliest: Date.parse(recall) });
-  assert.equal(dictionaryDueLabel(due.earliest, now), 'завтра');
-  assert.equal(dictionaryDeadlines(word.id, snapshot.wordReviews).earliest, Date.parse(snapshot.wordReviews[word.id + ':recall'].due));
+  const due = (streak: number) => dictionaryDeadlines(word.id, { wordAttempts: {}, wordReviews: {
+    [word.id + ':recognition']: { ...review(recognition), lastAt: '2026-03-27T10:00:00Z', streak },
+    [word.id + ':recall']: { ...review(recall), lastAt: recall, streak: 0 },
+  } });
+  // Only the direction that comes next has a date: first the translation, then writing.
+  assert.deepEqual(due(1), { recognition: Date.parse(recognition), recall: Infinity, earliest: Date.parse(recognition) });
+  assert.match(dictionaryDueLabel(due(1).earliest, now), /13 апр\. 2026/);
+  assert.deepEqual(due(2), { recognition: Infinity, recall: Date.parse(recall), earliest: Date.parse(recall) });
+  assert.equal(dictionaryDueLabel(due(2).earliest, now), 'завтра');
+  assert.equal(dictionaryDeadlines(word.id, snapshot).earliest, Date.parse(snapshot.wordReviews[word.id + ':recall'].due));
 });

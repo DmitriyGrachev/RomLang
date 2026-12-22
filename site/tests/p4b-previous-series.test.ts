@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import type {DeepChapter, StudyEvidence} from '../lib/course/deep-types.ts';
 import {lessonCompletions, lessonWordIds} from '../lib/course/lesson-words.ts';
-import {lessonWordSchedules} from '../lib/course/phrase-schedules.ts';
+import {newWordSchedules} from '../lib/course/phrase-schedules.ts';
 import {emptySnapshot} from '../lib/course/record-engine.ts';
 
 test('G.A1.10 keeps the original completion and deadline after a policy 4 reimport', () => {
@@ -25,7 +25,7 @@ test('G.A1.10 keeps the original completion and deadline after a policy 4 reimpo
   const completion = () => lessonCompletions(snapshot, chapter.id, [chapter]).get(chapter.id);
   assert.equal(completion(), undefined);
   snapshot.study.push(attempts[0]);
-  const schedule = () => lessonWordSchedules(snapshot, catalog, Date.parse(due)).items;
+  const schedule = () => newWordSchedules(snapshot, catalog, Date.parse(due)).items;
   const first = schedule();
   assert.ok(first.length > 0);
   assert.ok(first.every(item => item.due === due));

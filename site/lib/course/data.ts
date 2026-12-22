@@ -18,6 +18,7 @@ import {depthContent} from './depth.ts';
 import {academyUnits,academyWritingTasks,academyExercises,academyWords,academyRecall} from './academy.ts';
 import {deepChapterMap} from './deep.ts';
 import {examPaperRegistry,examProfile,examProfileRegistry} from './exams.ts';
+import {recallHints,recallPrompt} from './recall-hints.ts';
 import type {LevelContent,Module,Lesson,ExerciseItem,PracticeTopic,WordRecallItem,LifeContent,TheorySupplement,LessonAudit,ExamB2} from './types.ts';
 import {withGradingData} from './records.ts';
 export {courseVersion} from './version.ts';
@@ -47,10 +48,11 @@ export const examB2=b2Extension.exam;
 export const lifeExerciseMap=new Map<string,ExerciseItem>(lifeUnits.flatMap(unit=>unit.exercises.map(e=>[e.id,e] as [string,ExerciseItem])));
 export const examExerciseMap=new Map<string,ExerciseItem>([...examB2.reading.flatMap(reading=>reading.questions),...examB2.grammar].map(e=>[e.id,e]));
 export const practiceExerciseMap=new Map<string,ExerciseItem>(practiceTopics.flatMap(topic=>topic.exercises.map(e=>[e.id,e] as [string,ExerciseItem])).concat([...lifeExerciseMap,...examExerciseMap,...academyExercises.map(e=>[e.id,e] as [string,ExerciseItem])]));
+const wordHints=recallHints(dictionary);
 export const wordRecallMap=new Map<string,WordRecallItem>([
- ...dictionary.map(w=>[w.id,{wordId:w.id,prompt:w.ru+' · Введите форму карточки; синонимы не проверяются.',answers:[w.word],note:'Точная форма карточки. Синонимы и другие формы не проверяются.'}] as [string,WordRecallItem]),
+ ...dictionary.map(w=>[w.id,{wordId:w.id,prompt:recallPrompt(w)+' · Введите форму карточки; синонимы не проверяются.',hint:wordHints.get(w.id),answers:[w.word],note:'Точная форма карточки. Синонимы и другие формы не проверяются.'}] as [string,WordRecallItem]),
  ...practice.wordRecall.map(item=>[item.wordId,item] as [string,WordRecallItem]),
- ...academyRecall.map(item=>[item.wordId,item] as [string,WordRecallItem]),
+ ...academyRecall.map(item=>[item.wordId,{...item,hint:wordHints.get(item.wordId)}] as [string,WordRecallItem]),
 ]);
 export const exerciseOwner=new Map<string,string>([
  ...[...lessons,...checkpoints].flatMap(owner=>owner.exercises.map(e=>[e.id,owner.id] as [string,string])),

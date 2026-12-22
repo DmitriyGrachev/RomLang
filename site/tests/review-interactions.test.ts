@@ -1241,10 +1241,14 @@ test('Review leaves a retired summary closed when its last receipt arrives late'
   review.close();
 });
 
-test('Review restores help for both directions throughout the same portion', async t => {
-  const {learning, navigate, record, writes, check} = driver(t);
+test('Review restores help for both directions throughout a portion saved before they took turns', async t => {
+  const {learning, navigate, record, writes, storage, check} = driver(t);
   record('wordReview', {wordId: second, mode: 'recognition', recalled: true}, -10);
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  storage.set(reviewCheckpointKey(learning.accountScope!), JSON.stringify({...newReviewCheckpoint(), portion: {
+    startedAt: Date.now(), updatedAt: Date.now(), previousKeys: [], shownWordIds: [], index: 0, pendingIds: [], feedback: [],
+    keys: ['recognition', 'recall'].map(mode => `word:${second}:${mode}`),
+  }}));
   let review = await openReview({learning, navigate});
   press(review.render(), 'Показать перевод');
   await review.settle();
@@ -1263,6 +1267,31 @@ test('Review restores help for both directions throughout the same portion', asy
   await review.settle();
   assert.equal(writes.find(event => event.type === 'wordReview' && event.payload.mode === 'recall')?.payload.assisted, true);
   assert.equal(feedback(review.render()).state, 'ok');
+  review.close();
+});
+
+test('Review keeps the opened translation as help and does not ask to write the same word that day', async t => {
+  const {learning, navigate, record, writes} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recognition', recalled: true}, -10);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  let review = await openReview({learning, navigate});
+  press(review.render(), 'Показать перевод');
+  await review.settle();
+  review.close();
+
+  t.mock.timers.setTime(Date.now() + 29 * 60_000);
+  review = await openReview({learning, navigate});
+  assert.equal(nodes(review.render()).some(node => node.props.children === 'вокзал'), false);
+  press(review.render(), 'Показать перевод');
+  await review.settle();
+  const remember = find(review.render(), node => node.props['aria-keyshortcuts'] === '2');
+  (remember.props.onClick as () => void)();
+  await review.settle();
+  assert.equal(writes.find(event => event.type === 'wordReview')?.payload.assisted, true);
+  assert.equal(feedback(review.render()).state, 'ok');
+  advance(review.render());
+  await review.settle();
+  assert.equal(nodes(review.render()).some(node => node.type === TypedAnswer), false);
   review.close();
 });
 

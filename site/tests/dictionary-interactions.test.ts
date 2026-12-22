@@ -109,7 +109,7 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
     assert.fail(`Unexpected request: ${path}`);
   });
   const events: unknown[] = [];
-  const review = { due: '2026-03-28T20:00:00Z' };
+  const review = { due: '2026-03-28T20:00:00Z', lastAt: '2026-03-27T20:00:00Z', streak: 1 };
   const snapshot = {
     study: [], savedWords: [] as string[], customCards: {}, notes: {}, wordAttempts: {},
     wordReviews: { [first.id + ':recognition']: { ...review, attempts: 8 }, [first.id + ':recall']: { ...review, attempts: 3 } },
@@ -118,7 +118,7 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
     snapshot,
     send(type: string, payload: { wordId: string; saved: boolean }) {
       events.push({ type, payload });
-      snapshot.savedWords = payload.saved ? [payload.wordId] : [];
+      if (type === 'word') snapshot.savedWords = payload.saved ? [payload.wordId] : [];
     },
   } as unknown as Learning;
   const navigation: unknown[][] = [];
@@ -158,10 +158,13 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
     ['Послушать: Școală', 'Послушать: Merg la școală.']);
   const deadlines = elements(detail(render()), 'dd').map(node => Children.toArray(node.props.children).join(''));
   assert.match(deadlines[0], /28 мар\. 2026.*Попыток: 8/);
-  assert.match(deadlines[1], /28 мар\. 2026.*Попыток: 3/);
+  // Writing waits until the word is recognized twice.
+  assert.match(deadlines[1], /^— · Попыток: 3/);
   button(detail(render()), 'Сохранить в повторение')();
   button(detail(render()), 'Убрать')();
   assert.deepEqual(events, [
+    { type: 'wordExposure', payload: { wordId: first.id, mode: 'recognition' } },
+    { type: 'wordExposure', payload: { wordId: first.id, mode: 'recall' } },
     { type: 'word', payload: { wordId: first.id, saved: true } },
     { type: 'word', payload: { wordId: first.id, saved: false } },
   ]);

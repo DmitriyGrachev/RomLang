@@ -640,7 +640,7 @@ test('Today lists the review kinds with Russian plurals and estimates minutes', 
   assert.equal(mixed?.detail, '8 слов, 4 окончания, 2 правила, 5 заданий уроков');
   assert.equal(mixed?.minutes, 5);
   snapshot.preferences.dailyMinutes = 30;
-  assert.equal(view(snapshot).plan.find(item => item.destination.page === 'review')?.minutes, 9);
+  assert.equal(view(snapshot).plan.find(item => item.destination.page === 'review')?.minutes, 8);
 });
 
 test('the menu review count debounces, ignores stale loads and rearms at each deadline', async t => {

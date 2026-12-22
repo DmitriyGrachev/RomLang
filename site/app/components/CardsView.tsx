@@ -2,6 +2,7 @@
 import {useEffect,useId,useMemo,useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
 import LexiconUsage from './LexiconUsage.tsx';
 import {dictionary,modules,wordRecallMap,wordMap} from '../../lib/course/data';
+import {withShownMark} from '../../lib/course/recall-hints';
 import {russianCount} from '../../lib/course/curriculum';
 import {academyUnits} from '../../lib/course/academy';
 import {LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel} from '../../lib/course/lexicon';
@@ -11,8 +12,9 @@ import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewC
 import type {CardDelimiter} from '../../lib/course/card-import';
 import {cardIdentity,findMatchingCard,newCustomCardId} from '../../lib/course/context-cards';
 import {useGlossary} from './useGlossary';
-import {wordReviewKey} from '../../lib/course/word-memory';
 import {wordIsAssisted} from '../../lib/course/word-ui';
+import {exposeTapWord} from '../../lib/course/word-tap';
+import {dictionaryDeadlines} from '../../lib/course/view-data/dictionary';
 import type {Grade,LearningEvent,WordReviewMode} from '../../lib/course/types';
 import type {Learning} from './useLearning';
 import {useRoundReceipts} from './useRoundReceipts';
@@ -20,7 +22,7 @@ import {useRoundReceipts} from './useRoundReceipts';
 type Editor={id:string;ro:string;ru:string;example:string};
 const pageSize=12;
 const moduleNames=new Map([...modules.map(module=>[module.id,module.title] as [string,string]),...academyUnits.map(unit=>[unit.level+'.ACA.'+unit.id.split('.').at(-1),unit.title] as [string,string])]);
-function dueLabel(date:string|undefined){return date?new Date(date).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'ещё нет срока'}
+function dueLabel(date:number){return Number.isFinite(date)?new Date(date).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'ещё нет срока'}
 
 function useCardsImport(learning: Learning){
  const [source,setSource]=useState('');
@@ -244,7 +246,7 @@ function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint,e
  const checkRecall=(show=false)=>{
   if(!current||feedback||(!show&&!answer.trim()))return;
   try{
-   const event=learning.send('wordReview',{wordId:current.id,mode:'recall',answer:show?'':answer.trim(),assisted:show||wordIsAssisted(current.id,mode,new Map(),round?.missedIds??[],s.wordAttempts[current.id]??[],Date.now(),s.wordExposures)});
+   const event=learning.send('wordReview',{wordId:current.id,mode:'recall',answer:show?'':withShownMark(answer.trim(),curated?.hint),assisted:show||wordIsAssisted(current.id,mode,new Map(),round?.missedIds??[],s.wordAttempts[current.id]??[],Date.now(),s.wordExposures)});
    const result=event.payload.result as Grade;
    recordOutcome(event);setFeedback({...result,assisted:event.payload.assisted===true});setRevealed(true);exposeRecall();setNow(Date.now());setError('');
   }catch(problem){setError((problem as Error).message)}
@@ -259,7 +261,9 @@ function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint,e
   try{
    const prior=editor.id?s.customCards[editor.id]:undefined;
    if((!prior||cardIdentity(prior)!==cardIdentity(editor))&&findMatchingCard(editor,dictionary,s.customCards,editor.id||undefined))throw new Error('Такая форма и перевод уже есть в карточках. Прежняя карточка и её история не изменены.');
-   learning.send('customCard',{action:'upsert',cardId:editor.id||newCustomCardId(),ro:editor.ro.normalize('NFC'),ru:editor.ru.normalize('NFC'),example:editor.example.normalize('NFC')});
+   const cardId=editor.id||newCustomCardId();
+   learning.send('customCard',{action:'upsert',cardId,ro:editor.ro.normalize('NFC'),ru:editor.ru.normalize('NFC'),example:editor.example.normalize('NFC')});
+   exposeTapWord(cardId,learning.send);
    setEditor(null);setNotice('Карточка сохранена');setError('');setManagePage(0);
   }catch(problem){setError((problem as Error).message)}
  };
@@ -332,17 +336,18 @@ function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint,e
     <div className="cards-card-top"><span>{current.custom?'Личная · без уровня':`${current.level} · ${newWords && current.theme ? LEX_THEME_LABELS[current.theme] : current.topic}`}</span><button className="cards-bookmark" aria-label={s.savedWords.includes(current.id)?'Убрать карточку из сохранённых':'Сохранить карточку'} aria-pressed={s.savedWords.includes(current.id)} onClick={saveWord}>{s.savedWords.includes(current.id)?'★ Сохранено':'☆ Сохранить'}</button></div>
     <p className="study-context">{mode==='recognition'?'Вспомните перевод':'Напишите по-румынски'}</p>
     <h2 ref={headingRef} tabIndex={-1} aria-live="polite" lang={mode==='recognition'?'ro':'ru'}>{mode==='recognition'?current.ro:curated?.prompt??current.ru}</h2>
+    {mode==='recall'&&curated?.hint&&<p>{curated.hint}</p>}
     {mode==='recall'&&!feedback&&<form className="cards-answer" onSubmit={event=>{event.preventDefault();checkRecall()}}><label htmlFor="cards-answer">Ответ на румынском</label><input ref={answerRef} id="cards-answer" lang="ro" maxLength={200} autoComplete="off" autoCapitalize="off" spellCheck={false} value={answer} onChange={event=>setAnswer(event.target.value)}/><p>{exactTarget?'Введите форму карточки; синонимы не проверяются':curated?.note}</p><button className="button green" disabled={!answer.trim()}>Проверить ответ</button></form>}
     {revealed?<div className="cards-back" aria-live="polite">{feedback&&<div className={'cards-feedback '+(feedback.correct?'correct':'incorrect')} role="status"><strong>{feedback.correct?feedback.spelling?'Верно, но проверьте диакритику':'Ответ совпал':'Пока не совпало'}</strong>{answer&&<p>Ваш ответ: <span lang="ro">{answer}</span></p>}<p>Форма ответа: <b lang="ro">{feedback.canonical}</b></p><small>{feedback.assisted?'Попытка с подсказкой':'Письменный ответ без подсказки'}</small></div>}<strong lang="ro">{current.ro}</strong>{current.formStress&&<span lang="ro"> {current.formStress}</span>}<p>{current.ru}</p>{current.forms&&<small>Формы: <span lang="ro">{current.forms}</span></small>}{current.example&&<blockquote><span lang="ro">{current.example}</span>{current.exampleRu&&<span>{current.exampleRu}</span>}</blockquote>}{current.lexiconId&&<LexiconUsage word={wordMap.get(current.id)} context={current.example}/>}{mode==='recognition'&&<p className="cards-note">Оцените, вспомнили ли значение до раскрытия.</p>}{theory?.chapterId&&<button type="button" className="cards-theory-link" onClick={openTheory}>К полной теории: {theory.chapterTitle??'слово и его форма'} →</button>}</div>:mode==='recognition'?<p className="cards-note">Сначала сформулируйте перевод для себя.</p>:null}
    </article>
    <div className="cards-actions">{mode==='recognition'?revealed?<><button className="button outline" onClick={()=>rateRecognition(false)}>Ещё раз</button><button className="button green" onClick={()=>rateRecognition(true)}>Вспомнил</button></>:<button className="button green" onClick={openTranslation}>Открыть перевод</button>:feedback?<button className="button green" onClick={()=>advance(feedback.correct)}>{feedback.correct?'Следующая карточка':'Повторить позже'}</button>:<button className="button outline" onClick={()=>checkRecall(true)}>Показать ответ</button>}</div>
    <p className="cards-shortcuts">{mode==='recognition'?'Клавиатура: пробел — раскрыть; после раскрытия ← — ещё раз, → — вспомнил.':'Клавиатура: Enter в поле — проверить; → после проверки — следующая карточка.'}</p>
-   <div className="cards-dates"><span>Повторить узнавание · {dueLabel(s.wordReviews[wordReviewKey(current.id,'recognition')]?.due)}</span><span>Повторить письменно · {dueLabel(s.wordReviews[wordReviewKey(current.id,'recall')]?.due)}</span></div>
-   <p className="cards-note">{assisted?'После недавней ошибки или показа ответа повтор записывается с подсказкой.':'Сроки двух направлений независимы. Самооценка не заменяет письменную проверку.'}</p>
+   <div className="cards-dates"><span>Повторить узнавание · {dueLabel(dictionaryDeadlines(current.id,s).recognition)}</span><span>Повторить письменно · {dueLabel(dictionaryDeadlines(current.id,s).recall)}</span></div>
+   <p className="cards-note">{assisted?'После недавней ошибки или показа ответа повтор записывается с подсказкой.':'Слово повторяется с одной стороны: сначала перевод, потом письмо. Самооценка не заменяет письменную проверку.'}</p>
   </>:summary&&<div className="cards-finished"><p className="study-context">Подход завершён · {mode==='recall'?'письменная проверка':'самооценка узнавания'}</p><h2 ref={finishRef} tabIndex={-1}>{round.deferred.length?'Есть слова для следующего подхода':'Все карточки этого подхода пройдены'}</h2>
    <div className="cards-results-grid"><div><strong>{summary.uniqueAttempted} / {round.ids.length}</strong><span>карточек с ответом</span></div><div><strong>{mode==='recall'?`${summary.firstChecked.correctWithoutHelp} / ${summary.firstChecked.total}`:`${summary.firstSelf.correct} / ${summary.firstSelf.total}`}</strong><span>{mode==='recall'?'совпали с первой попытки без подсказки':'вспомнили с первой попытки · самооценка'}</span></div><div><strong>{summary.retryAttempts}</strong><span>ответов при повторе</span></div><div><strong>{summary.assistedAttempts}</strong><span>попыток с подсказкой</span></div></div>
    <p>Всего записано ответов: {summary.totalAttempts}. После ошибки получилось: {summary.repairedCards}. {round.deferred.length?`Отложено: ${round.deferred.length}${summary.unanswered?`, из них без ответа: ${summary.unanswered}`:''}.`:'Следующие сроки показаны у каждой карточки.'} Повтор и подсказка не повышают результат первой попытки.</p>
-   <div className="cards-table-scroll" role="region" aria-label="Результаты карточек" tabIndex={0}><table className="cards-results-table"><thead><tr><th scope="col">Карточка</th><th scope="col">Первая попытка</th><th scope="col">Повтор</th><th scope="col">Следующий срок</th></tr></thead><tbody>{roundCards.map(card=>{const item=summary.results.find(result=>result.cardId===card.id);const due=s.wordReviews[wordReviewKey(card.id,mode)]?.due;return <tr key={card.id}><th scope="row"><span lang="ro">{card.ro}</span><small>{card.ru}</small></th><td>{!item?'Ещё без ответа':item.first.source==='self'?(item.first.correct?'Самооценка: вспомнил':'Самооценка: ещё раз'):(item.first.correct?'Ответ совпал':'Не совпало')}{item?.first.assisted&&<small>С подсказкой</small>}{item?.first.spelling&&<small>Проверьте диакритику</small>}</td><td>{item&&item.attempts>1?<>{item.latest.correct?item.latest.source==='self'?'Вспомнил · самооценка':'Ответ совпал':'Ещё трудно'}{item.latest.assisted&&<small>После подсказки / ошибки</small>}</>:'—'}</td><td>{due&&Date.parse(due)<=now?'Пора повторить':dueLabel(due)}</td></tr>})}</tbody></table></div>
+   <div className="cards-table-scroll" role="region" aria-label="Результаты карточек" tabIndex={0}><table className="cards-results-table"><thead><tr><th scope="col">Карточка</th><th scope="col">Первая попытка</th><th scope="col">Повтор</th><th scope="col">Следующий срок</th></tr></thead><tbody>{roundCards.map(card=>{const item=summary.results.find(result=>result.cardId===card.id);const due=dictionaryDeadlines(card.id,s).earliest;return <tr key={card.id}><th scope="row"><span lang="ro">{card.ro}</span><small>{card.ru}</small></th><td>{!item?'Ещё без ответа':item.first.source==='self'?(item.first.correct?'Самооценка: вспомнил':'Самооценка: ещё раз'):(item.first.correct?'Ответ совпал':'Не совпало')}{item?.first.assisted&&<small>С подсказкой</small>}{item?.first.spelling&&<small>Проверьте диакритику</small>}</td><td>{item&&item.attempts>1?<>{item.latest.correct?item.latest.source==='self'?'Вспомнил · самооценка':'Ответ совпал':'Ещё трудно'}{item.latest.assisted&&<small>После подсказки / ошибки</small>}</>:'—'}</td><td>{due<=now?'Пора повторить':dueLabel(due)}</td></tr>})}</tbody></table></div>
    <p className="cards-note">{mode==='recognition'?'«Вспомнил» — ваша оценка, не письменная проверка.':'Совпадение проверяется по формам ответа карточки, а не по всем возможным синонимам.'} Это результат подхода, а не подтверждение уровня.</p>
    <div className="button-row"><button className="button green" onClick={chooseAgain}>Выбрать подборку</button>{round.deferred.length>0&&<button className="button outline" onClick={()=>start(roundCards.filter(card=>round.deferred.includes(card.id)))}>Новый подход для оставшихся</button>}</div>
   </div>}

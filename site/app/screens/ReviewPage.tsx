@@ -14,6 +14,7 @@ import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
 import {reviewBudgetMinutes} from '../../lib/course/day-plan.ts';
 import {isPhraseAudio} from '../../lib/course/word-memory.ts';
 import {recallQuestion} from '../../lib/course/word-ui.ts';
+import {withShownMark} from '../../lib/course/recall-hints.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
   deferWordBundle, gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, preparePhraseReveal, prepareReviewAnswer,
@@ -34,7 +35,7 @@ import './review.css';
 
 type Props = {learning: Learning; navigate: Navigate};
 type Loaded = Awaited<ReturnType<typeof loadReviewQueueData>>;
-type WordDisplay = {ro: string; ru: string; recall?: Pick<WordRecallItem, 'prompt' | 'answers'>};
+type WordDisplay = {ro: string; ru: string; recall?: Pick<WordRecallItem, 'prompt' | 'answers' | 'hint'>};
 
 const names = {word: 'Слова и фразы', ending: 'Окончания и артикли', objective: 'Правила', legacy: 'Задания прежних уроков'};
 const queueRetryDelays = [5_000, 30_000, 120_000];
@@ -409,8 +410,9 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const forget = useRef<HTMLButtonElement>(null);
   const recognition = target?.kind === 'word' && target.mode === 'recognition';
   const canRate = revealed || (target?.kind === 'word' && !phrase && !portion.shownWordIds.includes(target.refId));
-  const newLessonWord = target?.kind === 'word' && recognition && !phrase && !custom
+  const newWord = target?.kind === 'word' && recognition && !phrase
     && !learning.snapshot.wordReviews[key.slice(5)] && !feedback;
+  const ownWord = target?.kind === 'word' && learning.snapshot.savedWords.includes(target.refId);
   const word = target?.kind === 'word'
     ? custom ? (!custom.deleted ? {ro: custom.ro, ru: custom.ru, recall: {prompt: custom.ru, answers: [custom.ro]}} : undefined)
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
@@ -506,7 +508,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     if (target.kind === 'ending' && !ending) return;
     const hasRecall = 'recalled' in response;
     const reveal = 'reveal' in response && response.reveal;
-    const typed = reveal ? '' : answer.trim();
+    const typed = reveal ? '' : withShownMark(answer.trim(), word?.recall?.hint);
     if (hasRecall ? !recognition || !canRate : recognition || (!typed && !reveal)) return;
     try {
       if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
@@ -662,7 +664,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   } else {
     card = <>
       <h2 className="rl-review-prompt">{ending ? <RomanianText>{ending.prompt}</RomanianText> : word?.recall?.prompt}</h2>
-      {ending && <p>{ending.cue} · {ending.ru}</p>}
+      {ending ? <p>{ending.cue} · {ending.ru}</p> : word?.recall?.hint && <p>{word.recall.hint}</p>}
       {!feedback && <form className="rl-review-answer" onSubmit={event => {
         event.preventDefault();
         submit({reveal: false}, Date.now());
@@ -681,7 +683,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   return <div className="rl-review-layout" ref={panel}>
     <Panel className="rl-review-card">
       {target && <header className="rl-review-card-heading">
-        <span>{newLessonWord ? 'Слово из урока' : target.kind === 'word'
+        <span>{newWord ? (ownWord ? 'Из моих слов' : 'Слово из урока') : target.kind === 'word'
           ? (recognition ? 'Вспомни перевод' : 'Напиши по-румынски') : names[target.kind]}</span>
         <span>{cursor + 1} / {keys.length}</span>
       </header>}
@@ -711,7 +713,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         event.preventDefault();
         navigate('legacy-review');
       }}>Открыть <span className="sr-only">задания прежних уроков</span></a>
-      <p>На следующий день после урока здесь появятся его слова. До 10 новых слов в день.</p>
+      <p>На следующий день здесь появятся слова пройденного урока, до 10 новых в день, и до 5 из «Моих слов».</p>
+      <p>Когда ты дважды подряд вспомнишь перевод, слово вернётся с заданием написать его по-румынски. Свои карточки остаются с переводом.</p>
       <p>Слова, окончания и задания прежних уроков повторяются через 1, 3, 7, 14 и 30 дней. Правила — через 1, 7 и 21 день, затем через 60, 120 и 240 дней.</p>
     </aside>
   </div>;

@@ -1,5 +1,6 @@
-import {lessonWordSchedules, phraseSchedules} from './phrase-schedules.ts';
+import {newWordSchedules, phraseSchedules} from './phrase-schedules.ts';
 import {wordAliases} from './lesson-words.ts';
+import {wordTurns} from './word-schedules.ts';
 import {wordIsAssisted} from './word-ui.ts';
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
@@ -23,7 +24,7 @@ export type LegacyReviewCatalog = {
 // Queue selection uses full chapters to choose recovery exercises.
 export type ReviewCatalog = {
   wordIds: ReadonlySet<string>;
-  lessonSchedule?: ReturnType<typeof lessonWordSchedules>;
+  newWords?: ReturnType<typeof newWordSchedules>;
   studyChapters?: ReadonlyMap<string, DeepChapter>;
   legacy?: LegacyReviewCatalog;
 };
@@ -84,18 +85,10 @@ export const wordSource: ReviewSource = {
     const phrases = phraseSchedules(snapshot, catalog, now).flatMap(({id, key, mode, state, due, availableAt}) =>
       availableAt && Date.parse(availableAt) > now ? []
         : dueItem('word', id, due, now, mode === 'recall' ? 20 : 10, state ? cardReason(state) : 'due', key));
-    const lessons = catalog.lessonSchedule ?? lessonWordSchedules(snapshot, catalog, now);
-    const fresh = lessons.items.flatMap(({id, key, due}) => dueItem('word', id, due, now, 10, 'due', key));
-    return phrases.concat(fresh, Object.entries(snapshot.wordReviews).flatMap(([key, state]) => {
-      if (key.startsWith('phrase.A0.')) return [];
-      const separator = key.lastIndexOf(':');
-      const id = key.slice(0, separator);
-      const mode = key.slice(separator + 1);
-      if (separator < 0 || (mode !== 'recognition' && mode !== 'recall')) return [];
-      const custom = snapshot.customCards[id];
-      if (custom ? custom.deleted : !catalog.wordIds.has(id)) return [];
-      return dueItem('word', id, state.due, now, mode === 'recall' ? 20 : 10, cardReason(state), key);
-    }));
+    const {items: newWords} = catalog.newWords ?? newWordSchedules(snapshot, catalog, now);
+    const fresh = newWords.flatMap(({id, key, due}) => dueItem('word', id, due, now, 10, 'due', key));
+    return phrases.concat(fresh, wordTurns(snapshot, catalog.wordIds).flatMap(({id, key, mode, due, state}) =>
+      dueItem('word', id, due, now, mode === 'recall' ? 15 : 10, cardReason(state), key)));
   },
 };
 

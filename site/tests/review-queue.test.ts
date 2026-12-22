@@ -266,8 +266,8 @@ test('word and ending adapters reuse projected due instants for validated card h
   const now = Date.parse(atDay(57));
   const words = wordSource.items(snapshot, now, catalog);
   assert.deepEqual(words.map(({key, refId, due, reason}) => ({key, refId, due, reason})), [
-    {key: `word:${wordId}:recognition`, refId: wordId, due: atDay(57), reason: 'due'},
-    {key: `word:${wordId}:recall`, refId: wordId, due: atDay(27), reason: 'failed-recently'},
+    // The recognition answer of the same moment helps for a day.
+    {key: `word:${wordId}:recall`, refId: wordId, due: atDay(28), reason: 'failed-recently'},
     {key: `word:${customId}:recognition`, refId: customId, due: atDay(27), reason: 'failed-recently'},
   ]);
   const [item] = endingSource.items(snapshot, now, catalog);
@@ -317,8 +317,8 @@ test('assisted corrections keep word and ending failures at the front of the que
   const results = (state: typeof snapshot) => buildDailyQueue(sources, state, catalog, now, 1).items;
   assert.deepEqual(results(replay), results(snapshot));
   assert.deepEqual(results(replay).map(({refId, due, reason}) => ({refId, due, reason})), [
-    {refId: ending.id, due: atDay(2), reason: 'failed-recently'},
     {refId: wordId, due: atDay(2), reason: 'failed-recently'},
+    {refId: ending.id, due: atDay(2), reason: 'failed-recently'},
   ]);
 
   record('wordReview', atDay(2), {wordId, mode: 'recall', answer: 'carte'});
@@ -633,8 +633,8 @@ test('Review breakdown includes all due kinds and preserves the legacy exercise 
     }},
   } as unknown as ContentIndex;
   const data = reviewQueueData({projection, index, chapters: catalog.studyChapters, snapshot, now: anchor});
-  assert.deepEqual(data.breakdown, {word: 2, ending: 1, objective: 1, legacy: 1});
-  assert.equal(data.totalDue, 5);
+  assert.deepEqual(data.breakdown, {word: 1, ending: 1, objective: 1, legacy: 1});
+  assert.equal(data.totalDue, 4);
   assert.equal(data.legacyCount, 1);
   assert.equal(data.nextDue, Date.parse(atDay(3)));
   // The queue item is the exercise todayReviewSummary counts, scheduled like any other item.

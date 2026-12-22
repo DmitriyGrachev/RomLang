@@ -1,7 +1,8 @@
 import {isOptionalChapter} from '../learner-path.ts';
 import {loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../content-client.ts';
 import type {DeepChapter, StudyEvidence} from '../deep-types.ts';
-import {lessonWordSchedules, phraseSchedules} from '../phrase-schedules.ts';
+import {newWordSchedules, phraseSchedules} from '../phrase-schedules.ts';
+import {wordTurns} from '../word-schedules.ts';
 import {endingCardMap} from '../ending-practice.ts';
 import {newLearningEvent} from '../learning-event.ts';
 import {createAccumulator, validateEvent, type GradingCatalog} from '../record-engine.ts';
@@ -68,28 +69,22 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
     wordIds: new Set(projection.wordIds), phraseChapters: projection.chapters,
     studyChapters: new Map([...chapters].filter(([id]) => !isOptionalChapter(id))), legacy: legacyReviewCatalog(index),
   };
-  const lessonSchedule = lessonWordSchedules(snapshot, catalog, now);
+  const newWords = newWordSchedules(snapshot, catalog, now);
   const dueItems = [wordSource, endingSource, objectiveSource, legacySource].flatMap(source =>
-    source.items(snapshot, now, {...catalog, lessonSchedule}, accountScope),
+    source.items(snapshot, now, {...catalog, newWords}, accountScope),
   );
   const breakdown: Record<ReviewKind, number> = {word: 0, ending: 0, objective: 0, legacy: 0};
   for (const {kind} of dueItems) breakdown[kind]++;
 
   const legacy = todayReviewSummary(index, snapshot, new Date(now));
   const objectiveDates = new Map<string, string>();
-  let nextDue = Math.min(legacy.nextDue, lessonSchedule.nextDue);
+  let nextDue = Math.min(legacy.nextDue, newWords.nextDue);
   function consider(due: string) {
     const time = Date.parse(due);
     if (time > now) nextDue = Math.min(nextDue, time);
   }
   for (const {due, availableAt} of phraseSchedules(snapshot, catalog, now)) consider(availableAt ?? due);
-  for (const [key, state] of Object.entries(snapshot.wordReviews)) {
-    if (key.startsWith('phrase.A0.')) continue;
-    const target = reviewTarget(`word:${key}`);
-    if (target?.kind !== 'word') continue;
-    const custom = snapshot.customCards[target.refId];
-    if (custom ? !custom.deleted : catalog.wordIds.has(target.refId)) consider(state.due);
-  }
+  for (const {due} of wordTurns(snapshot, catalog.wordIds)) consider(due);
   for (const [id, state] of Object.entries(snapshot.endingReviews)) {
     if (endingCardMap.has(id)) consider(state.due);
   }

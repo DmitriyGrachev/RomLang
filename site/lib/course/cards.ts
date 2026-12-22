@@ -1,6 +1,7 @@
 import {fold} from './engine.ts';
 import {lexiconLookupKey, type LexLevel, type LexTheme} from './lexicon.ts';
 import {wordReviewKey} from './word-memory.ts';
+import {wordTurn} from './word-schedules.ts';
 import type {CustomCard,LearningEvent,Level,Snapshot,WordEntry,WordReviewMode} from './types.ts';
 
 export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;lexiconId?:string;formStress?:string;custom:boolean};
@@ -44,7 +45,7 @@ export function filterCards(cards:StudyCard[],snapshot:Snapshot,filters:CardFilt
   if(filters.deck==='saved'&&!saved.has(card.id)||filters.deck==='custom'&&!card.custom)return false;
   const topic = newWords ? card.theme : card.topic;
   if(filters.level!=='all'&&card.level!==filters.level||filters.topic!=='all'&&topic!==filters.topic)return false;
-  if(filters.deck==='due'){const review=snapshot.wordReviews[wordReviewKey(card.id,filters.mode)];if(!review||Date.parse(review.due)>now)return false;}
+  if(filters.deck==='due'){const turn=wordTurn(card.id,snapshot);if(turn?.mode!==filters.mode||Date.parse(turn.due)>now)return false;}
   if (query && !fold([card.ro,card.ru,card.forms,card.example,card.exampleRu].join(' ')).includes(query)) return false;
   if (newWords) {
    const group = card.lexiconId ?? card.id;
@@ -53,7 +54,8 @@ export function filterCards(cards:StudyCard[],snapshot:Snapshot,filters:CardFilt
   }
   return true;
  });
- return filters.deck==='due'?selected.sort((a,b)=>Date.parse(snapshot.wordReviews[wordReviewKey(a.id,filters.mode)].due)-Date.parse(snapshot.wordReviews[wordReviewKey(b.id,filters.mode)].due)):selected;
+ const due=(card:StudyCard)=>Date.parse(wordTurn(card.id,snapshot)!.due);
+ return filters.deck==='due'?selected.sort((a,b)=>due(a)-due(b)):selected;
 }
 /** Keep a shrinking deck on its last populated page, including an empty deck. */
 export function clampCardOffset(count:number,offset:number,pageSize:number):number{

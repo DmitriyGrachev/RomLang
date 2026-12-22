@@ -6,8 +6,8 @@ import { LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, lexiconLookupKey, type LexLev
 import type { Level } from '../../lib/course/types.ts';
 import { dictionaryInCatalogOrder } from '../../lib/course/word-lookup.ts';
 import { learnedWordIds } from '../../lib/course/lesson-words.ts';
-import { lessonWordSchedules } from '../../lib/course/phrase-schedules.ts';
-import { personalFirst } from '../../lib/course/word-tap.ts';
+import { newWordSchedules } from '../../lib/course/phrase-schedules.ts';
+import { exposeTapWord, personalFirst } from '../../lib/course/word-tap.ts';
 import { wordReviewKey } from '../../lib/course/word-memory.ts';
 import {
   collectDictionaryRows, dictionaryChapter, dictionaryDateTime, dictionaryDeadlines,
@@ -56,7 +56,7 @@ function useContent<T>(load: (() => Promise<T>) | undefined, revision: number) {
 type Props = { learning: Learning; navigate: Navigate; initialId?: string };
 
 export function DictionaryPage({ learning, navigate, initialId }: Props) {
-  const { customCards, savedWords, wordReviews } = learning.snapshot;
+  const { customCards, savedWords, wordReviews, wordAttempts } = learning.snapshot;
   const [retry, setRetry] = useState<Partial<Record<Level, number>>>({});
   const [chapterRevision, setChapterRevision] = useState(0);
   const [levelChoice, setLevelChoice] = useState<LexLevel | 'all'>();
@@ -105,13 +105,13 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
   const included = filter === 'learned' ? learned : savedWords;
   const automatic = useMemo(() => {
     const catalog = { wordIds: new Set(course?.wordIds ?? Object.keys(wordOwners ?? {})), phraseChapters: course?.chapters };
-    const { items } = lessonWordSchedules(learning.snapshot, catalog, now, true);
+    const { items } = newWordSchedules(learning.snapshot, catalog, now, true);
     return new Map(items.map(item => [item.id, Date.parse(item.due)]));
   }, [course, wordOwners, learning.snapshot, now]);
-  const filtered = useMemo(() => filterDictionaryRows(rows, { savedWords: included, wordReviews }, {
+  const filtered = useMemo(() => filterDictionaryRows(rows, { savedWords: included, wordReviews, wordAttempts }, {
     query, filter: filter === 'learned' ? 'saved' : filter === 'due' ? 'all' : filter, moduleId: customOnly ? undefined : moduleId,
-  }, now).filter(row => filter !== 'due' || (automatic.get(row.id) ?? dictionaryDeadlines(row.id, wordReviews).earliest) <= now),
-  [automatic, rows, included, wordReviews, query, filter, moduleId, customOnly, now]);
+  }, now).filter(row => filter !== 'due' || (automatic.get(row.id) ?? dictionaryDeadlines(row.id, { wordReviews, wordAttempts }).earliest) <= now),
+  [automatic, rows, included, wordReviews, wordAttempts, query, filter, moduleId, customOnly, now]);
   const { matches, levels, themes } = useMemo(() =>
     dictionaryFacets(filtered, level === 'all' || customOnly ? undefined : level, customOnly ? undefined : theme),
   [filtered, level, theme, customOnly]);
@@ -201,7 +201,7 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
         <table aria-label="Слова и карточки">
           <thead><tr><th scope="col">Румынский</th><th scope="col">Перевод</th><th scope="col">Повторить</th></tr></thead>
           <tbody>{results.slice(0, limit).map(row => {
-            const due = dictionaryDeadlines(row.id, wordReviews);
+            const due = dictionaryDeadlines(row.id, learning.snapshot);
             const first = automatic.get(row.id);
             const tooltip = `Узнавание: ${dictionaryDateTime(first ?? due.recognition)}\nВспоминание: ${dictionaryDateTime(due.recall)}`;
             return <tr key={row.id} onClick={() => setSelectedId(row.id)}>
@@ -237,7 +237,7 @@ function WordDetail({ word, learning, navigate, first, chapterId, retryChapter }
 }) {
   const { snapshot, send } = learning;
   const saved = snapshot.savedWords.includes(word.id);
-  const reviews = dictionaryDeadlines(word.id, snapshot.wordReviews);
+  const reviews = dictionaryDeadlines(word.id, snapshot);
   const recent = snapshot.wordAttempts[word.id]?.slice(-5).reverse();
   const inflected = word.lexLemma && lexiconLookupKey(word.word) !== lexiconLookupKey(word.lexLemma);
   return <div className="rl-dictionary-detail">
@@ -249,7 +249,11 @@ function WordDetail({ word, learning, navigate, first, chapterId, retryChapter }
     {word.lexGrammar && <p>{inflected && 'Словарная форма: '}{word.lexGrammar}</p>}
     <p>{word.ru}</p>
     {word.en && <p lang="en">{word.en}</p>}
-    <Button variant={saved ? 'secondary' : 'primary'} onClick={() => send('word', { wordId: word.id, saved: !saved })}>
+    <Button variant={saved ? 'secondary' : 'primary'} onClick={() => {
+      // The translation is on screen, so the first review waits a day.
+      if (!saved) exposeTapWord(word.id, send);
+      send('word', { wordId: word.id, saved: !saved });
+    }}>
       {saved ? 'Убрать' : 'Сохранить в повторение'}
     </Button>
     {word.forms && <section>

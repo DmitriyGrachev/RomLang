@@ -24,7 +24,7 @@ const hooks = registerHooks({
 });
 const {lessonCompletions, lessonWordIds, completedLesson, learnedWordIds} = await import('../lib/course/lesson-words.ts');
 hooks.deregister();
-const {lessonWordSchedules} = await import('../lib/course/phrase-schedules.ts');
+const {newWordSchedules} = await import('../lib/course/phrase-schedules.ts');
 const {wordSource, reviewWordIds} = await import('../lib/course/review-queue.ts');
 
 const at = '2026-03-29T20:59:59.999Z';
@@ -63,7 +63,7 @@ test('first completion, local midnight after both clock changes, no mutation', (
     snapshot.study = [attempt('a1', {at: midnight}), ...['a1', 'explanation'].map(id =>
       attempt(id, {at: new Date(start - 1).toISOString()}))];
     const before = structuredClone(snapshot);
-    assert.deepEqual(lessonWordSchedules(snapshot, catalog, start - 1), {items: [], nextDue: start});
+    assert.deepEqual(newWordSchedules(snapshot, catalog, start - 1), {items: [], nextDue: start});
     assert.equal(wordSource.items(snapshot, start, catalog).length, 8);
     assert.deepEqual(snapshot, before);
   }
@@ -82,20 +82,20 @@ test('ten unique new cards across reloads, retries and skipped days', () => {
   }
   assert.deepEqual(reviewWordIds(due()), ['w0']);
   const tomorrow = now + 86_400_000;
-  assert.equal(lessonWordSchedules(snapshot, catalog, now).nextDue, tomorrow);
-  assert.deepEqual(lessonWordSchedules(snapshot, catalog, tomorrow).items.map(x => x.id), ids.slice(10));
-  assert.equal(lessonWordSchedules(history(), catalog, tomorrow + 86_400_000).items.length, 10);
+  assert.equal(newWordSchedules(snapshot, catalog, now).nextDue, tomorrow);
+  assert.deepEqual(newWordSchedules(snapshot, catalog, tomorrow).items.map(x => x.id), ids.slice(10));
+  assert.equal(newWordSchedules(history(), catalog, tomorrow + 86_400_000).items.length, 10);
 });
 
-test('manual schedules keep their direction, due date and priority', () => {
+test('manual schedules keep their due date and priority, one direction at a time', () => {
   const snapshot = history();
   snapshot.wordReviews['w0:recall'] = scheduleWordPractice(undefined, true, false, at);
   snapshot.wordReviews['w1:recognition'] = scheduleWordPractice(undefined, false, false, at);
   snapshot.wordReviews['w1:recall'] = scheduleWordPractice(undefined, false, false, at);
   const items = wordSource.items(snapshot, now, catalog);
-  assert.equal(items.length, 12);
+  assert.equal(items.length, 11);
   assert.equal(items.some(item => item.refId === 'w0'), false);
-  assert.equal(items.filter(item => item.reason === 'failed-recently').length, 2);
+  assert.deepEqual(items.filter(item => item.reason === 'failed-recently').map(item => item.key), ['word:w1:recognition']);
   assert.equal(reviewWordIds(items).length, 11);
 });
 
@@ -121,7 +121,7 @@ test('completion survives two extensions, a repeated import and later practice',
   const later = new Date(now + 86_400_000).toISOString();
   snapshot.study = [old, {...old}, {...old, at: later, practiceRevision: 3}];
   assert.equal(lessonCompletions(snapshot).get('c'), Date.parse(at));
-  assert.equal(lessonWordSchedules(snapshot, catalog, now).items[0].due, new Date(now).toISOString());
+  assert.equal(newWordSchedules(snapshot, catalog, now).items[0].due, new Date(now).toISOString());
   snapshot.study = [{...old, practiceRevision: 2}];
   assert.equal(completedLesson(snapshot, 'c'), false);
   snapshot.study.push(attempt('extra', {chapterId: 'c', practiceRevision: 2, at: later}));
@@ -135,7 +135,7 @@ test('one lexicon group keeps its saved identity, previous deadline and hint pro
   const snapshot = history();
   const linked = {wordIds: new Set([...ids, 'alternative'])};
   snapshot.savedWords.push('alternative');
-  assert.equal(lessonWordSchedules(snapshot, linked, now).items[0].id, 'alternative');
+  assert.equal(newWordSchedules(snapshot, linked, now).items[0].id, 'alternative');
   snapshot.wordExposures['w0:recognition'] = now;
   assert.ok(relatedWordHelp(snapshot, 'alternative', 'recognition', now));
   snapshot.savedWords = [];
@@ -150,9 +150,9 @@ test('one lexicon group keeps its saved identity, previous deadline and hint pro
 
 test('dictionary preview matches the queue and postpones overflow until tomorrow', () => {
   const snapshot = history();
-  const preview = lessonWordSchedules(snapshot, catalog, now, true).items;
+  const preview = newWordSchedules(snapshot, catalog, now, true).items;
   assert.equal(preview.length, 16);
-  assert.deepEqual(preview.filter(item => Date.parse(item.due) <= now), lessonWordSchedules(snapshot, catalog, now).items);
+  assert.deepEqual(preview.filter(item => Date.parse(item.due) <= now), newWordSchedules(snapshot, catalog, now).items);
   assert.equal(Date.parse(preview[10].due), now + 86_400_000);
 });
 
