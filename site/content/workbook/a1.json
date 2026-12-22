@@ -69,6 +69,11 @@
           "Ghidul",
           "nu este",
           "în sală."
+        ],
+        "alternatives": [
+          "Nu este ghidul în sală.",
+          "Nu este în sală ghidul.",
+          "În sală nu este ghidul."
         ]
       },
       {
@@ -123,6 +128,9 @@
           "Sala",
           "este",
           "mică."
+        ],
+        "alternatives": [
+          "Este mică sala."
         ]
       }
     ],
@@ -205,6 +213,11 @@
           "am",
           "bani",
           "la mine."
+        ],
+        "alternatives": [
+          "Nu am la mine bani.",
+          "La mine nu am bani.",
+          "Bani nu am la mine."
         ]
       },
       {
@@ -260,6 +273,11 @@
           "are",
           "nevoie",
           "de bilet?"
+        ],
+        "alternatives": [
+          "Are bunica nevoie de bilet?",
+          "Are nevoie bunica de bilet?",
+          "Are nevoie de bilet bunica?"
         ]
       }
     ],
@@ -667,6 +685,10 @@
           "În hol",
           "mai sunt",
           "două mese."
+        ],
+        "alternatives": [
+          "Mai sunt două mese în hol.",
+          "Mai sunt în hol două mese."
         ]
       }
     ],
@@ -749,6 +771,10 @@
           "avem",
           "niște",
           "ochelari."
+        ],
+        "alternatives": [
+          "Avem în cutie niște ochelari.",
+          "Avem niște ochelari în cutie."
         ]
       },
       {
@@ -1020,6 +1046,9 @@
           "Îmi place",
           "raftul",
           "acela."
+        ],
+        "alternatives": [
+          "Raftul acela îmi place."
         ]
       },
       {
@@ -1211,6 +1240,9 @@
           "este",
           "rucsacul",
           "lui?"
+        ],
+        "alternatives": [
+          "Rucsacul lui unde este?"
         ]
       }
     ],
@@ -1292,6 +1324,9 @@
           "Lunea",
           "nu",
           "lucrăm."
+        ],
+        "alternatives": [
+          "Nu lucrăm lunea."
         ]
       },
       {
@@ -1346,6 +1381,9 @@
           "Voi",
           "beți cafea",
           "aici?"
+        ],
+        "alternatives": [
+          "Voi aici beți cafea?"
         ]
       }
     ],
@@ -1428,6 +1466,9 @@
           "mă",
           "trezesc",
           "la cinci."
+        ],
+        "alternatives": [
+          "La cinci nu mă trezesc."
         ]
       },
       {
@@ -1482,6 +1523,10 @@
           "Dimineața",
           "spăl",
           "tricoul."
+        ],
+        "alternatives": [
+          "Spăl tricoul dimineața.",
+          "Spăl dimineața tricoul."
         ]
       }
     ],
@@ -1563,6 +1608,10 @@
           "Pe perete",
           "este",
           "o oglindă."
+        ],
+        "alternatives": [
+          "Este o oglindă pe perete.",
+          "O oglindă este pe perete."
         ]
       },
       {
@@ -1618,6 +1667,10 @@
           "e",
           "lângă",
           "ușă."
+        ],
+        "alternatives": [
+          "E lângă ușă priza.",
+          "Lângă ușă e priza."
         ]
       }
     ],
@@ -1755,6 +1808,10 @@
           "intri",
           "în",
           "grădină."
+        ],
+        "alternatives": [
+          "Intri în grădină la final.",
+          "Intri la final în grădină."
         ]
       }
     ],
@@ -1837,6 +1894,11 @@
           "luni",
           "la",
           "studio."
+        ],
+        "alternatives": [
+          "Luni ne vedem la studio.",
+          "Ne vedem la studio luni.",
+          "La studio ne vedem luni."
         ]
       },
       {
@@ -1892,6 +1954,11 @@
           "începe",
           "la",
           "ora unu."
+        ],
+        "alternatives": [
+          "Începe lecția la ora unu.",
+          "La ora unu începe lecția.",
+          "Începe la ora unu lecția."
         ]
       }
     ],
@@ -2028,6 +2095,9 @@
           "oră",
           "pleacă",
           "trenul?"
+        ],
+        "alternatives": [
+          "Trenul la ce oră pleacă?"
         ]
       }
     ],
@@ -2302,6 +2372,9 @@
           "trebuie",
           "să",
           "ia pătura."
+        ],
+        "alternatives": [
+          "Trebuie să ia pătura Dan."
         ]
       }
     ],
@@ -2384,6 +2457,9 @@
           "o să",
           "luăm",
           "metroul."
+        ],
+        "alternatives": [
+          "O să luăm noi metroul."
         ]
       },
       {
@@ -2439,6 +2515,11 @@
           "o să",
           "fie",
           "în parc."
+        ],
+        "alternatives": [
+          "O să fie întâlnirea în parc.",
+          "O să fie în parc întâlnirea.",
+          "În parc o să fie întâlnirea."
         ]
       }
     ],
@@ -2521,6 +2602,12 @@
           "ați",
           "mers",
           "cu trenul?"
+        ],
+        "alternatives": [
+          "Ați mers voi cu trenul?",
+          "Ați mers cu trenul voi?",
+          "Voi cu trenul ați mers?",
+          "Cu trenul ați mers voi?"
         ]
       },
       {
@@ -2658,6 +2745,9 @@
           "place",
           "filmul",
           "acesta?"
+        ],
+        "alternatives": [
+          "Filmul acesta vă place?"
         ]
       },
       {
@@ -2850,6 +2940,10 @@
           "să înotăm",
           "după",
           "serviciu."
+        ],
+        "alternatives": [
+          "După serviciu putem să înotăm.",
+          "Putem după serviciu să înotăm."
         ]
       }
     ],
@@ -2987,6 +3081,9 @@
           "timp",
           "vine",
           "medicul?"
+        ],
+        "alternatives": [
+          "Medicul în cât timp vine?"
         ]
       }
     ],
@@ -3123,6 +3220,9 @@
           "ne vedem",
           "la",
           "șapte."
+        ],
+        "alternatives": [
+          "Da, la șapte ne vedem."
         ]
       }
     ],

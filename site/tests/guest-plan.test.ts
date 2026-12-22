@@ -41,6 +41,13 @@ test('Сегодня учитывает очередь гостя после 401
   assert.equal(guest.awaitingResults, false);
   assert.equal(guest.tasks, 1);
   assert.deepEqual([...pendingEventIds], [answer.id, 'preference-1']);
+  // Unsent workbook answers do not hide the plan. Anything else still does.
+  const waits = (ids: string[], pendingWorkbook: number) => todayViewData({
+    content, snapshot, now, pendingEventIds: new Set(ids), pendingWorkbook, accountScope: 'account', status: 'error',
+  }).awaitingResults;
+  assert.equal(waits(['workbook-1', 'workbook-2'], 2), false);
+  assert.equal(waits(['workbook-1', 'preference-1'], 1), true);
+  assert.equal(waits(['workbook-1', answer.id], 1), true);
 });
 
 test('переход к разговору после 401 оставляет ответ гостя в очереди', () => {

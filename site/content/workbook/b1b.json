@@ -892,6 +892,9 @@
           "cu cititorii",
           "a fost bine",
           "organizată."
+        ],
+        "alternatives": [
+          "A fost bine organizată întâlnirea cu cititorii."
         ]
       },
       {
@@ -946,6 +949,9 @@
           "Cine sunt",
           "organizatorii",
           "acestui târg?"
+        ],
+        "alternatives": [
+          "Organizatorii acestui târg cine sunt?"
         ]
       }
     ],
@@ -1028,6 +1034,11 @@
           "face parte",
           "din echipa",
           "clubului."
+        ],
+        "alternatives": [
+          "Din echipa clubului face parte și sora mea.",
+          "Face parte și sora mea din echipa clubului.",
+          "Face parte din echipa clubului și sora mea."
         ]
       },
       {
@@ -1575,6 +1586,9 @@
           "nu se spune",
           "cât durează",
           "o ședință."
+        ],
+        "alternatives": [
+          "Nu se spune în text cât durează o ședință."
         ]
       },
       {
@@ -1712,6 +1726,12 @@
           "să se reia",
           "circulația",
           "după prânz."
+        ],
+        "alternatives": [
+          "S-ar putea să se reia după prânz circulația.",
+          "După prânz s-ar putea să se reia circulația.",
+          "S-ar putea după prânz să se reia circulația.",
+          "Circulația s-ar putea să se reia după prânz."
         ]
       },
       {
@@ -1904,6 +1924,10 @@
           "ar trebui",
           "să pregătim",
           "pentru sâmbătă?"
+        ],
+        "alternatives": [
+          "Pentru sâmbătă câte cutii ar trebui să pregătim?",
+          "Câte cutii pentru sâmbătă ar trebui să pregătim?"
         ]
       }
     ],
@@ -1986,6 +2010,10 @@
           "că lipsește",
           "o pagină",
           "din raport."
+        ],
+        "alternatives": [
+          "Mi se pare că lipsește din raport o pagină.",
+          "Din raport mi se pare că lipsește o pagină."
         ]
       },
       {

@@ -3,6 +3,7 @@ import { lessonCompletions, lessonWordIds } from '../lesson-words.ts';
 import { activeMinutes, routeLessonIds } from '../speaking-route.ts';
 import { topicAfter, topicDone } from '../topics.ts';
 import { russianCount } from '../curriculum.ts';
+import { dayBudget, dueMinutes, fitsDay, reviewBudgetMinutes, reviewedMinutes, shortestRound } from '../day-plan.ts';
 import { bucharestDay, dailyMinuteTarget, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
 import { studyActivityKey } from '../daily-event.ts';
 import { chapterProgress, nextStudyReview, retentionAccess } from '../deep-progress.ts';
@@ -173,7 +174,7 @@ function todayActivity(snapshot: Snapshot, now: Date, daily?: Daily, pending?: R
 }
 
 export function todayViewData({
-  content, snapshot, now, daily, pendingEventIds: queued, skipped, accountScope, status,
+  content, snapshot, now, daily, pendingEventIds: queued, pendingWorkbook = 0, skipped, accountScope, status,
 }: {
   accountScope?: string | null;
   status?: import('../sync.ts').SyncState['status'];
@@ -183,6 +184,8 @@ export function todayViewData({
   now: Date;
   daily?: Daily;
   pendingEventIds?: ReadonlySet<string>;
+  /** How many of them are workbook answers. The plan does not depend on those. */
+  pendingWorkbook?: number;
 }) {
   // A guest's local events stay queued. An expired account still needs confirmation.
   const pendingEventIds = accountScope === null && status === 'signin' ? undefined : queued;
@@ -241,7 +244,7 @@ export function todayViewData({
     .filter(e => confirmed.has(phraseKey(e.ro))).map(e => [phraseKey(e.ro), e]));
   const samples = [...known.values()].slice(0, 2).reverse();
   // Word, ending and legacy aggregates have no receipt IDs in a compact snapshot.
-  const activityKnown = pending.size === 0;
+  const activityKnown = pending.size <= pendingWorkbook;
   const awaitingResults = pendingStudy || !activityKnown;
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
@@ -295,7 +298,7 @@ export function todayViewData({
       counts.legacy && russianCount(counts.legacy,['задание урока', 'задания уроков', 'заданий уроков']),
     ].filter(Boolean).join(', ');
     const queueMinutes = dueItems.length === review.dueItems.length
-      ? review.minutes : reviewPortion(dueItems, now.getTime()).minutes;
+      ? review.minutes : reviewPortion(dueItems, now.getTime(), [], reviewBudgetMinutes(snapshot.preferences)).minutes;
     plan.push({
       title: 'Повторение',
       detail: reviewDone ? 'На сегодня всё повторено' : detail,
@@ -415,7 +418,12 @@ type SpeakingStep = {
   id?: string;
   minutes: number;
   done?: boolean;
+  /** Shown instead of «сделано» when something is left for another day. */
+  note?: string;
 };
+
+/** Further lessons are listed one by one up to this number, the rest as a single row. */
+const listedLessons = 4;
 
 const talkNames: Record<string, string> = {
   'G.A0.09': 'Разговор с соседом',
@@ -458,56 +466,142 @@ export function speakingPlan(
   const chapter = chapterId ? byId.get(chapterId) : undefined;
   const steps: SpeakingStep[] = [];
   const items = review?.items ?? [];
-  const wordIds = [...new Set(review?.dueItems.filter(i => i.kind === 'word' && Date.parse(i.due) <= +now).map(i => i.refId))];
+  const waiting = (review?.dueItems ?? []).filter(i => Date.parse(i.due) <= +now);
+  const wordIds = [...new Set(waiting.filter(i => i.kind === 'word').map(i => i.refId))];
   const date = bucharestDay(now);
   const reviewed = Object.entries(snapshot.wordAttempts).filter(([, list]) =>
     list.some(a => Date.parse(a.at) <= +now && bucharestDay(a.at) === date)).map(([id]) => id);
+  const target = dailyMinuteTarget(snapshot.preferences);
+  const elapsed = activeMinutes(snapshot, +now);
+  // A lesson and its conversation belong together, so review waits until both are over.
+  const unfinished = !!pendingTalk || !!resume || !!session;
+  const practiceOf = (item: Pick<(typeof chapters)[number], 'exercises'>) =>
+    item.exercises.filter(e => e.mode === 'practice' && !isRetiredExercise(e.id));
+  const lessonMinutes = (item: Parameters<typeof practiceOf>[0]) => Math.ceil(practiceOf(item).length / 2) + 1;
+  const finishedToday = chapters.filter(c => finished(c.id) && bucharestDay(completed.get(c.id)!) === date);
+  const reviewedToday = reviewedMinutes(snapshot, +now);
+  const budget = dayBudget({
+    // The timer skips long pauses, for example reading. Finished work still uses up the day.
+    target, elapsed: Math.max(elapsed, finishedToday.reduce((sum, c) => sum + lessonMinutes(c), reviewedToday)),
+    due: dueMinutes(waiting, +now), reviewed: reviewedToday, lessonDone: !unfinished && finishedToday.length > 0,
+  });
+  const planned = () => steps.reduce((sum, step) => sum + (step.done ? 0 : step.minutes), 0);
   if (items.length || (review && reviewed.length)) {
-    const words = items.every(i => i.kind === 'word');
-    const count = items.length || reviewed.length;
+    const open = items.length > 0 && budget.review > 0;
+    const round = review?.minutes ?? 0;
+    // The first round holds only some of the cards planned for today.
+    const several = open && waiting.length > items.length && budget.review >= round + 1;
+    const ids = open || !reviewed.length ? items.map(i => i.refId) : reviewed;
+    const words = !open || items.every(i => i.kind === 'word');
     const forms = !words ? ['задание', 'задания', 'заданий'] as const
-      : (items.length ? items.map(i => i.refId) : reviewed).every(id => id.startsWith('phrase.')) ? ['фразу', 'фразы', 'фраз'] as const
+      : ids.every(id => id.startsWith('phrase.')) ? ['фразу', 'фразы', 'фраз'] as const
       : ['слово', 'слова', 'слов'] as const;
     steps.push({
-      page: 'review', label: 'Повторение', title: 'Повторить ' + russianCount(count, forms),
+      page: 'review', label: 'Повторение',
+      title: several ? 'Повторение в несколько подходов'
+        // Today's share may have gone to endings and rules, while the words are still waiting.
+        : !open && !reviewed.length ? 'Повторение' : 'Повторить ' + russianCount(ids.length, forms),
       description: 'Вспомни ответ, потом проверь себя.', action: 'Начать повторение',
-      minutes: Math.max(1, Math.ceil(review?.minutes ?? 0)), done: !items.length,
+      minutes: Math.max(1, Math.ceil(several ? budget.review : round)), done: !open,
+      ...(!open && waiting.length ? { note: 'сделано, ещё ' + waiting.length + ' на потом' } : {}),
     });
   }
+  const caption = (item: NonNullable<typeof chapter>) => pathCaption({
+    id: item.id, level: item.level, preview: item.examples?.[0]?.ro,
+    title: index.deep.find(d => d.id === item.id)?.title ?? 'Урок румынского',
+  });
+  const direct = (id: string) => /^G\.A[012]\./.test(id);
+  const topicMinutes = (item: NonNullable<typeof topic>) => Math.min(10, Math.max(3, item.words.length));
   if (chapter) {
     const lesson = currentTopic?.id ?? chapter.id;
+    const block: SpeakingStep[] = [];
     if (currentTopic) {
-      steps.push({
+      block.push({
         page: 'topic', id: lesson, title: currentTopic.title, label: 'Тема на каждый день',
         description: 'Выучи слова, собери фразы и скажи их вслух.', action: 'Начать тему',
-        minutes: Math.min(10, Math.max(3, currentTopic.words.length)), done: !!wordsDone,
+        minutes: topicMinutes(currentTopic), done: !!wordsDone,
       });
     } else {
-      const { title, hint } = pathCaption({
-        id: chapter.id, level: chapter.level, preview: chapter.examples?.[0]?.ro,
-        title: index.deep.find(d => d.id === chapter.id)?.title ?? 'Урок румынского',
-      });
-      const practice = chapter.exercises.filter(e => e.mode === 'practice' && !isRetiredExercise(e.id));
+      const { title, hint } = caption(chapter);
       const answered = new Set(snapshot.study.filter(e => e.chapterId === chapter.id && e.action === 'attempt'
         && e.mode === 'practice' && e.intent !== 'training' && e.studyIntent !== 'review'
         && e.chapterVersion === content.projection.chapterVersion && Date.parse(e.at) <= +now).map(e => e.exerciseId));
-      const left = practice.filter(e => !answered.has(e.id)).length;
-      steps.push({
+      const left = practiceOf(chapter).filter(e => !answered.has(e.id)).length;
+      block.push({
         page: session ? 'session' : 'learn', id: session?.id ?? lesson, title,
         label: lessonLabel(ids, lesson), description: hint,
         minutes: Math.max(1, Math.ceil(left / 2) + (resume || session ? 0 : 1)),
         done: !!pendingTalk, action: resume || session ? 'Продолжить урок' : 'Начать урок',
       });
     }
-    const direct = !!currentTopic || /^G\.A[012]\./.test(lesson);
+    const withTalk = !!currentTopic || direct(lesson);
     const started = Object.values(snapshot.dialogues ?? {}).some(d => d.chapterId === lesson);
-    steps.push({
-      page: 'talk', id: direct ? lesson : undefined, label: 'Разговор вслух',
+    block.push({
+      page: 'talk', id: withTalk ? lesson : undefined, label: 'Разговор вслух',
       title: currentTopic ? 'Разговор на тему «' + currentTopic.title + '»'
-        : talkNames[lesson] ? talkNames[lesson] + ' вслух' : direct ? 'Разговор по уроку вслух' : 'Разговор на выбор',
+        : talkNames[lesson] ? talkNames[lesson] + ' вслух' : withTalk ? 'Разговор по уроку вслух' : 'Разговор на выбор',
       description: 'Послушай собеседника и ответь ему вслух.', minutes: 2,
       action: started && !dialogueCompleted(snapshot, lesson) ? 'Продолжить разговор' : 'Начать разговор',
     });
+    // Ten minutes or more always include the first lesson of the day. Later ones need free time.
+    const minutes = block.reduce((sum, step) => sum + (step.done ? 0 : step.minutes), 0);
+    if (unfinished || (target >= 10 && !finishedToday.length) || !planned() || fitsDay(planned(), minutes, budget.left)) {
+      steps.push(...block);
+      // Waiting cards come before further lessons: otherwise the queue only grows.
+      let waitingMinutes = dueMinutes(waiting, +now) - budget.review;
+      if (waitingMinutes >= shortestRound) {
+        // Yesterday's conversation is not a new lesson: today still gets one.
+        if (pendingTalk && !finishedToday.length) steps.push(...moreLessons(lesson).slice(0, 1));
+        const minutes = Math.floor(Math.min(budget.left - planned(), waitingMinutes));
+        if (minutes >= shortestRound) {
+          steps.push({
+            page: 'review', label: 'Повторение', title: 'Ещё повторение', minutes,
+            description: 'Вспомни ответ, потом проверь себя.', action: 'Начать повторение',
+          });
+          waitingMinutes -= minutes;
+        }
+      }
+      // A few cards left for tomorrow do not leave the rest of the day empty.
+      if (waitingMinutes < shortestRound) steps.push(...moreLessons(lesson));
+    }
+  }
+
+  function moreLessons(current: string): SpeakingStep[] {
+    const list: SpeakingStep[] = [];
+    const listed = new Set(steps.map(step => step.page + step.id));
+    let sum = planned();
+    const add = (step: SpeakingStep) => {
+      if (!fitsDay(sum, step.minutes, budget.left)) return false;
+      sum += step.minutes;
+      list.push(step);
+      return true;
+    };
+    const addTopic = (after: string) => {
+      const next = after === current && pendingTalk ? upcoming : findTopic(after);
+      if (!next || next.id === current || skipped.has(next.id) || listed.has('topic' + next.id)
+        || (topicDone(snapshot, next) && dialogueCompleted(snapshot, next.id))) return true;
+      return add({
+        page: 'topic', id: next.id, title: next.title, label: 'Тема на каждый день', description: '', action: '',
+        minutes: topicMinutes(next) + 2,
+      });
+    };
+    if (!currentTopic && !addTopic(current)) return list;
+    for (const id of ids) {
+      const item = byId.get(id);
+      if (!item || finished(id) || id === current || listed.has('learn' + id)) continue;
+      const fits = add({
+        page: 'learn', id, title: caption(item).title, label: lessonLabel(ids, id), description: '', action: '',
+        minutes: lessonMinutes(item) + (direct(id) ? 2 : 0),
+      });
+      if (!fits || !addTopic(id)) break;
+    }
+    if (list.length <= listedLessons + 1) return list;
+    const rest = list.slice(listedLessons);
+    return [...list.slice(0, listedLessons), {
+      page: 'learn', label: 'Дальше', description: '', action: '',
+      title: 'И ещё ' + russianCount(rest.length, ['занятие', 'занятия', 'занятий']) + ' по порядку',
+      minutes: rest.reduce((total, step) => total + step.minutes, 0),
+    }];
   }
   if (!steps.some(s => !s.done)) steps.push({
     page: 'course', title: 'Все уроки пройдены', label: 'Путь', minutes: 0,
@@ -518,7 +612,7 @@ export function speakingPlan(
   return {
     steps, route, nextId, skipId: pendingTalk ? last : currentTopic?.id,
     showTopicAfterSkip: !!pendingTalk && !!upcoming,
-    minutes: dailyMinuteTarget(snapshot.preferences), elapsed: activeMinutes(snapshot, +now),
+    minutes: target, elapsed,
     examples, wordIds: [...new Set([...wordIds, ...recent.slice(0, 3).flatMap(lessonWordIds)])], vocabularyId: practiceIds.at(0),
   };
 }

@@ -247,6 +247,10 @@
           "Vouă",
           "vă păstrez",
           "două exemplare."
+        ],
+        "alternatives": [
+          "Vă păstrez vouă două exemplare.",
+          "Vă păstrez două exemplare vouă."
         ]
       },
       {
@@ -652,6 +656,9 @@
           "Te rog",
           "să mă anunți",
           "dacă întârzii."
+        ],
+        "alternatives": [
+          "Dacă întârzii te rog să mă anunți."
         ]
       },
       {
@@ -1554,6 +1561,9 @@
           "Organizarea",
           "expoziției finale",
           "durează două zile."
+        ],
+        "alternatives": [
+          "Durează două zile organizarea expoziției finale."
         ]
       },
       {
@@ -1597,6 +1607,9 @@
           "Lucrările nesemnate",
           "rămân în afara",
           "concursului."
+        ],
+        "alternatives": [
+          "Rămân în afara concursului lucrările nesemnate."
         ]
       },
       {
@@ -2094,6 +2107,9 @@
           "Repetarea aceluiași cadru",
           "mi se pare",
           "obositoare."
+        ],
+        "alternatives": [
+          "Mi se pare obositoare repetarea aceluiași cadru."
         ]
       },
       {
@@ -2137,6 +2153,9 @@
           "Le recomand expoziția",
           "celor interesați de",
           "viața de cartier."
+        ],
+        "alternatives": [
+          "Celor interesați de viața de cartier le recomand expoziția."
         ]
       },
       {

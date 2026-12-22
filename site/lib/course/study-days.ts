@@ -2,7 +2,7 @@ import { bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay, stu
 import type { Snapshot } from './types.ts';
 import type { LearningEnvelope } from './learning-state.ts';
 
-type History = Pick<Snapshot, 'study' | 'events' | 'attempts' | 'wordAttempts'> & Partial<Pick<Snapshot, 'customCards' | 'dialogues' | 'dialogueActivity' | 'endingActivity' | 'endingReviews'>>;
+type History = Pick<Snapshot, 'study' | 'events' | 'attempts' | 'wordAttempts'> & Partial<Pick<Snapshot, 'customCards' | 'dialogues' | 'dialogueActivity' | 'workbookActivity' | 'endingActivity' | 'endingReviews'>>;
 
 // Count each calendar day once, including dates still known only to the compact history.
 export function studyDates(history: History, projection?: Pick<LearningEnvelope, 'derived' | 'watermark'>) {
@@ -22,6 +22,7 @@ export function studyDates(history: History, projection?: Pick<LearningEnvelope,
     for (const review of Object.values(history.endingReviews ?? {})) add(bucharestDay(review.lastAt));
   }
   for (const day of Object.keys(history.dialogueActivity ?? {})) add(day);
+  for (const day of Object.keys(history.workbookActivity ?? {})) add(day);
   for (const item of Object.values(history.dialogues ?? {})) {
     if (dialogueActivityKey(item)) add(bucharestDay(item.at));
   }

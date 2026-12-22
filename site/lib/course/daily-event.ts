@@ -1,6 +1,10 @@
 import type {LearningEvent} from './types.ts';
+import {workbookActivityKey} from './workbook-record.ts';
 
 export const DAILY_STUDY_TIME_ZONE='Europe/Bucharest';
+/** Minutes a day the learner can choose. Values are only ever added: old settings must replay. */
+export const DAILY_MINUTES = [5, 10, 20, 30, 45, 60, 90] as const;
+export type DailyMinutes = typeof DAILY_MINUTES[number];
 
 const calendar = new Intl.DateTimeFormat('en-CA', {
   timeZone: DAILY_STUDY_TIME_ZONE, calendar: 'gregory', era: 'short',
@@ -25,7 +29,7 @@ export function shiftCalendarDay(day: string, offset: number): string | undefine
   if (Number.isFinite(date.valueOf())) return date.toISOString().split('T')[0];
 }
 
-type ActivityKind = 'deep' | 'legacy' | 'words' | 'endings' | 'dialogues';
+type ActivityKind = 'deep' | 'legacy' | 'words' | 'endings' | 'dialogues' | 'workbook';
 export type ActivityKey = [kind: ActivityKind, key: string];
 const identifier = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined;
 
@@ -58,6 +62,11 @@ export function dailyEventKey(event: LearningEvent): ActivityKey | undefined {
     case 'dialogue': {
       const key = dialogueActivityKey(payload);
       if (key) return ['dialogues', key];
+      break;
+    }
+    case 'workbook': {
+      const key = workbookActivityKey(payload);
+      if (key) return ['workbook', key];
       break;
     }
     case 'study': return studyActivityKey(payload);

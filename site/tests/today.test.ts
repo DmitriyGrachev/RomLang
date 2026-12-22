@@ -620,7 +620,8 @@ test('Today lists the review kinds with Russian plurals and estimates minutes', 
   for (const id of Object.values(index.lessonExercises).flat().slice(0, 5)) snapshot.reviews[id] = scheduled;
   const data = view(snapshot);
   assert.equal(data.plan[0].detail, '8 слов, 4 окончания, 5 заданий уроков');
-  assert.equal(data.plan[0].minutes, 7);
+  // Ten minutes a day leave five for review.
+  assert.equal(data.plan[0].minutes, 5);
   assert.deepEqual(data.plan[0].destination, { page: 'review' });
   assert.deepEqual(data.speaking.steps.map(s => s.page), ['review', 'learn', 'talk']);
   assert.match(render(data), /aria-keyshortcuts="Enter"[^>]*>Начать повторение/);
@@ -633,7 +634,9 @@ test('Today lists the review kinds with Russian plurals and estimates minutes', 
   }));
   const mixed = view(snapshot).plan.find(item => item.destination.page === 'review');
   assert.equal(mixed?.detail, '8 слов, 4 окончания, 2 правила, 5 заданий уроков');
-  assert.equal(mixed?.minutes, 9);
+  assert.equal(mixed?.minutes, 5);
+  snapshot.preferences.dailyMinutes = 30;
+  assert.equal(view(snapshot).plan.find(item => item.destination.page === 'review')?.minutes, 9);
 });
 
 test('the menu review count debounces, ignores stale loads and rearms at each deadline', async t => {
@@ -1410,4 +1413,68 @@ test('vocabulary comes from the current chapter, else the previous one, and fail
   assert.deepEqual(await loadVocabulary(['x', 'b'], client), words);
   assert.deepEqual(await loadVocabulary(['a', 'c', 'x'], client), []);
   assert.deepEqual(await loadVocabulary([], client), []);
+});
+
+test('план дня набирает выбранные минуты, а долг повторений не закрывает урок', () => {
+  const plan = (dailyMinutes: 5 | 10 | 20 | 30 | 45 | 60 | 90, change?: (snapshot: Snapshot) => void) => {
+    const snapshot = emptySnapshot();
+    snapshot.preferences.dailyMinutes = dailyMinutes;
+    change?.(snapshot);
+    return view(snapshot).speaking;
+  };
+  const total = (steps: ReturnType<typeof plan>['steps']) => steps.reduce((sum, s) => sum + (s.done ? 0 : s.minutes), 0);
+  let previous = 0;
+  for (const minutes of [10, 20, 30, 45, 60, 90] as const) {
+    const { steps } = plan(minutes);
+    assert.ok(Math.abs(total(steps) - minutes) <= 6, minutes + ' → ' + total(steps));
+    assert.ok(total(steps) > previous);
+    assert.ok(steps.length <= 7);
+    assert.equal(steps.filter(s => s.page === 'talk').length, 1);
+    previous = total(steps);
+  }
+  const due = (count: number, reviewed = 0) => (snapshot: Snapshot) => {
+    projection.wordIds.slice(0, count).forEach((id, i) => {
+      snapshot.wordReviews[id + ':recall'] = {
+        due: i < reviewed ? '2027-01-01T10:00:00Z' : today, streak: 0, lastAt: beforeToday, attempts: 1,
+      };
+      if (i < reviewed) snapshot.wordAttempts[id] = [{
+        wordId: id, mode: 'recall', answer: 'x', correct: true, spelling: false, canonical: 'x',
+        assisted: false, source: 'checked', at: today,
+      }];
+    });
+  };
+  // 300 cards are 100 minutes: half of the day goes to them, then exactly one lesson, then cards again.
+  const half = plan(60, due(300));
+  assert.deepEqual(half.steps.map(s => [s.page, s.done ?? false]), [
+    ['review', false], ['learn', false], ['talk', false], ['review', false],
+  ]);
+  assert.equal(half.steps[0].minutes, 30);
+  assert.ok(Math.abs(total(half.steps) - 60) <= 1);
+  // Today's share is over: the lesson becomes the main step, the rest of the queue stays visible.
+  const after = plan(10, due(300, 15));
+  assert.deepEqual(after.steps.map(s => [s.page, s.done ?? false]), [['review', true], ['learn', false], ['talk', false]]);
+  assert.equal(after.steps[0].note, 'сделано, ещё 285 на потом');
+  // A few cards above today's share wait for tomorrow and do not leave the day empty.
+  for (const [minutes, cards] of [[30, 47], [60, 92], [60, 110], [90, 137]] as const) {
+    const { steps } = plan(minutes, due(cards));
+    assert.ok(Math.abs(total(steps) - minutes) <= 6, minutes + ' и ' + cards + ' → ' + total(steps));
+    assert.equal(new Set(steps.map(s => s.page + s.id + s.title)).size, steps.length);
+  }
+  // Yesterday's conversation is not a new lesson: with a long queue today still gets one.
+  const talkLeft = plan(60, snapshot => {
+    due(300)(snapshot);
+    snapshot.study.push(...first.exercises.filter(e => e.mode === 'practice')
+      .map(e => studyAttempt(first, e, beforeToday)));
+  });
+  assert.deepEqual(talkLeft.steps.map(s => [s.page, s.done ?? false]), [
+    ['review', false], ['learn', true], ['talk', false], ['learn', false], ['review', false],
+  ]);
+  // Endings used up today's share: the row must not claim that the waiting words are done.
+  const endings = plan(10, snapshot => {
+    due(40)(snapshot);
+    snapshot.endingActivity = { '2026-12-01': Array(15).fill(Date.parse(today)) };
+  }).steps[0];
+  assert.deepEqual([endings.title, endings.done, endings.note], ['Повторение', true, 'сделано, ещё 40 на потом']);
+  // Five minutes are enough for the cards alone.
+  assert.deepEqual(plan(5, due(300)).steps.map(s => s.page), ['review']);
 });

@@ -1,4 +1,4 @@
-import { courseContinuation, speakingRoutePlan } from '../lib/course/next-action.ts';
+import { courseContinuation, speakingResumeId, speakingRoutePlan } from '../lib/course/next-action.ts';
 import { lessonCompletions } from '../lib/course/lesson-words.ts';
 import members from '../lib/course/lesson-members.json' with {type: 'json'};
 import assert from 'node:assert/strict';
@@ -19,9 +19,10 @@ const ids = ['G.A0.09', 'G.A1.02', 'G.A1.04', 'G.A1.25', 'G.B1.01'];
 function fixture(due = false) {
   const chapters = ids.map((id, order) => ({
     id, order, level: id.split('.')[1], examples: [{ ro: 'Bună ziua!', ru: 'Добрый день!' }],
-    summary: 'Ответь соседу.', objectives: [], exercises: [], legacyLessonIds: [],
+    summary: 'Ответь соседу.', objectives: [], legacyLessonIds: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({ id: id + '.practice.' + i, mode: 'practice' })),
   }));
-  const items = due ? [{ kind: 'word', refId: 'w', due: now.toISOString() }] : [];
+  const items = due ? [{ kind: 'word', key: 'word:w', refId: 'w', due: now.toISOString(), estSeconds: 10 }] : [];
   return {
     projection: { chapters, chapterVersion: DEEP_VERSION, sections: [], academy: [] },
     index: { deep: ids.map(id => ({ id, title: 'Поздоровайся' })), academy: [], life: [] },
@@ -42,7 +43,7 @@ test('P5b: first visit shows two steps, one main action, no empty counters', () 
 
 test('P5b: queue precedes lesson, fast and full orders differ, minutes stay independent', () => {
   const snapshot = emptySnapshot();
-  const completed = new Map(ids.slice(0, 2).map(id => [id, +now]));
+  const completed = new Map(ids.slice(0, 2).map(id => [id, +now - 86_400_000]));
   const skipped = new Set([...ids, 'T.FAMILY']);
   const fast = speakingPlan(fixture(true), snapshot, now, completed, skipped);
   assert.deepEqual(fast.steps.map(s => s.page), ['review', 'learn', 'talk']);
@@ -186,4 +187,45 @@ test('P1-02 — оба плана сохраняют старое место и 
   check('learn');
   snapshot.study.push(...replay.slice(1));
   check('talk');
+});
+
+test('a corrected mistake or a look at a finished lesson does not open it again', () => {
+  const chapterId = 'G.A1.03';
+  const catalog = [ids[0], chapterId, ids[3]];
+  const snapshot = emptySnapshot();
+  const at = (delta: number) => new Date(+now + delta).toISOString();
+  const base = {
+    id: 'open', chapterId, chapterVersion: DEEP_VERSION, at: at(-9000),
+    action: 'view', viewIntent: 'study', assisted: false, skill: 'grammar',
+  } as const;
+  const resume = () => speakingResumeId(snapshot, catalog, {now: +now, completed: lessonCompletions(snapshot)});
+  const answer = (exerciseId: string, i: number, extra = {}) => ({
+    ...base, id: 'a' + i, exerciseId, action: 'attempt' as const, viewIntent: undefined, mode: 'practice' as const,
+    status: 'correct' as const, at: at(-8000 + i), ...extra,
+  });
+  const list = members[chapterId];
+  snapshot.study.push(base);
+  assert.equal(resume(), chapterId);
+  snapshot.study.push(...list.map((id, i) => answer(id, i, i ? {} : {status: 'incorrect'})));
+  assert.equal(resume(), undefined);
+  snapshot.study.push(answer(list[0], 1000, {assisted: true}));
+  assert.equal(resume(), undefined);
+  snapshot.study.push({...base, id: 'look', at: at(-5000)});
+  assert.equal(resume(), undefined);
+  snapshot.study.push(answer(list[0], 4000, {assisted: true}));
+  assert.equal(resume(), chapterId);
+  const reopened = snapshot.study.length;
+  snapshot.study.push(...list.slice(1).map((id, i) => answer(id, 4001 + i)));
+  assert.equal(resume(), undefined);
+
+  // The unfinished second series survives one more look at the lesson.
+  snapshot.study.length = reopened;
+  snapshot.study.push({...base, id: 'look again', at: at(-3000)});
+  assert.equal(resume(), chapterId);
+
+  // «Начать урок заново» sends no view, and every answer counts as helped. It starts from tasks that had no mistake.
+  snapshot.study = snapshot.study.filter(e => Date.parse(e.at) < +now - 6000);
+  assert.equal(resume(), undefined);
+  snapshot.study.push(...list.slice(0, 3).map((id, i) => answer(id, 3000 + i, {assisted: true})));
+  assert.equal(resume(), chapterId);
 });

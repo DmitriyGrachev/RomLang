@@ -39,7 +39,7 @@ test('active time uses whole minutes, excludes long gaps and ignores unrelated e
   const s = emptySnapshot();
   assert.equal(activeMinutes(s, now), 0);
   assert.equal(activeMinutes(s, NaN), 0);
-  for (const dailyMinutes of [5, 10, 20, 30]) assert.equal(dailyMinuteTarget({dailyMinutes}), dailyMinutes);
+  for (const dailyMinutes of [5, 10, 20, 30, 45, 60, 90]) assert.equal(dailyMinuteTarget({dailyMinutes}), dailyMinutes);
   assert.equal(dailyMinuteTarget({dailyMinutes: 15, minutes: 90}), 10);
   s.preferences.dailyMinutes = 5;
   s.events = [0, -30, -60, -181, -301, -421, -421, 60].map(answer);

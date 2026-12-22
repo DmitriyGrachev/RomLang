@@ -1149,6 +1149,9 @@
           "Ocolim piața",
           "din cauza",
           "lucrărilor de pe traseu."
+        ],
+        "alternatives": [
+          "Din cauza lucrărilor de pe traseu ocolim piața."
         ]
       },
       {
@@ -1284,6 +1287,9 @@
           "Am verificat fișierele",
           "înainte de",
           "a trimite linkul."
+        ],
+        "alternatives": [
+          "Înainte de a trimite linkul am verificat fișierele."
         ]
       },
       {
@@ -1338,6 +1344,9 @@
           "Scrisul bunicii",
           "e greu",
           "de descifrat."
+        ],
+        "alternatives": [
+          "E greu de descifrat scrisul bunicii."
         ]
       }
     ],
@@ -1419,6 +1428,9 @@
           "Am deschis ușa",
           "ca vecinii",
           "să poată intra."
+        ],
+        "alternatives": [
+          "Ca vecinii să poată intra am deschis ușa."
         ]
       },
       {
@@ -1554,6 +1566,9 @@
           "Lăsăm culoarul liber",
           "ca vizitatorii",
           "să ajungă la ieșire."
+        ],
+        "alternatives": [
+          "Ca vizitatorii să ajungă la ieșire lăsăm culoarul liber."
         ]
       },
       {
@@ -1608,6 +1623,9 @@
           "Premiile se dau",
           "după încheierea",
           "ultimului atelier."
+        ],
+        "alternatives": [
+          "După încheierea ultimului atelier premiile se dau."
         ]
       }
     ],
@@ -2229,6 +2247,11 @@
           "Se lucrează",
           "la lift",
           "până la prânz."
+        ],
+        "alternatives": [
+          "Până la prânz se lucrează la lift.",
+          "Se lucrează până la prânz la lift.",
+          "La lift se lucrează până la prânz."
         ]
       },
       {

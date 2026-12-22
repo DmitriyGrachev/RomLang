@@ -193,6 +193,9 @@
           "Geaca mea",
           "e mai scurtă",
           "decât a ta."
+        ],
+        "alternatives": [
+          "E mai scurtă geaca mea decât a ta."
         ]
       },
       {
@@ -464,6 +467,11 @@
           "Pe ambele surori",
           "le chemăm",
           "la probă."
+        ],
+        "alternatives": [
+          "Le chemăm pe ambele surori la probă.",
+          "Le chemăm la probă pe ambele surori.",
+          "La probă le chemăm pe ambele surori."
         ]
       },
       {
@@ -518,6 +526,11 @@
           "Am invitat-o",
           "pe colega ta",
           "la premieră."
+        ],
+        "alternatives": [
+          "Am invitat-o la premieră pe colega ta.",
+          "Pe colega ta am invitat-o la premieră.",
+          "La premieră am invitat-o pe colega ta."
         ]
       },
       {
@@ -599,6 +612,11 @@
           "Părinților mei",
           "le duc",
           "două căni de lut."
+        ],
+        "alternatives": [
+          "Le duc părinților mei două căni de lut.",
+          "Le duc două căni de lut părinților mei.",
+          "Două căni de lut le duc părinților mei."
         ]
       },
       {
@@ -1004,6 +1022,9 @@
           "Liftul",
           "va fi verificat",
           "de un specialist."
+        ],
+        "alternatives": [
+          "Va fi verificat liftul de un specialist."
         ]
       },
       {
@@ -1139,6 +1160,12 @@
           "În brutăria asta",
           "se lucrează",
           "și noaptea."
+        ],
+        "alternatives": [
+          "Se lucrează și noaptea în brutăria asta.",
+          "Și noaptea se lucrează în brutăria asta.",
+          "În brutăria asta și noaptea se lucrează.",
+          "Se lucrează în brutăria asta și noaptea."
         ]
       },
       {
@@ -1193,6 +1220,11 @@
           "La tejgheaua din dreapta",
           "se poate plăti",
           "cu cardul."
+        ],
+        "alternatives": [
+          "Se poate plăti cu cardul la tejgheaua din dreapta.",
+          "Cu cardul se poate plăti la tejgheaua din dreapta.",
+          "Se poate plăti la tejgheaua din dreapta cu cardul."
         ]
       },
       {
@@ -1328,6 +1360,10 @@
           "Nu mai e",
           "nimic de curățat",
           "în apartament."
+        ],
+        "alternatives": [
+          "În apartament nu mai e nimic de curățat.",
+          "Nu mai e în apartament nimic de curățat."
         ]
       },
       {

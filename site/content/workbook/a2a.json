@@ -70,6 +70,11 @@
           "îi duce",
           "lui Vlad",
           "două cutii."
+        ],
+        "alternatives": [
+          "Curierul îi duce două cutii lui Vlad.",
+          "Lui Vlad îi duce curierul două cutii.",
+          "Lui Vlad curierul îi duce două cutii."
         ]
       },
       {
@@ -251,6 +256,9 @@
           "îl găsesc",
           "printre",
           "haine."
+        ],
+        "alternatives": [
+          "Printre haine nu îl găsesc."
         ]
       },
       {
@@ -344,6 +352,10 @@
           "este",
           "sete",
           "amândurora."
+        ],
+        "alternatives": [
+          "Amândurora ne este sete.",
+          "Ne este amândurora sete."
         ]
       },
       {
@@ -388,6 +400,9 @@
           "place",
           "masa",
           "de lângă ușă?"
+        ],
+        "alternatives": [
+          "Masa de lângă ușă îți place?"
         ]
       },
       {
@@ -481,6 +496,12 @@
           "îl",
           "așteaptă",
           "sora mea."
+        ],
+        "alternatives": [
+          "Sora mea îl așteaptă pe Tudor.",
+          "Îl așteaptă sora mea pe Tudor.",
+          "Îl așteaptă pe Tudor sora mea.",
+          "Pe Tudor sora mea îl așteaptă."
         ]
       },
       {
@@ -525,6 +546,12 @@
           "o",
           "aștepți",
           "pe Oana?"
+        ],
+        "alternatives": [
+          "O aștepți tu pe Oana?",
+          "Pe Oana o aștepți tu?",
+          "Pe Oana tu o aștepți?",
+          "Tu pe Oana o aștepți?"
         ]
       },
       {
@@ -618,6 +645,10 @@
           "băiatului",
           "e",
           "în curte."
+        ],
+        "alternatives": [
+          "În curte e bicicleta băiatului.",
+          "E în curte bicicleta băiatului."
         ]
       },
       {
@@ -662,6 +693,9 @@
           "spun",
           "proprietarei",
           "ce am găsit."
+        ],
+        "alternatives": [
+          "Proprietarei îi spun ce am găsit."
         ]
       },
       {
@@ -755,6 +789,10 @@
           "cu flori",
           "sunt",
           "ale mele."
+        ],
+        "alternatives": [
+          "Ale mele sunt șervețelele cu flori.",
+          "Sunt ale mele șervețelele cu flori."
         ]
       },
       {
@@ -799,6 +837,11 @@
           "de aici",
           "sunt",
           "ale voastre?"
+        ],
+        "alternatives": [
+          "Sunt ale voastre rucsacurile de aici?",
+          "Ale voastre sunt rucsacurile de aici?",
+          "Sunt rucsacurile de aici ale voastre?"
         ]
       },
       {
@@ -892,6 +935,10 @@
           "de antrenament",
           "vă treziți",
           "mai devreme?"
+        ],
+        "alternatives": [
+          "Vă treziți mai devreme în zilele de antrenament?",
+          "Vă treziți în zilele de antrenament mai devreme?"
         ]
       },
       {
@@ -936,6 +983,9 @@
           "nu",
           "mă",
           "grăbesc."
+        ],
+        "alternatives": [
+          "Nu mă grăbesc azi."
         ]
       },
       {
@@ -1029,6 +1079,9 @@
           "găsit-o",
           "pe",
           "Mara?"
+        ],
+        "alternatives": [
+          "Pe Mara ai găsit-o?"
         ]
       },
       {
@@ -1073,6 +1126,9 @@
           "nu",
           "s-a",
           "trezit la timp."
+        ],
+        "alternatives": [
+          "Nu s-a trezit la timp Paul."
         ]
       },
       {
@@ -1166,6 +1222,10 @@
           "veneau",
           "cu",
           "metroul."
+        ],
+        "alternatives": [
+          "Veneau colegii cu metroul.",
+          "Veneau cu metroul colegii."
         ]
       },
       {
@@ -1210,6 +1270,9 @@
           "când",
           "am ieșit",
           "din bloc."
+        ],
+        "alternatives": [
+          "Când am ieșit din bloc ningea."
         ]
       },
       {
@@ -1303,6 +1366,9 @@
           "să-l",
           "sun",
           "pe proprietar."
+        ],
+        "alternatives": [
+          "Pe proprietar am să-l sun."
         ]
       },
       {
@@ -1347,6 +1413,9 @@
           "o să",
           "ne ajute",
           "cu canapeaua?"
+        ],
+        "alternatives": [
+          "Cu canapeaua cine o să ne ajute?"
         ]
       },
       {
@@ -1484,6 +1553,9 @@
           "lăsa",
           "ușa",
           "deschisă!"
+        ],
+        "alternatives": [
+          "Nu lăsa deschisă ușa!"
         ]
       },
       {
@@ -1577,6 +1649,9 @@
           "la ora",
           "cinci",
           "de azi?"
+        ],
+        "alternatives": [
+          "La ora cinci de azi vă referiți?"
         ]
       },
       {
@@ -1621,6 +1696,10 @@
           "confirma",
           "programarea",
           "prin mesaj?"
+        ],
+        "alternatives": [
+          "Îmi puteți confirma prin mesaj programarea?",
+          "Prin mesaj îmi puteți confirma programarea?"
         ]
       },
       {
@@ -1714,6 +1793,11 @@
           "cu drag",
           "împreună cu",
           "familia mea."
+        ],
+        "alternatives": [
+          "Vin împreună cu familia mea cu drag.",
+          "Cu drag vin împreună cu familia mea.",
+          "Împreună cu familia mea vin cu drag."
         ]
       },
       {
@@ -1851,6 +1935,9 @@
           "cepe",
           "cumpărăm",
           "pentru supă?"
+        ],
+        "alternatives": [
+          "Pentru supă câte cepe cumpărăm?"
         ]
       },
       {
@@ -1895,6 +1982,9 @@
           "o cană",
           "de",
           "orez."
+        ],
+        "alternatives": [
+          "O cană de orez ne trebuie."
         ]
       },
       {
@@ -1988,6 +2078,9 @@
           "a fost",
           "în două mii",
           "douăzeci și patru."
+        ],
+        "alternatives": [
+          "În două mii douăzeci și patru a fost primul concert."
         ]
       },
       {
@@ -2032,6 +2125,11 @@
           "stau",
           "în al",
           "patrulea rând."
+        ],
+        "alternatives": [
+          "Stau amândoi în al patrulea rând.",
+          "În al patrulea rând stau amândoi.",
+          "Stau în al patrulea rând amândoi."
         ]
       },
       {
@@ -2125,6 +2223,11 @@
           "A sunat",
           "cineva",
           "pentru chei?"
+        ],
+        "alternatives": [
+          "Cineva a sunat pentru chei?",
+          "A sunat pentru chei cineva?",
+          "Pentru chei a sunat cineva?"
         ]
       },
       {

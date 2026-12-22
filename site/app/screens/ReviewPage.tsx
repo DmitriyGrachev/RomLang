@@ -11,6 +11,7 @@ import {newLearningEvent} from '../../lib/course/learning-event.ts';
 import {InvalidEventError} from '../../lib/course/learning-errors.ts';
 import {relatedWordHelp} from '../../lib/course/review-queue.ts';
 import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
+import {reviewBudgetMinutes} from '../../lib/course/day-plan.ts';
 import {isPhraseAudio} from '../../lib/course/word-memory.ts';
 import {recallQuestion} from '../../lib/course/word-ui.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
@@ -556,7 +557,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
 
   function more() {
     const history = [...seen];
-    const next = reviewPortion(data.dueItems, now, history);
+    const next = reviewPortion(data.dueItems, now, history, reviewBudgetMinutes(learning.snapshot.preferences));
     if (save({
       ...initialPortion, keys: next.items.map(item => item.key), previousKeys: history,
     }, [], true)) setUnsavedDraft(undefined);

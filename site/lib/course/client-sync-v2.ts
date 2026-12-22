@@ -105,6 +105,7 @@ export function createLearningSyncV2(
     state = {
       ...projection, hasSnapshot: base !== null && !locked, hasServerSnapshot,
       status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
+      pendingWorkbook: pending.filter(event => event.type === 'workbook').length,
     };
     listeners.forEach(listener => listener());
   }

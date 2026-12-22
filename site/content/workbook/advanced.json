@@ -141,6 +141,9 @@
           "plecam",
           "când s-a aprins",
           "din nou lumina."
+        ],
+        "alternatives": [
+          "Când s-a aprins din nou lumina tocmai plecam."
         ]
       },
       {
@@ -250,6 +253,9 @@
           "lui Radu",
           "e sub cutia",
           "albă."
+        ],
+        "alternatives": [
+          "E sub cutia albă plicul lui Radu."
         ]
       },
       {
@@ -305,6 +311,10 @@
           "dat",
           "cheia de la intrare",
           "lui Paul?"
+        ],
+        "alternatives": [
+          "I-ai dat lui Paul cheia de la intrare?",
+          "Lui Paul i-ai dat cheia de la intrare?"
         ]
       },
       {
@@ -414,6 +424,11 @@
           "am",
           "sunat-o",
           "din stație."
+        ],
+        "alternatives": [
+          "Am sunat-o pe Irina din stație.",
+          "Am sunat-o din stație pe Irina.",
+          "Din stație am sunat-o pe Irina."
         ]
       },
       {
@@ -469,6 +484,11 @@
           "i-ai",
           "văzut",
           "pe gheață?"
+        ],
+        "alternatives": [
+          "I-ai văzut pe băieți pe gheață?",
+          "I-ai văzut pe gheață pe băieți?",
+          "Pe gheață i-ai văzut pe băieți?"
         ]
       },
       {

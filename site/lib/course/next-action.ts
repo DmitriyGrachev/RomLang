@@ -9,7 +9,7 @@ import {objectiveProgress, objectiveReviewSchedules, studyReviewMode} from './de
 import type {StudyEvidence} from './deep-types.ts';
 import type {ReadingPlace} from './reading-place.ts';
 import {chapterLearningState, chapterNextAction, resumableStudySession, type StudyProgressChapter} from './study-navigation.ts';
-import {studySessionStep, type StudySessionState} from './study-session-core.ts';
+import {needsStudyRepair, studySessionStep, type StudySessionState} from './study-session-core.ts';
 
 type ContinuationState = {
   study: readonly StudyEvidence[];
@@ -149,10 +149,17 @@ export function speakingResumeId(
     Date.parse(d.at) > latest && Date.parse(d.at) <= now)) return;
   const replay = snapshot.study.filter(e => e.chapterId === id && e.chapterVersion === DEEP_VERSION &&
     e.studyIntent !== 'review' && e.intent !== 'training' && Date.parse(e.at) > finished && Date.parse(e.at) <= now);
-  const start = replay.reduce((at, e) => e.action === 'view' && e.viewIntent === 'study'
+  const replies = replay.filter(e => e.action === 'attempt' && e.mode === 'practice');
+  const answered = replies.reduce((at, e) => Math.max(at, Date.parse(e.at)), finished);
+  // A view without answers is only a look at the lesson and does not start a new series.
+  const start = replay.reduce((at, e) => e.action === 'view' && e.viewIntent === 'study' && Date.parse(e.at) <= answered
     ? Math.max(at, Date.parse(e.at)) : at, finished);
-  const answers = new Set(replay.filter(e => e.action === 'attempt' && e.mode === 'practice' &&
-    Date.parse(e.at) >= start).map(e => e.exerciseId));
+  const series = replies.filter(e => Date.parse(e.at) >= start);
+  // Corrected mistakes arrive after the first series without a new view and are marked as helped.
+  const mistakes = new Set(snapshot.study.filter(e => e.chapterId === id && e.action === 'attempt' && e.mode === 'practice' &&
+    Date.parse(e.at) <= finished && needsStudyRepair(e)).map(e => e.exerciseId));
+  if (!series.some(e => start > finished || !e.assisted || !mistakes.has(e.exerciseId))) return;
+  const answers = new Set(series.map(e => e.exerciseId));
   const index: Readonly<Record<string, readonly string[]>> = members;
   const practice = index[id]?.filter(key => !isRetiredExercise(key));
   if (!practice?.length || practice.some(key => !answers.has(key))) return id;

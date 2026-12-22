@@ -66,7 +66,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
       <h1 className="rl-day-label" id="rl-day-title">План на сегодня · {minutesLabel(minutes)}</h1>
       {awaitingResults ? <p role="status">Ждём подтверждения сохранения. План обновится после ответа сервера.</p> : <>
         <ol className="rl-day-steps" role="list">
-          {steps.map((step, i) => <li key={step.page} className={active === i ? 'rl-day-now' : undefined}
+          {steps.map((step, i) => <li key={[step.page, step.id, i].join()} className={active === i ? 'rl-day-now' : undefined}
             aria-current={active === i ? 'step' : undefined} data-done={step.done}>
             {active === i ? <>
               <p className="rl-day-label">{step.label}{step.minutes > 0 && ' · ' + minutesLabel(step.minutes)}</p>
@@ -79,7 +79,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
             </> : <>
               <span className="rl-day-number" aria-hidden="true">{step.done ? <Check /> : i + 1}</span>
               <strong>{step.title}</strong>
-              <span>{step.done ? 'сделано' : minutesLabel(step.minutes)}</span>
+              <span>{step.done ? step.note ?? 'сделано' : minutesLabel(step.minutes)}</span>
             </>}
           </li>)}
         </ol>
@@ -114,8 +114,8 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
           <Star aria-hidden="true" />{day.label}
           {day.active && <span className="rl-ds-visually-hidden"> — день занятий</span>}
         </span>)}</div>
-        {!awaitingResults && elapsed > 0 && <p role="status">Сегодня {minutesLabel(elapsed)}
-          {elapsed >= minutes && ' · План выполнен'}</p>}
+        {!awaitingResults && elapsed > 0 && <p role="status">{elapsed >= minutes
+          ? 'Сегодня ' + minutesLabel(elapsed) + ' · План выполнен' : 'Сегодня ' + elapsed + ' из ' + minutes + ' минут'}</p>}
         <div className="rl-day-goal">
           <span>{minutesLabel(minutes)} в день · {route === 'fast' ? 'Быстрый путь' : 'Весь курс'}</span>
           {save && <button className="rl-day-link" onClick={() => {
@@ -156,7 +156,7 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   navigate: Navigate;
   sessionMemory: ActiveStudySession;
 }) {
-  const { snapshot, accountScope, derived, watermark, status, pendingEventIds } = learning;
+  const { snapshot, accountScope, derived, watermark, status, pendingEventIds, pendingWorkbook } = learning;
   const ready = status !== 'loading';
   const [now, setNow] = useState(() => new Date());
   const [retry, setRetry] = useState(0);
@@ -193,10 +193,10 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     if (localSkip?.scope === accountScope) localSkip.ids.forEach(id => skipped.add(id));
     return todayViewData({
       skipped, accountScope, status,
-      content: loaded.content, snapshot, now, pendingEventIds,
+      content: loaded.content, snapshot, now, pendingEventIds, pendingWorkbook,
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
-  }, [loaded, snapshot, now, derived, watermark, pendingEventIds, accountScope, status, localSkip]);
+  }, [loaded, snapshot, now, derived, watermark, pendingEventIds, pendingWorkbook, accountScope, status, localSkip]);
   const [lastBackup, setLastBackup] = useState<number | null | undefined>(undefined);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the per-browser backup date after hydration so the server render matches.
   useEffect(() => setLastBackup(readLastBackup(browserLocalStorage(), accountScope)), [accountScope]);

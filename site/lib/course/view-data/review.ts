@@ -14,7 +14,7 @@ import type {Grade, LearningEvent, Snapshot} from '../types.ts';
 import {reviewPortionMaxItems} from '../round-checkpoint.ts';
 import {copyPhraseMemory, hasPhraseHelp, isPhraseAudio, phraseAnswerId, phraseSolutionId} from '../word-memory.ts';
 import {recentWordHelp, wordIsAssisted} from '../word-ui.ts';
-export const reviewBudgetMinutes = 15;
+import {reviewBudgetMinutes, reviewRoundMinutes} from '../day-plan.ts';
 
 /** The earlier-course exercises that can come back for review, and which of them are bank-only. */
 export function legacyReviewCatalog(index: ContentIndex): LegacyReviewCatalog {
@@ -46,9 +46,11 @@ export function reviewCandidateChapterIds(chapters: readonly ChapterProjection[]
     .map(({chapter}) => chapter.id);
 }
 
-export function reviewPortion(dueItems: readonly ReviewItem[], now: number, reviewedKeys: readonly string[] = []) {
+export function reviewPortion(
+  dueItems: readonly ReviewItem[], now: number, reviewedKeys: readonly string[] = [], budgetMinutes = reviewRoundMinutes,
+) {
   const reviewed = new Set(reviewedKeys);
-  const portion = selectDailyQueue(dueItems.filter(item => !reviewed.has(item.key)), now, reviewBudgetMinutes);
+  const portion = selectDailyQueue(dueItems.filter(item => !reviewed.has(item.key)), now, budgetMinutes);
   return {...portion, remaining: portion.totalDue - portion.items.length};
 }
 
@@ -98,7 +100,7 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
     }
   }
   return {
-    ...reviewPortion(dueItems, now),
+    ...reviewPortion(dueItems, now, [], reviewBudgetMinutes(snapshot.preferences)),
     // Legacy exercises are ordinary queue items; the count is kept for callers that still read it.
     dueItems, breakdown, legacyCount: breakdown.legacy, nextDue, objectiveDates,
     hasHistory: snapshot.study.length > 0 || dueItems.length > 0 || Number.isFinite(nextDue),

@@ -1,14 +1,16 @@
 'use client';
 
-import {Fragment, useEffect, useMemo, useRef, useState} from 'react';
+import {Fragment, useEffect, useRef, useState} from 'react';
 import {ArrowLeft, Check, ChevronRight, BookOpen, MessageCircle, Volume2, VolumeX} from 'lucide-react';
 import {browserLocalStorage} from '../../lib/course/backup.ts';
+import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {bookLevels, workbookLevel} from '../../lib/course/workbook-index.ts';
+import type {WorkbookPayload} from '../../lib/course/workbook-record.ts';
 import {preferredRoute} from '../../lib/course/learner-path.ts';
 import {workbookRows, searchWorkbook} from '../../lib/course/view-data/workbook.ts';
 import {taskCount} from '../../lib/course/view-data/path.ts';
 import {
-  bookPlace, checkWorkbook, loadWorkbook, newRound, saveBookPlace, workbookOptions,
+  bookPlace, checkWorkbook, joinPlace, loadWorkbook, newRound, saveBookPlace, workbookMistakes, workbookOptions,
   type BookPlace, type BookSave, type Line, type Mark, type WorkbookLesson, type WorkbookTask,
 } from '../../lib/course/workbook.ts';
 import type {Navigate} from '../components/CourseApp';
@@ -37,6 +39,53 @@ function Phrase({lesson, learning, line}: LessonProps & {line: Line}) {
       <p>{line.ru}</p></div>
     {message && <small role="status">{message}</small>}
   </div>;
+}
+
+/** Enter presses the main button of the screen, as in the lessons of the course. */
+function useEnter() {
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== 'Enter' || !isLessonShortcut(event)
+        || document.querySelector('dialog[open], [role="dialog"]')) return;
+      const target = event.target instanceof Element ? event.target : undefined;
+      if (target?.closest('textarea, select, a[href], summary, [contenteditable], input[type="search"]')) return;
+      const button = target?.closest('button, [role="button"]');
+      if (button && !button.matches('.rl-ds-option[aria-pressed="true"], [data-token-index][aria-disabled="true"]')) return;
+      const main = root.current?.querySelector<HTMLButtonElement>('[data-enter]:enabled');
+      if (!main) return;
+      event.preventDefault();
+      main.click();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  return root;
+}
+
+/** A new task starts at its text field if there is one, otherwise at the heading. */
+function focusStep(root: HTMLElement | null, heading: HTMLElement | null) {
+  heading?.scrollIntoView({block: 'nearest'});
+  (root?.querySelector<HTMLElement>('input[data-autofocus]') ?? heading)?.focus({preventScroll: true});
+}
+
+function savedPlace(learning: Learning, lesson: WorkbookLesson) {
+  return joinPlace(bookPlace(browserLocalStorage(), learning.accountScope, lesson),
+    learning.snapshot.workbook?.[lesson.id], lesson);
+}
+
+/** The journal counts minutes, days in a row and mistakes. It never changes progress in the course. */
+function useJournal(learning: Learning) {
+  const [problem, setProblem] = useState('');
+  function record(payload: WorkbookPayload) {
+    try {
+      learning.send('workbook', payload);
+      setProblem('');
+    } catch (issue) {
+      setProblem(issue instanceof Error ? issue.message : 'Ответ не попал в журнал занятий.');
+    }
+  }
+  return {problem, record};
 }
 
 function backToPath(navigate: Navigate, level: string) {
@@ -69,7 +118,7 @@ export default function Workbook({id, learning, navigate}: Props) {
     <Button onClick={() => {setFailed(false); setAttempt(value => value + 1);}}>Попробовать ещё раз</Button>
     <Button onClick={() => backToPath(navigate, level)}>К пути</Button>
   </section>;
-  if (!lessons) return <p role="status">Открываем тетрадь {level}…</p>;
+  if (!lessons || learning.status === 'loading') return <p role="status">Открываем тетрадь {level}…</p>;
   const rows = workbookRows(lessons, preferredRoute(learning.snapshot.preferences));
   const index = rows.findIndex(row => row.lesson.id === id);
   if (index >= 0) return <Practice {...{learning, navigate}} row={rows[index]} following={rows[index + 1]?.lesson} />;
@@ -81,13 +130,13 @@ type Row = ReturnType<typeof workbookRows>[number];
 function Contents({rows, learning, navigate, level}: Props & {rows: Row[]; level: WorkbookLesson['level']}) {
   const [query, setQuery] = useState('');
   const [ongoing, setOngoing] = useState(false);
-  const entries = useMemo(() => rows.map(row => ({
-    ...row, place: bookPlace(browserLocalStorage(), learning.accountScope, row.lesson),
-  })), [rows, learning.accountScope]);
+  const [mistakes, setMistakes] = useState<Mistake[]>();
+  const entries = rows.map(row => ({...row, place: savedPlace(learning, row.lesson)}));
   const completed = entries.filter(entry => entry.place.completed).length;
   const unfinished = entries.filter(entry => !entry.place.done && entry.place.marks.length > 0);
   const visible = searchWorkbook(ongoing ? unfinished : entries, query);
   const list = useRef<HTMLDivElement>(null);
+  const hard = workbookMistakes(entries);
 
   // The list mounts after the level finishes loading, too late for normal
   // browser scroll restoration. Remember only the link, never the search text.
@@ -105,6 +154,7 @@ function Contents({rows, learning, navigate, level}: Props & {rows: Row[]; level
     navigate('workbook', id);
   }
 
+  if (mistakes) return <Mistakes {...{learning, mistakes, level}} onClose={() => setMistakes(undefined)} />;
   return <section className="rl-ds rl-wb">
     <Button onClick={() => backToPath(navigate, level)}><ArrowLeft size={17} />К пути</Button>
     <h1>Рабочая тетрадь</h1>
@@ -120,6 +170,7 @@ function Contents({rows, learning, navigate, level}: Props & {rows: Row[]; level
       <span role="status">{query.trim() || ongoing ? 'Найдено ' + visible.length : 'Пройдено ' + completed} из {entries.length}</span>
       {!!unfinished.length && <Button aria-pressed={ongoing} variant={ongoing ? 'primary' : 'secondary'}
         onClick={() => setOngoing(!ongoing)}>Начатые · {unfinished.length}</Button>}
+      {!!hard.length && <Button onClick={() => setMistakes(hard.slice(0, 10))}>Разобрать ошибки · {hard.length}</Button>}
     </div>
     <div className="rl-wb-list" ref={list}>{visible.map(({lesson, place, title, number, group}, i) => {
       const progress = place.done ? 'Пройдено' : place.marks.length === lesson.tasks.length ? 'Остался разговор'
@@ -137,16 +188,70 @@ function Contents({rows, learning, navigate, level}: Props & {rows: Row[]; level
     {!visible.length && <p>Такого урока нет в подборке. <Button onClick={() => {setQuery(''); setOngoing(false);}}>
       Показать все уроки {level}
     </Button></p>}
-    <small>Тетрадь сохраняет место в этом браузере. На зачёт и порядок основных уроков она не влияет.</small>
+    <small>Занятия в тетради входят в минуты и дни подряд. На зачёт и порядок основных уроков они не влияют.</small>
+  </section>;
+}
+
+type Mistake = ReturnType<typeof workbookMistakes>[number];
+
+/** Tasks from different lessons that went wrong or needed help. A right answer takes them off the list. */
+function Mistakes({mistakes, learning, level, onClose}: {
+  mistakes: Mistake[]; learning: Learning; level: WorkbookLesson['level']; onClose: () => void;
+}) {
+  const [step, setStep] = useState(0);
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const root = useEnter();
+  const top = useRef<HTMLHeadingElement>(null);
+  const sound = useLessonSound('mistakes' + step);
+  const {stop} = sound;
+  const {problem, record} = useJournal(learning);
+  useEffect(() => {
+    focusStep(root.current, top.current);
+    return stop;
+  }, [root, step, stop]);
+  const current = mistakes[step];
+  function mark(value: Mark) {
+    const {lesson, index, round} = current;
+    const before = bookPlace(browserLocalStorage(), learning.accountScope, lesson);
+    const place = savedPlace(learning, lesson);
+    // The lesson may have been started again in another tab. Then the answer only counts as study time.
+    if (place.round === round && index < place.marks.length) {
+      saveBookPlace(browserLocalStorage(), learning.accountScope, lesson, before,
+        {...place, marks: place.marks.with(index, value)});
+    }
+    record({lessonId: lesson.id, round, task: index + 1, mark: value});
+    setMarks([...marks, value]);
+  }
+  return <section ref={root} className="rl-ds rl-wb" data-choice-shortcuts="">
+    <Button onClick={onClose}><ArrowLeft size={17}/>К тетради</Button>
+    <div className="rl-wb-count">{level} · Рабочая тетрадь{current && ' · ' + (step + 1) + ' из ' + mistakes.length}</div>
+    <h1 ref={top} tabIndex={-1}>{current ? 'Разбор ошибок' : 'Ошибки разобраны'}</h1>
+    {current ? <>
+      <ProgressSegments steps={mistakes.map((_, i) => i > step ? 'pending' : i === step ? 'current'
+        : marks[i] === 'help' ? 'done' : marks[i])} />
+      <p>Из урока «{current.lesson.title}»</p>
+      <Question key={current.lesson.tasks[current.index].id} {...{learning, sound, mark}} lesson={current.lesson}
+        task={current.lesson.tasks[current.index]} round={step + 2} next={() => setStep(step + 1)}
+        nextLabel={step + 1 < mistakes.length ? 'Дальше' : 'К итогам'} />
+    </> : <div className="rl-wb-paper">
+      <p>Теперь верно — {marks.filter(mark => mark === 'ok' || mark === 'warn').length} из {mistakes.length}.
+        Остальные задания останутся в списке ошибок.</p>
+      <Button variant="primary" data-enter="" onClick={onClose}>К урокам тетради</Button>
+    </div>}
+    {problem && <p role="alert">{problem}</p>}
+    {sound.message && <p role="status">{sound.message}</p>}
   </section>;
 }
 
 type Stage = 'intro' | 'tasks' | 'talk' | 'summary';
 function Practice({row, following, learning, navigate}: Props & {row: Row; following?: WorkbookLesson}) {
   const {lesson} = row;
-  const [place, setPlace] = useState(() => bookPlace(browserLocalStorage(), learning.accountScope, lesson));
+  const [local] = useState(() => bookPlace(browserLocalStorage(), learning.accountScope, lesson));
+  const [place, setPlace] = useState(() => joinPlace(local, learning.snapshot.workbook?.[lesson.id], lesson));
   const [saved, setSaved] = useState<BookSave>('saved');
-  const lastSaved = useRef(place);
+  const {problem, record} = useJournal(learning);
+  const root = useEnter();
+  const lastSaved = useRef(local);
   const [stage, setStage] = useState<Stage>(place.done ? 'summary' : 'intro');
   const [step, setStep] = useState(place.marks.length);
   const [retry, setRetry] = useState<number[]>();
@@ -158,21 +263,21 @@ function Practice({row, following, learning, navigate}: Props & {row: Row; follo
   const {stop} = sound;
 
   useEffect(() => {
-    top.current?.focus({preventScroll: true});
-    top.current?.scrollIntoView({block: 'nearest'});
+    focusStep(root.current, top.current);
     return stop;
-  }, [stage, step, stop]);
+  }, [root, stage, step, stop]);
 
-  function update(value: BookPlace) {
+  function update(value: BookPlace, entry?: WorkbookPayload) {
     setPlace(value);
     const status = saveBookPlace(browserLocalStorage(), learning.accountScope, lesson, lastSaved.current, value);
     if (status === 'saved') lastSaved.current = value;
     setSaved(status);
+    if (entry && status !== 'conflict') record(entry);
   }
   function mark(value: Mark) {
     const marks = [...place.marks];
     marks[itemIndex] = value;
-    update({...place, marks});
+    update({...place, marks}, {lessonId: lesson.id, round: place.round, task: itemIndex + 1, mark: value});
   }
   function startOver() {
     update(newRound(place));
@@ -192,7 +297,7 @@ function Practice({row, following, learning, navigate}: Props & {row: Row; follo
     else navigate('workbook', lesson.level);
   }
 
-  return <section className="rl-ds rl-wb" data-choice-shortcuts="">
+  return <section ref={root} className="rl-ds rl-wb" data-choice-shortcuts="">
     <div className="rl-wb-tools">
       <Button onClick={() => inPath ? backToPath(navigate, lesson.level) : contents()}>
         <ArrowLeft size={17}/>{inPath ? 'К пути' : 'К тетради'}
@@ -204,6 +309,7 @@ function Practice({row, following, learning, navigate}: Props & {row: Row; follo
       {stage === 'tasks' && (retry ? ' · Повторение' : '') + ' · ' + (step + 1) + ' из ' + total}
     </div>
     <h1 ref={top} tabIndex={-1}>{lesson.title}</h1>
+    {problem && <p role="alert">{problem}</p>}
     {saved === 'unavailable' && <p role="status">Браузер не сохранил место. Можно продолжать, пока эта страница открыта.</p>}
     {saved === 'conflict' && <div role="alert">
       <p>В другой вкладке изменилось место в уроке. Ответы в этой вкладке больше не сохраняются.</p>
@@ -217,12 +323,13 @@ function Practice({row, following, learning, navigate}: Props & {row: Row; follo
         {lesson.examples.map(line => <Phrase key={line.ro} {...{lesson, learning, line}} />)}
       </div>
       <div className="rl-wb-actions">
-        <Button variant="primary" onClick={() => setStage(step >= tasks.length ? 'talk' : 'tasks')}>
+        <Button variant="primary" data-enter="" onClick={() => setStage(step >= tasks.length ? 'talk' : 'tasks')}>
           {step === tasks.length ? 'К разговору' : step ? 'Продолжить с задания ' + (step + 1) : 'Начать урок'}
         </Button>
         <Button onClick={() => navigate('learn', lesson.chapter)}>Открыть основной урок</Button>
       </div>
-      <small>{taskCount(tasks.length)} и разговор. Место сохраняется в этом браузере.</small>
+      <small>{taskCount(tasks.length)} и разговор. {learning.accountScope ? 'Место сохраняется в твоём профиле.'
+        : 'Место сохраняется в этом браузере.'}</small>
     </>}
     {stage === 'tasks' && <>
       <ProgressSegments steps={(retry ?? tasks.map((_, i) => i)).map((i, j) => {
@@ -235,7 +342,7 @@ function Practice({row, following, learning, navigate}: Props & {row: Row; follo
         round={place.round + (retry ? 1 : 0)} nextLabel={step + 1 < total ? 'Дальше' : retry ? 'К итогам' : 'К разговору'} />
     </>}
     {stage === 'talk' && <Conversation {...{lesson, learning}} onFinish={() => {
-      update({...place, done: true, completed: true});
+      update({...place, done: true, completed: true}, {lessonId: lesson.id, round: place.round, done: true});
       setStage('summary');
     }}/>}
     {stage === 'summary' && <>
@@ -253,7 +360,7 @@ function Practice({row, following, learning, navigate}: Props & {row: Row; follo
         </details>
       </div>
       <div className="rl-wb-actions">
-        {following && <Button variant="primary" onClick={() => navigate('workbook', following.id, {replace: true})}>
+        {following && <Button variant="primary" data-enter="" onClick={() => navigate('workbook', following.id, {replace: true})}>
           Следующий урок тетради
         </Button>}
         <Button onClick={contents}>Все уроки тетради</Button>
@@ -275,8 +382,8 @@ function Conversation({lesson, learning, onFinish}: LessonProps & {onFinish: () 
     {shown ? <>
       <p>Один из возможных ответов</p>
       <Phrase {...{lesson, learning}} line={{ro: talk.sample, ru: talk.meaning}} />
-      <Button variant="primary" onClick={onFinish}>Завершить урок</Button>
-    </> : <Button variant="primary" onClick={() => setShown(true)}>Сравнить с примером</Button>}
+      <Button variant="primary" data-enter="" onClick={onFinish}>Завершить урок</Button>
+    </> : <Button variant="primary" data-enter="" onClick={() => setShown(true)}>Сравнить с примером</Button>}
   </div>;
 }
 
@@ -324,20 +431,13 @@ function Question({task, round, lesson, learning, sound, mark, next, nextLabel}:
         <p>{task.promptRu ?? task.ru}</p>
       </>}
       {task.kind === 'gap' ?
-        <div onKeyDown={event => {
-          if (event.key === 'Enter' && event.target instanceof HTMLInputElement && !event.nativeEvent.isComposing) {
-            event.preventDefault();
-            submit();
-          }
-        }}>
-          <TypedAnswer value={value} onChange={setValue} readOnly={!!result} invalid={result === 'bad'} label="Твой ответ" />
-        </div>
+        <TypedAnswer value={value} onChange={setValue} readOnly={!!result} invalid={result === 'bad'} label="Твой ответ" />
       : task.kind === 'order' ?
         <WordBank tokens={options} selectedIndices={picked} onChange={setPicked} checked={!!result}/>
       : <ChoiceOptions options={options} selectedIndex={value ? options.indexOf(value) : null}
           onSelect={index => setValue(options[index])} romanian={task.kind === 'choice'}
           correctIndex={result ? options.indexOf(task.answers[0]) : undefined} />}
-      {!result && <Button variant="primary" disabled={!ready} onClick={submit}>Проверить</Button>}
+      {!result && <Button variant="primary" data-enter="" disabled={!ready} onClick={submit}>Проверить</Button>}
     </div>
     {result && <div ref={feedback} className="rl-wb-paper rl-wb-feedback" data-result={result}
       role="status" tabIndex={-1}>
@@ -345,7 +445,7 @@ function Question({task, round, lesson, learning, sound, mark, next, nextLabel}:
         result === 'warn' ? 'Верно. Обрати внимание на румынские буквы.' : 'Пока не получилось'}</strong>
       <Phrase {...{lesson, learning}} line={task}/>
       <p>{task.why}</p>
-      <Button variant="primary" onClick={next}>{nextLabel}</Button>
+      <Button variant="primary" data-enter="" onClick={next}>{nextLabel}</Button>
     </div>}
     {!result && <details className="rl-wb-hint" onToggle={event => {
       if (event.currentTarget.open) setAssisted(true);

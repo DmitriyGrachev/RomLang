@@ -59,6 +59,7 @@ export function activeMinutes(snapshot: Snapshot, now: number): number {
   } else {
     for (const review of Object.values(snapshot.endingReviews ?? {})) add(review.lastAt);
   }
+  for (const time of snapshot.workbookActivity?.[day] ?? []) if (Number.isFinite(time) && time <= now) times.add(time);
   for (const item of Object.values(snapshot.dialogues ?? {})) if (dialogueActivityKey(item)) add(item.at);
 
   for (const stamps of Object.values(snapshot.dialogueActivity?.[day] ?? {})) {

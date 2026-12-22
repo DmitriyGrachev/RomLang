@@ -69,6 +69,9 @@
           "Noi",
           "punem",
           "masa."
+        ],
+        "alternatives": [
+          "Punem noi masa."
         ]
       },
       {
@@ -205,6 +208,9 @@
           "Unde este",
           "paltonul",
           "meu?"
+        ],
+        "alternatives": [
+          "Paltonul meu unde este?"
         ]
       },
       {

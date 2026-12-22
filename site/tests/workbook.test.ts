@@ -6,7 +6,7 @@ import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
 import {searchWorkbook, workbookRows} from '../lib/course/view-data/workbook.ts';
 import {bookLevels, workbookLevel, workbookChapters, workbookCount} from '../lib/course/workbook-index.ts';
 import {
-  bookPlace, checkWorkbook, loadWorkbook, newRound, saveBookPlace, workbookOptions,
+  bookPlace, checkWorkbook, joinPlace, loadWorkbook, newRound, plainPhrase, saveBookPlace, workbookMistakes, workbookNames, workbookOptions, workbookTiles,
   type BookPlace,
 } from '../lib/course/workbook.ts';
 import {chapterRows, pathCaption, pathGroups, type PathChapter} from '../lib/course/view-data/path.ts';
@@ -123,14 +123,15 @@ test('each exercise has an original phrase, a reachable key and feedback', () =>
     if (task.kind === 'order') {
       assert.equal(task.tiles.join(' '), task.ro, task.id);
       for (const key of [task.ro, ...(task.alternatives ?? [])]) {
-        assert.ok(canArrange(task.tiles, key), task.id + ' ' + key);
+        assert.ok(canArrange(workbookTiles(task), plainPhrase(key)), task.id + ' ' + key);
         assert.equal(checkWorkbook(task, key), 'ok');
+        assert.equal(checkWorkbook(task, plainPhrase(key)), 'ok');
         assert.equal(checkWorkbook(task, key, true), 'help');
       }
       for (let round = 1; round <= 10; round++) {
         const tiles = workbookOptions(task, round);
         assert.equal(checkWorkbook(task, tiles.join(' ')), 'bad', task.id);
-        assert.deepEqual(tiles.sort(), [...task.tiles].sort());
+        assert.deepEqual(tiles.sort(), workbookTiles(task).sort());
       }
     } else if (task.kind === 'gap') {
       assert.deepEqual(options, []);
@@ -222,4 +223,50 @@ test('invalid bookmarks, inaccessible storage and read errors cannot break a les
     JSON.stringify({...empty, marks: Array(50).fill('ok')}), JSON.stringify({...empty, done: true, completed: true})]) {
     assert.deepEqual(bookPlace({...store, getItem: () => raw}, null, lesson), empty);
   }
+});
+
+test('tiles do not show where the phrase starts and ends', () => {
+  const order = tasks.filter(task => task.kind === 'order');
+  assert.equal(order.length, 292);
+  // Names are the only words that also have a capital letter inside a sentence.
+  const inside = new Set(tasks.flatMap(({ro}) => [...ro.matchAll(/(?<![.!?„”"] ?)\s(\p{Lu}\p{Ll}+)/gu)].map(match => match[1])));
+  for (const task of order) {
+    const tiles = workbookTiles(task);
+    const word = /^\p{L}+/u.exec(task.ro)![0];
+    assert.equal(workbookNames.has(word), /^\p{Lu}/u.test(tiles[0]), task.id);
+    if (inside.has(word)) assert.ok(workbookNames.has(word), task.id + ' ' + word);
+    assert.doesNotMatch(tiles.at(-1)!, /[.!?…]$/u, task.id);
+    assert.equal(new Set([task.ro, ...task.alternatives ?? []]).size, 1 + (task.alternatives?.length ?? 0), task.id);
+    for (const key of task.alternatives ?? []) assert.equal(/[.!?]+$/.exec(key)![0], /[.!?]+$/.exec(task.ro)![0], key);
+  }
+  const water = find('wb-a0-19.practice.3');
+  assert.equal(checkWorkbook(water, 'în bucătărie nu avem apă rece'), 'ok');
+  assert.equal(checkWorkbook(water, 'apă rece în bucătărie nu avem'), 'bad');
+});
+
+test('the journal continues a lesson on another device and never erases marks of this browser', () => {
+  const lesson = lessons.find(item => item.id === 'wb-hello')!;
+  const at = '2026-12-22T10:00:00.000Z';
+  const empty = newRound();
+  assert.equal(joinPlace(empty, undefined, lesson), empty);
+  const record = {round: 1, marks: {1: 'ok', 2: 'bad'} as const, done: false, at};
+  assert.deepEqual(joinPlace(empty, record, lesson), {...empty, marks: ['ok', 'bad']});
+  const local: BookPlace = {...empty, marks: ['ok', 'ok', 'warn']};
+  assert.deepEqual(joinPlace(local, record, lesson).marks, ['ok', 'bad', 'warn']);
+  assert.deepEqual(joinPlace(empty, {...record, marks: {2: 'ok'}}, lesson).marks, []);
+  const marks = Object.fromEntries(lesson.tasks.map((_, i) => [i + 1, 'ok' as const]));
+  const done = joinPlace(empty, {...record, marks, done: true, completedAt: at}, lesson);
+  assert.ok(done.done && done.completed && done.marks.length === lesson.tasks.length);
+  // A new round started here is ahead of the journal; one started elsewhere is ahead of this browser.
+  const next = newRound(done);
+  assert.deepEqual(joinPlace({...next, completed: false}, {...record, completedAt: at}, lesson), next);
+  assert.deepEqual(joinPlace(done, {...record, round: 2, marks: {}}, lesson), next);
+});
+
+test('the list of mistakes keeps the round each mark belongs to', () => {
+  const [first, second] = lessons;
+  const place = (marks: BookPlace['marks'], round = 1): BookPlace => ({...newRound(), round, marks});
+  assert.deepEqual(workbookMistakes([
+    {lesson: first, place: place(['ok', 'bad', 'warn', 'help'])}, {lesson: second, place: place(['bad'], 3)},
+  ]), [{lesson: first, index: 1, round: 1}, {lesson: first, index: 3, round: 1}, {lesson: second, index: 0, round: 3}]);
 });

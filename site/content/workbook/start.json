@@ -398,7 +398,10 @@
           "la metrou?"
         ],
         "alternatives": [
-          "Deci la cinci ne vedem la metrou?"
+          "Deci la cinci ne vedem la metrou?",
+          "Deci ne vedem la metrou la cinci?",
+          "Deci la metrou ne vedem la cinci?",
+          "Ne vedem deci la cinci la metrou?"
         ]
       },
       {

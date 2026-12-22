@@ -4,8 +4,9 @@ import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
-import {bucharestDay, dailyEventKey, dailyRetentionStart, dialogueActivityKey} from './daily-event.ts';
+import {bucharestDay, DAILY_MINUTES, dailyEventKey, dailyRetentionStart, dialogueActivityKey} from './daily-event.ts';
 import {dialoguePayload} from './dialogue-ids.ts';
+import {applyWorkbook, workbookPayload} from './workbook-record.ts';
 import {followsExpiredTimer, MAX_CLOCK_SKEW} from './learning-event.ts';
 import {GRADING_RULES} from './grading-rules.ts';
 import {hasPhraseHelp,recordPhraseExposure,scheduleWordPractice,wordReviewKey} from './word-memory.ts';
@@ -186,6 +187,9 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
  case 'dialogue':
   q = dialoguePayload(p);
   break;
+ case 'workbook':
+  q = workbookPayload(p);
+  break;
  case 'preference':{
   if (p.route !== undefined || p.dailyMinutes !== undefined) {
    const allowed = ['minutes', 'level', 'dailyTarget', 'route', 'dailyMinutes', 'courseVersion'];
@@ -201,10 +205,9 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
    q.route = p.route;
   }
   if (p.dailyMinutes !== undefined) {
-   if (typeof p.dailyMinutes !== 'number' || ![5, 10, 20, 30].includes(p.dailyMinutes)) {
-    throw new Error('Выбери 5, 10, 20 или 30 минут в день');
-   }
-   q.dailyMinutes = p.dailyMinutes;
+   const dailyMinutes = DAILY_MINUTES.find(value => value === p.dailyMinutes);
+   if (!dailyMinutes) throw new Error('Выбери от 5 до 90 минут в день');
+   q.dailyMinutes = dailyMinutes;
   }
   break;
  }
@@ -276,32 +279,36 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
   for (const item of Object.values(s.dialogues ?? {})) recordDialogueTime(item);
  }
  // Keep retries independently of the card's latest scheduling state.
- const endingDays = new Set(Object.keys(s.endingActivity ?? {}).filter(day => s.endingActivity![day].length));
- const endingBoundary = (day: string) => {
-  const start = dailyRetentionStart(day);
-  return start ? Date.parse(start) : -Infinity;
- };
- let endingStart = Math.max(-Infinity, ...Array.from(endingDays, endingBoundary));
- function recordEndingTime(at: string) {
-  const day = bucharestDay(at);
-  if (!day) return;
-  const days = s.endingActivity ??= {};
-  const times = days[day] ??= [];
-  if (!endingDays.has(day)) {
-   if (Date.parse(day) < endingStart) return;
-   const start = endingBoundary(day);
-   if (start > endingStart) {
-    endingStart = start;
-    for (const old of endingDays) {
-     if (Date.parse(old) < endingStart) {
-      days[old] = [];
-      endingDays.delete(old);
+ const recordEndingTime = timeRecorder('endingActivity');
+ const recordWorkbookTime = timeRecorder('workbookActivity');
+ function timeRecorder(field: 'endingActivity' | 'workbookActivity') {
+  const timed = new Set(Object.keys(s[field] ?? {}).filter(day => s[field]![day].length));
+  const boundary = (day: string) => {
+   const start = dailyRetentionStart(day);
+   return start ? Date.parse(start) : -Infinity;
+  };
+  let first = Math.max(-Infinity, ...Array.from(timed, boundary));
+  return (at: string) => {
+   const day = bucharestDay(at);
+   if (!day) return;
+   const days = s[field] ??= {};
+   const times = days[day] ??= [];
+   if (!timed.has(day)) {
+    if (Date.parse(day) < first) return;
+    const start = boundary(day);
+    if (start > first) {
+     first = start;
+     for (const old of timed) {
+      if (Date.parse(old) < first) {
+       days[old] = [];
+       timed.delete(old);
+      }
      }
     }
+    timed.add(day);
    }
-   endingDays.add(day);
-  }
-  times.push(Date.parse(at));
+   times.push(Date.parse(at));
+  };
  }
  if (!s.endingActivity) {
   for (const review of Object.values(s.endingReviews)) recordEndingTime(review.lastAt);
@@ -401,6 +408,13 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
    completedAt = e.at;
   }
   s.dialogues[entry.dialogueId] = completedAt ? {...latest, completedAt} : latest;
+  break;
+ }
+ case 'workbook': {
+  const entry = workbookPayload(p);
+  recordWorkbookTime(e.at);
+  const lessons = s.workbook ??= {};
+  lessons[entry.lessonId] = applyWorkbook(lessons[entry.lessonId], entry, e.at);
   break;
  }
  case 'preference':s.preferences={...s.preferences,...p} as Snapshot['preferences'];break;

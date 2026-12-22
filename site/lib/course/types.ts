@@ -1,6 +1,8 @@
 import type {StudyEvidence} from './deep-types.ts';
 import type {ExamSession} from './exam-types.ts';
 import type {LexLevel, LexTheme} from './lexicon.ts';
+import type {DailyMinutes} from './daily-event.ts';
+import type {WorkbookRecord} from './workbook-record.ts';
 export type Level = 'A1'|'A2'|'B1'|'B2';
 export type Example = {ro:string;ru:string};
 export type ExerciseItem = {id:string;type:'choice'|'gap'|'order'|'read';prompt:string;answers:string[];strictSpelling?:boolean;choices?:string[];tokens?:string[];text?:string;explanation:string;hint:string;tag:string;skill:'grammar'|'reading'|'listening'};
@@ -36,7 +38,7 @@ export type DialoguePayload = {
   ok: boolean;
 };
 
-export type LearningEvent = {id:string;type:'dialogue'|'study'|'exam'|'attempt'|'assist'|'draft'|'cursor'|'finish'|'word'|'wordReview'|'endingReview'|'note'|'preference'|'production'|'mission'|'realLife'|'report'|'customCard'|'writing'|'checkpointExposure'|'wordExposure';at:string;payload:Record<string,unknown>};
+export type LearningEvent = {id:string;type:'workbook'|'dialogue'|'study'|'exam'|'attempt'|'assist'|'draft'|'cursor'|'finish'|'word'|'wordReview'|'endingReview'|'note'|'preference'|'production'|'mission'|'realLife'|'report'|'customCard'|'writing'|'checkpointExposure'|'wordExposure';at:string;payload:Record<string,unknown>};
 export type Attempt = {exerciseId:string;answer:string;correct:boolean;spelling:boolean;assisted:boolean;at:string;tag:string;skill:string};
 export type Snapshot = {
   dialogues?: Record<string, DialoguePayload & {at: string; completedAt?: string}>;
@@ -44,7 +46,11 @@ export type Snapshot = {
   dialogueActivity?: Record<string, Record<string, number[]>>;
   // Answer times by Bucharest day. Older days retain only their date.
   endingActivity?: Record<string, number[]>;
-  exams:Record<string,ExamSession>;study:StudyEvidence[];checkpointExposures:Record<string,string>;wordExposures:Record<string,number>;customCards:Record<string,CustomCard>;writing:Record<string,WritingRecord>;events:LearningEvent[];attempts:Record<string,Attempt[]>;wordAttempts:Record<string,WordAttempt[]>;wordReviews:Record<string,WordReviewState>;endingReviews:Record<string,WordReviewState & {lastHelpAt?:number}>;drafts:Record<string,string>;cursors:Record<string,number>;productions:Record<string,{text:string;criteria:number[];modelViewed:boolean;spoken?:boolean}>;completed:Record<string,string>;savedWords:string[];wordContexts:Record<string,{ro:string;ru:string}>;notes:Record<string,string>;preferences:{minutes:60|75|90;level:Level;dailyTarget?:5|10|15;route?:'fast'|'full';dailyMinutes?:5|10|20|30};missions:Record<string,{at:string;good:number;total:number;variant:number;mode?:string;assisted?:boolean}>;realLife:Record<string,string>;xp:number;assistance:Record<string,boolean>;reviews:Record<string,{due:string;streak:number}>};
+  /** Workbook lessons by ID. They never count towards mastery. */
+  workbook?: Record<string, WorkbookRecord>;
+  // The same compact form as endingActivity.
+  workbookActivity?: Record<string, number[]>;
+  exams:Record<string,ExamSession>;study:StudyEvidence[];checkpointExposures:Record<string,string>;wordExposures:Record<string,number>;customCards:Record<string,CustomCard>;writing:Record<string,WritingRecord>;events:LearningEvent[];attempts:Record<string,Attempt[]>;wordAttempts:Record<string,WordAttempt[]>;wordReviews:Record<string,WordReviewState>;endingReviews:Record<string,WordReviewState & {lastHelpAt?:number}>;drafts:Record<string,string>;cursors:Record<string,number>;productions:Record<string,{text:string;criteria:number[];modelViewed:boolean;spoken?:boolean}>;completed:Record<string,string>;savedWords:string[];wordContexts:Record<string,{ro:string;ru:string}>;notes:Record<string,string>;preferences:{minutes:60|75|90;level:Level;dailyTarget?:5|10|15;route?:'fast'|'full';dailyMinutes?:DailyMinutes};missions:Record<string,{at:string;good:number;total:number;variant:number;mode?:string;assisted?:boolean}>;realLife:Record<string,string>;xp:number;assistance:Record<string,boolean>;reviews:Record<string,{due:string;streak:number}>};
 export type TheorySupplement={lessonId:string;title:string;sections:{title:string;body:string[];examples:Example[]}[];pitfalls:{wrong:string;right:string;why:string}[];decisionGuide:string[];sheetRows:string[][];sources:{title:string;url:string}[]};
 export type LessonAudit={lessonId:string;status:'reviewed'|'expanded';findings:string;coverage:string[]};
 export type LifeUnit={id:string;level:Level;domain:string;title:string;anchorLessonId:string;prerequisites:string[];goal:string;fictionNote:string;theory:{brief?:{core:string;examples:Example[]};core:string;detail:string[];comparison:string;examples:Example[];mistakes:{wrong:string;right:string;why:string}[];sheet:Lesson['sheet']};words:Example[];phrases:Example[];dialogues?:{title:string;turns:(Example&{speaker:string})[]}[];exercises:ExerciseItem[];transfer:Production};

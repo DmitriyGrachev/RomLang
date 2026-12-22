@@ -7,7 +7,7 @@ import {newLearningEvent} from './learning-event.ts';
 import {examRemaining} from './exam-engine.ts';
 import {validateIncomingEvent} from './learning-errors.ts';
 
-export type SyncState={snapshot:Snapshot;hasSnapshot:boolean;hasServerSnapshot?:boolean;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
+export type SyncState={snapshot:Snapshot;hasSnapshot:boolean;hasServerSnapshot?:boolean;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;pendingWorkbook?:number;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={importBatch?:(events:LearningEvent[])=>Promise<unknown>;load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;
@@ -43,7 +43,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   } catch {recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,hasServerSnapshot,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,hasServerSnapshot,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),pendingWorkbook:pending.filter(event=>event.type==='workbook').length,recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;

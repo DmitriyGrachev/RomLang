@@ -59,6 +59,10 @@
           "să plătesc",
           "cu cardul",
           "aici?"
+        ],
+        "alternatives": [
+          "Pot să plătesc aici cu cardul?",
+          "Aici pot să plătesc cu cardul?"
         ]
       },
       {
@@ -182,6 +186,9 @@
           "Cât",
           "am de plată",
           "în total?"
+        ],
+        "alternatives": [
+          "În total cât am de plată?"
         ]
       },
       {
@@ -509,6 +516,10 @@
           "acesta",
           "oprește",
           "la spital?"
+        ],
+        "alternatives": [
+          "Oprește autobuzul acesta la spital?",
+          "La spital oprește autobuzul acesta?"
         ]
       },
       {
@@ -633,6 +644,10 @@
           "să cumpăr",
           "siropul",
           "fără rețetă?"
+        ],
+        "alternatives": [
+          "Pot să cumpăr fără rețetă siropul?",
+          "Fără rețetă pot să cumpăr siropul?"
         ]
       },
       {
@@ -734,6 +749,11 @@
           "Nu avem",
           "apă rece",
           "în bucătărie."
+        ],
+        "alternatives": [
+          "În bucătărie nu avem apă rece.",
+          "Nu avem în bucătărie apă rece.",
+          "Apă rece nu avem în bucătărie."
         ]
       },
       {
@@ -847,6 +867,9 @@
           "trimiteți",
           "adresa",
           "printr-un mesaj?"
+        ],
+        "alternatives": [
+          "Îmi trimiteți printr-un mesaj adresa?"
         ]
       },
       {
@@ -959,6 +982,10 @@
           "Mircea",
           "este",
           "acasă?"
+        ],
+        "alternatives": [
+          "Este Mircea acasă?",
+          "Este acasă Mircea?"
         ]
       },
       {
@@ -1184,6 +1211,10 @@
           "Mâine",
           "iau",
           "două pere."
+        ],
+        "alternatives": [
+          "Iau mâine două pere.",
+          "Iau două pere mâine."
         ]
       },
       {
@@ -1296,6 +1327,10 @@
           "Acum",
           "sunt",
           "la lift."
+        ],
+        "alternatives": [
+          "Sunt acum la lift.",
+          "Sunt la lift acum."
         ]
       },
       {
@@ -1532,6 +1567,10 @@
           "Avem",
           "doi copii",
           "în grupă."
+        ],
+        "alternatives": [
+          "În grupă avem doi copii.",
+          "Avem în grupă doi copii."
         ]
       },
       {
@@ -1746,6 +1785,10 @@
           "În ghiozdan",
           "am",
           "două caiete."
+        ],
+        "alternatives": [
+          "Am două caiete în ghiozdan.",
+          "Am în ghiozdan două caiete."
         ]
       },
       {

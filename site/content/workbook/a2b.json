@@ -69,6 +69,9 @@
           "Mai avem",
           "vreo cutie",
           "goală?"
+        ],
+        "alternatives": [
+          "Vreo cutie goală mai avem?"
         ]
       },
       {
@@ -204,6 +207,9 @@
           "De la",
           "ieșire",
           "mergi drept."
+        ],
+        "alternatives": [
+          "Mergi drept de la ieșire."
         ]
       },
       {
@@ -339,6 +345,10 @@
           "De sus",
           "se vede",
           "cetatea de lângă râu."
+        ],
+        "alternatives": [
+          "Cetatea de lângă râu se vede de sus.",
+          "Se vede de sus cetatea de lângă râu."
         ]
       },
       {
@@ -393,6 +403,9 @@
           "E nevoie",
           "de cel puțin",
           "trei persoane?"
+        ],
+        "alternatives": [
+          "De cel puțin trei persoane e nevoie?"
         ]
       }
     ],
@@ -528,6 +541,11 @@
           "Ai vorbit",
           "cu proprietarul",
           "despre reparație?"
+        ],
+        "alternatives": [
+          "Ai vorbit despre reparație cu proprietarul?",
+          "Cu proprietarul ai vorbit despre reparație?",
+          "Despre reparație ai vorbit cu proprietarul?"
         ]
       }
     ],
@@ -610,6 +628,9 @@
           "pe care",
           "l-am pierdut",
           "era maro."
+        ],
+        "alternatives": [
+          "Era maro portofelul pe care l-am pierdut."
         ]
       },
       {
@@ -664,6 +685,9 @@
           "Cureaua",
           "care atârnă",
           "e roșie."
+        ],
+        "alternatives": [
+          "E roșie cureaua care atârnă."
         ]
       }
     ],
@@ -799,6 +823,9 @@
           "Iau cheia",
           "când trec",
           "pe la studio."
+        ],
+        "alternatives": [
+          "Când trec pe la studio iau cheia."
         ]
       }
     ],
@@ -935,6 +962,9 @@
           "Apoi am dus",
           "coșul gol",
           "înapoi acasă."
+        ],
+        "alternatives": [
+          "Apoi am dus înapoi acasă coșul gol."
         ]
       }
     ],
@@ -1016,6 +1046,9 @@
           "Cablul negru",
           "e mai lung",
           "decât cel alb."
+        ],
+        "alternatives": [
+          "E mai lung cablul negru decât cel alb."
         ]
       },
       {
@@ -1070,6 +1103,9 @@
           "Lumina asta",
           "e prea",
           "puternică pentru mine."
+        ],
+        "alternatives": [
+          "E prea puternică pentru mine lumina asta."
         ]
       }
     ],
@@ -1151,6 +1187,9 @@
           "De când",
           "lucrați",
           "la costumul meu?"
+        ],
+        "alternatives": [
+          "La costumul meu de când lucrați?"
         ]
       },
       {
@@ -1421,6 +1460,9 @@
           "Ține-mi",
           "pumnii",
           "pentru mâine!"
+        ],
+        "alternatives": [
+          "Pentru mâine ține-mi pumnii!"
         ]
       },
       {
@@ -1476,6 +1518,10 @@
           "pentru că",
           "n-am mai cântat",
           "pe scenă."
+        ],
+        "alternatives": [
+          "Am emoții pentru că pe scenă n-am mai cântat.",
+          "Pentru că n-am mai cântat pe scenă am emoții."
         ]
       }
     ],
@@ -1557,6 +1603,10 @@
           "Am încercat",
           "de două ori",
           "să pornesc programul."
+        ],
+        "alternatives": [
+          "De două ori am încercat să pornesc programul.",
+          "Am încercat să pornesc programul de două ori."
         ]
       },
       {
@@ -1828,6 +1878,9 @@
           "De când",
           "vă dor",
           "călcâiele?"
+        ],
+        "alternatives": [
+          "Călcâiele de când vă dor?"
         ]
       },
       {
@@ -1963,6 +2016,9 @@
           "În contul meu",
           "apare mesajul",
           "„Lipsește fotografia”."
+        ],
+        "alternatives": [
+          "Apare mesajul „Lipsește fotografia” în contul meu."
         ]
       },
       {
@@ -2152,6 +2208,10 @@
           "Am nevoie",
           "de un cod",
           "ca să ridic coletul?"
+        ],
+        "alternatives": [
+          "Ca să ridic coletul am nevoie de un cod?",
+          "De un cod am nevoie ca să ridic coletul?"
         ]
       }
     ],

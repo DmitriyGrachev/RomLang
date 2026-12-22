@@ -38,7 +38,7 @@ test('old snapshots stay identical and preference patches preserve other setting
   assert.throws(() => check({...old, payload: {route: 'full', audio: 'extra'}}));
   assert.throws(() => check({...old, payload: {dailyMinutes: 5, level: ['A1']}}));
   for (const route of ['fast', 'full']) {
-    for (const dailyMinutes of [5, 10, 20, 30]) {
+    for (const dailyMinutes of [5, 10, 20, 30, 45, 60, 90]) {
       const events = [check({...old, id: 'route', payload: {route}}),
         check({...old, id: 'time', payload: {dailyMinutes}}), prior];
       assert.deepEqual(reduceEvents(events, catalog).preferences, {...preferences, route, dailyMinutes});

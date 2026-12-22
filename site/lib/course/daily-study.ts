@@ -6,18 +6,15 @@ import {nextStudyReview,objectiveProgress,studyReviewMode} from './deep-progress
 import {requiredPath} from './learner-path.ts';
 import {chapterLearningState,type StudyProgressChapter} from './study-navigation.ts';
 import type {LearningEnvelope} from './learning-state.ts';
-import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay, studyActivityKey, wordActivityKey, type ActivityKey} from './daily-event.ts';
+import {bucharestDay, DAILY_MINUTES, dailyEventKey, dailyRetentionStart, shiftCalendarDay, studyActivityKey, wordActivityKey, type ActivityKey, type DailyMinutes} from './daily-event.ts';
 
-export {bucharestDay, dailyEventKey, dailyRetentionStart, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
+export {bucharestDay, DAILY_MINUTES, dailyEventKey, dailyRetentionStart, DAILY_STUDY_TIME_ZONE, shiftCalendarDay, type DailyMinutes} from './daily-event.ts';
 
 export const DAILY_TARGETS=[5,10,15] as const;
 export type DailyTarget=typeof DAILY_TARGETS[number];
-export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number;dialogues?:number};
+export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number;dialogues?:number;workbook?:number};
 export type DailyActivity={today:ActivityDay;week:ActivityDay[];streak:number;activeDaysThisWeek:number};
-type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'|'dialogues'|'dialogueActivity'>>;
-
-export const DAILY_MINUTES = [5, 10, 20, 30] as const;
-export type DailyMinutes = typeof DAILY_MINUTES[number];
+type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'|'dialogues'|'dialogueActivity'|'workbookActivity'>>;
 
 export function dailyMinuteTarget(preferences?: {dailyMinutes?: unknown; minutes?: unknown}): DailyMinutes {
   return DAILY_MINUTES.find(value => value === preferences?.dailyMinutes) ?? 10;
@@ -50,7 +47,7 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  const today=bucharestDay(now);
  if(!today)throw new RangeError('Некорректная дата занятия');
  const todayTime=Date.parse(today);
- type Bucket={deep:Set<string>;legacy:Set<string>;words:Set<string>;endings:Set<string>;dialogues:Set<string>};
+ type Bucket={deep:Set<string>;legacy:Set<string>;words:Set<string>;endings:Set<string>;dialogues:Set<string>;workbook:Set<string>};
  const days=new Map<string,Bucket>();
  const dates=new Map<string,string|undefined>();
  const add=(at:string,kind:keyof Bucket,key:string)=>{
@@ -61,7 +58,7 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  const addDay=(day:string|undefined,kind:keyof Bucket,key:string)=>{
   if(!day||Date.parse(day)>todayTime)return;
   let bucket=days.get(day);
-  if(!bucket){bucket={deep:new Set(),legacy:new Set(),words:new Set(),endings:new Set(),dialogues:new Set()};days.set(day,bucket)}
+  if(!bucket){bucket={deep:new Set(),legacy:new Set(),words:new Set(),endings:new Set(),dialogues:new Set(),workbook:new Set()};days.set(day,bucket)}
   bucket[kind].add(key);
  };
  const addKey = (at: string, key: ActivityKey | undefined) => {
@@ -75,7 +72,7 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
    if(Date.parse(day)>todayTime)continue;
    // Timed steps are merged below so future answers do not count yet.
    const dialogues = bucket.dialogues?.filter(key => !snapshot.dialogueActivity?.[day]?.[key]);
-   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings),dialogues:new Set(dialogues)});
+   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings),dialogues:new Set(dialogues),workbook:new Set(bucket.workbook)});
   }
  }else{
   for (const event of snapshot.events ?? []) if (event.type !== 'dialogue') addKey(event.at, dailyEventKey(event));
@@ -106,7 +103,9 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
   const deep=bucket?.deep.size??0;const legacy=bucket?.legacy.size??0;const words=bucket?.words.size??0;
   const endings=bucket?.endings.size??0;
   const dialogues=bucket?.dialogues.size??0;
-  return {date,total:deep+legacy+words+endings+dialogues,deep,legacy,words,endings,...(dialogues ? {dialogues} : {})};
+  const workbook=bucket?.workbook.size??0;
+  return {date,total:deep+legacy+words+endings+dialogues+workbook,deep,legacy,words,endings,
+   ...(dialogues ? {dialogues} : {}),...(workbook ? {workbook} : {})};
  };
  const todayActivity=activityFor(today);
  const week=Array.from({length:7},(_,index)=>shiftCalendarDay(today,index-6))

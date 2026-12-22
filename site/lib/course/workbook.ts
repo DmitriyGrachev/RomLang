@@ -2,6 +2,8 @@ import type {StudyLevel} from './deep-types.ts';
 import {gradeDeepAnswer} from './deep-grading.ts';
 import {orderedOptions, orderedTokens} from './exercise-order.ts';
 import {workbookChapters} from './workbook-index.ts';
+import {workbookMarks, type Mark, type WorkbookRecord} from './workbook-record.ts';
+export type {Mark};
 export type Line = {ro: string; ru: string};
 type Prompt = Line & {ask: string; why: string; promptRu?: string} & (
   | {kind: 'choice'; text: string; options: string[]; answers: string[]}
@@ -62,15 +64,35 @@ export async function loadWorkbook(level: StudyLevel): Promise<WorkbookLesson[]>
   });
 }
 
+/** People keep their capital letter anywhere in the phrase. */
+export const workbookNames = new Set(['Ana', 'Dan', 'Dana', 'Irina', 'Mara', 'Mircea', 'Paul']);
+
+/** The first capital letter and the final mark would show where the phrase starts and ends. */
+export function plainPhrase(phrase: string) {
+  return plainStart(plainEnd(phrase));
+}
+const plainEnd = (text: string) => text.replace(/[.!?…]+$/u, '');
+const plainStart = (text: string) => workbookNames.has(/^\p{L}+/u.exec(text)?.[0] ?? '')
+  ? text : text.charAt(0).toLocaleLowerCase('ro') + text.slice(1);
+
+type OrderTask = Extract<WorkbookTask, {kind: 'order'}>;
+const phraseKeys = (task: OrderTask) => [task.ro, ...task.alternatives ?? []].map(plainPhrase);
+
+export function workbookTiles({tiles}: Pick<OrderTask, 'tiles'>) {
+  return tiles.map((tile, i) => i === 0 ? plainStart(tile) : i === tiles.length - 1 ? plainEnd(tile) : tile);
+}
+
 export function workbookOptions(task: WorkbookTask, round: number) {
   const seed = task.id + ':' + round;
   if (task.kind === 'order') {
-    return orderedTokens({tokens: task.tiles, answers: [task.ro, ...task.alternatives ?? []]}, seed);
+    const item = {tokens: workbookTiles(task), answers: phraseKeys(task)};
+    let tokens = orderedTokens(item, seed);
+    // With several accepted orders of three tiles, one shuffle may only reach correct ones.
+    for (let i = 1; i < 24 && checkWorkbook(task, tokens.join(' ')) !== 'bad'; i++) tokens = orderedTokens(item, seed + ':' + i);
+    return tokens;
   }
   return task.kind === 'gap' ? [] : orderedOptions(task.options, seed);
 }
-
-export type Mark = 'ok' | 'bad' | 'warn' | 'help';
 
 export function checkWorkbook(task: WorkbookTask, value: string, assisted = false): Mark {
   if (task.kind === 'gap') {
@@ -79,8 +101,8 @@ export function checkWorkbook(task: WorkbookTask, value: string, assisted = fals
     if (status !== 'correct') return 'bad';
     return assisted ? 'help' : 'ok';
   }
-  const keys = task.kind === 'order' ? [task.ro, ...task.alternatives ?? []] : task.answers;
-  if (!keys.includes(value)) return 'bad';
+  const correct = task.kind === 'order' ? phraseKeys(task).includes(plainPhrase(value)) : task.answers.includes(value);
+  if (!correct) return 'bad';
   return assisted ? 'help' : 'ok';
 }
 
@@ -99,7 +121,7 @@ function parsePlace(raw: string | null, lesson: WorkbookLesson): BookPlace {
       const item = JSON.parse(raw);
       if (Number.isSafeInteger(item?.round) && item.round > 0 &&
           Array.isArray(item.marks) && item.marks.length <= lesson.tasks.length &&
-          item.marks.every((mark: unknown) => ['ok','bad','warn','help'].some(m => m === mark)) &&
+          item.marks.every((mark: unknown) => workbookMarks.some(known => known === mark)) &&
           typeof item.completed === 'boolean' && typeof item.done === 'boolean' &&
           (!item.done || (item.completed && item.marks.length === lesson.tasks.length))) return item;
     }
@@ -113,6 +135,28 @@ export function bookPlace(storage: BookStorage, scope: string | null, lesson: Wo
   } catch {
     return newRound();
   }
+}
+
+/** Put together the bookmark of this browser and the journal, which other devices share. */
+export function joinPlace(local: BookPlace, record: WorkbookRecord | undefined, lesson: Pick<WorkbookLesson, 'tasks'>): BookPlace {
+  if (!record || local.round > record.round) {
+    return local.completed || !record?.completedAt ? local : {...local, completed: true};
+  }
+  const same = local.round === record.round ? local : undefined;
+  const marks: Mark[] = [];
+  for (let i = 0; i < lesson.tasks.length; i++) {
+    const mark = record.marks[i + 1] ?? same?.marks[i];
+    if (!mark) break;
+    marks.push(mark);
+  }
+  const done = marks.length === lesson.tasks.length && (record.done || !!same?.done);
+  return {round: record.round, marks, done, completed: done || local.completed || !!record.completedAt};
+}
+
+/** Tasks answered wrongly or with help, in the order of the lessons. The round tells whether a mark is still current. */
+export function workbookMistakes<Lesson extends WorkbookLesson>(entries: readonly {lesson: Lesson; place: BookPlace}[]) {
+  return entries.flatMap(({lesson, place}) => place.marks.flatMap((mark, index) =>
+    mark === 'bad' || mark === 'help' ? [{lesson, index, round: place.round}] : []));
 }
 
 export type BookSave = 'saved' | 'unavailable' | 'conflict';
