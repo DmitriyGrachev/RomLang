@@ -698,7 +698,7 @@
       {
         "id": "masculine",
         "label": "Мужское/среднее единственное",
-        "caption": "El mi l-a dat: mie, contractul.",
+        "caption": "Contractul? El mi l-a dat mie.",
         "nodes": [
           {
             "id": "receiver",

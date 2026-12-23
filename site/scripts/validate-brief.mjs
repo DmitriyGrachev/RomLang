@@ -1,5 +1,5 @@
 // Короткая теория уроков (поле brief). Из site/:
-//   node --experimental-strip-types scripts/validate-brief.mjs              все главы A1 должны быть готовы
+//   node --experimental-strip-types scripts/validate-brief.mjs              все главы A1–B2 должны быть готовы
 //   node --experimental-strip-types scripts/validate-brief.mjs --partial    главы без brief — только предупреждение
 // Пределы сверху, а не снизу: проверка не даёт теории в уроке снова разрастись.
 import {resolve} from 'node:path';
@@ -14,8 +14,18 @@ export const LIMITS = {
 };
 // Настоящее время и частые глаголы: в главе 25 и 22 задания, таблиц больше.
 export const LARGE = {screens: [3, 9], chapterWords: 280};
-export const largeChapters = new Set(['G.A1.10', 'G.A1.11', ...shortA2]);
-export const requiredLevels = ['A1'];
+export const largeChapters = new Set(['G.A1.10', 'G.A1.11']);
+// Дальше по курсу в главе больше целей и заданий, а ученик уже читает длиннее.
+export const LEVEL_LIMITS = {
+  A2: LARGE,
+  B1: {screens: [4, 10], chapterWords: 360, screenWords: 65, sentenceWords: 14, noteWords: 10, whyWords: 14},
+  B2: {screens: [4, 11], chapterWords: 420, screenWords: 70, textSentences: 3, sentenceWords: 15, noteWords: 11, whyWords: 15},
+};
+export const requiredLevels = ['A1', 'A2', 'B1', 'B2'];
+
+export function limitsFor({id, level}) {
+  return {...LIMITS, ...LEVEL_LIMITS[level], ...largeChapters.has(id) && LARGE};
+}
 
 // Слова, которых не должно быть на экране урока. Справа — чем заменить.
 export const BANNED = [
@@ -28,6 +38,9 @@ export const BANNED = [
   [/данн(?:ый|ая|ое|ые|ого|ой|ых|ом|ым|ую)(?!\p{L})|следует|необходимо|таким образом|в зависимости|соответству/iu, 'убрать'],
   [/то есть|обрати(?:те)? внимание|важно понимать|в этой главе/iu, 'убрать'],
 ];
+
+// На B1–B2 это обычные слова тем: письмо адресату, данные отчёта, a face — инфинитив.
+const allowedB = /инфинитив|адресат|данн(?:ые|ых|ым|ыми)(?!\p{L})/giu;
 
 const cyrillic = /\p{Script=Cyrillic}/u;
 const badMarks = /[şţŞŢ]/u;
@@ -77,7 +90,8 @@ function completedAnswers({answers, prompt, context}) {
  */
 export function briefIssues(chapter, steps, retired = new Set()) {
   const issues = [];
-  const limits = {...LIMITS, ...largeChapters.has(chapter.id) && LARGE};
+  const limits = limitsFor(chapter);
+  const upper = chapter.level.startsWith('B');
   const {brief} = chapter;
   const order = chapter.sections.map(section => section.key);
   const flag = (index, text) => issues.push(`${chapter.id}${index === undefined ? '' : ` экран ${index + 1}`}: ${text}`);
@@ -119,8 +133,11 @@ export function briefIssues(chapter, steps, retired = new Set()) {
     if (table && (table.headers.length > limits.columns || table.rows.length > limits.rows
       || table.rows.some(row => row.length !== table.headers.length))) flag(index, `таблица: до ${limits.columns} столбцов и ${limits.rows} строк одинаковой длины`);
     if (badMarks.test(all.join(' '))) flag(index, 'ş и ţ с седилью вместо ș и ț');
+    // На B1–B2 перевод примера может содержать любое слово, просто должны быть объяснения.
+    const checked = upper ? [title, ...text, ...lines.map(line => line.note ?? ''), ...mistakes.map(pair => pair.why)]
+      .join(' ').replace(allowedB, '') : all.join(' ');
     for (const [pattern, instead] of BANNED) {
-      const found = pattern.exec(all.join(' '));
+      const found = pattern.exec(checked);
       if (found) flag(index, `«${found[0]}» — замени: ${instead}`);
     }
   });

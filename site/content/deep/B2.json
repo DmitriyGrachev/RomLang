@@ -1852,7 +1852,9 @@
         "prompt": "Вставьте только пропущенный фрагмент: Dacă aș fi știut, ___.",
         "context": "Если бы я знал тогда, я бы пришёл. Используйте глагол a veni.",
         "answers": [
-          "aș fi venit"
+          "aș fi venit",
+          "eu aș fi venit",
+          "aș fi venit eu"
         ],
         "explanation": "Знание и приход здесь относятся к одной упущенной ситуации. В aș fi venit первое слово указывает на говорящего, fi отмечает прошедшую условную форму, а venit передаёт само действие.",
         "hint": "Решите, состоялся ли приход в тот момент. Для воображаемого прошлого соберите цепочку для говорящего."
@@ -1880,7 +1882,9 @@
         "prompt": "Вставьте только пропущенный фрагмент: Dacă aș ști, ___.",
         "context": "Если бы я знал сейчас, я бы пришёл. Используйте глагол a veni.",
         "answers": [
-          "aș veni"
+          "aș veni",
+          "eu aș veni",
+          "aș veni eu"
         ],
         "explanation": "Aș veni описывает возможный шаг при нынешнем условии, выраженном через dacă aș ști. После aș здесь нужен краткий инфинитив veni, поскольку приход ещё можно представить как будущий.",
         "hint": "Знания не хватает сейчас. Выберите для прихода модель с инфинитивом и вспомогательным словом для eu."
@@ -3289,7 +3293,9 @@
         "prompt": "Вставьте только пропущенный фрагмент: E posibil ___ mâine.",
         "context": "Возможно, он уедет завтра",
         "answers": [
-          "să plece"
+          "să plece",
+          "ca el să plece",
+          "să plece el"
         ],
         "explanation": "Să plece выражает возможный будущий отъезд. Хотя речь идёт о завтра, после e posibil здесь употребляется conjunctiv prezent, а форму для третьего лица подсказывает контекст.",
         "hint": "Mâine здесь называет день ожидаемого отъезда. Возьмите настоящее зависимое наклонение от a pleca для одного человека."
@@ -6485,7 +6491,8 @@
         "kind": "gap",
         "prompt": "Куратор хочет подписать изображение аиста как примету для снятия нити. Какая из двух записей это подтверждает? Впишите порядковое числительное словами. Informația provine din ___ sursă.",
         "answers": [
-          "a doua"
+          "a doua",
+          "cea de-a doua"
         ],
         "explanation": "Аист фигурирует среди примет в решении межправительственного комитета ЮНЕСКО. Рассказ о подарке не подтверждает, когда снимали нить.",
         "hint": "Разделите два момента обычая. Что произошло при вручении и что определяет момент снятия?",
@@ -6524,7 +6531,7 @@
         "familyId": "G.B2.36.control.t45",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Уточните на слушаниях, сколько участников поддержали ремонт и насколько верно заявление совета. Вставьте через запятую число цифрами и одно слово «все» или «большинство» с артиклем, по-румынски. Pentru renovare au votat ___ de persoane. Așadar, proiectul a fost susținut de ___ dintre participanți.",
+        "prompt": "Уточните на слушаниях, сколько участников поддержали ремонт и насколько верно заявление совета. Вставьте через запятую число цифрами и одно слово «все» или «большинство» с артиклем, по-румынски. Pentru renovare au votat ___ de persoane. Așadar, proiectul a fost susținut de ___ participanților.",
         "answers": [
           "31, majoritatea",
           "31,majoritatea",
@@ -8175,7 +8182,7 @@
       },
       {
         "ro": "ți",
-        "ru": "тебе; краткая дательная форма перед другой клитикой"
+        "ru": "тебе; короткая форма перед другим коротким словом: ți-l"
       },
       {
         "ro": "le",
@@ -8231,7 +8238,7 @@
       },
       {
         "ro": "li",
-        "ru": "им; дательная форма перед другой клитикой"
+        "ru": "им; короткая форма перед другим коротким словом: li-l"
       },
       {
         "ro": "Directorul",
@@ -8490,8 +8497,8 @@
         "key": "depth",
         "title": "Перенос на новый глагол",
         "body": [
-          "Возьмите a expedia («отправлять»), причастие expediat. Если адресат vouă, предмет coletul («посылка»), исполнитель tu, получаем Vi l-ai expediat. При замене tu на ei меняется только ai → au: Vi l-au expediat.",
-          "Теперь замените coletul на scrisoarea («письмо»). В той же фразе с ei местоимение o ставится после expediat, а адресату соответствует v-: V-au expediat-o.",
+          "Возьмите a expedia («отправлять»), причастие expediat. Если адресат nouă, предмет coletul («посылка»), исполнитель tu, получаем Ni l-ai expediat. При замене tu на ei меняется только ai → au: Ni l-au expediat.",
+          "Теперь замените coletul на scrisoarea («письмо»). В той же фразе с ei местоимение o ставится после expediat, а адресату соответствует ne-: Ne-au expediat-o.",
           "Проверьте себя обратной заменой. В Vi le-au expediat форма au указывает на нескольких исполнителей. Le может обозначать coletele или scrisorile, а vi — адресата vouă. Если речь о письмах, разверните фразу: V-au expediat scrisorile. В этой версии при вспомогательном остаётся один дательный элемент v-.",
           "Если в отрицании нужно «больше не», поставьте mai между вспомогательным и причастием: Nu vi le-au mai expediat. Со словом «ещё» тоже проверяйте его позицию: Nu vi le-au expediat încă значит «ещё не отправили их вам». Клитики сохраняют связь с теми же частями глагольной формы."
         ]
@@ -8634,12 +8641,12 @@
     ],
     "examples": [
       {
-        "ro": "El mi l-a dat: mie, contractul.",
+        "ro": "Contractul? El mi l-a dat mie.",
         "ru": "Он дал мне договор.",
         "why": "Один contractul требует l при вспомогательном a. Адресат mie выражен отдельным словом mi."
       },
       {
-        "ro": "El mi-a dat-o: mie, cartea.",
+        "ro": "Cartea? El mi-a dat-o mie.",
         "ru": "Он дал мне книгу.",
         "why": "Книга cartea имеет женский род; o следует за dat. Первая часть mi-a обозначает получателя и прошедшее для el."
       },
@@ -8684,9 +8691,9 @@
         "why": "Le заменяет hărțile, стоит перед вспомогательным и отделяется от mi пробелом."
       },
       {
-        "ro": "Coletul? Vi l-ai expediat ieri?",
-        "ru": "Посылка? Ты вчера отправил её на ваш общий адрес?",
-        "why": "Ai относится к tu, а l к одному colet."
+        "ro": "Coletul? Ni l-ai expediat ieri?",
+        "ru": "Посылка? Ты вчера отправил её нам?",
+        "why": "Ai относится к tu, ni — к нам, а l — к одному colet."
       },
       {
         "ro": "Coletul? Vi l-au expediat ieri.",
@@ -8727,12 +8734,12 @@
     "contrasts": [
       {
         "left": {
-          "ro": "El mi l-a dat: mie, contractul.",
+          "ro": "Contractul? El mi l-a dat mie.",
           "ru": "Он дал мне договор.",
           "why": "Один contractul требует l при вспомогательном a. Адресат mie выражен отдельным словом mi."
         },
         "right": {
-          "ro": "El mi-a dat-o: mie, cartea.",
+          "ro": "Cartea? El mi-a dat-o mie.",
           "ru": "Он дал мне книгу.",
           "why": "Книга cartea имеет женский род; o следует за dat. Первая часть mi-a обозначает получателя и прошедшее для el."
         },
@@ -8766,16 +8773,16 @@
       },
       {
         "left": {
-          "ro": "Coletul? Vi l-ai expediat ieri?",
-          "ru": "Посылка? Ты вчера отправил её на ваш общий адрес?",
-          "why": "Ai относится к tu, а l к одному colet."
+          "ro": "Coletul? Ni l-ai expediat ieri?",
+          "ru": "Посылка? Ты вчера отправил её нам?",
+          "why": "Ai относится к tu, ni — к нам, а l — к одному colet."
         },
         "right": {
           "ro": "Coletul? Vi l-au expediat ieri.",
           "ru": "Посылка? Они отправили её вам вчера.",
           "why": "Au указывает на множественного исполнителя, vi обозначает получателей."
         },
-        "why": "В обеих фразах речь об одной посылке для вашей группы. Слева спрашивают, была ли она отправлена, справа сообщают об отправке. Ai соответствует tu в вопросе, au соответствует ei в утверждении."
+        "why": "В обеих фразах речь об одной посылке. Слева спрашивают, отправил ли её собеседник нам, справа сообщают, что её отправили вам. Ai соответствует tu в вопросе, au соответствует ei в утверждении."
       },
       {
         "left": {
@@ -9067,7 +9074,7 @@
         "familyId": "G.B2.06.practice.mechanism1",
         "mode": "practice",
         "kind": "explain",
-        "prompt": "Объясните выбор форм и различие контекстов: El mi l-a dat: mie, contractul. / El mi-a dat-o: mie, cartea.",
+        "prompt": "Объясните выбор форм и различие контекстов: Contractul? El mi l-a dat mie. / Cartea? El mi-a dat-o mie.",
         "context": "Две клитики в прошлом: mi l-a dat и mi-a dat-o",
         "answers": [],
         "explanation": "Contractul даёт l у вспомогательного a, поэтому mi l-a dat. Cartea даёт o после dat, поэтому mi-a dat-o. Оба фрагмента описывают передачу говорящему; различаются род предмета и расположение клитик.",
@@ -9594,12 +9601,12 @@
         "ru": "описал или описала её; o при descris"
       },
       {
-        "ro": "El mi l-a dat: mie, contractul.",
+        "ro": "Contractul? El mi l-a dat mie.",
         "ru": "Он дал мне договор.",
         "note": "Один contractul требует l при вспомогательном a. Адресат mie выражен отдельным словом mi."
       },
       {
-        "ro": "El mi-a dat-o: mie, cartea.",
+        "ro": "Cartea? El mi-a dat-o mie.",
         "ru": "Он дал мне книгу.",
         "note": "Книга cartea имеет женский род; o следует за dat. Первая часть mi-a обозначает получателя и прошедшее для el."
       },
@@ -9695,7 +9702,7 @@
       },
       {
         "ro": "vi",
-        "ru": "вам; краткая дательная форма в сочетании с другой клитикой"
+        "ru": "вам; короткая форма перед другим коротким словом: vi-l"
       },
       {
         "ro": "adus",
@@ -9747,7 +9754,7 @@
       },
       {
         "ro": "li",
-        "ru": "им; дательная форма перед другой клитикой"
+        "ru": "им; короткая форма перед другим коротким словом: li-l"
       },
       {
         "ro": "împrumutat",
@@ -11739,7 +11746,7 @@
         },
         "right": {
           "ro": "Le-am explicat celor doi studenți.",
-          "ru": "Я объяснил этим двум студентам."
+          "ru": "Я объяснил тем двум студентам."
         },
         "why": "A doi studenți обозначает авторов отчёта, а celor doi studenți указывает конкретных двух собеседников как получателей объяснения."
       }
@@ -13580,7 +13587,7 @@
         "familyId": "G.B2.33.practice.12",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Nimeni nu a primit vestea. Скажите от лица отправителя, кому сообщили новость.\nNu am dat vestea ___.",
+        "prompt": "Nimeni nu a primit vestea. Скажите то же от лица отправителя: я никому не сообщил новость.\nNu am dat vestea ___.",
         "answers": [
           "nimănui"
         ],
@@ -17368,7 +17375,7 @@
       },
       {
         "ro": "tem",
-        "ru": "боюсь; обычно в возвратной конструкции: mă tem / se tem: mă tem / se tem"
+        "ru": "боюсь; обычно с mă или se: mă tem — я боюсь, se tem — они боятся"
       },
       {
         "ro": "Îi",
@@ -18915,7 +18922,7 @@
       },
       {
         "ro": "spălând",
-        "ru": "стирая / моя; gerunziu от a spăla"
+        "ru": "стирая; моя посуду; gerunziu от a spăla"
       },
       {
         "ro": "continuat",
@@ -22858,7 +22865,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Este departe; ___, mergem.",
         "context": "Это далеко; тем не менее мы поедем",
         "answers": [
-          "totuși"
+          "totuși",
+          "cu toate acestea"
         ],
         "explanation": "Totuși вводит решение, принятое вопреки расстоянию. Для него уже есть место после точки с запятой и перед запятой. Mergem остаётся глаголом самостоятельной части.",
         "hint": "Расстояние могло бы помешать поездке. Выберите самостоятельное наречие, которое сохраняет решение ехать."
@@ -22872,7 +22880,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Este departe; «deoarece», mergem.",
         "context": "Это далеко; тем не менее мы поедем",
         "answers": [
-          "totuși"
+          "totuși",
+          "cu toate acestea"
         ],
         "explanation": "После Este departe подходит totuși: говорящие всё же едут. Deoarece вводило бы объяснение причины и не стояло бы обособленно как наречие перед mergem в этой конструкции.",
         "hint": "Если бы расстояние было причиной поездки, связка работала бы иначе. Здесь ехать решили вопреки расстоянию."
@@ -23074,7 +23083,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: E simplu; «pentru că», cere atenție.",
         "context": "Это просто; всё же требует внимания",
         "answers": [
-          "totuși"
+          "totuși",
+          "cu toate acestea"
         ],
         "explanation": "Totuși связывает утверждение о простоте с требованием внимания, которое сохраняется. Pentru că вводило бы причину простоты. Здесь cere atenție представляет самостоятельное утверждение с уступительным переходом.",
         "hint": "Простота могла бы создавать впечатление, что внимание не нужно. Нужен переход к выводу вопреки этому ожиданию."
@@ -27406,7 +27416,8 @@
         "answers": [
           "Pe baza datelor",
           "În baza datelor",
-          "Conform datelor"
+          "Conform datelor",
+          "Potrivit datelor"
         ],
         "explanation": "Pe baza datelor уточняет, откуда взялась оценка роста. Datelor относится к baza и отвечает на вопрос «на основании чего?». Оборот сам по себе не обещает роста.",
         "hint": "В начале фразы назовите основание оценки, то есть данные, на которые опирается прогноз."
@@ -28364,7 +28375,7 @@
       },
       {
         "ro": "Scrisorile au fost trimise de către secretară.",
-        "ru": "Письма отправлены секретарём-женщиной",
+        "ru": "Письма отправила секретарь",
         "why": "De către позволяет назвать секретаря, отправившего письма."
       },
       {
@@ -28683,7 +28694,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Scrisorile au fost trimise ___ secretară.",
-        "context": "Письма отправлены секретарём-женщиной",
+        "context": "Письма отправила секретарь",
         "answers": [
           "de către",
           "de"
@@ -28698,9 +28709,10 @@
         "mode": "practice",
         "kind": "edit",
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Scrisorile au fost trimise «la către» secretară.",
-        "context": "Письма отправлены секретарём-женщиной",
+        "context": "Письма отправила секретарь",
         "answers": [
-          "de către"
+          "de către",
+          "de"
         ],
         "explanation": "В рамке с către исполнителя пассива вводит de către. В Scrisorile au fost trimise de către secretară секретарь отправляла письма, а не получала их. Более короткое de secretară тоже обозначает агента.",
         "hint": "Замените выделенную группу так, чтобы она называла отправителя, сохранив către."
@@ -29310,7 +29322,7 @@
       },
       {
         "ro": "Scrisorile au fost trimise de către secretară.",
-        "ru": "Письма отправлены секретарём-женщиной",
+        "ru": "Письма отправила секретарь",
         "note": "Целая фраза из разобранного примера."
       },
       {
@@ -29353,7 +29365,7 @@
       },
       {
         "ro": "se",
-        "ru": "возвратная или безличная клитика; se verifică — проверяется / проверяют"
+        "ru": "короткое слово перед глаголом; se verifică — проверяется / проверяют"
       },
       {
         "ro": "publicată",
@@ -30075,7 +30087,7 @@
         "familyId": "G.B2.37.practice.t46",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "В вымышленном регламенте клуба сказано «Membrii pot cere o copie, dar trebuie să restituie originalul». Классифицируйте только просьбу о копии. Напишите название категории из таблицы с неопределённым артиклем. Posibilitatea de a cere o copie reprezintă ___.",
+        "prompt": "В вымышленном регламенте клуба сказано «Membrii pot cere o copie, dar trebuie să restituie originalul». Классифицируйте только просьбу о копии. Напишите название категории из урока с неопределённым артиклем. Posibilitatea de a cere o copie reprezintă ___.",
         "answers": [
           "un drept"
         ],
@@ -30101,7 +30113,7 @@
         "familyId": "G.B2.37.practice.c09",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "Записка игры «Luni a fost aprobat afișul. Până în a treia zi a săptămânii îl va publica persoana care coordonează festivalul». Замените описание одним существительным мужского рода из таблицы с определённым артиклем и укажите крайний день словом. Заполните в формате «кто, день».",
+        "prompt": "Записка игры «Luni a fost aprobat afișul. Până în a treia zi a săptămânii îl va publica persoana care coordonează festivalul». Замените описание одним существительным мужского рода из урока с определённым артиклем и укажите крайний день словом. Заполните в формате «кто, день».",
         "answers": [
           "coordonatorul, miercuri"
         ],
@@ -30114,7 +30126,7 @@
         "familyId": "G.B2.37.practice.permit",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Правила игры «Fiecare invitat este liber să plece. La ieșire, ecusonul se predă fără excepție». Укажите статус сдачи бейджа существительным из таблицы с неопределённым артиклем. Predarea ecusonului este ___.",
+        "prompt": "Правила игры «Fiecare invitat este liber să plece. La ieșire, ecusonul se predă fără excepție». Укажите статус сдачи бейджа существительным из урока с неопределённым артиклем. Predarea ecusonului este ___.",
         "answers": [
           "o obligație"
         ],
@@ -30127,7 +30139,7 @@
         "familyId": "G.B2.37.practice.file",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "В отчёте судебной игры «Mircea a deschis disputa prin cererea sa. Petru a răspuns în numele clubului vizat». Укажите в порядке упоминания две роли сторон из таблицы существительными с определёнными артиклями через запятую.",
+        "prompt": "В отчёте судебной игры «Mircea a deschis disputa prin cererea sa. Petru a răspuns în numele clubului vizat». Укажите в порядке упоминания две роли сторон из урока существительными с определёнными артиклями через запятую.",
         "answers": [
           "reclamantul, pârâtul"
         ],
@@ -30140,7 +30152,7 @@
         "familyId": "G.B2.37.practice.date",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Поручение в игре «Raportul se redactează marți. Predarea se face cel târziu în ziua care urmează imediat după redactare». Впишите предлог предельного срока из таблицы и день недели. Trimiteți raportul ___.",
+        "prompt": "Поручение в игре «Raportul se redactează marți. Predarea se face cel târziu în ziua care urmează imediat după redactare». Впишите предлог предельного срока из урока и день недели. Trimiteți raportul ___.",
         "answers": [
           "până miercuri"
         ],
@@ -30166,7 +30178,7 @@
         "familyId": "G.B2.37.practice.f57",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Клуб хочет добавить вечернее занятие. Каждый участник подал одну заявку. «Din paisprezece cereri, nouă sunt pentru seară, iar cinci pentru dimineață». Как охарактеризовать долю желающих заниматься вечером? Впишите одно определённое существительное из таблицы. Seara este preferată de ___ solicitanților.",
+        "prompt": "Клуб хочет добавить вечернее занятие. Каждый участник подал одну заявку. «Din paisprezece cereri, nouă sunt pentru seară, iar cinci pentru dimineață». Как охарактеризовать долю желающих заниматься вечером? Впишите одно определённое существительное из урока. Seara este preferată de ___ solicitanților.",
         "answers": [
           "majoritatea"
         ],
@@ -30179,7 +30191,7 @@
         "familyId": "G.B2.37.practice.f58",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Ваш ответ «Sala e mereu goală». Возражение «În zilele de lucru, da. Sâmbăta vin zeci de oameni». Сохраните только подтверждённую часть обобщения. Передайте период тремя словами из словаря с названием недели. Sala e goală ___.",
+        "prompt": "Ваш ответ «Sala e mereu goală». Возражение «În zilele de lucru, da. Sâmbăta vin zeci de oameni». Сохраните только подтверждённую часть обобщения. Передайте период тремя словами из урока с названием недели. Sala e goală ___.",
         "answers": [
           "în timpul săptămânii"
         ],
@@ -30205,7 +30217,7 @@
         "familyId": "G.B2.37.practice.scope",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вы сказали «Avem nevoie de două cabine în fiecare zi». Вам ответили «De luni până vineri, a doua cabină a rămas goală. În celelalte zile au fost ocupate amândouă». Ограничьте вывод тремя словами из таблицы, включая частицу и заимствованное название конца недели. Avem nevoie de două cabine ___.",
+        "prompt": "Вы сказали «Avem nevoie de două cabine în fiecare zi». Вам ответили «De luni până vineri, a doua cabină a rămas goală. În celelalte zile au fost ocupate amândouă». Ограничьте вывод тремя словами из урока, включая частицу и заимствованное название конца недели. Avem nevoie de două cabine ___.",
         "answers": [
           "doar în weekend",
           "numai în weekend"
@@ -30219,7 +30231,7 @@
         "familyId": "G.B2.37.practice.rate",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "После переноса занятий число пропусков уменьшилось. Уменьшилась ли их доля? Было 20 пропусков из 100 посещений по плану, стало 10 из 50. Сравните доли. Впишите одно слово из словаря, которое передаёт результат сравнения. Proporția a rămas ___.",
+        "prompt": "После переноса занятий число пропусков уменьшилось. Уменьшилась ли их доля? Было 20 пропусков из 100 посещений по плану, стало 10 из 50. Сравните доли. Впишите одно слово из урока, которое передаёт результат сравнения. Proporția a rămas ___.",
         "answers": [
           "aceeași"
         ],
@@ -30232,7 +30244,7 @@
         "familyId": "G.B2.37.practice.weather",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Первая версия «Coada apare numai când ninge». Собеседник сообщает «Ieri a fost soare și tot am stat la coadă». Закончите опровержение после предлога двумя словами из словаря о состоянии погоды. Ieri am stat la coadă și pe ___.",
+        "prompt": "Первая версия «Coada apare numai când ninge». Собеседник сообщает «Ieri a fost soare și tot am stat la coadă». Закончите опровержение после предлога двумя словами из урока о состоянии погоды. Ieri am stat la coadă și pe ___.",
         "answers": [
           "vreme bună"
         ],
@@ -30284,7 +30296,7 @@
         "familyId": "G.B2.37.practice.offer",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Одна группа предложила понедельник. Другая готова взять вторник при условии, что её пустят раньше. Назовите тип второй реплики одним существительным из словаря с неопределённым артиклем. Al doilea grup face ___.",
+        "prompt": "Одна группа предложила понедельник. Другая готова взять вторник при условии, что её пустят раньше. Назовите тип второй реплики одним существительным из урока с неопределённым артиклем. Al doilea grup face ___.",
         "answers": [
           "o contrapropunere"
         ],
@@ -30297,7 +30309,7 @@
         "familyId": "G.B2.37.practice.pair",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Представитель танцоров готов проверить пол вместе с представителем хора. Хор тоже подтвердил участие. Передайте подтверждённый способ принятия решения тремя словами из словаря. Au decis ___ să verifice podeaua.",
+        "prompt": "Представитель танцоров готов проверить пол вместе с представителем хора. Хор тоже подтвердил участие. Передайте подтверждённый способ принятия решения тремя словами из урока. Au decis ___ să verifice podeaua.",
         "answers": [
           "de comun acord"
         ],
@@ -30323,7 +30335,7 @@
         "familyId": "G.B2.37.practice.both",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Первый клуб проверит вход, второй тоже хочет участвовать. Договорились встретиться у двери. Впишите перед существительным слово из таблицы, обозначающее два предмета как единое целое. La verificare vor participa ___ cluburi.",
+        "prompt": "Первый клуб проверит вход, второй тоже хочет участвовать. Договорились встретиться у двери. Впишите перед существительным слово из урока, обозначающее два предмета как единое целое. La verificare vor participa ___ cluburi.",
         "answers": [
           "ambele"
         ],
@@ -30336,7 +30348,7 @@
         "familyId": "G.B2.37.control.t46",
         "mode": "control",
         "kind": "gap",
-        "prompt": "В вымышленном регламенте «Autorii pot solicita un exemplar. Dacă îl primesc, sunt ținuți să confirme primirea». Каков статус подтверждения для получивших экземпляр? Впишите категорию из таблицы с неопределённым артиклем. Pentru acești autori, confirmarea constituie ___.",
+        "prompt": "В вымышленном регламенте «Autorii pot solicita un exemplar. Dacă îl primesc, sunt ținuți să confirme primirea». Каков статус подтверждения для получивших экземпляр? Впишите категорию из урока с неопределённым артиклем. Pentru acești autori, confirmarea constituie ___.",
         "answers": [
           "o obligație"
         ],
@@ -30392,7 +30404,7 @@
         "familyId": "G.B2.37.control.f58",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Вы написали «Cozile au dispărut complet». Оппонент отвечает «De dimineață până la ora optsprezece încă se așteaptă. După ora optsprezece, într-adevăr, nu mai așteaptă nimeni». Передайте оставшуюся часть тезиса двумя словами с названием части суток из таблицы и ограничительной частицей. Cozile au dispărut ___.",
+        "prompt": "Вы написали «Cozile au dispărut complet». Оппонент отвечает «De dimineață până la ora optsprezece încă se așteaptă. După ora optsprezece, într-adevăr, nu mai așteaptă nimeni». Передайте оставшуюся часть тезиса двумя словами с названием части суток из урока и ограничительной частицей. Cozile au dispărut ___.",
         "answers": [
           "doar seara",
           "numai seara"
@@ -30406,7 +30418,7 @@
         "familyId": "G.B2.37.control.sample",
         "mode": "control",
         "kind": "gap",
-        "prompt": "После опроса утверждают «Peste jumătate dintre membri au votat pentru mutare». Всего 30 членов, поддержали 14, против 10, остальные воздержались. Исправьте вывод относительно всех членов одним существительным из таблицы с определённым артиклем. Mutarea a fost susținută de ___ membrilor.",
+        "prompt": "После опроса утверждают «Peste jumătate dintre membri au votat pentru mutare». Всего 30 членов, поддержали 14, против 10, остальные воздержались. Исправьте вывод относительно всех членов одним существительным из урока с определённым артиклем. Mutarea a fost susținută de ___ membrilor.",
         "answers": [
           "minoritatea"
         ],
@@ -30434,7 +30446,7 @@
         "familyId": "G.B2.37.control.f60",
         "mode": "control",
         "kind": "transform",
-        "prompt": "В споре о дворе садоводы сказали «Грядки сохнут, а вы думаете только о подсветке!». Художники ответили «Без света мы не видим холста, а вы опять про воду для полива!». Оба клуба согласовали осмотр двора на следующий день после среды. Отбросьте упрёки. Запишите через запятую потребность садоводов, потребность художников и день общего осмотра. Для потребностей возьмите два существительных из словаря без артиклей.",
+        "prompt": "В споре о дворе садоводы сказали «Грядки сохнут, а вы думаете только о подсветке!». Художники ответили «Без света мы не видим холста, а вы опять про воду для полива!». Оба клуба согласовали осмотр двора на следующий день после среды. Отбросьте упрёки. Запишите через запятую потребность садоводов, потребность художников и день общего осмотра. Для потребностей возьмите два существительных из урока без артиклей.",
         "answers": [
           "apă, lumină, joi"
         ],
@@ -30483,7 +30495,7 @@
         "familyId": "G.B2.37.retention.t46",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Регламент вымышленной ярмарки «La plecare, expozanții predau cheia fără excepție. Folosirea dulapului rămâne la alegerea lor». Укажите статус пользования шкафчиком, затем статус сдачи ключа. Запишите обе категории из таблицы с неопределёнными артиклями через запятую.",
+        "prompt": "Регламент вымышленной ярмарки «La plecare, expozanții predau cheia fără excepție. Folosirea dulapului rămâne la alegerea lor». Укажите статус пользования шкафчиком, затем статус сдачи ключа. Запишите обе категории из урока с неопределёнными артиклями через запятую.",
         "answers": [
           "un drept, o obligație"
         ],
@@ -30509,7 +30521,7 @@
         "familyId": "G.B2.37.retention.c09",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Распоряжение игры «Expoziția se deschide sâmbătă. Cu cel puțin o zi înainte, persoana care coordonează proiectul va afișa planul primit de la secretar». Напишите для публикации плана должность исполнителя одним существительным мужского рода из таблицы с определённым артиклем и крайний день недели через запятую.",
+        "prompt": "Распоряжение игры «Expoziția se deschide sâmbătă. Cu cel puțin o zi înainte, persoana care coordonează proiectul va afișa planul primit de la secretar». Напишите для публикации плана должность исполнителя одним существительным мужского рода из урока с определённым артиклем и крайний день недели через запятую.",
         "answers": [
           "coordonatorul, vineri"
         ],
@@ -30570,7 +30582,7 @@
         "familyId": "G.B2.37.retention.f60",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Передайте потребности без обвинений. Кто просит инструмент, кому нужно помещение и когда стороны договорились проверить опись? Запишите два названия коллективов из словаря с артиклями и день недели по порядку через запятую.",
+        "prompt": "Передайте потребности без обвинений. Кто просит инструмент, кому нужно помещение и когда стороны договорились проверить опись? Запишите два названия коллективов из урока с артиклями и день недели по порядку через запятую.",
         "answers": [
           "orchestra, corul, miercuri",
           "orchestra,corul,miercuri",
@@ -30969,7 +30981,7 @@
         "rows": [
           [
             "-are",
-            "У многих глаголов на -a у глаголов на -a замените -a на -are (a analiza → analizare), затем добавьте артикль -a: analizarea.",
+            "У многих глаголов на -a замените -a на -are (a analiza → analizare), затем добавьте артикль -a: analizarea.",
             "a analiza → analizare → analizarea datelor; a aproba → aprobare → aprobarea bugetului; a organiza → organizarea întâlnirii"
           ],
           [
@@ -33775,11 +33787,11 @@
       },
       {
         "ro": "citit-o",
-        "ru": "прочитал(а) её или прочитали её, в сочетании с am. Причастие citit и клитика o"
+        "ru": "прочитал(а) её или прочитали её, в сочетании с am. Citit и короткое o"
       },
       {
         "ro": "întâlnit-o",
-        "ru": "встретил(а) её или встретили её, в сочетании с am. Причастие întâlnit и клитика o"
+        "ru": "встретил(а) её или встретили её, в сочетании с am. Întâlnit и короткое o"
       },
       {
         "ro": "mi-a",
@@ -34593,7 +34605,9 @@
         "context": "В целом заявления понятны",
         "answers": [
           "În general",
-          "în ansamblu"
+          "în ansamblu",
+          "Per ansamblu",
+          "În linii mari"
         ],
         "explanation": "În general вводит общую оценку понятности. Если среди понятных заявлений встретится одно сложное, вывод может остаться верным, поскольку он описывает картину в целом.",
         "hint": "Нужна оговорка о типичной картине, которая оставляет место отдельным трудным заявлениям."
@@ -34608,7 +34622,9 @@
         "context": "В целом заявления понятны",
         "answers": [
           "În general",
-          "în ansamblu"
+          "în ansamblu",
+          "Per ansamblu",
+          "În linii mari"
         ],
         "explanation": "У выражения în general фиксированный вид. Generalul с артиклем может обозначать генерала, поэтому такое оформление увело бы читателя от смысла об общей понятности заявлений.",
         "hint": "Вспомните устойчивое выражение для оценки в целом. Проверьте, входит ли в него артикль при последнем слове."
@@ -37694,7 +37710,7 @@
         "why": "Женское согласование обращения."
       },
       {
-        "ro": "Stimate domn, vă mulțumesc.",
+        "ro": "Stimate domnule, vă mulțumesc.",
         "ru": "Уважаемый господин, благодарю",
         "why": "Мужское обращение."
       },
@@ -37800,7 +37816,7 @@
           "why": "Женское согласование обращения."
         },
         "right": {
-          "ro": "Stimate domn, vă mulțumesc.",
+          "ro": "Stimate domnule, vă mulțumesc.",
           "ru": "Уважаемый господин, благодарю",
           "why": "Мужское обращение."
         },
@@ -37877,7 +37893,7 @@
       },
       {
         "wrong": "Stimată domn, vă mulțumesc.",
-        "right": "Stimate domn, vă mulțumesc.",
+        "right": "Stimate domnule, vă mulțumesc.",
         "why": "Мужское обращение."
       }
     ],
@@ -37980,10 +37996,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, vă mulțumesc.",
         "context": "Уважаемый господин, благодарю",
         "answers": [
-          "Stimate domn",
-          "Stimate domnule"
+          "Stimate domnule",
+          "Stimate domn"
         ],
-        "explanation": "К мужчине в письме можно обратиться Stimate domn или Stimate domnule. Если названо имя адресата, подойдёт, например, Stimate domnule Popescu.",
+        "explanation": "К мужчине в письме обращаются Stimate domnule, с фамилией — Stimate domnule Popescu. Встречается и Stimate domn.",
         "hint": "Восстановите изученную краткую формулу к одному мужчине."
       },
       {
@@ -37995,10 +38011,10 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: «Stimată domn», vă mulțumesc.",
         "context": "Уважаемый господин, благодарю",
         "answers": [
-          "Stimate domn",
-          "Stimate domnule"
+          "Stimate domnule",
+          "Stimate domn"
         ],
-        "explanation": "Stimată относится к женскому роду. Для обращения к мужчине подойдут Stimate domn и Stimate domnule. Форма mulțumesc относится к автору благодарности.",
+        "explanation": "Stimată относится к женскому роду. К мужчине обращаются Stimate domnule, встречается и Stimate domn. Форма mulțumesc относится к автору благодарности.",
         "hint": "Сопоставьте род первого слова с тем, кого называют domn."
       },
       {
@@ -38135,10 +38151,10 @@
         "familyId": "G.B2.21.practice.mechanism2",
         "mode": "practice",
         "kind": "explain",
-        "prompt": "Объясните выбор форм и различие контекстов: Stimată doamnă, vă scriu despre curs. / Stimate domn, vă mulțumesc.",
+        "prompt": "Объясните выбор форм и различие контекстов: Stimată doamnă, vă scriu despre curs. / Stimate domnule, vă mulțumesc.",
         "context": "Регистр: один факт для разных адресатов",
         "answers": [],
-        "explanation": "Stimată согласуется с doamnă, stimate — с domn. Обе фразы начинаются с официального обращения и продолжаются с vă. В первой автор сообщает тему письма, во второй благодарит.",
+        "explanation": "Stimată согласуется с doamnă, stimate — с domnule. Обе фразы начинаются с официального обращения и продолжаются с vă. В первой автор сообщает тему письма, во второй благодарит.",
         "hint": "Сопоставьте род адресатов и найдите общий вежливый элемент после запятой."
       },
       {
@@ -38703,7 +38719,7 @@
         "note": "Целая фраза из разобранного примера."
       },
       {
-        "ro": "Stimate domn, vă mulțumesc.",
+        "ro": "Stimate domnule, vă mulțumesc.",
         "ru": "Уважаемый господин, благодарю",
         "note": "Целая фраза из разобранного примера."
       },
@@ -39414,7 +39430,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Poate ar fi bine ___.",
-        "context": "Возможно, стоило бы проверить Подлежащее noi: нам следует проверить.",
+        "context": "Возможно, нам стоило бы это проверить. Проверяем мы (noi).",
         "answers": [
           "să verificăm"
         ],
@@ -40279,7 +40295,7 @@
       },
       {
         "ro": "plec",
-        "ru": "я ухожу / уезжаю; они уходят / уезжают — pleacă"
+        "ru": "я ухожу / уезжаю"
       },
       {
         "ro": "înțeles",
@@ -40884,7 +40900,7 @@
         "familyId": "G.B2.38.practice.gafa",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "„Ai spus că o cheamă Ana? E sora ei! Ai dat cu bâta în baltă.” Назовите оплошность одним существительным из ловушки об интервью. Ai făcut o ___.",
+        "prompt": "„Ai spus că o cheamă Ana? E sora ei! Ai dat cu bâta în baltă.” Назовите оплошность одним существительным без образа палки и лужи. Ai făcut o ___.",
         "answers": [
           "gafă"
         ],
@@ -41067,7 +41083,7 @@
         "familyId": "G.B2.38.practice.voice",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "„Mie mi se părea o zi senină. Doar pentru Luca cerul avea culoarea cenușii.” Чей взгляд передаёт образ пепла? Замените имя личным местоимением в именительном падеже из таблицы. Numai ___ vede cerul cenușiu.",
+        "prompt": "„Mie mi se părea o zi senină. Doar pentru Luca cerul avea culoarea cenușii.” Чей взгляд передаёт образ пепла? Замените имя Luca личным местоимением. Numai ___ vede cerul cenușiu.",
         "answers": [
           "el"
         ],
@@ -42259,7 +42275,7 @@
         "familyId": "G.B2.23.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Восстановите фрагмент для указанного смысла вместо формы «am putea fi terminat»: Dacă reducem numărul de pagini, ___ termina mai devreme.",
+        "prompt": "Впишите одно слово: Dacă reducem numărul de pagini, ___ termina mai devreme.",
         "context": "При сокращении страниц можем закончить раньше. Используйте prezent глагола a putea, noi.",
         "answers": [
           "putem"
@@ -43487,7 +43503,9 @@
         "prompt": "Вставьте только пропущенный фрагмент: Vă scriu ___ comanda.",
         "context": "Пишу в связи с заказом",
         "answers": [
-          "în legătură cu"
+          "în legătură cu",
+          "cu privire la",
+          "referitor la"
         ],
         "explanation": "În legătură cu присоединяет предмет письма к Vă scriu. В этой устойчивой формуле legătură пишется без определённого артикля, а после cu стоит comanda — заказ.",
         "hint": "Вспомните полную формулу, которая вводит тему нового письма. Заказ уже назван после пропуска."
@@ -44947,7 +44965,7 @@
         "why": "Автор подводит итог сравнения и сохраняет критерий, от которого зависит решение."
       },
       {
-        "ro": "Nu toate soluțiile, ci unele sunt potrivite.",
+        "ro": "Nu toate soluțiile sunt potrivite, ci doar unele.",
         "ru": "Подходят не все решения, а лишь некоторые.",
         "why": "Ci после отрицания сужает утверждение с полного набора решений до его части."
       },
@@ -45059,7 +45077,7 @@
       },
       {
         "left": {
-          "ro": "Nu toate soluțiile, ci unele sunt potrivite.",
+          "ro": "Nu toate soluțiile sunt potrivite, ci doar unele.",
           "ru": "Подходят не все решения, а лишь некоторые.",
           "why": "Автор уточняет, сколько решений входит в выбранную группу."
         },
@@ -45357,7 +45375,7 @@
         "familyId": "G.B2.25.practice.mechanism2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Nu toate soluțiile, ___ unele sunt potrivite.",
+        "prompt": "Вставьте только пропущенный фрагмент: Nu toate soluțiile sunt potrivite, ___ doar unele.",
         "context": "Подходят не все решения, а некоторые",
         "answers": [
           "ci"
@@ -45371,13 +45389,13 @@
         "familyId": "G.B2.25.practice.mechanism2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Nu toate soluțiile, «și» unele sunt potrivite.",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Nu toate soluțiile sunt potrivite, «și» doar unele.",
         "context": "Подходят не все решения, а некоторые",
         "answers": [
           "ci"
         ],
-        "explanation": "Ci вводит то, что остаётся после исправления первой части. Nu toate soluțiile, ci unele передаёт «не все решения, а некоторые». Обычное și выражало бы добавление.",
-        "hint": "Și перечисляет. Определите, что здесь происходит со словом toate, когда после запятой появляется unele."
+        "explanation": "Ci вводит то, что остаётся после исправления первой части. Nu toate soluțiile sunt potrivite, ci doar unele передаёт «не все решения, а некоторые». Обычное și выражало бы добавление.",
+        "hint": "Și перечисляет. Определите, что здесь происходит со словом toate, когда после запятой появляется doar unele."
       },
       {
         "id": "G.B2.25.practice.08",
@@ -45449,7 +45467,7 @@
         "familyId": "G.B2.25.practice.mechanism2",
         "mode": "practice",
         "kind": "explain",
-        "prompt": "Объясните выбор форм и различие контекстов: Nu toate soluțiile, ci unele sunt potrivite. / Metoda este mai clară decât înainte.",
+        "prompt": "Объясните выбор форм и различие контекстов: Nu toate soluțiile sunt potrivite, ci doar unele. / Metoda este mai clară decât înainte.",
         "context": "Эссе: абзац, связность и редактура в три прохода",
         "answers": [],
         "explanation": "Nu toate … ci unele сужает утверждение с полного набора решений до части. Mai clară decât înainte сравнивает степень понятности одного и того же метода раньше и сейчас.",
@@ -45974,7 +45992,7 @@
         "note": "Целая фраза из разобранного примера."
       },
       {
-        "ro": "Nu toate soluțiile, ci unele sunt potrivite.",
+        "ro": "Nu toate soluțiile sunt potrivite, ci doar unele.",
         "ru": "Подходят не все решения, а некоторые",
         "note": "Целая фраза из разобранного примера."
       },
@@ -50325,7 +50343,7 @@
         "mode": "control",
         "kind": "edit",
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Persoana care traduce este un «traductor de texte».",
-        "context": "Человек, который переводит,",
+        "context": "Человек, который переводит тексты, — переводчик",
         "answers": [
           "traducător"
         ],
@@ -55797,7 +55815,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Согласуйте прилагательное: Cele două recenzii folosesc criterii ___. Используйте diferit.",
-        "context": "Рецензия, интерпретация и культурная перспектива",
+        "context": "Две рецензии используют разные критерии",
         "answers": [
           "diferite"
         ],
@@ -58319,7 +58337,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Când am prezentat, noi ___ datele.",
-        "context": "Когда мы выступили, данные уже проверили Для noi используйте рекомендуемый вариант mai-mult-ca-perfect с -ră-.",
+        "context": "Когда мы выступили, мы уже проверили данные. Для noi используйте рекомендуемый вариант mai-mult-ca-perfect с -ră-.",
         "answers": [
           "verificaserăm"
         ],
@@ -58333,7 +58351,7 @@
         "mode": "practice",
         "kind": "edit",
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Când am prezentat, noi «verificasem» datele.",
-        "context": "Когда мы выступили, данные уже проверили Для noi используйте рекомендуемый вариант mai-mult-ca-perfect с -ră-.",
+        "context": "Когда мы выступили, мы уже проверили данные. Для noi используйте рекомендуемый вариант mai-mult-ca-perfect с -ră-.",
         "answers": [
           "verificaserăm"
         ],

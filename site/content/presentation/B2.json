@@ -3813,7 +3813,7 @@
       "până miercuri",
       "până joi"
     ],
-    "ask": "Поручение в игре «Raportul se redactează marți. Predarea se face cel târziu în ziua care urmează imediat după redactare». Выбери крайний срок сдачи — предлог из таблицы и день недели. Trimiteți raportul ___."
+    "ask": "Поручение в игре «Raportul se redactează marți. Predarea se face cel târziu în ziua care urmează imediat după redactare». Выбери крайний срок сдачи — предлог из урока и день недели. Trimiteți raportul ___."
   },
   "G.B2.37.practice.f57": {
     "as": "choice",
@@ -3822,7 +3822,7 @@
       "minoritatea",
       "majoritatea"
     ],
-    "ask": "Клуб хочет добавить вечернее занятие. Каждый участник подал одну заявку. «Din paisprezece cereri, nouă sunt pentru seară, iar cinci pentru dimineață». Как охарактеризовать долю желающих заниматься вечером? Выбери одно существительное из таблицы с определённым артиклем. Seara este preferată de ___ solicitanților."
+    "ask": "Клуб хочет добавить вечернее занятие. Каждый участник подал одну заявку. «Din paisprezece cereri, nouă sunt pentru seară, iar cinci pentru dimineață». Как охарактеризовать долю желающих заниматься вечером? Выбери одно существительное из урока с определённым артиклем. Seara este preferată de ___ solicitanților."
   },
   "G.B2.37.practice.f58": {
     "as": "tiles",
@@ -3873,7 +3873,7 @@
       "același",
       "aceleași"
     ],
-    "ask": "После переноса занятий число пропусков уменьшилось. Уменьшилась ли их доля? Было 20 пропусков из 100 посещений по плану, стало 10 из 50. Сравни доли и выбери одно слово из словаря. Proporția a rămas ___."
+    "ask": "После переноса занятий число пропусков уменьшилось. Уменьшилась ли их доля? Было 20 пропусков из 100 посещений по плану, стало 10 из 50. Сравни доли и выбери одно слово из урока. Proporția a rămas ___."
   },
   "G.B2.37.practice.scope": {
     "as": "tiles",
@@ -3883,7 +3883,7 @@
       "weekend"
     ],
     "extra": [],
-    "ask": "Вы сказали «Avem nevoie de două cabine în fiecare zi». Вам ответили «De luni până vineri, a doua cabină a rămas goală. În celelalte zile au fost ocupate amândouă». Уточни, когда нужны обе кабины. Возьми три слова из таблицы, от «только» до заимствованного названия выходных. Avem nevoie de două cabine ___."
+    "ask": "Вы сказали «Avem nevoie de două cabine în fiecare zi». Вам ответили «De luni până vineri, a doua cabină a rămas goală. În celelalte zile au fost ocupate amândouă». Уточни, когда нужны обе кабины. Возьми три слова из урока, от «только» до заимствованного названия выходных. Avem nevoie de două cabine ___."
   },
   "G.B2.37.practice.swap": {
     "as": "listen",
@@ -3901,7 +3901,7 @@
       "un drept",
       "o interdicție"
     ],
-    "ask": "В вымышленном регламенте клуба сказано «Membrii pot cere o copie, dar trebuie să restituie originalul». Как назвать возможность попросить копию? Выбери категорию из таблицы с неопределённым артиклем. Posibilitatea de a cere o copie reprezintă ___."
+    "ask": "В вымышленном регламенте клуба сказано «Membrii pot cere o copie, dar trebuie să restituie originalul». Как назвать возможность попросить копию? Выбери категорию из урока с неопределённым артиклем. Posibilitatea de a cere o copie reprezintă ___."
   },
   "G.B2.37.practice.t47": {
     "as": "choice",
@@ -4027,7 +4027,7 @@
       "dovedește",
       "nu dovedesc"
     ],
-    "ask": "Редактор считает, что все инструменты вернули. Выбери глагол «доказывать» из словаря в настоящем времени. Если нужно, используй отрицание. Coincidența numerelor ___ că fiecare instrument a fost restituit."
+    "ask": "Редактор считает, что все инструменты вернули. Выбери глагол «доказывать» из урока в настоящем времени. Если нужно, используй отрицание. Coincidența numerelor ___ că fiecare instrument a fost restituit."
   },
   "G.B2.39.practice.f40": {
     "as": "choice",
@@ -4053,7 +4053,7 @@
       "cam 800",
       "cam 750"
     ],
-    "ask": "Округли предварительное число подписей (746) до сотен. Выбери разговорное наречие из словаря и число цифрами. Avem ___ de semnături."
+    "ask": "Округли предварительное число подписей (746) до сотен. Выбери разговорное наречие из урока и число цифрами. Avem ___ de semnături."
   },
   "G.B2.39.practice.t50": {
     "as": "choice",
