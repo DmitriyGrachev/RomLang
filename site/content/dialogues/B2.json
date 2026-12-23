@@ -1,0 +1,2682 @@
+[
+  {
+    "id": "D.B2.01.1",
+    "chapterId": "G.B2.01",
+    "title": "Расскажи, как тебя затопили",
+    "scene": "Вчера вечером тебя затопили соседи сверху. Администратор дома выясняет, как всё было.",
+    "you": "Radu",
+    "partner": {
+      "name": "Elena",
+      "role": "администратор дома"
+    },
+    "checks": [
+      {
+        "ru": "Соседи сверху уехали ещё до потопа.",
+        "ok": true
+      },
+      {
+        "ru": "Воду перекрыл сам Раду.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Elena",
+        "ro": "Bună ziua! Am înțeles că ați avut o inundație aseară. La ce oră ați observat apa?",
+        "ru": "Здравствуйте! Я так понимаю, вчера вечером вас затопило. Во сколько вы заметили воду?"
+      },
+      {
+        "who": "Radu",
+        "ro": "Pe la opt. Când am intrat în casă, apa ajunsese deja în hol.",
+        "ru": "Около восьми. Когда я вошёл в квартиру, вода уже дошла до прихожей.",
+        "cue": "Скажи, что было около восьми и что, когда ты вошёл, вода уже дошла до прихожей."
+      },
+      {
+        "who": "Elena",
+        "ro": "Și vecinii de sus erau acasă?",
+        "ru": "А соседи сверху были дома?"
+      },
+      {
+        "who": "Radu",
+        "ro": "Nu, plecaseră la munte cu o zi înainte. Uitaseră un robinet deschis.",
+        "ru": "Нет, они накануне уехали в горы. Забыли закрыть кран.",
+        "cue": "Ответь, что соседи ещё накануне уехали в горы и забыли закрыть кран."
+      },
+      {
+        "who": "Elena",
+        "ro": "Opriserăți apa înainte să mă sunați?",
+        "ru": "Вы уже перекрыли воду, когда звонили мне?"
+      },
+      {
+        "who": "Radu",
+        "ro": "Nu, încă nu găsisem robinetul general. A oprit-o instalatorul, pe la nouă.",
+        "ru": "Нет, я ещё не нашёл общий кран. Воду перекрыл сантехник, около девяти.",
+        "cue": "Признайся, что к тому моменту ещё не нашёл общий кран. Воду около девяти перекрыл сантехник."
+      },
+      {
+        "who": "Elena",
+        "ro": "Înțeleg. Atunci reparația o plătesc vecinii. Aveți poze?",
+        "ru": "Понятно. Тогда за ремонт платят соседи. Фотографии у вас есть?"
+      },
+      {
+        "who": "Radu",
+        "ro": "Da, apucasem să fac câteva înainte să vină instalatorul. Vi le trimit acum.",
+        "ru": "Да, я успел сделать несколько до прихода сантехника. Сейчас вам пришлю.",
+        "cue": "Скажи, что успел сфотографировать до прихода сантехника, и пообещай прислать снимки."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.02.1",
+    "chapterId": "G.B2.02",
+    "title": "Пожалей об упущенной квартире",
+    "scene": "Год назад ты отказалась от квартиры у метро. Теперь ты каждый день стоишь в пробках, и друг это замечает.",
+    "you": "Ioana",
+    "partner": {
+      "name": "Andrei",
+      "role": "друг"
+    },
+    "checks": [
+      {
+        "ru": "Андрей не знаком с хозяином квартиры.",
+        "ok": false
+      },
+      {
+        "ru": "Иоану тогда остановила цена.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Andrei",
+        "ro": "Iar ai întârziat! Tot cu autobuzul vii?",
+        "ru": "Опять ты опоздала! Всё ещё на автобусе ездишь?"
+      },
+      {
+        "who": "Ioana",
+        "ro": "Da. Dacă aș fi luat apartamentul de lângă metrou, acum aș ajunge în zece minute.",
+        "ru": "Да. Если бы я тогда сняла квартиру у метро, сейчас добиралась бы за десять минут.",
+        "cue": "Подтверди и пожалей: сними ты тогда квартиру у метро, дорога сейчас занимала бы десять минут."
+      },
+      {
+        "who": "Andrei",
+        "ro": "Și de ce nu l-ai luat?",
+        "ru": "А почему не сняла?"
+      },
+      {
+        "who": "Ioana",
+        "ro": "Era scump. Dacă proprietarul ar fi lăsat din preț, l-aș fi luat imediat.",
+        "ru": "Дорого было. Если бы хозяин уступил в цене, я бы сразу согласилась.",
+        "cue": "Объясни, что было дорого, но уступи хозяин в цене, ты бы сразу согласилась."
+      },
+      {
+        "who": "Andrei",
+        "ro": "Trebuia să-mi spui! Eu aș fi vorbit cu el, îl cunosc de ani de zile.",
+        "ru": "Надо было мне сказать! Я бы с ним поговорил, я его много лет знаю."
+      },
+      {
+        "who": "Ioana",
+        "ro": "Serios? Dacă aș fi știut, te-aș fi sunat chiar în ziua aia!",
+        "ru": "Серьёзно? Если бы я знала, я бы в тот же день тебе позвонила!",
+        "cue": "Удивись и скажи, что, знай ты это, в тот же день позвонила бы другу."
+      },
+      {
+        "who": "Andrei",
+        "ro": "Nu e prea târziu. Chiriașul de acum se mută luna viitoare. Vrei să-l întreb pe proprietar?",
+        "ru": "Ещё не поздно. Нынешний жилец съезжает в следующем месяце. Хочешь, спрошу хозяина?"
+      },
+      {
+        "who": "Ioana",
+        "ro": "Da, te rog! Fără tine, n-aș fi aflat niciodată.",
+        "ru": "Да, пожалуйста! Без тебя я бы никогда об этом не узнала.",
+        "cue": "Согласись и скажи, что без его помощи эта новость до тебя бы не дошла."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.03.1",
+    "chapterId": "G.B2.03",
+    "title": "Выясни, куда пропал коллега",
+    "scene": "Через десять минут встреча с клиентом, а Сорина нет. Вы с коллегой гадаете, что случилось.",
+    "you": "Mihaela",
+    "partner": {
+      "name": "George",
+      "role": "коллега"
+    },
+    "checks": [
+      {
+        "ru": "Встреча с клиентом начнётся позже.",
+        "ok": true
+      },
+      {
+        "ru": "Сорин вчера предупредил, что не придёт.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "George",
+        "ro": "Începem în zece minute și Sorin nu răspunde la telefon. Știi ceva de el?",
+        "ru": "Через десять минут начинаем, а Сорин не берёт трубку. Ты что-нибудь о нём знаешь?"
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Nu. E posibil să-și fi uitat telefonul acasă.",
+        "ru": "Нет. Возможно, он забыл телефон дома.",
+        "cue": "Ответь, что не знаешь, и предположи, что он забыл телефон дома."
+      },
+      {
+        "who": "George",
+        "ro": "La recepție se spune că și-ar fi dat demisia.",
+        "ru": "На ресепшене говорят, что он якобы уволился."
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Nu cred să-și fi dat demisia. Aseară mi-a spus că vine cu prezentarea.",
+        "ru": "Не думаю, что он уволился. Вчера вечером он сказал мне, что придёт с презентацией.",
+        "cue": "Усомнись в слухе об увольнении: вчера вечером Сорин сказал тебе, что придёт с презентацией."
+      },
+      {
+        "who": "George",
+        "ro": "Atunci ce facem? Clientul e deja sus.",
+        "ru": "Тогда что делаем? Клиент уже наверху."
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Roagă-l să mai aștepte puțin. Eu o sun pe soția lui Sorin.",
+        "ru": "Попроси его ещё немного подождать. А я позвоню жене Сорина.",
+        "cue": "Поручи коллеге попросить клиента ещё немного подождать и скажи, что сама позвонишь жене Сорина."
+      },
+      {
+        "who": "George",
+        "ro": "Stai! O colegă scrie pe grup că metroul s-ar fi oprit între două stații.",
+        "ru": "Погоди! Коллега пишет в чате, что метро вроде бы встало между станциями."
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Atunci e posibil ca Sorin să fi rămas acolo. Îi spun clientului că începem mai târziu.",
+        "ru": "Тогда, возможно, Сорин там и застрял. Скажу клиенту, что начнём позже.",
+        "cue": "Предположи, что Сорин застрял в метро, и скажи, что сообщишь клиенту о более позднем начале."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.04.1",
+    "chapterId": "G.B2.04",
+    "title": "Перескажи конец рассказа",
+    "scene": "Скоро встреча книжного клуба. Подруга не дочитала рассказ и просит пересказать ей финал.",
+    "you": "Matei",
+    "partner": {
+      "name": "Teodora",
+      "role": "подруга из книжного клуба"
+    },
+    "checks": [
+      {
+        "ru": "Илинка успела на поезд.",
+        "ok": false
+      },
+      {
+        "ru": "Брат обманул Илинку.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Teodora",
+        "ro": "N-am ajuns la final. Cum se termină povestirea?",
+        "ru": "Я не дочитала до конца. Чем заканчивается рассказ?"
+      },
+      {
+        "who": "Matei",
+        "ro": "Ploua, iar Ilinca stătea singură în gară. Trenul plecase deja fără ea.",
+        "ru": "Шёл дождь, а Илинка стояла одна на вокзале. Поезд уже ушёл без неё.",
+        "cue": "Опиши картину: идёт дождь, Илинка одна на вокзале, а поезд к тому времени уже ушёл без неё."
+      },
+      {
+        "who": "Teodora",
+        "ro": "Eu am văzut doar fraza: „Ilinca rupse scrisoarea.” Și apoi?",
+        "ru": "Я видела только фразу «Илинка порвала письмо». А потом?"
+      },
+      {
+        "who": "Matei",
+        "ro": "A rupt scrisoarea, apoi s-a întors acasă. O citise deja de zeci de ori.",
+        "ru": "Порвала письмо, потом вернулась домой. До этого она прочла его десятки раз.",
+        "cue": "Перескажи обычным языком: она порвала письмо и вернулась домой. До этого читала его десятки раз."
+      },
+      {
+        "who": "Teodora",
+        "ro": "De ce a rupt-o? Fratele ei îi scria în fiecare lună.",
+        "ru": "Почему порвала? Брат ведь писал ей каждый месяц."
+      },
+      {
+        "who": "Matei",
+        "ro": "Îi scria, dar cu o zi înainte ea aflase că el o mințise.",
+        "ru": "Писал, но накануне она узнала, что он её обманул.",
+        "cue": "Согласись, что писал, но объясни: накануне она узнала, что брат её обманул."
+      },
+      {
+        "who": "Teodora",
+        "ro": "Acum înțeleg. Povestești tu finalul la club?",
+        "ru": "Теперь понятно. Расскажешь финал в клубе?"
+      },
+      {
+        "who": "Matei",
+        "ro": "Da. Aseară am recitit ultimele pagini, așa că le știu bine.",
+        "ru": "Да. Вчера вечером я перечитал последние страницы, так что хорошо их помню.",
+        "cue": "Согласись и объясни: вчера вечером ты перечитал последние страницы и хорошо их помнишь."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.05.1",
+    "chapterId": "G.B2.05",
+    "title": "Присмотри за кошкой подруги",
+    "scene": "Подруга завтра рано утром уезжает в отпуск. Ты присмотришь за её квартирой и кошкой.",
+    "you": "Bogdan",
+    "partner": {
+      "name": "Larisa",
+      "role": "подруга"
+    },
+    "checks": [
+      {
+        "ru": "Лекарство нужно растворить в воде.",
+        "ok": false
+      },
+      {
+        "ru": "Ключи Богдан получит сегодня вечером.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Larisa",
+        "ro": "Plec mâine la șase. Cheile ți le las la portar, bine?",
+        "ru": "Я уезжаю завтра в шесть. Ключи оставлю тебе у вахтёра, хорошо?"
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Mai bine mi le dai diseară. Portarul vine abia la opt.",
+        "ru": "Лучше отдай мне их сегодня вечером. Вахтёр приходит только в восемь.",
+        "cue": "Предложи передать ключи сегодня вечером: вахтёр приходит только в восемь."
+      },
+      {
+        "who": "Larisa",
+        "ro": "Bun, ți le aduc după muncă. Mâncarea pisicii e în dulap. I-o dai de două ori pe zi.",
+        "ru": "Хорошо, занесу после работы. Корм для кошки в шкафу. Даёшь ей два раза в день."
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Bine, i-o dau dimineața și seara. Și medicamentul? I-l pun în apă?",
+        "ru": "Ладно, буду давать утром и вечером. А лекарство? Добавлять ей в воду?",
+        "cue": "Согласись кормить кошку утром и вечером. Спроси, добавлять ли лекарство в воду."
+      },
+      {
+        "who": "Larisa",
+        "ro": "Nu, i-l amesteci în mâncare. Am un filmuleț de la veterinar.",
+        "ru": "Нет, подмешиваешь ей в корм. У меня есть видео от ветеринара."
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Poți să mi-l trimiți acum? Vreau să-l văd înainte să pleci.",
+        "ru": "Можешь прислать мне его сейчас? Хочу посмотреть, пока ты не уехала.",
+        "cue": "Попроси прислать видео сейчас: хочешь посмотреть его до отъезда подруги."
+      },
+      {
+        "who": "Larisa",
+        "ro": "Ți-l trimit imediat. Și dacă vine factura la curent, mi-o fotografiezi?",
+        "ru": "Сейчас пришлю. А если придёт счёт за свет, сфотографируешь мне его?"
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Sigur, ți-o trimit în aceeași zi. Drum bun!",
+        "ru": "Конечно, пришлю в тот же день. Счастливого пути!",
+        "cue": "Согласись, пообещай прислать счёт в тот же день и пожелай хорошей дороги."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.06.1",
+    "chapterId": "G.B2.06",
+    "title": "Проверь, всё ли тебе выдали",
+    "scene": "Первый день на новой работе. Сотрудник отдела кадров проверяет по списку, что ты уже получила.",
+    "you": "Simona",
+    "partner": {
+      "name": "Cristian",
+      "role": "сотрудник отдела кадров"
+    },
+    "checks": [
+      {
+        "ru": "Пароль Симоне прислали на телефон.",
+        "ok": true
+      },
+      {
+        "ru": "Пропуск у Симоны уже есть.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Cristian",
+        "ro": "Bună, Simona! Hai să verificăm lista. Laptopul ți l-au dat?",
+        "ru": "Привет, Симона! Давай проверим список. Ноутбук тебе дали?"
+      },
+      {
+        "who": "Simona",
+        "ro": "Da, mi l-au dat la nouă. Parola mi-au trimis-o pe telefon.",
+        "ru": "Да, дали в девять. Пароль прислали на телефон.",
+        "cue": "Скажи, что ноутбук тебе дали в девять, а пароль прислали на телефон."
+      },
+      {
+        "who": "Cristian",
+        "ro": "Bun. Și contractul? Colega mea ți l-a explicat?",
+        "ru": "Хорошо. А договор? Моя коллега тебе его объяснила?"
+      },
+      {
+        "who": "Simona",
+        "ro": "Da, mi l-a explicat foarte clar. L-am semnat și i l-am lăsat pe birou.",
+        "ru": "Да, очень понятно объяснила. Я его подписала и оставила ей на столе.",
+        "cue": "Скажи, что коллега всё очень понятно объяснила, а ты подписала договор и оставила ей на столе."
+      },
+      {
+        "who": "Cristian",
+        "ro": "Perfect, îl iau de acolo. Cartela de acces ți-au dat-o?",
+        "ru": "Отлично, заберу оттуда. Пропуск тебе выдали?"
+      },
+      {
+        "who": "Simona",
+        "ro": "Nu, nu mi-a dat-o nimeni încă. Azi-dimineață mi-a deschis portarul.",
+        "ru": "Нет, пока никто не выдал. Утром мне открыл вахтёр.",
+        "cue": "Ответь, что пропуск тебе ещё никто не выдал, а утром тебе открыл вахтёр."
+      },
+      {
+        "who": "Cristian",
+        "ro": "Ciudat, eu i-am cerut-o portarului încă de luni. Îl sun acum.",
+        "ru": "Странно, я попросил его у вахтёра ещё в понедельник. Сейчас ему позвоню."
+      },
+      {
+        "who": "Simona",
+        "ro": "Mulțumesc! Cheile de la dulap mi le-a dat tot el, deci lipsește doar cartela.",
+        "ru": "Спасибо! Ключи от шкафчика мне дал он же, так что не хватает только пропуска.",
+        "cue": "Поблагодари. Скажи, что ключи от шкафчика тоже дал вахтёр, так что не хватает только пропуска."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.07.1",
+    "chapterId": "G.B2.07",
+    "title": "Повесь полку с помощью соседки",
+    "scene": "Ты стоишь на стремянке и вешаешь полку. Соседка держит стремянку и подаёт инструменты.",
+    "you": "Emil",
+    "partner": {
+      "name": "Daniela",
+      "role": "соседка"
+    },
+    "checks": [
+      {
+        "ru": "Шурупы Эмиль просит подать сразу после карандаша.",
+        "ok": false
+      },
+      {
+        "ru": "Вторую полку повесят завтра.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Daniela",
+        "ro": "Gata, țin scara. Ce îți dau mai întâi?",
+        "ru": "Всё, держу стремянку. Что тебе подать сначала?"
+      },
+      {
+        "who": "Emil",
+        "ro": "Creionul. Dă-mi-l, te rog, e pe masă.",
+        "ru": "Карандаш. Подай мне его, пожалуйста, он на столе.",
+        "cue": "Попроси подать тебе карандаш и подскажи, что он на столе."
+      },
+      {
+        "who": "Daniela",
+        "ro": "Poftim. Îți dau și șuruburile?",
+        "ru": "Держи. Шурупы тоже подать?"
+      },
+      {
+        "who": "Emil",
+        "ro": "Nu, nu mi le da încă! Adu-mi întâi bormașina.",
+        "ru": "Нет, пока не давай! Сначала принеси мне дрель.",
+        "cue": "Останови её: шурупы пока рано. Пусть сначала принесёт дрель."
+      },
+      {
+        "who": "Daniela",
+        "ro": "Uite-o. Bag cablul în priză?",
+        "ru": "Вот она. Включить в розетку?"
+      },
+      {
+        "who": "Emil",
+        "ro": "Nu-l băga încă! Dă-mi-o și îți spun eu când.",
+        "ru": "Пока не включай! Подай мне её, а когда включать, я скажу.",
+        "cue": "Запрети включать раньше времени, попроси дрель и пообещай дать знак."
+      },
+      {
+        "who": "Daniela",
+        "ro": "Bine. A, sună curierul, a adus al doilea raft. Unde să-l las?",
+        "ru": "Хорошо. О, курьер звонит, привёз вторую полку. Куда её поставить?"
+      },
+      {
+        "who": "Emil",
+        "ro": "Lasă-mi-l în hol, te rog. Pe ăla îl montăm mâine.",
+        "ru": "Оставь мне её в прихожей, пожалуйста. Ту повесим завтра.",
+        "cue": "Попроси оставить вторую полку в прихожей и скажи, что её повесите завтра."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.08.1",
+    "chapterId": "G.B2.08",
+    "title": "Раздай ключи от домофона",
+    "scene": "В доме поменяли домофон. Ты помогаешь администратору раздать новые ключи.",
+    "you": "Monica",
+    "partner": {
+      "name": "Nicu",
+      "role": "администратор дома"
+    },
+    "checks": [
+      {
+        "ru": "Студентам ключи отнесут вечером.",
+        "ok": true
+      },
+      {
+        "ru": "Госпожа Елена получила ключ лично.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Nicu",
+        "ro": "Cui i-ați dat deja cheile noi?",
+        "ru": "Кому вы уже отдали новые ключи?"
+      },
+      {
+        "who": "Monica",
+        "ro": "Noului chiriaș de la trei și unei doamne în vârstă de la parter.",
+        "ru": "Новому жильцу с третьего и одной пожилой даме с нижнего этажа.",
+        "cue": "Назови двоих: нового жильца с третьего этажа и пожилую даму с нижнего."
+      },
+      {
+        "who": "Nicu",
+        "ro": "Bun. Doamna Elena și-a luat cheia?",
+        "ru": "Хорошо. Госпожа Елена забрала свой ключ?"
+      },
+      {
+        "who": "Monica",
+        "ro": "E plecată, așa că i-am lăsat cheia unei vecine de încredere.",
+        "ru": "Она уехала, поэтому я оставила ключ одной надёжной соседке.",
+        "cue": "Объясни, что она уехала и ты оставила ключ надёжной соседке."
+      },
+      {
+        "who": "Nicu",
+        "ro": "Mai rămân studenții de la patru. Proprietarul acelui apartament nu-mi răspunde.",
+        "ru": "Остаются студенты с четвёртого. Хозяин той квартиры мне не отвечает."
+      },
+      {
+        "who": "Monica",
+        "ro": "Am numărul unui student de acolo. Îl sun și le duc cheile diseară.",
+        "ru": "У меня есть номер одного студента оттуда. Позвоню ему и вечером отнесу им ключи.",
+        "cue": "Скажи, что у тебя есть номер одного из студентов: позвонишь ему и вечером отнесёшь ключи."
+      },
+      {
+        "who": "Nicu",
+        "ro": "Vă mulțumesc! Și ultima cheie a cui e?",
+        "ru": "Спасибо вам! А последний ключ чей?"
+      },
+      {
+        "who": "Monica",
+        "ro": "E cheia lui Mihai, de la cinci. I-o dau soției lui, e acasă acum.",
+        "ru": "Это ключ Михая с пятого. Отдам его жене, она сейчас дома.",
+        "cue": "Скажи, что это ключ Михая с пятого этажа и что отдашь его жене Михая: она сейчас дома."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.09.1",
+    "chapterId": "G.B2.09",
+    "title": "Передай дела перед отпуском",
+    "scene": "Завтра ты уходишь в отпуск. Коллега будет вести твоих клиентов и просит всё объяснить.",
+    "you": "Alina",
+    "partner": {
+      "name": "Dragoș",
+      "role": "коллега"
+    },
+    "checks": [
+      {
+        "ru": "Клиентка ждёт предложение до четверга.",
+        "ok": true
+      },
+      {
+        "ru": "По срочным делам Драгош будет писать Алине.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Dragoș",
+        "ro": "De mâine ești în concediu. De cine mă ocup mai întâi?",
+        "ru": "С завтрашнего дня ты в отпуске. Кем мне заняться в первую очередь?"
+      },
+      {
+        "who": "Alina",
+        "ro": "De clienta căreia i-am promis o ofertă până joi.",
+        "ru": "Клиенткой, которой я обещала предложение до четверга.",
+        "cue": "Назови клиентку, которой ты обещала предложение до четверга."
+      },
+      {
+        "who": "Dragoș",
+        "ro": "Doamna a cărei comandă a întârziat?",
+        "ru": "Это та дама, чей заказ задержался?"
+      },
+      {
+        "who": "Alina",
+        "ro": "Nu, vorbesc de doamna al cărei soț are o cofetărie.",
+        "ru": "Нет, я говорю о даме, у мужа которой кондитерская.",
+        "cue": "Поправь: речь о даме, у мужа которой кондитерская."
+      },
+      {
+        "who": "Dragoș",
+        "ro": "A, știu. Și cu furnizorii ce fac?",
+        "ru": "А, знаю. А с поставщиками что делать?"
+      },
+      {
+        "who": "Alina",
+        "ro": "Sună-i pe cei ale căror facturi n-au ajuns. Lista e în dosarul albastru.",
+        "ru": "Позвони тем, чьи счета не пришли. Список в синей папке.",
+        "cue": "Попроси позвонить поставщикам, от которых не пришли счета, и скажи, что список в синей папке."
+      },
+      {
+        "who": "Dragoș",
+        "ro": "Și dacă apare ceva urgent, cui îi scriu?",
+        "ru": "А если будет что-то срочное, кому писать?"
+      },
+      {
+        "who": "Alina",
+        "ro": "Lui Victor, colegul căruia i-am explicat tot. Eu n-am semnal la munte.",
+        "ru": "Виктору, это коллега, которому я всё объяснила. У меня в горах нет связи.",
+        "cue": "Назови Виктора: ты ему всё объяснила. Добавь, что у тебя в горах нет связи."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.10.1",
+    "chapterId": "G.B2.10",
+    "title": "Реши, что делать с абонементом",
+    "scene": "На работе аврал, и на спортзал не остаётся времени. Ты приходишь к администратору зала.",
+    "you": "Paul",
+    "partner": {
+      "name": "Andreea",
+      "role": "администратор спортзала"
+    },
+    "checks": [
+      {
+        "ru": "Пауль окончательно отказался от абонемента.",
+        "ok": false
+      },
+      {
+        "ru": "Абонемент можно приостановить не дольше чем на два месяца.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Andreea",
+        "ro": "Bună ziua! Cu ce vă pot ajuta?",
+        "ru": "Здравствуйте! Чем могу помочь?"
+      },
+      {
+        "who": "Paul",
+        "ro": "Bună ziua! Vreau să renunț la abonament. Din cauza serviciului, nu mai am timp de sală.",
+        "ru": "Здравствуйте! Хочу отказаться от абонемента. Из-за работы на зал больше нет времени.",
+        "cue": "Поздоровайся и скажи, что хочешь отказаться от абонемента: из-за работы нет времени на зал."
+      },
+      {
+        "who": "Andreea",
+        "ro": "Îmi pare rău. Conform contractului, trebuie să ne anunțați cu o lună înainte.",
+        "ru": "Очень жаль. По договору нужно предупредить нас за месяц."
+      },
+      {
+        "who": "Paul",
+        "ro": "Știu. Dar, potrivit regulamentului, îl pot suspenda gratuit. Mă gândesc și la varianta asta.",
+        "ru": "Знаю. Но, согласно правилам, его можно бесплатно приостановить. Я думаю и о таком варианте.",
+        "cue": "Сошлись на правила зала: есть бесплатная приостановка. Скажи, что рассматриваешь и её."
+      },
+      {
+        "who": "Andreea",
+        "ro": "Da, pentru maximum două luni. Când credeți că reveniți?",
+        "ru": "Да, максимум на два месяца. Когда вы думаете вернуться?"
+      },
+      {
+        "who": "Paul",
+        "ro": "Depinde de proiectul la care lucrez. Dacă îl terminăm la timp, în martie.",
+        "ru": "Зависит от проекта, над которым я работаю. Если закончим вовремя, то в марте.",
+        "cue": "Объясни, что всё зависит от проекта, над которым ты работаешь: закончите вовремя — вернёшься в марте."
+      },
+      {
+        "who": "Andreea",
+        "ro": "Atunci vă propun suspendarea. La întoarcere beneficiați și de o reducere.",
+        "ru": "Тогда предлагаю приостановку. А когда вернётесь, получите ещё и скидку."
+      },
+      {
+        "who": "Paul",
+        "ro": "Bine, nu mai renunț la abonament, îl suspend. Am nevoie doar de o confirmare scrisă.",
+        "ru": "Хорошо, не буду отказываться, приостановлю. Мне нужно только письменное подтверждение.",
+        "cue": "Реши не отказываться, а приостановить абонемент. Скажи, что нужно только письменное подтверждение."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.11.1",
+    "chapterId": "G.B2.11",
+    "title": "Подготовь квартиру к сдаче",
+    "scene": "Вы с мужем съезжаете со съёмной квартиры. Хозяин придёт в пять, а дела ещё есть.",
+    "you": "Gabriela",
+    "partner": {
+      "name": "Ștefan",
+      "role": "муж"
+    },
+    "checks": [
+      {
+        "ru": "Пятно на стене появилось, когда двигали шкаф.",
+        "ok": true
+      },
+      {
+        "ru": "Окна ещё не вымыты.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Ștefan",
+        "ro": "Proprietarul vine la cinci. Ce mai avem de făcut?",
+        "ru": "Хозяин придёт в пять. Что нам ещё осталось сделать?"
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Eu am terminat de spălat geamurile. Mai avem de strâns hainele și de dus gunoiul.",
+        "ru": "Я домыла окна. Осталось собрать вещи и вынести мусор.",
+        "cue": "Скажи, что окна ты уже домыла, а осталось собрать вещи и вынести мусор."
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Duc eu gunoiul. Canapeaua o mutăm la loc?",
+        "ru": "Мусор вынесу я. Диван передвинем на место?"
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Da, e ușor de mutat. Dar o ridicăm, pentru a nu zgâria podeaua.",
+        "ru": "Да, его легко передвинуть. Только приподнимем, чтобы не поцарапать пол.",
+        "cue": "Согласись, что диван легко передвинуть, но предложи приподнять его, чтобы не поцарапать пол."
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Bine. Și pata asta de pe perete de unde e?",
+        "ru": "Хорошо. А это пятно на стене откуда?"
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Eu am făcut-o, mutând dulapul. O curăț înainte de a strânge hainele.",
+        "ru": "Это я, когда двигала шкаф. Отчищу его, прежде чем собирать вещи.",
+        "cue": "Признайся, что испачкала стену, когда двигала шкаф, и отчистишь пятно до сбора вещей."
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Dar contorul de apă? Proprietarul o să ne întrebe cât arată.",
+        "ru": "А счётчик воды? Хозяин спросит, сколько на нём."
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Am notat deja cifrele. Și nu plecăm fără a semna actele!",
+        "ru": "Я уже записала цифры. И не уйдём, не подписав бумаги!",
+        "cue": "Скажи, что показания счётчика уже записала, и напомни: нельзя уходить, не подписав бумаги."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.12.1",
+    "chapterId": "G.B2.12",
+    "title": "Договорись о работе из дома",
+    "scene": "Ты попросила разрешения два дня в неделю работать из дома. Начальник хочет понять зачем.",
+    "you": "Oana",
+    "partner": {
+      "name": "Marius",
+      "role": "начальник"
+    },
+    "checks": [
+      {
+        "ru": "Начальник согласился без всяких условий.",
+        "ok": false
+      },
+      {
+        "ru": "Сначала новый график попробуют в течение месяца.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Marius",
+        "ro": "Ai cerut să lucrezi de acasă două zile pe săptămână. De ce?",
+        "ru": "Ты попросила работать из дома два дня в неделю. Почему?"
+      },
+      {
+        "who": "Oana",
+        "ro": "Pentru că fac trei ore pe drum. Ajung atât de obosită, încât nu mă mai pot concentra.",
+        "ru": "Потому что трачу на дорогу три часа. Приезжаю такой уставшей, что уже не могу сосредоточиться.",
+        "cue": "Объясни: на дорогу уходит три часа, и приезжаешь такой уставшей, что не можешь сосредоточиться."
+      },
+      {
+        "who": "Marius",
+        "ro": "Te înțeleg. Dar ai întâlniri cu clienții aproape în fiecare zi.",
+        "ru": "Понимаю. Но у тебя почти каждый день встречи с клиентами."
+      },
+      {
+        "who": "Oana",
+        "ro": "Le-am mutat pe cele de luni și vineri, ca să pot lucra de acasă în zilele acelea.",
+        "ru": "Те, что в понедельник и пятницу, я перенесла, чтобы в эти дни работать из дома.",
+        "cue": "Скажи, что перенесла встречи с понедельника и пятницы, чтобы в эти дни работать из дома."
+      },
+      {
+        "who": "Marius",
+        "ro": "Bine gândit. Accept, cu condiția să răspunzi la telefon până la șase.",
+        "ru": "Хорошо придумано. Я согласен при условии, что ты будешь отвечать на звонки до шести."
+      },
+      {
+        "who": "Oana",
+        "ro": "Sigur. Iar în cazul în care apare ceva urgent, vin la birou.",
+        "ru": "Конечно. А если возникнет что-то срочное, приеду в офис.",
+        "cue": "Прими условие и скажи, что в срочном случае приедешь в офис."
+      },
+      {
+        "who": "Marius",
+        "ro": "Atunci facem o probă de o lună. Scrie-mi un e-mail, ca să rămână ceva scris.",
+        "ru": "Тогда попробуем месяц. Напиши мне письмо, чтобы это было зафиксировано."
+      },
+      {
+        "who": "Oana",
+        "ro": "Ți-l trimit chiar azi, ca să începem de luni. Mulțumesc!",
+        "ru": "Отправлю прямо сегодня, чтобы начать с понедельника. Спасибо!",
+        "cue": "Пообещай прислать письмо сегодня, чтобы начать с понедельника, и поблагодари."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.13.1",
+    "chapterId": "G.B2.13",
+    "title": "Решите, менять ли провайдера",
+    "scene": "Дома опять пропал интернет. Соседка по квартире хочет сменить провайдера, а ты сомневаешься.",
+    "you": "Cosmin",
+    "partner": {
+      "name": "Anca",
+      "role": "соседка по квартире"
+    },
+    "checks": [
+      {
+        "ru": "Соседи по дому довольны своим провайдером.",
+        "ok": false
+      },
+      {
+        "ru": "Договор действует до мая.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Anca",
+        "ro": "Iar nu merge internetul! Hai să schimbăm furnizorul.",
+        "ru": "Опять интернет не работает! Давай сменим провайдера."
+      },
+      {
+        "who": "Cosmin",
+        "ro": "Deși vreau și eu, nu putem încă: contractul expiră abia în mai.",
+        "ru": "Хотя я тоже хочу, пока нельзя: договор заканчивается только в мае.",
+        "cue": "Признай, что тоже этого хочешь, но пока нельзя: договор заканчивается только в мае."
+      },
+      {
+        "who": "Anca",
+        "ro": "Și ce? Chiar dacă plătim o penalizare, scăpăm de probleme.",
+        "ru": "И что? Даже если заплатим штраф, избавимся от проблем."
+      },
+      {
+        "who": "Cosmin",
+        "ro": "Nu e sigur. Vecinii au alt furnizor și, în ciuda prețului mare, se plâng și ei.",
+        "ru": "Не факт. У соседей другой провайдер, и, несмотря на высокую цену, они тоже жалуются.",
+        "cue": "Усомнись и приведи пример соседей: провайдер другой и дорогой, а толку мало."
+      },
+      {
+        "who": "Anca",
+        "ro": "Atunci problema nu e numai la furnizor, ci și la cablurile din bloc.",
+        "ru": "Тогда дело не только в провайдере, но и в проводке в доме."
+      },
+      {
+        "who": "Cosmin",
+        "ro": "Posibil. Cred că ne trebuie nu alt furnizor, ci un tehnician.",
+        "ru": "Возможно. Думаю, нам нужен не другой провайдер, а мастер.",
+        "cue": "Допусти это и скажи, что вам, по-твоему, нужен не другой провайдер, а мастер."
+      },
+      {
+        "who": "Anca",
+        "ro": "Bine, sună tu unul. Totuși, dacă nici el nu rezolvă, schimbăm furnizorul.",
+        "ru": "Ладно, вызови. И всё же, если и он не поможет, меняем провайдера."
+      },
+      {
+        "who": "Cosmin",
+        "ro": "De acord. Îl chem mâine, indiferent de preț.",
+        "ru": "Договорились. Вызову завтра, сколько бы это ни стоило.",
+        "cue": "Согласись и скажи, что вызовешь мастера завтра, сколько бы это ни стоило."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.14.1",
+    "chapterId": "G.B2.14",
+    "title": "Передай разговор с хозяином",
+    "scene": "Пока соседки по квартире не было, звонил хозяин. Ты передаёшь ей, что он спрашивал и о чём просил.",
+    "you": "Sergiu",
+    "partner": {
+      "name": "Camelia",
+      "role": "соседка по квартире"
+    },
+    "checks": [
+      {
+        "ru": "В субботу Камелия будет дома.",
+        "ok": false
+      },
+      {
+        "ru": "Хозяин собирается прийти с сантехником.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Camelia",
+        "ro": "A sunat proprietarul? Ce voia?",
+        "ru": "Хозяин звонил? Что он хотел?"
+      },
+      {
+        "who": "Sergiu",
+        "ro": "M-a întrebat dacă suntem acasă sâmbătă și cine a plătit factura la gaz.",
+        "ru": "Спросил, будем ли мы дома в субботу и кто оплатил счёт за газ.",
+        "cue": "Передай два его вопроса: про субботу и про счёт за газ."
+      },
+      {
+        "who": "Camelia",
+        "ro": "Dar de ce vine?",
+        "ru": "А зачем он придёт?"
+      },
+      {
+        "who": "Sergiu",
+        "ro": "A spus că vine cu un instalator să schimbe centrala. Ne-a rugat să eliberăm bucătăria.",
+        "ru": "Сказал, что придёт с сантехником менять котёл. Попросил нас освободить кухню.",
+        "cue": "Передай: он придёт с сантехником менять котёл и просил вас освободить кухню."
+      },
+      {
+        "who": "Camelia",
+        "ro": "Sâmbătă lucrez. Crezi că se supără dacă mutăm vizita?",
+        "ru": "В субботу я работаю. Как думаешь, он обидится, если мы перенесём визит?"
+      },
+      {
+        "who": "Sergiu",
+        "ro": "Nu cred că se supără. Mi-a cerut să-l sun până diseară.",
+        "ru": "Не думаю, что обидится. Он просил меня позвонить ему до вечера.",
+        "cue": "Успокой её: вряд ли он обидится. Он просил позвонить ему до вечера."
+      },
+      {
+        "who": "Camelia",
+        "ro": "Atunci întreabă-l dacă poate veni duminică. Și spune-i că am plătit eu factura.",
+        "ru": "Тогда спроси, сможет ли он прийти в воскресенье. И скажи, что счёт оплатила я."
+      },
+      {
+        "who": "Sergiu",
+        "ro": "Bine. Îl întreb dacă poate duminică și îi spun că ai plătit-o tu.",
+        "ru": "Хорошо. Спрошу, может ли он в воскресенье, и скажу, что оплатила ты.",
+        "cue": "Повтори оба поручения: о чём спросишь хозяина и что скажешь ему про счёт."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.15.1",
+    "chapterId": "G.B2.15",
+    "title": "Объясни, почему упали заказы",
+    "scene": "В интернет-магазине стало меньше заказов. Начальница ждёт объяснений, но точных данных у тебя пока нет.",
+    "you": "Tudor",
+    "partner": {
+      "name": "Corina",
+      "role": "начальница"
+    },
+    "checks": [
+      {
+        "ru": "Курьерскую компанию пока менять не будут.",
+        "ok": true
+      },
+      {
+        "ru": "Тудор уверен, что нашёл причину.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Corina",
+        "ro": "Tudor, de ce au scăzut comenzile luna asta?",
+        "ru": "Тудор, почему в этом месяце упали заказы?"
+      },
+      {
+        "who": "Tudor",
+        "ro": "Nu știu sigur. E posibil să fi pierdut clienți din cauza livrării lente.",
+        "ru": "Точно не знаю. Возможно, мы потеряли клиентов из-за медленной доставки.",
+        "cue": "Признайся, что уверенности нет, и осторожно предположи, что виновата доставка."
+      },
+      {
+        "who": "Corina",
+        "ro": "Pe ce te bazezi?",
+        "ru": "На чём ты основываешься?"
+      },
+      {
+        "who": "Tudor",
+        "ro": "Pe mesajele clienților. Și cifrele sugerează același lucru, dar nu e nimic sigur încă.",
+        "ru": "На сообщениях клиентов. Цифры тоже на это указывают, но пока ничего точно не известно.",
+        "cue": "Сошлись на сообщения клиентов, добавь, что цифры говорят о том же, но ничего пока не точно."
+      },
+      {
+        "who": "Corina",
+        "ro": "Atunci trebuie să schimbăm firma de curierat?",
+        "ru": "Тогда нам нужно менять курьерскую компанию?"
+      },
+      {
+        "who": "Tudor",
+        "ro": "Nu e necesar s-o schimbăm acum. Întâi ar trebui să vorbim cu ei.",
+        "ru": "Сейчас менять необязательно. Сначала стоило бы с ними поговорить.",
+        "cue": "Скажи, что сейчас менять фирму не обязательно: сначала стоило бы с ними поговорить."
+      },
+      {
+        "who": "Corina",
+        "ro": "Bine, sună-i mâine. Raportul trebuie să fie gata vineri.",
+        "ru": "Хорошо, позвони им завтра. Отчёт должен быть готов в пятницу."
+      },
+      {
+        "who": "Tudor",
+        "ro": "În principiu, îl termin joi, dar s-ar putea să aștept datele de la ei.",
+        "ru": "В принципе, закончу в четверг, но, возможно, придётся ждать от них данных.",
+        "cue": "Скажи, что в принципе закончишь в четверг, но, возможно, придётся ждать данных от курьерской фирмы."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.16.1",
+    "chapterId": "G.B2.16",
+    "title": "Спроси, кто решил менять лифт",
+    "scene": "На собрании жильцов объявили о замене лифта. Ты хочешь знать, кто это решил и кто платит.",
+    "you": "Roxana",
+    "partner": {
+      "name": "Liviu",
+      "role": "председатель комитета дома"
+    },
+    "checks": [
+      {
+        "ru": "Предложения фирм уже висят у входа.",
+        "ok": false
+      },
+      {
+        "ru": "Решение о лифте принял комитет.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Liviu",
+        "ro": "Liftul va fi înlocuit în martie. Are cineva întrebări?",
+        "ru": "Лифт заменят в марте. Есть вопросы?"
+      },
+      {
+        "who": "Roxana",
+        "ro": "Da. De cine a fost luată decizia? În anunț scrie doar „s-a hotărât”.",
+        "ru": "Да. Кем было принято решение? В объявлении сказано только «решено».",
+        "cue": "Спроси, кто принял решение, и объясни, чего не хватает в объявлении."
+      },
+      {
+        "who": "Liviu",
+        "ro": "De comitet, în noiembrie. Procesul-verbal a fost semnat de toți membrii.",
+        "ru": "Комитетом, в ноябре. Протокол подписали все его члены."
+      },
+      {
+        "who": "Roxana",
+        "ro": "Dar locatarii n-au fost întrebați. Din ce bani se plătește lucrarea?",
+        "ru": "Но жильцов не спросили. Из каких денег оплачиваются работы?",
+        "cue": "Заметь, что с жильцами не посоветовались, и спроси, откуда деньги."
+      },
+      {
+        "who": "Liviu",
+        "ro": "Din fondul de reparații. Au fost deja primite două oferte.",
+        "ru": "Из ремонтного фонда. Уже получены два предложения."
+      },
+      {
+        "who": "Roxana",
+        "ro": "Ofertele trebuie afișate la intrare, ca să fie văzute de toată lumea.",
+        "ru": "Предложения нужно вывесить у входа, чтобы их увидели все.",
+        "cue": "Потребуй вывесить предложения фирм у входа, чтобы их увидели все."
+      },
+      {
+        "who": "Liviu",
+        "ro": "Aveți dreptate. Mâine vor fi afișate de administrator.",
+        "ru": "Вы правы. Завтра администратор их вывесит."
+      },
+      {
+        "who": "Roxana",
+        "ro": "Mulțumesc. Atunci propun ca firma să fie aleasă prin vot, săptămâna viitoare.",
+        "ru": "Спасибо. Тогда предлагаю выбрать фирму голосованием на следующей неделе.",
+        "cue": "Поблагодари и предложи на следующей неделе выбрать фирму голосованием."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.17.1",
+    "chapterId": "G.B2.17",
+    "title": "Составь объявление о переезде",
+    "scene": "Ваш офис переезжает на другой этаж. Ты пишешь объявление и проверяешь его с начальником.",
+    "you": "Raluca",
+    "partner": {
+      "name": "Sergiu",
+      "role": "начальник отдела"
+    },
+    "checks": [
+      {
+        "ru": "Фирме-перевозчику заплатят до подписания договора.",
+        "ok": false
+      },
+      {
+        "ru": "Компьютеры упакуют техники.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Sergiu",
+        "ro": "Raluca, ai terminat anunțul despre mutare?",
+        "ru": "Ралука, ты закончила объявление о переезде?"
+      },
+      {
+        "who": "Raluca",
+        "ro": "Aproape. Prima frază e: „Mutarea biroului la etajul cinci începe luni dimineață.”",
+        "ru": "Почти. Первая фраза такая: «Переезд офиса на пятый этаж начинается в понедельник утром».",
+        "cue": "Скажи, что почти готово, и прочитай первую фразу: в понедельник утром начинается переезд офиса на пятый этаж."
+      },
+      {
+        "who": "Sergiu",
+        "ro": "Bun. Dar toți o să întrebe cine împachetează calculatoarele.",
+        "ru": "Хорошо. Но все будут спрашивать, кто упаковывает компьютеры."
+      },
+      {
+        "who": "Raluca",
+        "ro": "Am scris și asta: „Împachetarea calculatoarelor de către tehnicieni începe vineri, la ora șase.”",
+        "ru": "Это я тоже написала: «Упаковка компьютеров техниками начинается в пятницу в шесть часов».",
+        "cue": "Ответь строкой из объявления: в пятницу в шесть техники начинают упаковывать компьютеры."
+      },
+      {
+        "who": "Sergiu",
+        "ro": "Și firma de transport când primește banii?",
+        "ru": "А когда фирма-перевозчик получит деньги?"
+      },
+      {
+        "who": "Raluca",
+        "ro": "Plata se face imediat după semnarea contractului, adică miercuri.",
+        "ru": "Оплата — сразу после подписания договора, то есть в среду.",
+        "cue": "Объясни, что заплатят сразу после подписания договора, то есть в среду."
+      },
+      {
+        "who": "Sergiu",
+        "ro": "Perfect. Numai să nu scrii „golirea birourilor”. Sună ca un ordin.",
+        "ru": "Отлично. Только не пиши «освобождение столов». Звучит как приказ."
+      },
+      {
+        "who": "Raluca",
+        "ro": "Ai dreptate. Scriu simplu: „Vineri, fiecare își strânge lucrurile.”",
+        "ru": "Ты прав. Напишу просто: «В пятницу каждый собирает свои вещи».",
+        "cue": "Согласись и предложи простую фразу: в пятницу каждый собирает свои вещи."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.18.1",
+    "chapterId": "G.B2.18",
+    "title": "Подготовь праздник-сюрприз",
+    "scene": "Вы с коллегой втайне готовите праздник для Симоны. Осталось проверить, что сделано и кто уже знает.",
+    "you": "Bogdan",
+    "partner": {
+      "name": "Daria",
+      "role": "коллега"
+    },
+    "checks": [
+      {
+        "ru": "Начальник уже знает о празднике.",
+        "ok": true
+      },
+      {
+        "ru": "Цветы Богдан уже забрал.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Daria",
+        "ro": "Cum stăm cu petrecerea-surpriză pentru Simona?",
+        "ru": "Как у нас дела с праздником-сюрпризом для Симоны?"
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Bine. Tortul l-am comandat, iar florile le iau mâine dimineață.",
+        "ru": "Хорошо. Торт я заказал, а цветы заберу завтра утром.",
+        "cue": "Отчитайся: торт ты уже заказал, а цветы заберёшь завтра утром."
+      },
+      {
+        "who": "Daria",
+        "ro": "Și pe șef l-ai anunțat?",
+        "ru": "А начальника ты предупредил?"
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Lui i-am spus ieri. Pe colegii de la etajul doi nu i-am anunțat încă.",
+        "ru": "Ему я сказал вчера. Коллег со второго этажа ещё не предупредил.",
+        "cue": "Скажи, что начальнику сообщил ещё вчера, а коллег со второго этажа пока не предупредил."
+      },
+      {
+        "who": "Daria",
+        "ro": "Îi anunț eu. Crezi că Simona bănuiește ceva?",
+        "ru": "Я им скажу. Думаешь, Симона что-то подозревает?"
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Mi-e teamă că da. Ea însăși m-a întrebat ce facem vineri, ceea ce m-a cam speriat.",
+        "ru": "Боюсь, что да. Она сама спросила меня, что мы делаем в пятницу, и это меня слегка напугало.",
+        "cue": "Вырази опасение: Симона сама спросила, что вы делаете в пятницу, и это тебя немного напугало."
+      },
+      {
+        "who": "Daria",
+        "ro": "Și ce i-ai răspuns?",
+        "ru": "И что ты ей ответил?"
+      },
+      {
+        "who": "Bogdan",
+        "ro": "Că avem ședință. Adevărul i-l spunem vineri, lângă tort.",
+        "ru": "Что у нас совещание. Правду мы ей скажем в пятницу, у торта.",
+        "cue": "Признайся, что сослался на совещание, а правду вы скажете ей в пятницу, у торта."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.19.1",
+    "chapterId": "G.B2.19",
+    "title": "Обоснуй работу из дома",
+    "scene": "Ты просишь разрешить тебе два дня в неделю работать из дома. Сотрудник отдела кадров хочет услышать доводы.",
+    "you": "Cristina",
+    "partner": {
+      "name": "Victor",
+      "role": "сотрудник отдела кадров"
+    },
+    "checks": [
+      {
+        "ru": "Кристина хочет оставаться дома по вторникам и четвергам.",
+        "ok": false
+      },
+      {
+        "ru": "Кристина предлагает сначала попробовать один месяц.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Victor",
+        "ro": "Am citit cererea dumneavoastră. De ce doriți să lucrați de acasă două zile pe săptămână?",
+        "ru": "Я прочитал ваше заявление. Почему вы хотите два дня в неделю работать из дома?"
+      },
+      {
+        "who": "Cristina",
+        "ro": "În primul rând, pierd zilnic două ore pe drum. În al doilea rând, acasă mă concentrez mai bine.",
+        "ru": "Во-первых, я каждый день теряю два часа на дорогу. Во-вторых, дома я лучше сосредотачиваюсь.",
+        "cue": "Приведи по порядку две причины: два часа в день на дорогу и то, что дома лучше сосредотачиваешься."
+      },
+      {
+        "who": "Victor",
+        "ro": "E doar o impresie sau aveți și un exemplu?",
+        "ru": "Это только впечатление или у вас есть пример?"
+      },
+      {
+        "who": "Cristina",
+        "ro": "Luna trecută, de exemplu, am lucrat trei zile de acasă și am terminat raportul mai devreme.",
+        "ru": "В прошлом месяце, например, я три дня работала из дома и закончила отчёт раньше срока.",
+        "cue": "Приведи пример: в прошлом месяце ты три дня работала дома и закончила отчёт раньше."
+      },
+      {
+        "who": "Victor",
+        "ro": "Un singur raport nu dovedește mare lucru. Și cum facem cu ședințele?",
+        "ru": "Один отчёт мало что доказывает. И как быть с совещаниями?"
+      },
+      {
+        "who": "Cristina",
+        "ro": "Având în vedere că ședințele sunt marțea și joia, aș rămâne acasă lunea și vinerea.",
+        "ru": "Учитывая, что совещания по вторникам и четвергам, я бы оставалась дома по понедельникам и пятницам.",
+        "cue": "Учти, что совещания по вторникам и четвергам, и предложи оставаться дома по понедельникам и пятницам."
+      },
+      {
+        "who": "Victor",
+        "ro": "Are sens, dar vreau să văd cum merge în practică.",
+        "ru": "Логично, но я хочу посмотреть, как это работает на деле."
+      },
+      {
+        "who": "Cristina",
+        "ro": "De acord. Propun, așadar, o lună de probă, iar apoi decidem împreună.",
+        "ru": "Согласна. Тогда предлагаю месяц на пробу, а потом решим вместе.",
+        "cue": "Согласись и сделай вывод: предложи месяц на пробу, а потом решить вместе."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.20.1",
+    "chapterId": "G.B2.20",
+    "title": "Машина или метро?",
+    "scene": "Подруга решила купить машину. Ты сомневаешься, но признаёшь то, в чём она права.",
+    "you": "Radu",
+    "partner": {
+      "name": "Irina",
+      "role": "подруга"
+    },
+    "checks": [
+      {
+        "ru": "Раду советует сначала посчитать расходы.",
+        "ok": true
+      },
+      {
+        "ru": "Ирина недовольна тем, что метро дорогое.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Irina",
+        "ro": "M-am hotărât: îmi cumpăr mașină. În metrou e prea aglomerat.",
+        "ru": "Я решилась: покупаю машину. В метро слишком много народу."
+      },
+      {
+        "who": "Radu",
+        "ro": "Admit că dimineața e greu cu metroul. Totuși, cu mașina ai sta mult în trafic.",
+        "ru": "Признаю, утром в метро тяжело. И всё же на машине ты бы долго стояла в пробках.",
+        "cue": "Признай, что утром в метро тяжело, но возрази насчёт пробок."
+      },
+      {
+        "who": "Irina",
+        "ro": "Poate, dar măcar stau pe scaun și ascult muzică.",
+        "ru": "Может быть, но я хотя бы сижу и слушаю музыку."
+      },
+      {
+        "who": "Radu",
+        "ro": "Aici ai dreptate. De fapt, nu mașina mă îngrijorează, ci banii: abia ai luat un credit.",
+        "ru": "Тут ты права. На самом деле меня беспокоит не машина, а деньги: ты только что взяла кредит.",
+        "cue": "Согласись и уточни: тебя беспокоит не машина, а деньги, ведь подруга только что взяла кредит."
+      },
+      {
+        "who": "Irina",
+        "ro": "Pe de o parte, da. Pe de altă parte, aș ajunge mult mai ușor la munte.",
+        "ru": "С одной стороны, да. С другой стороны, мне было бы гораздо проще добираться в горы."
+      },
+      {
+        "who": "Radu",
+        "ro": "Pentru munte poți închiria una. Pe zi costă mult, în schimb nu plătești asigurare și parcare tot anul.",
+        "ru": "Для гор можно взять машину напрокат. За день выходит дорого, зато не платишь за страховку и парковку весь год.",
+        "cue": "Предложи прокат: за день дорого, зато не надо весь год платить за страховку и парковку."
+      },
+      {
+        "who": "Irina",
+        "ro": "Și dacă plec aproape în fiecare weekend?",
+        "ru": "А если я уезжаю почти каждые выходные?"
+      },
+      {
+        "who": "Radu",
+        "ro": "În acest caz, cumpăr-o! Dar calculează întâi cheltuielile pe trei luni.",
+        "ru": "В таком случае покупай! Только сначала посчитай расходы за три месяца.",
+        "cue": "При таком условии поддержи покупку, но посоветуй сначала посчитать траты за три месяца."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.21.1",
+    "chapterId": "G.B2.21",
+    "title": "Напиши другу и клиентке",
+    "scene": "Встречу перенесли. Ты сообщаешь об этом приятелю с работы и клиентке, а коллега слушает оба варианта.",
+    "you": "Gabriela",
+    "partner": {
+      "name": "Mihai",
+      "role": "коллега"
+    },
+    "checks": [
+      {
+        "ru": "Встречу перенесли с четверга на пятницу.",
+        "ok": false
+      },
+      {
+        "ru": "Клиентку попросят подтвердить участие.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Mihai",
+        "ro": "Gabriela, ședința s-a mutat pe joi. Cum îi scrii lui Vlad?",
+        "ru": "Габриэла, встречу перенесли на четверг. Как ты напишешь Владу?"
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Simplu: „Salut! Ședința s-a mutat pe joi, la zece. Poți să vii?”",
+        "ru": "Просто: «Привет! Встречу перенесли на четверг, на десять. Сможешь прийти?»",
+        "cue": "Прочитай сообщение для Влада: поздоровайся, напиши, что встречу перенесли на четверг на десять, и спроси, придёт ли он."
+      },
+      {
+        "who": "Mihai",
+        "ro": "Bun. Dar clientei noastre?",
+        "ru": "Хорошо. А нашей клиентке?"
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Mai oficial: „Stimată doamnă, ședința a fost mutată pe joi, la ora zece. Puteți să participați?”",
+        "ru": "Официальнее: «Уважаемая госпожа, встреча перенесена на четверг, на десять часов. Сможете ли вы участвовать?»",
+        "cue": "Передай ту же новость клиентке: официальное обращение, день и час, вопрос на «вы»."
+      },
+      {
+        "who": "Mihai",
+        "ro": "E corect, dar cam sec. Cere-ți scuze și roagă-o să confirme.",
+        "ru": "Правильно, но суховато. Извинись и попроси её подтвердить."
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Atunci adaug: „Ne cerem scuze pentru schimbare. Vă rugăm să confirmați prezența.”",
+        "ru": "Тогда добавлю: «Приносим извинения за перенос. Просим вас подтвердить участие».",
+        "cue": "Добавь от имени фирмы извинение за перенос и вежливую просьбу о подтверждении."
+      },
+      {
+        "who": "Mihai",
+        "ro": "Așa da! Și la final? Doar nu scrii „Pa”!",
+        "ru": "Вот это другое дело! А в конце? Не напишешь же ты «Пока»!"
+      },
+      {
+        "who": "Gabriela",
+        "ro": "Nu, la final pun „Cu stimă”. „Pa” rămâne pentru Vlad.",
+        "ru": "Нет, в конце поставлю «С уважением». «Пока» останется для Влада.",
+        "cue": "Скажи, что клиентке напишешь в конце «С уважением», и пошути, что «Пока» достанется Владу."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.22.1",
+    "chapterId": "G.B2.22",
+    "title": "Пойми намёк хозяйки",
+    "scene": "Хозяйка квартиры зашла в гости и говорит как-то издалека. Ты вежливо выясняешь, что она имеет в виду.",
+    "you": "Marin",
+    "partner": {
+      "name": "Viorica",
+      "role": "хозяйка квартиры"
+    },
+    "checks": [
+      {
+        "ru": "О цене аренды снова поговорят в июне.",
+        "ok": true
+      },
+      {
+        "ru": "Марин будет платить больше со следующего месяца.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Viorica",
+        "ro": "Ce frumos ați aranjat apartamentul! Știți, în zonă chiriile au cam crescut.",
+        "ru": "Как красиво вы обустроили квартиру! Знаете, в районе аренда немного подорожала."
+      },
+      {
+        "who": "Marin",
+        "ro": "Mulțumesc! Vreți să spuneți că va crește și chiria mea?",
+        "ru": "Спасибо! Вы хотите сказать, что и моя аренда вырастет?",
+        "cue": "Поблагодари и проверь, правильно ли ты понял намёк насчёт твоей платы."
+      },
+      {
+        "who": "Viorica",
+        "ro": "Ei, nu m-am gândit la ceva anume. Dar totul s-a scumpit, nu?",
+        "ru": "Ну, я ни о чём конкретном не думала. Но ведь всё подорожало, правда?"
+      },
+      {
+        "who": "Marin",
+        "ro": "Nu sunt sigur că am înțeles. Vă referiți la facturi sau la chirie?",
+        "ru": "Я не уверен, что понял. Вы имеете в виду счета или аренду?",
+        "cue": "Скажи, что сомневаешься, правильно ли понял, и спроси, о чём речь: о счетах или об аренде."
+      },
+      {
+        "who": "Viorica",
+        "ro": "La chirie, recunosc. Aș vrea cincizeci de euro în plus, de luna viitoare.",
+        "ru": "Об аренде, признаюсь. Я бы хотела на пятьдесят евро больше, со следующего месяца."
+      },
+      {
+        "who": "Marin",
+        "ro": "Aș prefera să așteptăm măcar până în iunie, când se termină contractul.",
+        "ru": "Я бы предпочёл подождать хотя бы до июня, когда закончится договор.",
+        "cue": "Мягко предложи не спешить хотя бы до июня и напомни, что тогда истекает договор."
+      },
+      {
+        "who": "Viorica",
+        "ro": "Bine, contractul e contract. Discutăm în iunie.",
+        "ru": "Хорошо, договор есть договор. Поговорим в июне."
+      },
+      {
+        "who": "Marin",
+        "ro": "Vă mulțumesc. Ați putea să-mi confirmați asta și printr-un mesaj?",
+        "ru": "Спасибо. Не могли бы вы подтвердить мне это ещё и сообщением?",
+        "cue": "Поблагодари и вежливо попроси письменное подтверждение."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.23.1",
+    "chapterId": "G.B2.23",
+    "title": "Договорись о ремонте ванной",
+    "scene": "Ты выбираешь фирму для ремонта ванной. Менеджер предлагает условия, а тебе важен срок.",
+    "you": "Costin",
+    "partner": {
+      "name": "Ioana",
+      "role": "менеджер ремонтной фирмы"
+    },
+    "checks": [
+      {
+        "ru": "Рабочие будут приходить и по субботам.",
+        "ok": true
+      },
+      {
+        "ru": "Мебель в ванной установит фирма.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Ioana",
+        "ro": "Vă propun o baie la cheie: începem luni și lucrăm cam trei săptămâni.",
+        "ru": "Предлагаю вам ванную под ключ: начинаем в понедельник и работаем около трёх недель."
+      },
+      {
+        "who": "Costin",
+        "ro": "De acord în principiu. Dar ce înțelegeți prin „la cheie”? Montați și mobila?",
+        "ru": "В принципе согласен. Но что вы понимаете под словами «под ключ»? Мебель тоже устанавливаете?",
+        "cue": "Согласись в общем, но уточни, что входит в предложение и касается ли оно мебели."
+      },
+      {
+        "who": "Ioana",
+        "ro": "Nu, oferta se limitează la instalații, gresie și faianță.",
+        "ru": "Нет, предложение ограничивается сантехникой и плиткой на полу и стенах."
+      },
+      {
+        "who": "Costin",
+        "ro": "Atunci semnez cu condiția să terminați până pe douăzeci și opt. Pe întâi vin părinții mei.",
+        "ru": "Тогда подпишу при условии, что вы закончите до двадцать восьмого. Первого приезжают мои родители.",
+        "cue": "Поставь условие: закончить до двадцать восьмого, потому что первого приезжают твои родители."
+      },
+      {
+        "who": "Ioana",
+        "ro": "Nu putem garanta asta. Gresia vine abia miercuri.",
+        "ru": "Этого мы гарантировать не можем. Плитку для пола привезут только в среду."
+      },
+      {
+        "who": "Costin",
+        "ro": "Înțeleg. Pot plăti jumătate azi. În schimb, aș vrea să lucrați și sâmbăta.",
+        "ru": "Понимаю. Могу заплатить половину сегодня. Взамен я хотел бы, чтобы вы работали и по субботам.",
+        "cue": "Уступи: предложи половину суммы сегодня и попроси взамен, чтобы работали и по субботам."
+      },
+      {
+        "who": "Ioana",
+        "ro": "Dacă lucrăm și sâmbăta, ne angajăm să terminăm până pe douăzeci și opt.",
+        "ru": "Если работаем и по субботам, обязуемся закончить до двадцать восьмого."
+      },
+      {
+        "who": "Costin",
+        "ro": "Deci am convenit: începeți luni, terminați până pe douăzeci și opt, iar mobila o montez eu.",
+        "ru": "Значит, договорились: начинаете в понедельник, заканчиваете до двадцать восьмого, а мебель ставлю я.",
+        "cue": "Подведи итог: начинают в понедельник, заканчивают до двадцать восьмого, а мебель ставишь ты сам."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.24.1",
+    "chapterId": "G.B2.24",
+    "title": "Добейся подключения интернета",
+    "scene": "Мастер не пришёл подключать интернет, хотя ты уже заплатила. Ты приходишь в офис провайдера.",
+    "you": "Alina",
+    "partner": {
+      "name": "Florin",
+      "role": "сотрудник интернет-провайдера"
+    },
+    "checks": [
+      {
+        "ru": "Мастер приходил в понедельник, но не смог подключить интернет.",
+        "ok": false
+      },
+      {
+        "ru": "Алина ждёт письменный ответ до пятницы.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Florin",
+        "ro": "Bună ziua! Cu ce vă pot ajuta?",
+        "ru": "Здравствуйте! Чем могу помочь?"
+      },
+      {
+        "who": "Alina",
+        "ro": "Bună ziua! Vin în legătură cu instalarea internetului. Era prevăzută pentru luni, dar tehnicianul n-a venit.",
+        "ru": "Здравствуйте! Я по поводу подключения интернета. Оно было назначено на понедельник, но мастер не пришёл.",
+        "cue": "Поздоровайся и объясни: ты по поводу интернета, подключение назначили на понедельник, но мастер не пришёл."
+      },
+      {
+        "who": "Florin",
+        "ro": "Îmi pare rău. Ați depus deja o reclamație?",
+        "ru": "Мне жаль. Вы уже подали жалобу?"
+      },
+      {
+        "who": "Alina",
+        "ro": "Da, am depus una marți. Menționez că am plătit deja prima lună.",
+        "ru": "Да, подала во вторник. Отмечу, что я уже оплатила первый месяц.",
+        "cue": "Подтверди, что подала жалобу во вторник, и отметь, что первый месяц уже оплачен."
+      },
+      {
+        "who": "Florin",
+        "ro": "O văd aici, dar nu găsesc dovada plății.",
+        "ru": "Вижу её, но не нахожу подтверждения оплаты."
+      },
+      {
+        "who": "Alina",
+        "ro": "Am chitanța la mine. Vă rog să atașați o copie la reclamație.",
+        "ru": "Квитанция у меня с собой. Прошу вас приложить копию к жалобе.",
+        "cue": "Скажи, что квитанция с собой, и попроси добавить её копию к документам."
+      },
+      {
+        "who": "Florin",
+        "ro": "Sigur. Tehnicianul poate veni mâine, între nouă și douăsprezece.",
+        "ru": "Конечно. Мастер может прийти завтра, с девяти до двенадцати."
+      },
+      {
+        "who": "Alina",
+        "ro": "Mulțumesc, mâine sunt acasă. Aștept și un răspuns scris la reclamație, până vineri.",
+        "ru": "Спасибо, завтра я дома. Жду ещё и письменный ответ на жалобу, до пятницы.",
+        "cue": "Поблагодари, скажи, что завтра будешь дома, и что ждёшь письменный ответ на жалобу до пятницы."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.25.1",
+    "chapterId": "G.B2.25",
+    "title": "Исправь эссе с подругой",
+    "scene": "Ты написал эссе о том, стоит ли закрывать магазины по воскресеньям. Подруга прочитала черновик.",
+    "you": "Marius",
+    "partner": {
+      "name": "Teodora",
+      "role": "подруга, редактор"
+    },
+    "checks": [
+      {
+        "ru": "В эссе появится пример про соседку.",
+        "ok": true
+      },
+      {
+        "ru": "Мариус опросил всех продавцов района.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Teodora",
+        "ro": "Am citit eseul tău despre magazinele închise duminica. Al doilea paragraf e prea încărcat.",
+        "ru": "Я прочитала твоё эссе о закрытых по воскресеньям магазинах. Второй абзац перегружен."
+      },
+      {
+        "who": "Marius",
+        "ro": "Ai dreptate. Fiecare paragraf trebuie să aibă o singură idee, iar acolo am pus două.",
+        "ru": "Ты права. В каждом абзаце должна быть одна мысль, а туда я поместил две.",
+        "cue": "Согласись: в абзаце должна быть одна мысль, а ты поместил туда две."
+      },
+      {
+        "who": "Teodora",
+        "ro": "Exact. Și scrii că toți vânzătorii vor duminica liberă. De unde știi?",
+        "ru": "Именно. И ты пишешь, что все продавцы хотят свободное воскресенье. Откуда ты знаешь?"
+      },
+      {
+        "who": "Marius",
+        "ro": "Am întrebat doar trei vânzători. Prin urmare, scriu „unii”, nu „toți”.",
+        "ru": "Я спросил только трёх продавцов. Поэтому напишу «некоторые», а не «все».",
+        "cue": "Признайся, что спросил только трёх продавцов, и сделай вывод: писать «некоторые», а не «все»."
+      },
+      {
+        "who": "Teodora",
+        "ro": "Mai bine. Ți-ar prinde bine și un exemplu.",
+        "ru": "Так лучше. Тебе бы ещё пригодился пример."
+      },
+      {
+        "who": "Marius",
+        "ro": "Pot să adaug: „De exemplu, vecina mea lucrează duminica și își vede copiii abia seara.”",
+        "ru": "Могу добавить: «Например, моя соседка работает по воскресеньям и видит детей только вечером».",
+        "cue": "Предложи пример: твоя соседка работает по воскресеньям и видит детей только вечером."
+      },
+      {
+        "who": "Teodora",
+        "ro": "E bun, dar un caz nu dovedește o regulă.",
+        "ru": "Хороший, но один случай не доказывает правила."
+      },
+      {
+        "who": "Marius",
+        "ro": "Știu, de aceea închei prudent: „În concluzie, propun o probă de câteva luni.”",
+        "ru": "Знаю, поэтому заканчиваю осторожно: «В заключение предлагаю попробовать несколько месяцев».",
+        "cue": "Согласись и прочитай осторожный вывод эссе: ты предлагаешь пробу на несколько месяцев."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.26.1",
+    "chapterId": "G.B2.26",
+    "title": "Сравни две статьи о бассейне",
+    "scene": "В районе открывают бассейн. Ты сравнила две статьи о нём и докладываешь редактору.",
+    "you": "Mihaela",
+    "partner": {
+      "name": "Cristian",
+      "role": "редактор районной газеты"
+    },
+    "checks": [
+      {
+        "ru": "В одной из статей сказано о скидках для детей.",
+        "ok": false
+      },
+      {
+        "ru": "Обе статьи называют один и тот же месяц открытия.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Cristian",
+        "ro": "Ai comparat cele două articole despre bazinul nou?",
+        "ru": "Ты сравнила две статьи о новом бассейне?"
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Da. Ambele articole anunță deschiderea în mai, dar prețurile nu coincid.",
+        "ru": "Да. Обе статьи сообщают об открытии в мае, но цены не совпадают.",
+        "cue": "Сообщи: обе статьи называют открытие в мае, но цены в них не совпадают."
+      },
+      {
+        "who": "Cristian",
+        "ro": "Cum adică?",
+        "ru": "То есть как?"
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Potrivit primului articol, intrarea costă treizeci de lei, în timp ce al doilea vorbește despre patruzeci.",
+        "ru": "Согласно первой статье, вход стоит тридцать леев, тогда как вторая говорит о сорока.",
+        "cue": "Сошлись на первую статью, тридцать леев, и противопоставь ей вторую, сорок."
+      },
+      {
+        "who": "Cristian",
+        "ro": "Poate că al doilea se referă la weekend.",
+        "ru": "Может, вторая имеет в виду выходные."
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Posibil, dar nu se precizează. Și niciunul dintre articole nu spune dacă există reduceri pentru copii.",
+        "ru": "Возможно, но это не уточняется. И ни в одной из статей не сказано, есть ли скидки для детей.",
+        "cue": "Допусти такую версию, но скажи, чего в статьях нет: уточнения и сведений о детских скидках."
+      },
+      {
+        "who": "Cristian",
+        "ro": "Atunci ce scriem pentru cititori?",
+        "ru": "Тогда что мы пишем для читателей?"
+      },
+      {
+        "who": "Mihaela",
+        "ro": "Scriem că se deschide în mai, iar despre preț, că sursele diferă. Între timp, sun la bazin.",
+        "ru": "Пишем, что он открывается в мае, а о цене — что источники расходятся. А я пока позвоню в бассейн.",
+        "cue": "Предложи написать, что откроется в мае, а о цене источники расходятся. Добавь, что пока позвонишь в бассейн."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.27.1",
+    "chapterId": "G.B2.27",
+    "title": "Расскажи о встрече с писателем",
+    "scene": "Вчера ты был на презентации книги. Знакомая думает, что ты её устраивал, и расспрашивает.",
+    "you": "Tudor",
+    "partner": {
+      "name": "Larisa",
+      "role": "знакомая"
+    },
+    "checks": [
+      {
+        "ru": "Книжный магазин переехал на новое место.",
+        "ok": true
+      },
+      {
+        "ru": "Тудор помогал готовить презентацию.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Larisa",
+        "ro": "Am auzit că ai fost la lansarea de carte. Ai ajutat la organizare?",
+        "ru": "Я слышала, ты был на презентации книги. Ты помогал с организацией?"
+      },
+      {
+        "who": "Tudor",
+        "ro": "Nu, doar am asistat. A organizat-o librăria, nu biblioteca, cum credeam eu.",
+        "ru": "Нет, я только присутствовал. Её устроил книжный магазин, а не библиотека, как я думал.",
+        "cue": "Уточни, что только присутствовал, а вечер устроил книжный магазин, а не библиотека, как ты думал."
+      },
+      {
+        "who": "Larisa",
+        "ro": "Librăria de pe strada noastră? Parcă s-a închis.",
+        "ru": "Книжный на нашей улице? Он вроде закрылся."
+      },
+      {
+        "who": "Tudor",
+        "ro": "S-a mutat. Abia în fața ușii am realizat că aveam adresa veche, nu pe cea actuală.",
+        "ru": "Он переехал. Только перед дверью я понял, что у меня старый адрес, а не нынешний.",
+        "cue": "Объясни, что магазин переехал и ты только у двери понял, что адрес у тебя старый."
+      },
+      {
+        "who": "Larisa",
+        "ro": "Și cum ți s-a părut cartea?",
+        "ru": "И как тебе книга?"
+      },
+      {
+        "who": "Tudor",
+        "ro": "Interesantă. Autorul pretinde că totul e adevărat, dar nu precizează de unde știe.",
+        "ru": "Интересная. Автор утверждает, что всё правда, но не уточняет, откуда знает.",
+        "cue": "Скажи, что книга интересная: автор утверждает, что всё правда, но не уточняет, откуда знает."
+      },
+      {
+        "who": "Larisa",
+        "ro": "Acum sunt și eu curioasă. Se mai întâlnește cu cititorii?",
+        "ru": "Теперь и мне любопытно. Он ещё будет встречаться с читателями?"
+      },
+      {
+        "who": "Tudor",
+        "ro": "Da, sâmbătă, la bibliotecă. Eventual mergem împreună, dacă ești liberă.",
+        "ru": "Да, в субботу, в библиотеке. Может, сходим вместе, если ты свободна.",
+        "cue": "Ответь, что в субботу в библиотеке, и ненавязчиво предложи пойти вместе, если знакомая свободна."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.28.1",
+    "chapterId": "G.B2.28",
+    "title": "Исправь заявление на парковку",
+    "scene": "Ты пришла в мэрию с заявлением на парковочное место. Сотрудник нашёл в нём ошибки.",
+    "you": "Simona",
+    "partner": {
+      "name": "Emil",
+      "role": "сотрудник мэрии"
+    },
+    "checks": [
+      {
+        "ru": "Управляющий отказался подписать заявление.",
+        "ok": false
+      },
+      {
+        "ru": "Подпись можно прислать по электронной почте.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Emil",
+        "ro": "Cererea pentru locul de parcare e incompletă. Lipsește semnătura administratorului.",
+        "ru": "Заявление на парковочное место неполное. Не хватает подписи управляющего домом."
+      },
+      {
+        "who": "Simona",
+        "ro": "Știu. Am trecut pe la el de două ori: biroul era neîncuiat, dar gol.",
+        "ru": "Знаю. Я заходила к нему два раза: кабинет был не заперт, но пуст.",
+        "cue": "Объясни: ты заходила к управляющему два раза, кабинет был не заперт, но пуст."
+      },
+      {
+        "who": "Emil",
+        "ro": "Și numărul apartamentului nu se înțelege. E trei sau opt?",
+        "ru": "И номер квартиры не разобрать. Это три или восемь?"
+      },
+      {
+        "who": "Simona",
+        "ro": "Opt. Recunosc, scrisul meu e cam ilizibil. Pot să rescriu cererea aici?",
+        "ru": "Восемь. Признаю, почерк у меня неразборчивый. Можно переписать заявление здесь?",
+        "cue": "Ответь, что восемь, признай, что почерк неразборчивый, и попроси переписать заявление здесь."
+      },
+      {
+        "who": "Emil",
+        "ro": "Sigur. Iar semnătura o puteți trimite pe e-mail. Am simplificat procedura.",
+        "ru": "Конечно. А подпись можете прислать по электронной почте. Мы упростили процедуру."
+      },
+      {
+        "who": "Simona",
+        "ro": "Simplificarea asta mă bucură. Și plata se face online?",
+        "ru": "Это упрощение меня радует. А оплата тоже онлайн?",
+        "cue": "Порадуйся новому порядку и спроси, можно ли через интернет и заплатить."
+      },
+      {
+        "who": "Emil",
+        "ro": "Da. Primiți un card reîncărcabil și îl reîncărcați în fiecare lună.",
+        "ru": "Да. Вы получите пополняемую карту и будете пополнять её каждый месяц."
+      },
+      {
+        "who": "Simona",
+        "ro": "Perfect! Rescriu cererea acum și vă trimit semnătura până mâine seară.",
+        "ru": "Отлично! Сейчас перепишу заявление, а подпись пришлю до завтрашнего вечера.",
+        "cue": "Подведи итог: сейчас перепишешь заявление, а подпись пришлёшь до завтрашнего вечера."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.29.1",
+    "chapterId": "G.B2.29",
+    "title": "Объясни опоздание с заказом",
+    "scene": "Заказ пришёл клиенту не вовремя. Начальница спрашивает, что случилось и что будет дальше.",
+    "you": "Dragoș",
+    "partner": {
+      "name": "Roxana",
+      "role": "начальница"
+    },
+    "checks": [
+      {
+        "ru": "Клиент не будет платить за доставку.",
+        "ok": true
+      },
+      {
+        "ru": "Драгош говорит, что виноват клиент.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Roxana",
+        "ro": "Dragoș, clientul s-a plâns că n-am respectat termenul de livrare. Ce s-a întâmplat?",
+        "ru": "Драгош, клиент пожаловался, что мы не соблюли срок доставки. Что случилось?"
+      },
+      {
+        "who": "Dragoș",
+        "ro": "Îmi asum răspunderea. N-am ținut cont de sărbători, iar depozitul era închis.",
+        "ru": "Беру ответственность на себя. Я не учёл праздники, а склад был закрыт.",
+        "cue": "Возьми вину на себя: ты не учёл праздники, а склад был закрыт."
+      },
+      {
+        "who": "Roxana",
+        "ro": "Ai ajuns la o înțelegere cu el?",
+        "ru": "Ты с ним договорился?"
+      },
+      {
+        "who": "Dragoș",
+        "ro": "Da. Primește marfa mâine și nu plătește transportul.",
+        "ru": "Да. Он получит товар завтра и не платит за доставку.",
+        "cue": "Подтверди: товар он получит завтра и за доставку не платит."
+      },
+      {
+        "who": "Roxana",
+        "ro": "Bine. Dar ce măsuri luăm, ca să nu se repete?",
+        "ru": "Хорошо. Но какие меры примем, чтобы это не повторилось?"
+      },
+      {
+        "who": "Dragoș",
+        "ro": "Am tras deja o concluzie: verificăm programul depozitului înainte să promitem un termen.",
+        "ru": "Я уже сделал вывод: проверяем график склада, прежде чем обещать срок.",
+        "cue": "Поделись выводом: прежде чем обещать срок, нужно проверять график склада."
+      },
+      {
+        "who": "Roxana",
+        "ro": "De acord. Ai nevoie de ceva de la mine?",
+        "ru": "Согласна. Тебе что-нибудь нужно от меня?"
+      },
+      {
+        "who": "Dragoș",
+        "ro": "Da, de acces la calendarul depozitului. Cu clientul țin eu legătura.",
+        "ru": "Да, доступ к календарю склада. С клиентом на связи буду я.",
+        "cue": "Попроси доступ к календарю склада и скажи, что связь с клиентом берёшь на себя."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.30.1",
+    "chapterId": "G.B2.30",
+    "title": "Доложи о новых абонементах",
+    "scene": "Ты работаешь в спортзале. В январе вы дали рекламу в метро, и директор хочет знать, помогла ли она.",
+    "you": "Luminița",
+    "partner": {
+      "name": "Adrian",
+      "role": "директор спортзала"
+    },
+    "checks": [
+      {
+        "ru": "Луминица уверена, что рост вызвала реклама.",
+        "ok": false
+      },
+      {
+        "ru": "Абонементов стало больше на четверть.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Adrian",
+        "ro": "Cum stăm cu abonamentele după reclama din metrou?",
+        "ru": "Как у нас с абонементами после рекламы в метро?"
+      },
+      {
+        "who": "Luminița",
+        "ro": "Bine. Numărul lor a crescut de la patru sute la cinci sute, adică cu douăzeci și cinci la sută.",
+        "ru": "Хорошо. Их стало не четыреста, а пятьсот, то есть на двадцать пять процентов больше.",
+        "cue": "Скажи, с какого числа до какого вырос показатель, четыреста и пятьсот, и сколько это в процентах."
+      },
+      {
+        "who": "Adrian",
+        "ro": "Excelent! Deci reclama a funcționat.",
+        "ru": "Отлично! Значит, реклама сработала."
+      },
+      {
+        "who": "Luminița",
+        "ro": "Nu știm încă. Poate există o legătură, dar în ianuarie se înscriu oricum mai mulți oameni.",
+        "ru": "Пока не знаем. Может, связь и есть, но в январе и так записывается больше людей.",
+        "cue": "Не спеши с выводом: допусти связь, но напомни, что в январе и так записывается больше людей."
+      },
+      {
+        "who": "Adrian",
+        "ro": "Și câți își prelungesc abonamentul?",
+        "ru": "А сколько человек продлевают абонемент?"
+      },
+      {
+        "who": "Luminița",
+        "ro": "Anul trecut, șaizeci la sută; acum, șaizeci și cinci. E o creștere de cinci puncte procentuale.",
+        "ru": "В прошлом году шестьдесят процентов, сейчас шестьдесят пять. Это рост на пять процентных пунктов.",
+        "cue": "Сравни доли: шестьдесят процентов в прошлом году и шестьдесят пять сейчас. Назови разницу в пунктах."
+      },
+      {
+        "who": "Adrian",
+        "ro": "Atunci mai plătim o lună de reclamă?",
+        "ru": "Тогда оплатим ещё месяц рекламы?"
+      },
+      {
+        "who": "Luminița",
+        "ro": "Aș aștepta datele din februarie. O singură lună nu demonstrează nimic.",
+        "ru": "Я бы подождала данных за февраль. Один месяц ничего не доказывает.",
+        "cue": "Посоветуй дождаться цифр за февраль и объясни, почему одного месяца мало."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.31.1",
+    "chapterId": "G.B2.31",
+    "title": "Посоветуй другу спектакль",
+    "scene": "Вчера ты смотрела пьесу о двух братьях. Друг решает, идти ли ему.",
+    "you": "Anca",
+    "partner": {
+      "name": "George",
+      "role": "друг"
+    },
+    "checks": [
+      {
+        "ru": "Анка точно знает, что чувствует старший брат.",
+        "ok": false
+      },
+      {
+        "ru": "Действие пьесы проходит в одной комнате.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "George",
+        "ro": "Ai văzut piesa despre cei doi frați? Merită?",
+        "ru": "Ты видела пьесу о двух братьях? Стоит идти?"
+      },
+      {
+        "who": "Anca",
+        "ro": "În ansamblu, da. Se desfășoară într-o singură cameră, dar nu te plictisești deloc.",
+        "ru": "В целом да. Действие идёт в одной комнате, но совсем не скучно.",
+        "cue": "Скажи, что в целом стоит: всё происходит в одной комнате, но совсем не скучно."
+      },
+      {
+        "who": "George",
+        "ro": "Am citit că finalul e confuz.",
+        "ru": "Я читал, что финал запутанный."
+      },
+      {
+        "who": "Anca",
+        "ro": "Din punctul meu de vedere, e deschis. Fratele mare nu încuie ușa, iar gestul poate fi interpretat ca o iertare.",
+        "ru": "На мой взгляд, он открытый. Старший брат не запирает дверь, и этот жест можно понять как прощение.",
+        "cue": "Скажи, что, по-твоему, финал открытый: старший брат не запирает дверь, и это можно понять как прощение."
+      },
+      {
+        "who": "George",
+        "ro": "Sau, pur și simplu, a uitat s-o încuie.",
+        "ru": "Или он просто забыл её запереть."
+      },
+      {
+        "who": "Anca",
+        "ro": "Se poate! Nu știm ce simte, dar actorul reușește să ne pună pe gânduri.",
+        "ru": "Возможно! Мы не знаем, что он чувствует, но актёру удаётся заставить нас задуматься.",
+        "cue": "Допусти и такое: мы не знаем, что он чувствует, но актёр заставляет задуматься."
+      },
+      {
+        "who": "George",
+        "ro": "M-ai convins. Crezi că i-ar plăcea și mamei mele?",
+        "ru": "Убедила. Как думаешь, моей маме тоже понравилось бы?"
+      },
+      {
+        "who": "Anca",
+        "ro": "Da, dacă iubește piesele fără multă acțiune. Pe ea aș invita-o duminică, la prânz, când e mai liniște.",
+        "ru": "Да, если она любит пьесы, где мало действия. Её я бы пригласила в воскресенье днём, когда спокойнее.",
+        "cue": "Скажи, что понравится, если мама любит пьесы без бурного действия. Посоветуй воскресенье днём, когда спокойнее."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.32.1",
+    "chapterId": "G.B2.32",
+    "title": "Верни пропавшую посылку",
+    "scene": "Посылка числится доставленной, но у тебя её нет. Ты позвонила в службу доставки, и оператор проверяет заказ.",
+    "you": "Veronica",
+    "partner": {
+      "name": "Iulian",
+      "role": "оператор службы доставки"
+    },
+    "checks": [
+      {
+        "ru": "Вероника была дома, когда приехал курьер.",
+        "ok": false
+      },
+      {
+        "ru": "Посылку оставили у соседки.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Iulian",
+        "ro": "Am verificat. Conform sistemului, coletul a fost livrat ieri, la ora trei.",
+        "ru": "Я проверил. По данным системы, посылку доставили вчера в три часа."
+      },
+      {
+        "who": "Veronica",
+        "ro": "La ora aceea eu plecasem deja. E posibil să-l fi primit un vecin?",
+        "ru": "К тому времени я уже ушла. Возможно, её получил кто-то из соседей?",
+        "cue": "Объясни, что к тому часу тебя уже не было, и предположи, кто мог взять посылку."
+      },
+      {
+        "who": "Iulian",
+        "ro": "Da, aici scrie: „lăsat la vecina al cărei fiu cântă la vioară”.",
+        "ru": "Да, тут написано: «оставлено у соседки, чей сын играет на скрипке»."
+      },
+      {
+        "who": "Veronica",
+        "ro": "Știu cine e, dar e plecată până sâmbătă. Dacă m-ați fi sunat, v-aș fi așteptat acasă.",
+        "ru": "Я знаю, кто это, но она уехала до субботы. Если бы вы мне позвонили, я бы подождала вас дома.",
+        "cue": "Скажи, что знаешь эту соседку, но она уехала до субботы. Позвони они тебе, ты бы дождалась курьера дома."
+      },
+      {
+        "who": "Iulian",
+        "ro": "Aveți dreptate, trebuia să vă sunăm. Cum putem rezolva?",
+        "ru": "Вы правы, мы должны были вам позвонить. Как нам это решить?"
+      },
+      {
+        "who": "Veronica",
+        "ro": "Vă propun să luați dumneavoastră coletul de la ea și să mi-l aduceți sâmbătă seara.",
+        "ru": "Предлагаю, чтобы вы сами забрали у неё посылку и привезли её мне в субботу вечером.",
+        "cue": "Предложи: пусть служба сама заберёт посылку у соседки и привезёт тебе в субботу вечером."
+      },
+      {
+        "who": "Iulian",
+        "ro": "De acord. Și dacă vecina nu se întoarce sâmbătă?",
+        "ru": "Согласен. А если соседка в субботу не вернётся?"
+      },
+      {
+        "who": "Veronica",
+        "ro": "În acest caz, vă rog să-mi returnați banii. Conform contractului, răspundeți de colet până când semnez eu.",
+        "ru": "В таком случае прошу вернуть мне деньги. По договору вы отвечаете за посылку, пока я не распишусь.",
+        "cue": "Попроси на этот случай вернуть деньги и сошлись на договор: до чьей подписи фирма отвечает."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.33.1",
+    "chapterId": "G.B2.33",
+    "title": "Раздай вещи перед переездом",
+    "scene": "Ты съезжаешь с квартиры и раздаёшь вещи. В субботу была прощальная вечеринка, а сегодня подруга помогает тебе всё разобрать.",
+    "you": "Florin",
+    "partner": {
+      "name": "Raluca",
+      "role": "подруга"
+    },
+    "checks": [
+      {
+        "ru": "Растения Флорин оставит соседям.",
+        "ok": false
+      },
+      {
+        "ru": "Велосипед достанется брату Ралуки.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Raluca",
+        "ro": "Ce de cărți ai! Cui le dai?",
+        "ru": "Сколько у тебя книг! Кому ты их отдашь?"
+      },
+      {
+        "who": "Florin",
+        "ro": "Unora dintre colegi le plac romanele, altora le place istoria. Îi dau fiecăruia câte două.",
+        "ru": "Одним коллегам нравятся романы, другим — история. Дам каждому по две.",
+        "cue": "Расскажи, что одни коллеги любят романы, другие — историю, и каждый получит по две книги."
+      },
+      {
+        "who": "Raluca",
+        "ro": "Și bicicleta? I-ai promis-o cuiva?",
+        "ru": "А велосипед? Ты его кому-нибудь обещал?"
+      },
+      {
+        "who": "Florin",
+        "ro": "Nu, nu i-am promis-o nimănui. I-o dau oricui o vrea.",
+        "ru": "Нет, никому не обещал. Отдам любому, кто захочет.",
+        "cue": "Ответь, что велосипед никому не обещан и ты отдашь его любому, кто захочет."
+      },
+      {
+        "who": "Raluca",
+        "ro": "Atunci o iau eu, pentru fratele meu. Și plantele?",
+        "ru": "Тогда возьму я, для брата. А растения?"
+      },
+      {
+        "who": "Florin",
+        "ro": "Plantele li le duc alor mei, la Ploiești. Mama se pricepe la flori.",
+        "ru": "Растения отвезу своим в Плоешти. Мама разбирается в цветах.",
+        "cue": "Скажи, что отвезёшь растения своим в Плоешти: мама разбирается в цветах."
+      },
+      {
+        "who": "Raluca",
+        "ro": "Bine. Și haina asta a cui e?",
+        "ru": "Хорошо. А это пальто чьё?"
+      },
+      {
+        "who": "Florin",
+        "ro": "E a cuiva de la petrecere. Le scriu tuturor chiar acum.",
+        "ru": "Кого-то с вечеринки. Прямо сейчас всем напишу.",
+        "cue": "Предположи, что пальто забыл кто-то из гостей вечеринки, и скажи, что прямо сейчас всем напишешь."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.34.1",
+    "chapterId": "G.B2.34",
+    "title": "Опиши странный шум в машине",
+    "scene": "Твоя машина начала странно шуметь. Ты приезжаешь в автосервис и описываешь проблему.",
+    "you": "Denisa",
+    "partner": {
+      "name": "Ovidiu",
+      "role": "автомеханик"
+    },
+    "checks": [
+      {
+        "ru": "Когда машина останавливается, шум пропадает.",
+        "ok": true
+      },
+      {
+        "ru": "Дениса сама въехала в яму.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Ovidiu",
+        "ro": "Bună ziua! Ce a pățit mașina?",
+        "ru": "Здравствуйте! Что случилось с машиной?"
+      },
+      {
+        "who": "Denisa",
+        "ro": "Face un zgomot ciudat, de parcă ar avea pietre în roată.",
+        "ru": "Странно шумит, будто в колесе камни.",
+        "cue": "Скажи, что машина странно шумит, будто в колесе камни."
+      },
+      {
+        "who": "Ovidiu",
+        "ro": "Se aude mereu sau doar la viteză mare?",
+        "ru": "Слышно всегда или только на большой скорости?"
+      },
+      {
+        "who": "Denisa",
+        "ro": "Cu cât merg mai repede, cu atât se aude mai tare. Când opresc, dispare.",
+        "ru": "Чем быстрее я еду, тем громче. Когда останавливаюсь, пропадает.",
+        "cue": "Объясни: чем быстрее едешь, тем громче шум, а при остановке он пропадает."
+      },
+      {
+        "who": "Ovidiu",
+        "ro": "Roata din față arată ca și cum ați fi intrat într-o groapă.",
+        "ru": "Переднее колесо выглядит так, будто вы въехали в яму."
+      },
+      {
+        "who": "Denisa",
+        "ro": "Nu eu! Sâmbătă a condus soțul meu, iar apoi s-a purtat ca și cum nu s-ar fi întâmplat nimic.",
+        "ru": "Не я! В субботу за рулём был муж, а потом вёл себя так, будто ничего не случилось.",
+        "cue": "Возрази: в субботу за рулём был муж, а потом вёл себя так, будто ничего не случилось."
+      },
+      {
+        "who": "Ovidiu",
+        "ro": "Se mai întâmplă. Trebuie schimbată o piesă. Cu cât mai repede, cu atât mai bine.",
+        "ru": "Бывает. Нужно заменить одну деталь. Чем скорее, тем лучше."
+      },
+      {
+        "who": "Denisa",
+        "ro": "Atunci schimbați-o azi, vă rog. Vine soțul meu să plătească!",
+        "ru": "Тогда замените сегодня, пожалуйста. Платить придёт муж!",
+        "cue": "Попроси заменить деталь сегодня и пошути, что платить придёт муж."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.35.1",
+    "chapterId": "G.B2.35",
+    "title": "Уточни объявление о горячей воде",
+    "scene": "В подъезде висит объявление о ремонте труб. Дома маленький ребёнок, и ты звонишь администратору.",
+    "you": "Laura",
+    "partner": {
+      "name": "Victor",
+      "role": "администратор дома"
+    },
+    "checks": [
+      {
+        "ru": "Работы начнутся во вторник утром.",
+        "ok": true
+      },
+      {
+        "ru": "Ключ от прачечной можно держать у себя всю неделю.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Laura",
+        "ro": "Bună ziua! Am citit anunțul. Apa caldă se oprește odată cu începerea lucrărilor?",
+        "ru": "Здравствуйте! Я прочитала объявление. Горячую воду отключат сразу с началом работ?",
+        "cue": "Поздоровайся, сошлись на объявление и спроси, совпадёт ли отключение воды с началом работ."
+      },
+      {
+        "who": "Victor",
+        "ro": "Da, marți, la opt dimineața. Ca urmare a unei avarii, schimbăm toate țevile din subsol.",
+        "ru": "Да, во вторник, в восемь утра. Из-за аварии меняем все трубы в подвале."
+      },
+      {
+        "who": "Laura",
+        "ro": "Terminați în decursul unei săptămâni? Am un copil mic.",
+        "ru": "Закончите за неделю? У меня маленький ребёнок.",
+        "cue": "Спроси, уложатся ли в неделю, и объясни, почему это для тебя важно."
+      },
+      {
+        "who": "Victor",
+        "ro": "Sper că da. Seara o să aveți apă caldă două ore.",
+        "ru": "Надеюсь, да. По вечерам горячая вода будет два часа."
+      },
+      {
+        "who": "Laura",
+        "ro": "Puteți lipi programul pe ușă, ca toți vecinii să îl vadă?",
+        "ru": "Можете повесить расписание на дверь, чтобы все соседи его видели?",
+        "cue": "Попроси повесить расписание на дверь, чтобы его видели все соседи."
+      },
+      {
+        "who": "Victor",
+        "ro": "Sigur. Avem și un boiler în spălătorie. Vă dau cheia, cu condiția să mi-o aduceți seara.",
+        "ru": "Конечно. Ещё у нас есть бойлер в прачечной. Дам вам ключ при условии, что вечером вы его вернёте."
+      },
+      {
+        "who": "Laura",
+        "ro": "Mulțumesc, v-o aduc în fiecare seară. Și în caz de inundație, pe cine sun?",
+        "ru": "Спасибо, буду возвращать каждый вечер. А если затопит, кому звонить?",
+        "cue": "Поблагодари, прими условие насчёт ключа и спроси, кому звонить при потопе."
+      },
+      {
+        "who": "Victor",
+        "ro": "Pe mine, la orice oră. Numărul meu e în anunț.",
+        "ru": "Мне, в любое время. Мой номер в объявлении."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.36.1",
+    "chapterId": "G.B2.36",
+    "title": "Проверь тексты для выставки",
+    "scene": "Вы с библиотекарем готовите выставку о семье, которая переехала из Кишинёва в Бухарест. Нужно проверить даты и источники.",
+    "you": "Irina",
+    "partner": {
+      "name": "Pavel",
+      "role": "библиотекарь"
+    },
+    "checks": [
+      {
+        "ru": "Семья переехала уже после провозглашения независимости Молдовы.",
+        "ok": true
+      },
+      {
+        "ru": "Дату переезда знают только со слов внучки.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Pavel",
+        "ro": "Pe panou scrie că familia s-a mutat la București înaintea independenței Moldovei. E corect?",
+        "ru": "На стенде написано, что семья переехала в Бухарест до независимости Молдовы. Это верно?"
+      },
+      {
+        "who": "Irina",
+        "ro": "Nu. Conform cererii de înscriere la școală, s-au mutat în 1992, la un an după independență.",
+        "ru": "Нет. Согласно заявлению о приёме в школу, они переехали в 1992 году, через год после независимости.",
+        "cue": "Исправь: по заявлению в школу, семья переехала в девяносто втором году, через год после независимости."
+      },
+      {
+        "who": "Pavel",
+        "ro": "Dar nepoata povestește că bunicul a votat aici la referendumul din decembrie 1991.",
+        "ru": "Но внучка рассказывает, что дедушка голосовал здесь на референдуме в декабре 1991 года."
+      },
+      {
+        "who": "Irina",
+        "ro": "Nu avea cum, familia era încă la Chișinău. Scriem că e amintirea ei, nu un fapt.",
+        "ru": "Он не мог: семья была ещё в Кишинёве. Напишем, что это её воспоминание, а не факт.",
+        "cue": "Возрази: объясни, где семья была в то время. Предложи отделить воспоминание от факта."
+      },
+      {
+        "who": "Pavel",
+        "ro": "Bine. Și fraza asta: „Toți moldovenii poartă mărțișorul toată luna martie”?",
+        "ru": "Хорошо. А вот эта фраза: «Все молдаване носят мэрцишор весь март»?"
+      },
+      {
+        "who": "Irina",
+        "ro": "E prea generală. Potrivit nepoatei, unii îl purtau toată luna, alții îl scoteau mai devreme.",
+        "ru": "Слишком общая. По словам внучки, одни носили его весь месяц, другие снимали раньше.",
+        "cue": "Скажи, что это обобщение: по словам внучки, одни носили его весь месяц, другие снимали раньше."
+      },
+      {
+        "who": "Pavel",
+        "ro": "De acord, o schimb. Mai lipsește ceva?",
+        "ru": "Согласен, поправлю. Чего-нибудь ещё не хватает?"
+      },
+      {
+        "who": "Irina",
+        "ro": "Da, vecinii. Din cei zece oameni întrebați, nouă sunt rude. Mâine vorbesc eu cu doi vecini.",
+        "ru": "Да, соседей. Из десяти опрошенных девять — родственники. Завтра я поговорю с двумя соседями.",
+        "cue": "Скажи, что забыли соседей: из десяти опрошенных девять — родственники. Пообещай завтра поговорить с двумя соседями."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.37.1",
+    "chapterId": "G.B2.37",
+    "title": "Помири жильцов и кафе",
+    "scene": "Кафе на первом этаже держит террасу допоздна. Ты поговорил с обеими сторонами и рассказываешь об этом управляющей дома.",
+    "you": "Andrei",
+    "partner": {
+      "name": "Doina",
+      "role": "управляющая домом"
+    },
+    "checks": [
+      {
+        "ru": "Музыку на террасе согласились выключать в десять.",
+        "ok": true
+      },
+      {
+        "ru": "Террасу решили закрывать в десять.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Doina",
+        "ro": "Domnule Andrei, ce spun vecinii despre terasa cafenelei de la parter?",
+        "ru": "Андрей, что говорят соседи о террасе кафе на нижнем этаже?"
+      },
+      {
+        "who": "Andrei",
+        "ro": "Majoritatea vecinilor cer liniște după ora zece: au semnat douăzeci și trei de apartamente din treizeci.",
+        "ru": "Большинство соседей просят тишины после десяти: подписались двадцать три квартиры из тридцати.",
+        "cue": "Передай, чего хочет большинство после десяти вечера, и подкрепи числом: двадцать три подписи из тридцати."
+      },
+      {
+        "who": "Doina",
+        "ro": "Totuși, cafeneaua are dreptul să țină terasa deschisă până la unsprezece. Așa scrie în autorizație.",
+        "ru": "И всё же кафе имеет право держать террасу открытой до одиннадцати. Так написано в разрешении."
+      },
+      {
+        "who": "Andrei",
+        "ro": "Aveți dreptate, are dreptul să lucreze, dar e obligată să respecte liniștea vecinilor.",
+        "ru": "Вы правы, работать оно имеет право, но обязано уважать покой соседей.",
+        "cue": "Согласись, что кафе вправе работать, но напомни: оно обязано уважать покой соседей."
+      },
+      {
+        "who": "Doina",
+        "ro": "Și patronul ce spune?",
+        "ru": "А что говорит хозяин?"
+      },
+      {
+        "who": "Andrei",
+        "ro": "A făcut o contrapropunere: oprește muzica la zece, dacă vecinii acceptă terasa până la unsprezece.",
+        "ru": "Он сделал встречное предложение: выключает музыку в десять, если соседи согласны на террасу до одиннадцати.",
+        "cue": "Нейтрально передай встречное предложение: хозяин выключит музыку в десять, если соседи согласятся на террасу до одиннадцати."
+      },
+      {
+        "who": "Doina",
+        "ro": "Mi se pare corect. Cine pregătește acordul și până când?",
+        "ru": "По-моему, справедливо. Кто подготовит соглашение и к какому сроку?"
+      },
+      {
+        "who": "Andrei",
+        "ro": "Vecinii sunt de acord. Scriu eu textul până joi, iar vineri îl semnează ambele părți.",
+        "ru": "Соседи согласны. Текст напишу я до четверга, а в пятницу его подпишут обе стороны.",
+        "cue": "Скажи, что соседи согласны, ты напишешь текст до четверга, а в пятницу обе стороны его подпишут."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.38.1",
+    "chapterId": "G.B2.38",
+    "title": "Расскажи о неловком ужине",
+    "scene": "Вчера ты ужинала у соседей и ляпнула лишнее. Друг хочет знать, чем всё закончилось.",
+    "you": "Ilinca",
+    "partner": {
+      "name": "Pavel",
+      "role": "друг"
+    },
+    "checks": [
+      {
+        "ru": "Хозяйка ушла плакать.",
+        "ok": false
+      },
+      {
+        "ru": "Хозяйка раньше готовила в больнице.",
+        "ok": true
+      }
+    ],
+    "lines": [
+      {
+        "who": "Pavel",
+        "ro": "De ce râzi? Cum a fost cina la vecini?",
+        "ru": "Чего ты смеёшься? Как прошёл ужин у соседей?"
+      },
+      {
+        "who": "Ilinca",
+        "ro": "Păi, am dat cu bâta în baltă. I-am spus gazdei că supa ei e ca la spital.",
+        "ru": "Ну, я села в лужу. Сказала хозяйке, что суп у неё как в больнице.",
+        "cue": "Помедли и признайся, что села в лужу: сказала хозяйке, что суп у неё как в больнице."
+      },
+      {
+        "who": "Pavel",
+        "ro": "Vai! Și s-a supărat?",
+        "ru": "Ой! И она обиделась?"
+      },
+      {
+        "who": "Ilinca",
+        "ro": "Așa am crezut. A tăcut și a ieșit din cameră. Îmi venea să intru în pământ de rușine.",
+        "ru": "Я так и подумала. Она промолчала и вышла из комнаты. Я готова была провалиться сквозь землю от стыда.",
+        "cue": "Скажи, что так и подумала: хозяйка молча вышла из комнаты, а тебе хотелось провалиться от стыда."
+      },
+      {
+        "who": "Pavel",
+        "ro": "Oare s-a dus să plângă?",
+        "ru": "Неужели она пошла плакать?"
+      },
+      {
+        "who": "Ilinca",
+        "ro": "Nu, s-a întors cu o fotografie veche. Fusese bucătăreasă la spital douăzeci de ani!",
+        "ru": "Нет, она вернулась со старой фотографией. Она двадцать лет была поварихой в больнице!",
+        "cue": "Раскрой развязку: она вернулась со старой фотографией. Оказалось, двадцать лет она была поварихой в больнице."
+      },
+      {
+        "who": "Pavel",
+        "ro": "Deci pentru ea a fost o laudă!",
+        "ru": "Значит, для неё это была похвала!"
+      },
+      {
+        "who": "Ilinca",
+        "ro": "Păi, da. Mi-a mai pus o farfurie plină. Oare ca răsplată sau ca pedeapsă?",
+        "ru": "Ну да. Налила мне ещё полную тарелку. Интересно, в награду или в наказание?",
+        "cue": "Согласись, расскажи, что она налила тебе ещё тарелку, и спроси вслух: это награда или наказание?"
+      }
+    ]
+  },
+  {
+    "id": "D.B2.39.1",
+    "chapterId": "G.B2.39",
+    "title": "Проверь громкий заголовок",
+    "scene": "Ты написал заметку о новой велодорожке. Редактор сомневается в заголовке и спрашивает об источниках.",
+    "you": "Sorin",
+    "partner": {
+      "name": "Natalia",
+      "role": "редактор сайта"
+    },
+    "checks": [
+      {
+        "ru": "Опрос показал мнение жителей, а не число машин.",
+        "ok": true
+      },
+      {
+        "ru": "Инженер предлагает убрать велодорожку.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Natalia",
+        "ro": "Titlul tău spune că pista de biciclete a redus traficul. Cine a măsurat?",
+        "ru": "В твоём заголовке сказано, что велодорожка сократила движение. Кто измерял?"
+      },
+      {
+        "who": "Sorin",
+        "ro": "Nimeni. Am folosit un sondaj: circa două sute de locuitori spun că traficul a scăzut.",
+        "ru": "Никто. Я взял опрос: около двухсот жителей говорят, что машин стало меньше.",
+        "cue": "Признай, что никто не измерял: по опросу, около двухсот жителей говорят, что машин стало меньше."
+      },
+      {
+        "who": "Natalia",
+        "ro": "Deci știm ce cred oamenii, nu câte mașini trec.",
+        "ru": "Значит, мы знаем, что думают люди, а не сколько машин проезжает."
+      },
+      {
+        "who": "Sorin",
+        "ro": "Ai dreptate. Din sondaj nu rezultă că sunt mai puține mașini. Schimb titlul.",
+        "ru": "Ты права. Из опроса не следует, что машин меньше. Меняю заголовок.",
+        "cue": "Согласись: из опроса не следует, что машин стало меньше. Пообещай изменить заголовок."
+      },
+      {
+        "who": "Natalia",
+        "ro": "Și inginerul pe care îl citezi? E împotriva pistei?",
+        "ru": "А инженер, которого ты цитируешь? Он против дорожки?"
+      },
+      {
+        "who": "Sorin",
+        "ro": "Dimpotrivă, susține păstrarea pistei și invocă siguranța copiilor.",
+        "ru": "Наоборот, он за то, чтобы дорожку сохранить, и ссылается на безопасность детей.",
+        "cue": "Возрази: инженер, наоборот, за то, чтобы дорожку сохранить, и ссылается на безопасность детей."
+      },
+      {
+        "who": "Natalia",
+        "ro": "Bun. Și dacă cititorii ne cer cifre?",
+        "ru": "Хорошо. А если читатели попросят у нас цифры?"
+      },
+      {
+        "who": "Sorin",
+        "ro": "Primăria numără mașinile în martie. Până atunci, scriem doar ce rezultă din sondaj.",
+        "ru": "Мэрия будет считать машины в марте. До тех пор пишем только то, что следует из опроса.",
+        "cue": "Скажи, что мэрия посчитает машины в марте, а до тех пор вы пишете только то, что следует из опроса."
+      }
+    ]
+  },
+  {
+    "id": "D.B2.40.1",
+    "chapterId": "G.B2.40",
+    "title": "Защити своё мнение о фильме",
+    "scene": "Вы с подругой вышли из кино. Тебе фильм понравился, ей не очень.",
+    "you": "Ștefan",
+    "partner": {
+      "name": "Bianca",
+      "role": "подруга из киноклуба"
+    },
+    "checks": [
+      {
+        "ru": "В короткой рецензии о финале не расскажут.",
+        "ok": true
+      },
+      {
+        "ru": "Штефан ссылается на слова режиссёра.",
+        "ok": false
+      }
+    ],
+    "lines": [
+      {
+        "who": "Bianca",
+        "ro": "Mie filmul mi s-a părut lent. Ție de ce ți-a plăcut?",
+        "ru": "Мне фильм показался медленным. А тебе почему понравился?"
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Tocmai pentru ritm. Bătrânul stă nemișcat în prim-plan, iar orașul aleargă în fundal.",
+        "ru": "Как раз из-за ритма. Старик неподвижен на переднем плане, а на заднем мчится город.",
+        "cue": "Скажи, что как раз ритм тебе и понравился: впереди неподвижный старик, а на заднем плане мчится город."
+      },
+      {
+        "who": "Bianca",
+        "ro": "Crezi că asta a vrut regizorul?",
+        "ru": "Думаешь, режиссёр этого и хотел?"
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Intenția lui nu o cunosc. E interpretarea mea, dar se bazează pe imagine.",
+        "ru": "Его замысла я не знаю. Это моя трактовка, но она опирается на изображение.",
+        "cue": "Скажи, что замысла режиссёра не знаешь: это твоя трактовка, но она опирается на изображение."
+      },
+      {
+        "who": "Bianca",
+        "ro": "Și finalul? N-am înțeles de ce se oprește muzica.",
+        "ru": "А финал? Я не поняла, почему музыка обрывается."
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Atunci se aude doar ceasul. Pentru mine, sunetul acesta arată cât de singur e bătrânul.",
+        "ru": "Тогда слышны только часы. Для меня этот звук показывает, насколько старик одинок.",
+        "cue": "Напомни, что тогда слышны только часы, и объясни: для тебя этот звук показывает одиночество старика."
+      },
+      {
+        "who": "Bianca",
+        "ro": "Frumos! Scrii tu recenzia pentru clubul nostru de film?",
+        "ru": "Красиво! Напишешь рецензию для нашего киноклуба?"
+      },
+      {
+        "who": "Ștefan",
+        "ro": "Da, în două versiuni: una scurtă, fără final, și una extinsă, pentru cine a văzut deja filmul.",
+        "ru": "Да, в двух версиях: короткую, без финала, и расширенную, для тех, кто уже видел фильм.",
+        "cue": "Согласись на две версии: короткую без финала и расширенную для тех, кто уже видел фильм."
+      }
+    ]
+  }
+]

@@ -29,8 +29,8 @@ test('notes about the dictionary itself are hidden', () => {
   assert.equal(shownNote('Женский род: o pernă.'), 'Женский род: o pernă.');
 });
 
-test('every word of the A0–A2 conversations has its own translation', () => {
-  assert.ok(spoken.length > 4000);
+test('every word of the conversations has its own translation', () => {
+  assert.ok(spoken.length > 9000, String(spoken.length));
   const letters = new Set(['n', 'b']);
   const missing = spoken.filter(({text, entry}) => !entry && !letters.has(text.toLowerCase()));
   assert.deepEqual(missing.map(({id, text}) => id + ' ' + text), []);
