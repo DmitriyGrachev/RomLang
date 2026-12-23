@@ -7,6 +7,7 @@ import a2 from '../../content/deep/A2.json' with {type:'json'};
 import b1 from '../../content/deep/B1.json' with {type:'json'};
 import b2 from '../../content/deep/B2.json' with {type:'json'};
 import reserveMaterial from '../../content/deep/recovery.json' with {type:'json'};
+import recoveryHelp from '../../content/deep/recovery-help.json' with {type:'json'};
 import type {DeepChapter,StudyLevel} from './deep-types.ts';
 export const studyLevels:StudyLevel[]=['A0','A1','A2','B1','B2'];
 const editions = index as unknown as Record<string, NonNullable<DeepChapter['editionIndex']>>;
@@ -25,7 +26,7 @@ export const deepChapters=([...a0,...a1,...a2,...b1,...b2] as unknown as DeepCha
  let index=0;
  return {...chapter,exercises:chapter.exercises.map(e=>e.mode==='practice'?practice[index++]:e)};
 }).map(chapter => {
- const full = addRecoveryChecks(chapter, reserveMaterial);
+ const full = addRecoveryChecks(chapter, reserveMaterial, recoveryHelp);
  const editionIndex = editions[chapter.id];
  return editionIndex ? {...full, editionIndex} : full;
 });

@@ -1,5 +1,9 @@
 import type {DeepChapter, DeepExercise} from './deep-types.ts';
 
+// Подсказка и причина для заданий, которые курс даёт после повторных ошибок.
+// Для прежних выпусков не передаётся: в истории остаются их собственные тексты.
+export type RecoveryHelp = Readonly<Record<string, {hint: string; why?: string} | undefined>>;
+
 // Некоторые названия целей содержат проверяемые формы.
 const recoveryHints: Record<string, string> = {
   'G.B2.03.o2.recovery': 'Определите, сообщили ли факт или попросили выполнить действие.',
@@ -34,7 +38,7 @@ const phraseRecoveryReasons: Record<string, string> = {
   'G.A0.20.o2': 'V-am trimis значит «я вам отправил». Получение подтверждаешь словами am primit — «я получил».',
 };
 
-export function addRecoveryChecks(chapter: DeepChapter, reserveByChapter: Record<string, string[]>):DeepChapter{
+export function addRecoveryChecks(chapter: DeepChapter, reserveByChapter: Record<string, string[]>, recoveryHelp: RecoveryHelp = {}):DeepChapter{
  const phrase = chapter.profile === 'phrase';
  const reserve=chapter.objectives.map((objective):DeepExercise=>{
   const number=Number(objective.id.split('.o').at(-1));
@@ -46,9 +50,9 @@ export function addRecoveryChecks(chapter: DeepChapter, reserveByChapter: Record
   const task = phrase
     ? {kind:'transform',template:'T5',acceptMissingMarks:true} as const
     : {kind:'gap'} as const;
-  const reason = phrase ? phraseRecoveryReasons[objective.id] : undefined;
+  const reason = phrase ? phraseRecoveryReasons[objective.id] : recoveryHelp[objective.id]?.why;
   return {id,objectiveId:objective.id,familyId:id,mode:'retention',...task,recovery:true,
-   prompt:template.replace(match[0],'___'),answers,hint:recoveryHints[id] ?? objective.label,
+   prompt:template.replace(match[0],'___'),answers,hint:recoveryHints[id] ?? recoveryHelp[objective.id]?.hint ?? objective.label,
    explanation:reason ?? template.replace(match[0],answers[0]),
    punctuationSensitive:!phrase && answers.every(answer=>answer.endsWith('?'))};
  });

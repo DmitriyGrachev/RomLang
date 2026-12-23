@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import recovery from '../content/deep/recovery.json' with {type: 'json'};
+import help from '../content/deep/recovery-help.json' with {type: 'json'};
 import {deepChapters} from '../lib/course/deep.ts';
 import {gradeDeepAnswer} from '../lib/course/deep-grading.ts';
 import {explanationIssues, maskExplanation, tokens} from '../scripts/explanations-metrics.mjs';
@@ -64,7 +65,8 @@ test('вне профиля фраз сохраняются прежние кл�
       const [slot, key] = template.match(/\[([^\]]+)\]/u)!;
       const answers = key.split('|');
       assert.deepEqual(item.answers, answers, item.id);
-      assert.equal(item.explanation, template.replace(slot, answers[0]), item.id);
+      const why = (help as Record<string, {why?: string}>)[id.replace('.recovery', '')]?.why;
+      assert.equal(item.explanation, why ?? template.replace(slot, answers[0]), item.id);
       const question = answers.every(answer => answer.endsWith('?'));
       assert.equal(item.punctuationSensitive, question, item.id);
       if (question) {

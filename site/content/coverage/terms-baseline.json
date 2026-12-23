@@ -860,5 +860,14 @@
   "lib/course/answer-notes/a1.ts||a1.41.4|term-094|коротк* местоимени*": 1,
   "lib/course/answer-notes/b2.ts||b2.8.4|term-094|клитик*": 1,
   "lib/course/answer-notes/b2.ts||b2.9.4|term-094|клитик*": 1,
-  "lib/course/answer-notes/choiceA1.ts||choiceA1.35.4|term-094|коротк* местоимени*": 1
+  "lib/course/answer-notes/choiceA1.ts||choiceA1.35.4|term-094|коротк* местоимени*": 1,
+  "content/deep/editions.json||exercises.G.B2.05.o2.recovery.before14.hint|term-094|клитик*": 1,
+  "content/deep/editions.json||exercises.G.B2.06.o3.recovery.before14.hint|term-094|клитик*": 1,
+  "content/deep/editions.json||exercises.G.B2.08.o1.recovery.before14.hint|term-066|генитив*": 1,
+  "content/deep/editions.json||exercises.G.B2.08.o1.recovery.before14.hint|term-067|датив*": 1,
+  "content/deep/editions.json||exercises.G.B2.08.o2.recovery.before14.hint|term-066|генитив*": 1,
+  "content/deep/editions.json||exercises.G.B2.08.o2.recovery.before14.hint|term-067|датив*": 1,
+  "content/deep/editions.json||exercises.G.B2.10.o3.recovery.before14.hint|term-066|генитив*": 1,
+  "content/deep/editions.json||exercises.G.B2.18.o1.recovery.before14.hint|term-094|клитик*": 1,
+  "content/deep/editions.json||exercises.G.B2.32.o2.recovery.before14.hint|term-094|клитик*": 1
 }

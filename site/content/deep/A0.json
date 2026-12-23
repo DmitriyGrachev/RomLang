@@ -2478,7 +2478,7 @@
         "mode": "practice",
         "template": "T6",
         "kind": "transform",
-        "prompt": "Dan: Cât costă? Запиши ответ киоскёра.",
+        "prompt": "Dan: Cât costă? Запиши ответ киоскёра словами.",
         "answers": [
           "Costă doi lei."
         ],
@@ -2633,7 +2633,7 @@
         "mode": "control",
         "template": "T6",
         "kind": "transform",
-        "prompt": "Casa de bilete • Tarif întreg. Запиши цену билета.",
+        "prompt": "Casa de bilete • Tarif întreg. Запиши цену билета словами.",
         "answers": [
           "Zece lei."
         ],
@@ -4032,7 +4032,7 @@
         "mode": "control",
         "template": "T6",
         "kind": "transform",
-        "prompt": "«Cine e la ușă?» Запиши ответ соседки.",
+        "prompt": "«Cine e la ușă?» Запиши ответ соседки словами.",
         "answers": [
           "Sunt vecina de la doi."
         ],
@@ -5903,7 +5903,7 @@
         "mode": "practice",
         "template": "T6",
         "kind": "transform",
-        "prompt": "Mesaj de la Ana. Запиши на слух.",
+        "prompt": "Mesaj de la Ana. Запиши на слух, час — словом.",
         "answers": [
           "Ne vedem azi la zece."
         ],
@@ -5990,7 +5990,8 @@
           "Da, pe mâine!",
           "De acord, pe mâine!",
           "Bine, la zece. Pe mâine!",
-          "Bine, ne vedem mâine!"
+          "Bine, ne vedem mâine!",
+          "Bine, la 10. Pe mâine!"
         ],
         "hint": "Начни со слова «хорошо».",
         "explanation": "Pe mâine подходит для встречи на следующий день.",
@@ -6049,7 +6050,7 @@
         "mode": "control",
         "template": "T6",
         "kind": "transform",
-        "prompt": "Mesaj de la Dan. Запиши на слух.",
+        "prompt": "Mesaj de la Dan. Запиши на слух, час — словом.",
         "answers": [
           "Ne vedem azi la cinci."
         ],

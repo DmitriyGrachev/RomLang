@@ -22,8 +22,9 @@ function read(name, revision) {
 
 function chapters(revision) {
   const recovery = read('recovery', revision);
+  const help = revision ? {} : read('recovery-help');
   return ['A0', 'A1', 'A2', 'B1', 'B2'].flatMap(level => read(level, revision))
-    .map(chapter => addRecoveryChecks(chapter, recovery));
+    .map(chapter => addRecoveryChecks(chapter, recovery, help));
 }
 
 function firstChange(chapter, task, original) {
