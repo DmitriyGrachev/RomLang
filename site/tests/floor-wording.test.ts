@@ -86,7 +86,7 @@ test('an A0 task names a floor by the number on the lift button', () => {
     plainTask(deepChapterMap.get(id.slice(0, 7))!.exercises.find(exercise => exercise.id === id)!).explanation;
   assert.equal(reason('G.A0.14.control.03'), 'De la doi указывает, что соседка живёт на этаже 2.');
   assert.equal(reason('G.A0.13.practice.05'), 'Zece означает десять, а doi указывает этаж 2.');
-  // A2.29 teaches the ordinals themselves, so «на втором этаже» stays.
+  // A2.29 teaches the ordinals themselves: the lift button gives the floor, the learner says «al doilea».
   const ordinal = deepChapterMap.get('G.A2.29')!.exercises.find(({id}) => id === 'G.A2.29.practice.02')!;
-  assert.match(plainTask(ordinal).prompt, /^Мой кабинет на втором этаже\./u);
+  assert.match(plainTask(ordinal).prompt, /^На кнопке в лифте стоит цифра 2, там мой кабинет\./u);
 });

@@ -38,6 +38,219 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Отправляет один или несколько",
+        "text": [
+          "Мысленно замени имя коротким словом. Ana — это ea, vecinii — это ei."
+        ],
+        "table": {
+          "headers": [
+            "Отправлять",
+            "Получать"
+          ],
+          "rows": [
+            [
+              "eu trimit · я отправляю",
+              "eu primesc · я получаю"
+            ],
+            [
+              "ea trimite · она отправляет",
+              "ea primește · она получает"
+            ],
+            [
+              "ei trimit · они отправляют",
+              "ei primesc · они получают"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1",
+          "control.o1.2"
+        ],
+        "title": "Я читаю, мы проверяем",
+        "text": [
+          "Смотри, кто делает. Сколько вещей или получателей, неважно."
+        ],
+        "lines": [
+          {
+            "ro": "Eu citesc o scrisoare.",
+            "ru": "Я читаю письмо."
+          },
+          {
+            "ro": "Noi verificăm adresa.",
+            "ru": "Мы проверяем адрес."
+          },
+          {
+            "ro": "Dan aduce cărțile.",
+            "ru": "Дан приносит книги.",
+            "note": "Книг много, а приносит один Дан."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.3",
+          "control.o2.1",
+          "retention.o2.1"
+        ],
+        "title": "Та самая вещь",
+        "text": [
+          "Знакомую вещь называй с -ul или -a на конце. Слово la перед ней лишнее."
+        ],
+        "table": {
+          "headers": [
+            "Какая-то",
+            "Та самая"
+          ],
+          "rows": [
+            [
+              "un pachet · пакет",
+              "Aduc pachetul. · Приношу пакет."
+            ],
+            [
+              "o floare · цветок",
+              "Aduc floarea. · Приношу цветок."
+            ],
+            [
+              "o fotografie · фото",
+              "Aduc fotografia. · Приношу фото."
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.2",
+          "control.o2.2"
+        ],
+        "title": "Ищу Дана, приглашаю Ирину",
+        "text": [
+          "Перед именем того, кого ищешь или зовёшь, ставь pe. В начале скажи îl (его) или o (её)."
+        ],
+        "lines": [
+          {
+            "ro": "Îl caut pe Dan.",
+            "ru": "Я ищу Дана."
+          },
+          {
+            "ro": "O invit pe Irina.",
+            "ru": "Я приглашаю Ирину."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Пишу Ирине, пишу друзьям",
+        "text": [
+          "Кому? Одному — îi, нескольким — le."
+        ],
+        "lines": [
+          {
+            "ro": "Îi scriu Irinei.",
+            "ru": "Я пишу Ирине.",
+            "note": "Irina → Irinei: вместо -a стоит -ei."
+          },
+          {
+            "ro": "Le scriu prietenilor.",
+            "ru": "Я пишу друзьям.",
+            "note": "Prieteni (друзья) + -lor."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.4"
+        ],
+        "title": "Ищу кого, пишу кому",
+        "text": [
+          "Ждёшь кого — скажи pe. Пишешь кому — перед мужским именем скажи lui."
+        ],
+        "lines": [
+          {
+            "ro": "Îl aștept pe Vlad.",
+            "ru": "Я жду Влада."
+          },
+          {
+            "ro": "Îi scriu lui Vlad.",
+            "ru": "Я пишу Владу."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "retention.o3.1"
+        ],
+        "title": "Объясняю директору и соседке",
+        "text": [
+          "К -ul добавь -ui. Для женщины вспомни «две соседки» и добавь -i."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Кому"
+          ],
+          "rows": [
+            [
+              "directorul · директор",
+              "directorului · директору"
+            ],
+            [
+              "două vecine · две соседки",
+              "vecinei · соседке"
+            ],
+            [
+              "o vecină · какая-то соседка",
+              "unei vecine · какой-то соседке"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.4"
+        ],
+        "title": "Соседка отправляет или получает",
+        "text": [
+          "Соседка одна и та же. Разница видна по trimite и primește."
+        ],
+        "lines": [
+          {
+            "ro": "Vecina trimite pachetul.",
+            "ru": "Соседка отправляет пакет."
+          },
+          {
+            "ro": "Vecina primește pachetul.",
+            "ru": "Соседка получает пакет."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -3736,6 +3949,184 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.2",
+          "retention.o1.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Вижу Дана, приглашаю Мару",
+        "text": [
+          "Имя того, кого видишь, ставь после pe. Про мужчину скажи îl, про женщину — o."
+        ],
+        "lines": [
+          {
+            "ro": "Îl văd pe Dan la gară.",
+            "ru": "Я вижу Дана на вокзале."
+          },
+          {
+            "ro": "O invit pe Mara la film.",
+            "ru": "Я приглашаю Мару в кино."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1"
+        ],
+        "title": "Звоню Михаю",
+        "text": [
+          "Румыны звонят не «кому», а «кого», поэтому снова pe. La оставь для места."
+        ],
+        "lines": [
+          {
+            "ro": "Îl sun pe Mihai.",
+            "ru": "Я звоню Михаю."
+          },
+          {
+            "ro": "O aștept pe Ana la intrare.",
+            "ru": "Я жду Ану у входа.",
+            "note": "Вход — это место."
+          },
+          {
+            "ro": "Sunt la Mihai.",
+            "ru": "Я у Михая."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Спроси «кто» и «кого»",
+        "text": [
+          "Кто — cine, кого — pe cine. Если выбираешь из названных людей — pe care."
+        ],
+        "lines": [
+          {
+            "ro": "Cine deschide ușa?",
+            "ru": "Кто открывает дверь?"
+          },
+          {
+            "ro": "Cine o ajută pe Ana?",
+            "ru": "Кто помогает Ане?"
+          },
+          {
+            "ro": "Pe cine cauți?",
+            "ru": "Кого ты ищешь?"
+          },
+          {
+            "ro": "Pe care îl alegi?",
+            "ru": "Кого из них ты выбираешь?"
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.2"
+        ],
+        "title": "Зову его, слушаю её",
+        "text": [
+          "Îl и o — про того, кого зовут или слушают. Кто зовёт, видно по глаголу."
+        ],
+        "lines": [
+          {
+            "ro": "Ana îl cheamă pe Paul.",
+            "ru": "Ана зовёт Паула.",
+            "note": "Îl — это Паул."
+          },
+          {
+            "ro": "O întreb pe vecină.",
+            "ru": "Я спрашиваю соседку.",
+            "note": "Pe vecină, но pe vecina mea."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4"
+        ],
+        "title": "Кого мы ищем",
+        "text": [
+          "Căutăm — уже «мы ищем». Осталось спросить, кого."
+        ],
+        "lines": [
+          {
+            "ro": "Pe cine căutăm?",
+            "ru": "Кого мы ищем?"
+          },
+          {
+            "ro": "Cine caută un taxi?",
+            "ru": "Кто ищет такси?"
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "control.o3.1",
+          "retention.o3.1"
+        ],
+        "title": "Помогаю соседям, жду подруг",
+        "text": [
+          "Про нескольких мужчин говори îi. Про одних женщин — le."
+        ],
+        "lines": [
+          {
+            "ro": "Îi ajut pe vecini.",
+            "ru": "Я помогаю соседям."
+          },
+          {
+            "ro": "Îi aștept pe părinți.",
+            "ru": "Я жду родителей.",
+            "note": "Мужчины и женщины вместе — тоже îi."
+          },
+          {
+            "ro": "Le aștept pe prietene.",
+            "ru": "Я жду подруг."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.4",
+          "control.o3.2"
+        ],
+        "title": "Помогаю Дану, пишу Дану",
+        "text": [
+          "По-русски оба раза «Дану». По-румынски помогают «кого», а пишут «кому»."
+        ],
+        "lines": [
+          {
+            "ro": "Îl ajut pe Dan.",
+            "ru": "Я помогаю Дану."
+          },
+          {
+            "ro": "Îi scriu lui Dan.",
+            "ru": "Я пишу Дану."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -4809,6 +5200,172 @@
         "id": "G.A2.05.o3",
         "label": "Получатель с существительным",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.1",
+          "control.o1.2"
+        ],
+        "title": "Кабинет врача, дверь дома",
+        "text": [
+          "К -ul добавь -ui. Слово с o возьми таким, как после două, и добавь -i."
+        ],
+        "table": {
+          "headers": [
+            "Что или кто",
+            "Чей? Чего?"
+          ],
+          "rows": [
+            [
+              "medicul · врач",
+              "cabinetul medicului · кабинет врача"
+            ],
+            [
+              "hotelul · отель",
+              "numele hotelului · название отеля"
+            ],
+            [
+              "două case · два дома",
+              "ușa casei · дверь дома"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Цвет машины, книги друзей",
+        "text": [
+          "Две машины — mașini, две школы — școli. Добавь к ним ещё одну -i."
+        ],
+        "lines": [
+          {
+            "ro": "Culoarea mașinii e frumoasă.",
+            "ru": "Цвет машины красивый.",
+            "note": "Машина одна, а -i две."
+          },
+          {
+            "ro": "Cărțile prietenilor sunt aici.",
+            "ru": "Книги друзей здесь.",
+            "note": "Друзей много: prieteni + -lor."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.2",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Адрес какой-то аптеки",
+        "text": [
+          "Un меняй на unui, o — на unei. После unei слово такое же, как после două."
+        ],
+        "lines": [
+          {
+            "ro": "Caut adresa unui magazin.",
+            "ru": "Я ищу адрес какого-то магазина."
+          },
+          {
+            "ro": "Caut adresa unei farmacii.",
+            "ru": "Я ищу адрес какой-то аптеки.",
+            "note": "Две аптеки — două farmacii."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Даю врачу, пишу клиентам",
+        "text": [
+          "На вопрос «кому?» слово меняется так же, как на вопрос «чей?»."
+        ],
+        "lines": [
+          {
+            "ro": "Îi dau doctoriței rețeta.",
+            "ru": "Я даю врачу рецепт.",
+            "note": "Врач — женщина: două doctorițe + -i."
+          },
+          {
+            "ro": "Le scriu clienților.",
+            "ru": "Я пишу клиентам.",
+            "note": "Doi clienți + -lor."
+          },
+          {
+            "ro": "Îi scriu Irinei.",
+            "ru": "Я пишу Ирине."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1"
+        ],
+        "title": "Мнение одного врача",
+        "text": [
+          "Слово с un требует unui, слово с o — unei."
+        ],
+        "lines": [
+          {
+            "ro": "Vreau părerea unui medic.",
+            "ru": "Мне нужно мнение какого-нибудь врача."
+          },
+          {
+            "ro": "Vreau părerea unei prietene.",
+            "ru": "Мне нужно мнение одной подруги."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "părerea unui medicului",
+            "right": "părerea unui medic",
+            "why": "Меняется только un, слово medic остаётся как было."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Телефон директора, ответ директору",
+        "text": [
+          "По-русски формы разные, а по-румынски одна."
+        ],
+        "lines": [
+          {
+            "ro": "Telefonul directorului sună.",
+            "ru": "Звонит телефон директора.",
+            "note": "Чей телефон?"
+          },
+          {
+            "ro": "Îi răspund directorului.",
+            "ru": "Я отвечаю директору.",
+            "note": "Кому отвечаю?"
+          }
+        ]
       }
     ],
     "sections": [
@@ -5981,6 +6538,185 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.2"
+        ],
+        "title": "Мой папа, моя комната",
+        "text": [
+          "Слово с un — meu, tău. Слово с o — mea, ta."
+        ],
+        "lines": [
+          {
+            "ro": "Acesta este tatăl meu.",
+            "ru": "Это мой папа.",
+            "note": "Так скажет и сын, и дочь."
+          },
+          {
+            "ro": "Aceasta este camera mea.",
+            "ru": "Это моя комната."
+          },
+          {
+            "ro": "Unde este camera ta?",
+            "ru": "Где твоя комната?"
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1",
+          "retention.o1.1"
+        ],
+        "title": "Мои соседи, твои фото",
+        "text": [
+          "Посчитай до двух. С doi говори mei и tăi, с două — mele и tale."
+        ],
+        "table": {
+          "headers": [
+            "Две штуки",
+            "Мои",
+            "Твои"
+          ],
+          "rows": [
+            [
+              "doi vecini · соседи",
+              "vecinii mei",
+              "vecinii tăi"
+            ],
+            [
+              "două poze · фото",
+              "pozele mele",
+              "pozele tale"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2"
+        ],
+        "title": "Тетрадь моя",
+        "text": [
+          "После este одного meu мало. Для слова с un добавь al, с o — a."
+        ],
+        "lines": [
+          {
+            "ro": "Caietul este al meu.",
+            "ru": "Тетрадь моя.",
+            "note": "Un caiet, хотя по-русски «она»."
+          },
+          {
+            "ro": "Camera este a mea.",
+            "ru": "Комната моя."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "retention.lectura-aplicata"
+        ],
+        "title": "Моя маленькая, а твоя большая",
+        "text": [
+          "Не хочешь повторять слово? Замени его на al или a."
+        ],
+        "lines": [
+          {
+            "ro": "Camera mea e mică. A ta e mare.",
+            "ru": "Моя комната маленькая. Твоя большая."
+          },
+          {
+            "ro": "Caietul meu e aici. Al tău e acolo.",
+            "ru": "Моя тетрадь здесь. Твоя там."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.1",
+          "control.o3.2"
+        ],
+        "title": "Его сестра, её брат",
+        "text": [
+          "Его — lui, её — ei. Эти слова не меняются."
+        ],
+        "lines": [
+          {
+            "ro": "Dan are o soră. Sora lui e medic.",
+            "ru": "У Дана есть сестра. Его сестра — врач."
+          },
+          {
+            "ro": "Ana are doi frați. Frații ei sunt mici.",
+            "ru": "У Аны два брата. Её братья маленькие."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Деньги мои, фото твои",
+        "text": [
+          "Вещей несколько? Тогда с doi нужно ai, а с două — ale."
+        ],
+        "lines": [
+          {
+            "ro": "Banii sunt ai mei.",
+            "ru": "Деньги мои.",
+            "note": "Doi bani."
+          },
+          {
+            "ro": "Pozele sunt ale tale.",
+            "ru": "Фото твои.",
+            "note": "Două poze."
+          },
+          {
+            "ro": "Hainele sunt ale lui.",
+            "ru": "Одежда его.",
+            "note": "Două haine."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4",
+          "retention.o3.1"
+        ],
+        "title": "Их магазин, их дети",
+        "text": [
+          "Хозяев несколько — говори lor. Сколько у них вещей, неважно."
+        ],
+        "lines": [
+          {
+            "ro": "Ele au un magazin. Magazinul lor e nou.",
+            "ru": "У них есть магазин. Их магазин новый."
+          },
+          {
+            "ro": "Ei au doi copii. Copiii lor sunt mari.",
+            "ru": "У них двое детей. Их дети большие."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -7140,6 +7876,203 @@
         "id": "G.A2.07.o3",
         "label": "Различить объект и возвратность",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.1",
+          "control.o1.2",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Я спешу, вы спешите",
+        "text": [
+          "Короткое слово у каждого своё. Оно стоит перед глаголом."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "eu mă grăbesc · я спешу",
+              "noi ne grăbim · мы спешим"
+            ],
+            [
+              "tu te grăbești · ты спешишь",
+              "voi vă grăbiți · вы спешите"
+            ],
+            [
+              "ea se grăbește · она спешит",
+              "ei se grăbesc · они спешат"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Он одевается, дети гуляют",
+        "text": [
+          "Для него, неё и них слово одно — se. Își говори, когда моют или надевают своё."
+        ],
+        "lines": [
+          {
+            "ro": "Dan se îmbracă repede.",
+            "ru": "Дан быстро одевается."
+          },
+          {
+            "ro": "Copiii se plimbă seara.",
+            "ru": "Дети гуляют вечером."
+          },
+          {
+            "ro": "Ea își spală mâinile.",
+            "ru": "Она моет руки.",
+            "note": "Руки её, поэтому își."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Не сержусь, не останавливаемся",
+        "text": [
+          "Nu стоит перед коротким словом. В вопросе порядок тот же."
+        ],
+        "lines": [
+          {
+            "ro": "Nu mă supăr.",
+            "ru": "Я не сержусь."
+          },
+          {
+            "ro": "Nu ne oprim aici.",
+            "ru": "Мы здесь не останавливаемся."
+          },
+          {
+            "ro": "De ce te grăbești?",
+            "ru": "Почему ты спешишь?"
+          },
+          {
+            "ro": "Unde vă opriți?",
+            "ru": "Где вы останавливаетесь?"
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2"
+        ],
+        "title": "Мою посуду, чищу зубы",
+        "text": [
+          "Моешь вещь — mă не нужно. Моешь себя — скажи mă, часть тела — после pe."
+        ],
+        "lines": [
+          {
+            "ro": "Spăl vasele.",
+            "ru": "Я мою посуду."
+          },
+          {
+            "ro": "Mă spăl pe dinți.",
+            "ru": "Я чищу зубы.",
+            "note": "Дословно «моюсь по зубам»."
+          },
+          {
+            "ro": "Mă spăl pe cap.",
+            "ru": "Я мою голову."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "retention.o2.1"
+        ],
+        "title": "Когда возвращаются дети",
+        "text": [
+          "В вопросе имя часто уходит в конец. Se остаётся перед глаголом."
+        ],
+        "lines": [
+          {
+            "ro": "Când se întorc copiii?",
+            "ru": "Когда возвращаются дети?"
+          },
+          {
+            "ro": "Unde se oprește autobuzul?",
+            "ru": "Где останавливается автобус?"
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3"
+        ],
+        "title": "Думаю о работе, отдыхаю дома",
+        "text": [
+          "По-русски тут нет «-ся», а по-румынски mă нужно."
+        ],
+        "lines": [
+          {
+            "ro": "Mă gândesc la muncă.",
+            "ru": "Я думаю о работе."
+          },
+          {
+            "ro": "Mă odihnesc acasă.",
+            "ru": "Я отдыхаю дома."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Îmi gândesc la muncă.",
+            "right": "Mă gândesc la muncă.",
+            "why": "«Думаю о чём-то» — только mă gândesc la."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.4",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Бужу Дана, просыпаюсь сам",
+        "text": [
+          "Будишь другого — скажи îl или o. Просыпаешься сам — mă."
+        ],
+        "lines": [
+          {
+            "ro": "Îl trezesc pe Dan.",
+            "ru": "Я бужу Дана."
+          },
+          {
+            "ro": "Dan se trezește.",
+            "ru": "Дан просыпается."
+          },
+          {
+            "ro": "O îmbrac pe fetiță.",
+            "ru": "Я одеваю девочку."
+          }
+        ]
       }
     ],
     "sections": [
@@ -9527,6 +10460,222 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.2",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Нашёл его, прочитал её",
+        "text": [
+          "Слово с un — впереди l-. Слово с o — добавь -o в самый конец."
+        ],
+        "lines": [
+          {
+            "ro": "Telefonul? L-am găsit.",
+            "ru": "Телефон? Я его нашёл."
+          },
+          {
+            "ro": "Cartea? Am citit-o.",
+            "ru": "Книга? Я её прочитал."
+          },
+          {
+            "ro": "Au cumpărat-o ieri.",
+            "ru": "Они купили её вчера."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1",
+          "retention.o1.1"
+        ],
+        "title": "Нашёл деньги и ключи",
+        "text": [
+          "Вещей несколько? С doi говори i-am, с două — le-am."
+        ],
+        "lines": [
+          {
+            "ro": "Banii? I-am găsit.",
+            "ru": "Деньги? Я их нашёл."
+          },
+          {
+            "ro": "Cheile? Le-am găsit.",
+            "ru": "Ключи? Я их нашёл.",
+            "note": "Două chei."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1",
+          "practice.o3.3"
+        ],
+        "title": "Я гулял, они гуляли",
+        "text": [
+          "Mă, te, se, ne, vă склеились с прошедшим временем."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "m-am plimbat · я гулял",
+              "ne-am plimbat · мы гуляли"
+            ],
+            [
+              "te-ai plimbat · ты гулял",
+              "v-ați plimbat · вы гуляли"
+            ],
+            [
+              "s-a plimbat · он гулял",
+              "s-au plimbat · они гуляли"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Не нашёл, не спешили",
+        "text": [
+          "Nu ставь перед l-am и ne-am, а вопросительное слово — первым."
+        ],
+        "lines": [
+          {
+            "ro": "Nu l-am găsit pe Vlad.",
+            "ru": "Я не нашёл Влада."
+          },
+          {
+            "ro": "Nu ne-am grăbit.",
+            "ru": "Мы не спешили."
+          },
+          {
+            "ro": "De ce s-a oprit trenul?",
+            "ru": "Почему остановился поезд?"
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o1.caller-eu",
+          "practice.o1.caller-tu",
+          "practice.o1.writer-tu",
+          "control.o3.scris"
+        ],
+        "title": "Ты мне помог, ты мне дал",
+        "text": [
+          "Звонят и помогают «кого» — m-ai, te-am. Пишут и дают «кому» — mi-ai, ți-am."
+        ],
+        "lines": [
+          {
+            "ro": "Te-am ajutat ieri.",
+            "ru": "Я тебе вчера помог."
+          },
+          {
+            "ro": "M-ai ajutat mult.",
+            "ru": "Ты мне очень помог."
+          },
+          {
+            "ro": "Nu mi-ai dat cheia.",
+            "ru": "Ты мне не дал ключ."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4"
+        ],
+        "title": "Помылся сам, помыл машину",
+        "text": [
+          "Se и a сливаются в s-a."
+        ],
+        "lines": [
+          {
+            "ro": "Dan s-a spălat.",
+            "ru": "Дан помылся."
+          },
+          {
+            "ro": "Dan a spălat mașina.",
+            "ru": "Дан помыл машину."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a276",
+          "control.a276",
+          "retention.a276",
+          "control.a276-transfer"
+        ],
+        "title": "Sa или s-a, sau или s-au",
+        "text": [
+          "Дефис нужен там, где говорят, что произошло. Sa — «его» или «её», sau — «или»."
+        ],
+        "lines": [
+          {
+            "ro": "Sora sa s-a mutat.",
+            "ru": "Его сестра переехала."
+          },
+          {
+            "ro": "S-au certat sau glumesc?",
+            "ru": "Они поссорились или шутят?"
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a277",
+          "control.a277",
+          "retention.a277",
+          "control.a277-transfer"
+        ],
+        "title": "La или l-a, ia или i-a",
+        "text": [
+          "La — место, ia — «берёт». Дефис снова только в прошедшем."
+        ],
+        "lines": [
+          {
+            "ro": "Ana l-a văzut la piață.",
+            "ru": "Ана увидела его на рынке."
+          },
+          {
+            "ro": "Dan ia geanta.",
+            "ru": "Дан берёт сумку."
+          },
+          {
+            "ro": "Dan i-a dat geanta.",
+            "ru": "Дан дал ей сумку."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -10890,6 +12039,208 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Я был, вы были",
+        "text": [
+          "Так рассказывают, как всё было раньше. «Я был» и «мы были» звучат одинаково."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "eu eram · я был",
+              "noi eram · мы были"
+            ],
+            [
+              "tu erai · ты был",
+              "voi erați · вы были"
+            ],
+            [
+              "el era · он был",
+              "ei erau · они были"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1"
+        ],
+        "title": "Дом был старым",
+        "text": [
+          "Дом один — era, домов много — erau. «Был у меня» — aveam."
+        ],
+        "lines": [
+          {
+            "ro": "Casa era veche.",
+            "ru": "Дом был старым."
+          },
+          {
+            "ro": "Străzile erau liniștite.",
+            "ru": "Улицы были тихими."
+          },
+          {
+            "ro": "Noi aveam un câine.",
+            "ru": "У нас была собака."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Раньше я ходил",
+        "text": [
+          "-a остаётся, а -e и -i обычно превращаются в -ea. Концы — как у eram, erai, erau."
+        ],
+        "table": {
+          "headers": [
+            "Слово",
+            "Раньше"
+          ],
+          "rows": [
+            [
+              "a cânta · петь",
+              "cântam · я пел"
+            ],
+            [
+              "a merge · ходить",
+              "mergeam · я ходил"
+            ],
+            [
+              "a vorbi · говорить",
+              "vorbeai · ты говорил"
+            ],
+            [
+              "a dormi · спать",
+              "dormeau · они спали"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2"
+        ],
+        "title": "Раньше я часто звонил",
+        "text": [
+          "Раньше делал это часто? Формы те же."
+        ],
+        "lines": [
+          {
+            "ro": "Duminica o sunam pe mama.",
+            "ru": "По воскресеньям я звонил маме."
+          },
+          {
+            "ro": "Pe atunci cântai bine.",
+            "ru": "Тогда ты хорошо пел."
+          },
+          {
+            "ro": "Ieri am sunat-o de două ori.",
+            "ru": "Вчера я звонил ей дважды.",
+            "note": "Разы посчитаны, поэтому am sunat."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Я спал, и началась гроза",
+        "text": [
+          "Что уже шло — dormeam, găteam. Что вдруг случилось — a început, a venit."
+        ],
+        "lines": [
+          {
+            "ro": "Dormeam când a început furtuna.",
+            "ru": "Я спал, когда началась гроза."
+          },
+          {
+            "ro": "Găteam când a venit Ana.",
+            "ru": "Я готовил, когда пришла Ана."
+          },
+          {
+            "ro": "Ieri dimineață ploua.",
+            "ru": "Вчера утром шёл дождь."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "retention.o2.1"
+        ],
+        "title": "Дедушка работал, дети играли",
+        "text": [
+          "Он или она — ничего не добавляй. Они — добавь -u."
+        ],
+        "lines": [
+          {
+            "ro": "Bunicul lucra în grădină.",
+            "ru": "Дедушка работал в саду."
+          },
+          {
+            "ro": "Copiii se jucau afară.",
+            "ru": "Дети играли на улице."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Было поздно, когда я приехал",
+        "text": [
+          "Era — какая была обстановка. Am plecat — что ты сделал."
+        ],
+        "lines": [
+          {
+            "ro": "Era târziu când am ajuns.",
+            "ru": "Было поздно, когда я приехал."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Era cald când am pleca.",
+            "right": "Era cald când am plecat.",
+            "why": "После am говори plecat, venit, ajuns."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -12119,6 +13470,223 @@
         "id": "G.A2.12.o3",
         "label": "Поставить отрицание",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.1",
+          "control.o1.2",
+          "control.o2.2"
+        ],
+        "title": "Хочу поесть, хочу, чтобы ты поел",
+        "text": [
+          "Кто будет делать? После să поставь форму для этого человека."
+        ],
+        "lines": [
+          {
+            "ro": "Vreau să mănânc.",
+            "ru": "Я хочу поесть.",
+            "note": "Ем я."
+          },
+          {
+            "ro": "Vreau să mănânci.",
+            "ru": "Я хочу, чтобы ты поел.",
+            "note": "Ешь ты."
+          },
+          {
+            "ro": "Putem să intrăm.",
+            "ru": "Мы можем войти."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Чтобы он спел",
+        "text": [
+          "Для него, неё и них конец меняется. Было -ă — стало -e, и наоборот."
+        ],
+        "table": {
+          "headers": [
+            "Сейчас",
+            "После să"
+          ],
+          "rows": [
+            [
+              "el parchează · он паркуется",
+              "să parcheze"
+            ],
+            [
+              "ea cântă · она поёт",
+              "să cânte"
+            ],
+            [
+              "el spune · он говорит",
+              "să spună"
+            ],
+            [
+              "ea citește · она читает",
+              "să citească"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1"
+        ],
+        "title": "Хочу быть дома",
+        "text": [
+          "У слова «быть» после să свои формы."
+        ],
+        "lines": [
+          {
+            "ro": "Vreau să fiu acasă.",
+            "ru": "Я хочу быть дома."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Форма"
+          ],
+          "rows": [
+            [
+              "eu",
+              "să fiu"
+            ],
+            [
+              "tu",
+              "să fii"
+            ],
+            [
+              "el, ea, ei, ele",
+              "să fie"
+            ],
+            [
+              "noi",
+              "să fim"
+            ],
+            [
+              "voi",
+              "să fiți"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.1"
+        ],
+        "title": "Прошу не курить",
+        "text": [
+          "Просишь или хочешь чего-то не делать? Ставь nu сразу после să."
+        ],
+        "lines": [
+          {
+            "ro": "Te rog să nu fumezi aici.",
+            "ru": "Прошу тебя не курить здесь."
+          },
+          {
+            "ro": "Vreau să nu greșesc.",
+            "ru": "Я хочу не ошибиться."
+          },
+          {
+            "ro": "Azi întârzii puțin.",
+            "ru": "Сегодня я немного опаздываю."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Важно, чтобы было тепло",
+        "text": [
+          "Запомни fie, vină, facă. Имя ставь между ca и să."
+        ],
+        "lines": [
+          {
+            "ro": "Este important să fie cald.",
+            "ru": "Важно, чтобы было тепло."
+          },
+          {
+            "ro": "Vreau ca Ana să vină.",
+            "ru": "Я хочу, чтобы Ана пришла."
+          },
+          {
+            "ro": "Ei vor să facă o pauză.",
+            "ru": "Они хотят сделать перерыв."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Нужно не забыть пароль",
+        "text": [
+          "Trebuie одинаковое для всех. Кому нужно, видно по второму глаголу."
+        ],
+        "lines": [
+          {
+            "ro": "Trebuie să nu uit parola.",
+            "ru": "Мне нужно не забыть пароль."
+          },
+          {
+            "ro": "Trebuie să nu uiți parola.",
+            "ru": "Тебе нужно не забыть пароль."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a299",
+          "control.o3.2",
+          "retention.o3.1",
+          "control.a299",
+          "retention.a299",
+          "control.a299-transfer"
+        ],
+        "title": "Не хочу или предпочитаю не",
+        "text": [
+          "Ставь nu перед тем, что отрицаешь."
+        ],
+        "lines": [
+          {
+            "ro": "Nu vreau să vând mașina.",
+            "ru": "Я не хочу продавать машину."
+          },
+          {
+            "ro": "Nu pot să vorbesc acum.",
+            "ru": "Я не могу сейчас говорить."
+          },
+          {
+            "ro": "Prefer să nu conduc seara.",
+            "ru": "Я предпочитаю не водить вечером."
+          }
+        ]
       }
     ],
     "sections": [
@@ -13367,6 +14935,210 @@
         "id": "G.A2.11.o3",
         "label": "Построить am să",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.1",
+          "control.o1.2"
+        ],
+        "title": "Я позвоню, мы поедем",
+        "text": [
+          "O să не меняется. Кто это сделает, видно по глаголу."
+        ],
+        "lines": [
+          {
+            "ro": "O să sun diseară.",
+            "ru": "Я позвоню вечером."
+          },
+          {
+            "ro": "O să mergem la mare.",
+            "ru": "Мы поедем на море."
+          },
+          {
+            "ro": "O să primiți un mesaj.",
+            "ru": "Вы получите сообщение."
+          },
+          {
+            "ro": "Nu o să întârzii.",
+            "ru": "Я не опоздаю."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Он будет танцевать",
+        "text": [
+          "Для него, неё и них конец глагола меняется."
+        ],
+        "lines": [
+          {
+            "ro": "El o să danseze.",
+            "ru": "Он будет танцевать.",
+            "note": "Dansează → danseze."
+          },
+          {
+            "ro": "Ei o să meargă la film.",
+            "ru": "Они пойдут в кино.",
+            "note": "Merge → meargă."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Так пишут в письмах",
+        "text": [
+          "Первое слово меняется, а дальше стоит глагол из словаря без a."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "voi scrie · я напишу",
+              "vom scrie · мы напишем"
+            ],
+            [
+              "vei scrie · ты напишешь",
+              "veți scrie · вы напишете"
+            ],
+            [
+              "va scrie · он напишет",
+              "vor scrie · они напишут"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Собираюсь написать",
+        "text": [
+          "Am, ai, are — это a avea. Второй глагол тоже меняется."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "am să scriu · я напишу",
+              "avem să scriem · мы напишем"
+            ],
+            [
+              "ai să scrii · ты напишешь",
+              "aveți să scrieți · вы напишете"
+            ],
+            [
+              "are să scrie · он напишет",
+              "au să scrie · они напишут"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4"
+        ],
+        "title": "Voi — это «я» или «вы»",
+        "text": [
+          "Voi с глаголом из словаря — «я». Для «вы» нужно ещё veți."
+        ],
+        "lines": [
+          {
+            "ro": "Voi suna mâine.",
+            "ru": "Я позвоню завтра."
+          },
+          {
+            "ro": "Voi veți suna mâine.",
+            "ru": "Вы позвоните завтра."
+          },
+          {
+            "ro": "Dan va suna mâine.",
+            "ru": "Дан позвонит завтра."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Он позвонил или позвонит",
+        "text": [
+          "A — про прошлое, are să — про будущее. В разговоре чаще говорят o să."
+        ],
+        "lines": [
+          {
+            "ro": "Dan a sunat.",
+            "ru": "Дан позвонил."
+          },
+          {
+            "ro": "Dan are să sune.",
+            "ru": "Дан позвонит."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a045-sa",
+          "practice.a045-voi",
+          "control.a045-sa",
+          "retention.a045-sa",
+          "control.a045-sa-transfer",
+          "control.a045-voi",
+          "retention.a045-voi",
+          "control.a045-voi-transfer"
+        ],
+        "title": "Я её постираю",
+        "text": [
+          "«Её» — это o. Место — перед voi, vom или сразу после să."
+        ],
+        "lines": [
+          {
+            "ro": "Cămașa? O voi spăla mâine.",
+            "ru": "Рубашка? Я постираю её завтра."
+          },
+          {
+            "ro": "O să o spăl.",
+            "ru": "Я постираю её.",
+            "note": "Короче: o s-o spăl."
+          },
+          {
+            "ro": "Ana o să o ducă acasă.",
+            "ru": "Ана отнесёт её домой."
+          }
+        ]
       }
     ],
     "sections": [
@@ -18609,6 +20381,185 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2"
+        ],
+        "title": "Сколько чая и сколько кофе",
+        "text": [
+          "Не считаешь штуки? С apă, sare и pâine говори câtă, с lapte и timp — cât."
+        ],
+        "lines": [
+          {
+            "ro": "Cât ceai bei?",
+            "ru": "Сколько чая ты пьёшь?",
+            "note": "Мужской и средний род."
+          },
+          {
+            "ro": "Câtă cafea bei pe zi?",
+            "ru": "Сколько кофе ты пьёшь в день?",
+            "note": "Женский род."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1",
+          "control.o1.2",
+          "retention.o1.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Сколько штук",
+        "text": [
+          "Посчитай до двух. Получилось doi — бери câți, получилось două — câte."
+        ],
+        "lines": [
+          {
+            "ro": "Câți frați ai?",
+            "ru": "Сколько у тебя братьев?",
+            "note": "doi frați, doi oameni"
+          },
+          {
+            "ro": "Câte camere are casa?",
+            "ru": "Сколько в доме комнат?",
+            "note": "două camere, două ouă"
+          },
+          {
+            "ro": "Cât costă cafeaua?",
+            "ru": "Сколько стоит кофе?",
+            "note": "Без леев — просто cât."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.2"
+        ],
+        "title": "Литр, пачка, бутылка",
+        "text": [
+          "Между упаковкой и продуктом поставь de."
+        ],
+        "lines": [
+          {
+            "ro": "Vreau un litru de lapte.",
+            "ru": "Я хочу литр молока."
+          },
+          {
+            "ro": "Avem două cutii de ceai.",
+            "ru": "У нас две коробки чая."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "o sticlă vin",
+            "right": "o sticlă de vin",
+            "why": "По-русски «бутылка вина», а здесь нужно ещё de."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Мало и много",
+        "text": [
+          "«Мало» и «много» меняются так же, как «сколько». Найди свой вопрос слева."
+        ],
+        "table": {
+          "headers": [
+            "Сколько?",
+            "Мало",
+            "Много"
+          ],
+          "rows": [
+            [
+              "cât timp",
+              "puțin timp",
+              "mult timp"
+            ],
+            [
+              "câtă apă",
+              "puțină apă",
+              "multă apă"
+            ],
+            [
+              "câți vecini",
+              "puțini vecini",
+              "mulți vecini"
+            ],
+            [
+              "câte bilete",
+              "puține bilete",
+              "multe bilete"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Несколько друзей и несколько билетов",
+        "text": [
+          "Для «несколько» добавь -va. Câți превратится в câțiva, câte — в câteva."
+        ],
+        "lines": [
+          {
+            "ro": "Am câțiva prieteni aici.",
+            "ru": "У меня здесь несколько друзей.",
+            "note": "doi prieteni"
+          },
+          {
+            "ro": "Mai sunt câteva bilete.",
+            "ru": "Есть ещё несколько билетов.",
+            "note": "două bilete"
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "control.o2.1",
+          "retention.o2.1"
+        ],
+        "title": "Когда после числа нужно de",
+        "text": [
+          "До девятнадцати ставь слово сразу после числа. От двадцати до ста добавляй de."
+        ],
+        "lines": [
+          {
+            "ro": "Am nouăsprezece lei.",
+            "ru": "У меня девятнадцать леев."
+          },
+          {
+            "ro": "Biletul costă treizeci de lei.",
+            "ru": "Билет стоит тридцать леев."
+          },
+          {
+            "ro": "Sunt douăzeci de locuri.",
+            "ru": "Есть двадцать мест."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -19600,6 +21551,280 @@
         "id": "G.A2.29.o3",
         "label": "Выразить долю, кратность и распределение, назвать обоих участников и узнать обозначение всей тройки",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "control.01",
+          "control.02",
+          "retention.01"
+        ],
+        "title": "Первый, второй, третий",
+        "text": [
+          "С etaj говори как с tren, с încercare, oprire — как с zi."
+        ],
+        "table": {
+          "headers": [
+            "un tren",
+            "o zi"
+          ],
+          "rows": [
+            [
+              "primul tren",
+              "prima zi"
+            ],
+            [
+              "al doilea tren",
+              "a doua zi"
+            ],
+            [
+              "al treilea tren",
+              "a treia zi"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.04",
+          "control.03",
+          "retention.02"
+        ],
+        "title": "Сорок первый и сорок вторая",
+        "text": [
+          "Меняется только конец."
+        ],
+        "table": {
+          "headers": [
+            "un loc",
+            "o pagină"
+          ],
+          "rows": [
+            [
+              "al patruzeci și unulea loc",
+              "a patruzeci și una pagină"
+            ],
+            [
+              "al patruzeci și doilea loc",
+              "a patruzeci și doua pagină"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "control.04",
+          "retention.03"
+        ],
+        "title": "Второй другими словами",
+        "text": [
+          "Значит то же, что al doilea, a doua."
+        ],
+        "lines": [
+          {
+            "ro": "cel de-al doilea copil",
+            "ru": "второй ребёнок"
+          },
+          {
+            "ro": "cea de-a doua întrebare",
+            "ru": "второй вопрос"
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.07",
+          "practice.08",
+          "control.05",
+          "control.06",
+          "control.07",
+          "retention.04",
+          "retention.05",
+          "retention.06"
+        ],
+        "title": "Большая сумма словами",
+        "text": [
+          "Если две последние цифры 01–19, de не нужно. Иначе добавь de."
+        ],
+        "table": {
+          "headers": [
+            "Цена",
+            "Словами"
+          ],
+          "rows": [
+            [
+              "130",
+              "o sută treizeci de lei"
+            ],
+            [
+              "300",
+              "trei sute de lei"
+            ],
+            [
+              "1007",
+              "o mie șapte lei"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.10",
+          "practice.11",
+          "practice.20",
+          "control.09",
+          "retention.08"
+        ],
+        "title": "Сколько раз",
+        "text": [
+          "Для двух раз замени trei на două."
+        ],
+        "lines": [
+          {
+            "ro": "Am sunat o dată.",
+            "ru": "Я позвонил один раз."
+          },
+          {
+            "ro": "Am sunat de trei ori.",
+            "ru": "Я звонил три раза."
+          },
+          {
+            "ro": "Odată locuiam la Iași.",
+            "ru": "Когда-то я жил в Яссах.",
+            "note": "Слитно."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.09",
+          "practice.19",
+          "control.08",
+          "retention.07"
+        ],
+        "title": "Год и номер",
+        "text": [
+          "Читай просто число, без de. Последняя единица — unu."
+        ],
+        "lines": [
+          {
+            "ro": "Lucrez aici din două mii nouăsprezece.",
+            "ru": "Я работаю здесь с 2019 года."
+          },
+          {
+            "ro": "Stau la numărul treizeci și unu.",
+            "ru": "Я живу в доме 31."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.12",
+          "practice.13",
+          "control.10",
+          "control.11",
+          "retention.09"
+        ],
+        "title": "Оба брата, обе сестры",
+        "text": [
+          "После длинного слова — frații, после короткого — frați."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "Длинно",
+            "Коротко"
+          ],
+          "rows": [
+            [
+              "оба брата",
+              "amândoi frații",
+              "ambii frați"
+            ],
+            [
+              "обе сестры",
+              "amândouă surorile",
+              "ambele surori"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.14",
+          "practice.15",
+          "practice.16",
+          "control.12",
+          "control.13",
+          "retention.11"
+        ],
+        "title": "Каждому по одному",
+        "text": [
+          "Câte перед числом — «по». Tustrei — «все трое», слово из сказок."
+        ],
+        "lines": [
+          {
+            "ro": "Luăm câte o cafea.",
+            "ru": "Берём по кофе."
+          },
+          {
+            "ro": "Primim câte doi lei.",
+            "ru": "Мы получаем по два лея."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.17",
+          "practice.18",
+          "control.14",
+          "control.15",
+          "retention.10",
+          "retention.12"
+        ],
+        "title": "Половина, треть, четверть",
+        "text": [
+          "После доли поставь din."
+        ],
+        "table": {
+          "headers": [
+            "Доля",
+            "Пример"
+          ],
+          "rows": [
+            [
+              "половина",
+              "jumătate din pâine"
+            ],
+            [
+              "треть",
+              "o treime din bani"
+            ],
+            [
+              "две трети",
+              "două treimi din drum"
+            ],
+            [
+              "четверть",
+              "un sfert din tort"
+            ]
+          ]
+        }
       }
     ],
     "sections": [
@@ -21072,6 +23297,190 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.a095",
+          "control.o1.1",
+          "control.o1.2",
+          "control.a095",
+          "retention.a095",
+          "control.a095-transfer"
+        ],
+        "title": "Никто и ничего",
+        "text": [
+          "Перед глаголом нужно nu, одного на фразу хватает."
+        ],
+        "lines": [
+          {
+            "ro": "Nimeni nu știe.",
+            "ru": "Никто не знает."
+          },
+          {
+            "ro": "Nu am auzit nimic.",
+            "ru": "Я ничего не слышал."
+          },
+          {
+            "ro": "Nimeni nu spune nimic.",
+            "ru": "Никто ничего не говорит."
+          },
+          {
+            "ro": "Cine a sunat? Nimeni.",
+            "ru": "Кто звонил? Никто.",
+            "note": "Без глагола nu не нужно."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Никогда",
+        "text": [
+          "Niciodată можно поставить в начало или после глагола. Nu остаётся в обоих случаях."
+        ],
+        "lines": [
+          {
+            "ro": "Niciodată nu mint.",
+            "ru": "Я никогда не вру."
+          },
+          {
+            "ro": "Nu mănânc niciodată carne.",
+            "ru": "Я никогда не ем мясо."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Кто-то, что-то, кому-то",
+        "text": [
+          "Человек или вещь есть, но неясно, кто или что. Поэтому nu не нужно."
+        ],
+        "lines": [
+          {
+            "ro": "Cineva cântă.",
+            "ru": "Кто-то поёт."
+          },
+          {
+            "ro": "Vrei ceva dulce?",
+            "ru": "Хочешь чего-нибудь сладкого?"
+          },
+          {
+            "ro": "Cuiva îi este frig.",
+            "ru": "Кому-то холодно."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "control.o3.2"
+        ],
+        "title": "Ни одного, ни одной",
+        "text": [
+          "Из un получается niciun, из o — nicio. Перед глаголом всё равно стоит nu."
+        ],
+        "lines": [
+          {
+            "ro": "Nu am niciun leu.",
+            "ru": "У меня нет ни лея.",
+            "note": "un leu"
+          },
+          {
+            "ro": "Nu e nicio problemă.",
+            "ru": "Нет никаких проблем.",
+            "note": "o problemă"
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.1",
+          "retention.o3.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Ещё не или больше не",
+        "text": [
+          "Чего-то ещё ждёшь — încă nu. Было и закончилось — nu mai."
+        ],
+        "lines": [
+          {
+            "ro": "Încă nu am mâncat.",
+            "ru": "Я ещё не поел."
+          },
+          {
+            "ro": "Nu mai fumez.",
+            "ru": "Я больше не курю."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a097",
+          "control.a097",
+          "retention.a097",
+          "control.a097-transfer"
+        ],
+        "title": "Не один, а пять",
+        "text": [
+          "Nici un и nici o раздельно, если дальше другое число."
+        ],
+        "lines": [
+          {
+            "ro": "Nu iau nici un măr, nici două, ci cinci.",
+            "ru": "Я беру не одно яблоко и не два, а пять."
+          },
+          {
+            "ro": "Nu mai am niciun măr.",
+            "ru": "У меня больше нет ни одного яблока."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a242",
+          "control.a242",
+          "retention.a242",
+          "control.a242-transfer"
+        ],
+        "title": "Ни то ни другое",
+        "text": [
+          "Nu стоит один раз, nici — перед каждой частью."
+        ],
+        "lines": [
+          {
+            "ro": "Magazinul nu funcționează nici seara, nici noaptea.",
+            "ru": "Магазин не работает ни вечером, ни ночью."
+          },
+          {
+            "ro": "Autobuzul nu ajunge nici la gară, nici la spital.",
+            "ru": "Автобус не доезжает ни до вокзала, ни до больницы."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -22400,6 +24809,188 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "control.01",
+          "control.03",
+          "retention.01"
+        ],
+        "title": "Каждый и каждый из нас",
+        "text": [
+          "Fiecare не меняется. Глагол — как с «он»."
+        ],
+        "lines": [
+          {
+            "ro": "Fiecare copil are un scaun.",
+            "ru": "У каждого ребёнка есть стул."
+          },
+          {
+            "ro": "Fiecare dintre ei a plătit.",
+            "ru": "Каждый из них заплатил."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Fiecare dintre noi plecăm.",
+            "right": "Fiecare dintre noi pleacă.",
+            "why": "Уходит «каждый», а не «мы»."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "control.02",
+          "control.04",
+          "retention.02"
+        ],
+        "title": "Несколько соседей, несколько магазинов",
+        "text": [
+          "Где скажешь doi, бери câțiva, где două — câteva. Глагол — как с «они»."
+        ],
+        "lines": [
+          {
+            "ro": "Câțiva vecini sunt acasă.",
+            "ru": "Несколько соседей дома.",
+            "note": "doi vecini"
+          },
+          {
+            "ro": "Câteva magazine sunt închise.",
+            "ru": "Несколько магазинов закрыто.",
+            "note": "două magazine"
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "control.05",
+          "control.07",
+          "retention.03"
+        ],
+        "title": "Другой и другая",
+        "text": [
+          "С названием — alt, altă. Без названия — altul, alta."
+        ],
+        "lines": [
+          {
+            "ro": "Vreau alt ceai.",
+            "ru": "Хочу другой чай.",
+            "note": "un ceai"
+          },
+          {
+            "ro": "Ceaiul e rece. Vreau altul.",
+            "ru": "Чай холодный. Хочу другой."
+          },
+          {
+            "ro": "Vreau altă geantă.",
+            "ru": "Хочу другую сумку.",
+            "note": "o geantă"
+          },
+          {
+            "ro": "Geanta e mică. Vreau alta.",
+            "ru": "Сумка маленькая. Хочу другую."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "control.06",
+          "control.08",
+          "retention.04"
+        ],
+        "title": "Другие туфли, другие книги",
+        "text": [
+          "Для doi бери первую строку, для două — вторую. В alții две i."
+        ],
+        "table": {
+          "headers": [
+            "Что",
+            "С названием",
+            "Без названия"
+          ],
+          "rows": [
+            [
+              "другие туфли",
+              "alți pantofi",
+              "Vreau alții."
+            ],
+            [
+              "другие книги",
+              "alte cărți",
+              "Vreau altele."
+            ]
+          ]
+        }
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.09",
+          "practice.10",
+          "control.09",
+          "control.11",
+          "retention.05"
+        ],
+        "title": "Есть ли хоть один",
+        "text": [
+          "С un говори vreun и niciun, с o — vreo и nicio."
+        ],
+        "lines": [
+          {
+            "ro": "Ai vreun plan?",
+            "ru": "У тебя есть какой-нибудь план?"
+          },
+          {
+            "ro": "Nu am niciun plan.",
+            "ru": "У меня нет никакого плана."
+          },
+          {
+            "ro": "Ai vreo idee?",
+            "ru": "Есть идеи?"
+          },
+          {
+            "ro": "Nu am nicio idee.",
+            "ru": "Понятия не имею."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.11",
+          "practice.12",
+          "control.10",
+          "control.12",
+          "retention.06"
+        ],
+        "title": "Ни один из них",
+        "text": [
+          "Где un — niciunul, где o — niciuna. Дальше nu и глагол, как с «он»."
+        ],
+        "lines": [
+          {
+            "ro": "Niciunul dintre frați nu a venit.",
+            "ru": "Ни один из братьев не пришёл."
+          },
+          {
+            "ro": "Am două umbrele. Niciuna nu e bună.",
+            "ru": "У меня два зонта. Ни один не годится."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -23527,6 +26118,171 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "control.o1.1"
+        ],
+        "title": "Куда идёшь и где ждёшь",
+        "text": [
+          "La — это точка на карте. Туда идут или там встречаются."
+        ],
+        "lines": [
+          {
+            "ro": "Merg la piață.",
+            "ru": "Я иду на рынок."
+          },
+          {
+            "ro": "Te aștept la ieșire.",
+            "ru": "Жду тебя у выхода."
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.2",
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Внутри или сверху",
+        "text": [
+          "În — внутри или внутрь, pe — на поверхности. Город и страна тоже с în."
+        ],
+        "lines": [
+          {
+            "ro": "Intră în birou!",
+            "ru": "Войди в кабинет!"
+          },
+          {
+            "ro": "Sora mea locuiește în Italia.",
+            "ru": "Моя сестра живёт в Италии."
+          },
+          {
+            "ro": "Cheile sunt pe masă.",
+            "ru": "Ключи на столе."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Откуда",
+        "text": [
+          "Был în — уходишь din. Был la — возвращаешься de la."
+        ],
+        "lines": [
+          {
+            "ro": "Ies din birou.",
+            "ru": "Выхожу из кабинета."
+          },
+          {
+            "ro": "Cobor din tren.",
+            "ru": "Выхожу из поезда."
+          },
+          {
+            "ro": "Vin de la piață.",
+            "ru": "Иду с рынка."
+          },
+          {
+            "ro": "Am un mesaj de la mama.",
+            "ru": "У меня сообщение от мамы.",
+            "note": "От человека — всегда de la."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "control.o3.1",
+          "retention.o3.1"
+        ],
+        "title": "Перед отелем и за домом",
+        "text": [
+          "К hotelul добавь -ui. У casa и gara возьми слово для двух и добавь -i."
+        ],
+        "table": {
+          "headers": [
+            "Место",
+            "Два или две",
+            "Где"
+          ],
+          "rows": [
+            [
+              "hotelul",
+              "—",
+              "în fața hotelului · перед отелем"
+            ],
+            [
+              "casa",
+              "case",
+              "în spatele casei · за домом"
+            ],
+            [
+              "gara",
+              "gări",
+              "în fața gării · перед вокзалом"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.2"
+        ],
+        "title": "Рядом и между",
+        "text": [
+          "После lângă и între — parc, как в словаре, но casa mea. «И» здесь — și."
+        ],
+        "lines": [
+          {
+            "ro": "Stau lângă parc.",
+            "ru": "Я живу рядом с парком."
+          },
+          {
+            "ro": "Blocul e între piață și gară.",
+            "ru": "Дом между рынком и вокзалом."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4"
+        ],
+        "title": "В сторону моря",
+        "text": [
+          "Spre — только направление, а la — место, куда приедешь."
+        ],
+        "lines": [
+          {
+            "ro": "Trenul merge spre mare.",
+            "ru": "Поезд идёт в сторону моря."
+          },
+          {
+            "ro": "Mergem la mare.",
+            "ru": "Мы едем на море."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -24509,6 +27265,231 @@
         "id": "G.A2.32.o3",
         "label": "Найти ограничение в объявлении и уточнить действие или параметры брони",
         "skill": "reading"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.t33",
+          "practice.compare",
+          "control.t33",
+          "retention.t33",
+          "retention.t34"
+        ],
+        "title": "Карта R, Румыния",
+        "text": [
+          "Читай сверху вниз. Город каждый раз новый, а регион может остаться прежним."
+        ],
+        "table": {
+          "headers": [
+            "Знак",
+            "Город",
+            "Регион"
+          ],
+          "rows": [
+            [
+              "○ старт",
+              "București",
+              "București-Ilfov"
+            ],
+            [
+              "◇ перерыв",
+              "Brașov",
+              "Centru"
+            ],
+            [
+              "■ финиш",
+              "Sibiu",
+              "Centru"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.t34",
+          "practice.compare",
+          "practice.reverse",
+          "control.t34",
+          "retention.t34"
+        ],
+        "title": "Карта M, Республика Молдова",
+        "text": [
+          "Здесь тоже есть регион Centru, но страна другая."
+        ],
+        "table": {
+          "headers": [
+            "Знак",
+            "Город",
+            "Регион"
+          ],
+          "rows": [
+            [
+              "○ старт",
+              "Chișinău · Кишинёв",
+              "municipiul Chișinău"
+            ],
+            [
+              "◇ перерыв",
+              "Ungheni · Унгены",
+              "Centru"
+            ],
+            [
+              "■ финиш",
+              "Bălți · Бельцы",
+              "Nord · Север"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.t27",
+          "practice.rain",
+          "control.t27",
+          "retention.t27"
+        ],
+        "title": "Когда не будет дождя",
+        "text": [
+          "Сравни часы дождя со временем прогулки. În rest — «в остальное время»."
+        ],
+        "lines": [
+          {
+            "ro": "Dimineața va ploua.",
+            "ru": "Утром будет дождь."
+          },
+          {
+            "ro": "La prânz va fi senin.",
+            "ru": "В обед будет ясно."
+          },
+          {
+            "ro": "Seara plouă din nou.",
+            "ru": "Вечером снова дождь."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.t28",
+          "control.t28",
+          "retention.t28"
+        ],
+        "title": "Через лес, мимо озера",
+        "text": [
+          "Prin — через, pe lângă — мимо, spre — к."
+        ],
+        "lines": [
+          {
+            "ro": "Poteca merge prin pădure.",
+            "ru": "Тропа идёт через лес."
+          },
+          {
+            "ro": "Trecem pe lângă un lac.",
+            "ru": "Проходим мимо озера."
+          },
+          {
+            "ro": "Mergem pe mal, spre pod.",
+            "ru": "Идём по берегу к мосту."
+          },
+          {
+            "ro": "Urcăm pe un deal.",
+            "ru": "Поднимаемся на холм."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.t29",
+          "control.t29",
+          "retention.t29"
+        ],
+        "title": "Кто нарисован на указателе",
+        "text": [
+          "Ищи примету, по ней узнаешь рисунок."
+        ],
+        "table": {
+          "headers": [
+            "Рисунок",
+            "Примета"
+          ],
+          "rows": [
+            [
+              "o veveriță · белка",
+              "coadă stufoasă · пушистый хвост"
+            ],
+            [
+              "un arici · ёж",
+              "țepi · колючки"
+            ],
+            [
+              "un stejar · дуб",
+              "ghinde · жёлуди"
+            ],
+            [
+              "un brad · пихта",
+              "ace verzi · зелёные иголки"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.f44",
+          "practice.cancel",
+          "practice.deadline",
+          "control.f44",
+          "retention.f44"
+        ],
+        "title": "Бронь на понедельник, ответ до четверга",
+        "text": [
+          "Pentru — на какой день, până — до какого."
+        ],
+        "lines": [
+          {
+            "ro": "Rezerv o masă pentru luni.",
+            "ru": "Бронирую столик на понедельник."
+          },
+          {
+            "ro": "Confirm trei locuri.",
+            "ru": "Подтверждаю три места."
+          },
+          {
+            "ro": "Anulez rezervarea.",
+            "ru": "Отменяю бронь."
+          },
+          {
+            "ro": "Răspund până joi.",
+            "ru": "Отвечу до четверга."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.c01",
+          "control.c01",
+          "retention.c01"
+        ],
+        "title": "Кого и когда пустят",
+        "text": [
+          "Ищи numai или doar (только). Условие стоит сразу после них."
+        ],
+        "lines": [
+          {
+            "ro": "Vizităm castelul doar în grup.",
+            "ru": "Замок осматриваем только группой."
+          },
+          {
+            "ro": "Marți închidem cu o oră mai devreme.",
+            "ru": "Во вторник закрываемся на час раньше."
+          }
+        ]
       }
     ],
     "sections": [
@@ -25645,6 +28626,173 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.1",
+          "control.o1.2"
+        ],
+        "title": "Мне нужно и я завишу",
+        "text": [
+          "Учи эти слова сразу вместе с de. Русский перевод его не подскажет."
+        ],
+        "lines": [
+          {
+            "ro": "Am nevoie de un taxi.",
+            "ru": "Мне нужно такси."
+          },
+          {
+            "ro": "Ai nevoie de bani?",
+            "ru": "Тебе нужны деньги?"
+          },
+          {
+            "ro": "Prețul depinde de mărime.",
+            "ru": "Цена зависит от размера."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Кто чем занимается",
+        "text": [
+          "Здесь тоже de. Первое слово меняется, как в mă spăl, se spală."
+        ],
+        "lines": [
+          {
+            "ro": "Mă ocup de bilete.",
+            "ru": "Я занимаюсь билетами."
+          },
+          {
+            "ro": "Ion se ocupă de mâncare.",
+            "ru": "Ион занимается едой."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.2",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "С кем и о чём говоришь",
+        "text": [
+          "Cu — с кем, despre — о чём или о ком."
+        ],
+        "lines": [
+          {
+            "ro": "Vorbesc cu șeful despre salariu.",
+            "ru": "Я говорю с начальником о зарплате."
+          },
+          {
+            "ro": "Diseară mă întâlnesc cu Mihai.",
+            "ru": "Вечером я встречаюсь с Михаем."
+          },
+          {
+            "ro": "Vorbim despre tine.",
+            "ru": "Мы говорим о тебе."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.2"
+        ],
+        "title": "Жду, учу, читаю, слушаю",
+        "text": [
+          "Если это вещь, предлога после них нет."
+        ],
+        "lines": [
+          {
+            "ro": "Aștept trenul.",
+            "ru": "Я жду поезд.",
+            "note": "Тот самый поезд — с -ul."
+          },
+          {
+            "ro": "Învăț engleza.",
+            "ru": "Я учу английский."
+          },
+          {
+            "ro": "Citesc ziarul.",
+            "ru": "Я читаю газету."
+          },
+          {
+            "ro": "Ascult jazz.",
+            "ru": "Я слушаю джаз.",
+            "note": "Джаз вообще — без окончания."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1"
+        ],
+        "title": "О чём думаешь, в чём участвуешь",
+        "text": [
+          "Оба слова просят la."
+        ],
+        "lines": [
+          {
+            "ro": "Mă gândesc la tine.",
+            "ru": "Я думаю о тебе."
+          },
+          {
+            "ro": "Particip la ședință.",
+            "ru": "Я участвую в совещании."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Mă gândesc despre examen.",
+            "right": "Mă gândesc la examen.",
+            "why": "Despre подходит к «говорю о», но не к «думаю о»."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "control.o3.1",
+          "retention.o3.1"
+        ],
+        "title": "Кому помогаешь, кого ждёшь",
+        "text": [
+          "Перед человеком стоит pe, а в начале îl (он) или o (она). После pe doctorul теряет -ul."
+        ],
+        "lines": [
+          {
+            "ro": "Îl ajut pe Mihai.",
+            "ru": "Я помогаю Михаю."
+          },
+          {
+            "ro": "O aștept pe Elena.",
+            "ru": "Я жду Елену."
+          },
+          {
+            "ro": "Îl întreb pe doctor.",
+            "ru": "Я спрашиваю врача."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -26677,6 +29825,131 @@
         "id": "G.A2.19.o3",
         "label": "Связать место",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Сосед, который поёт",
+        "text": [
+          "Он сам что-то делает — care. «Которая», «которые» — тоже care."
+        ],
+        "lines": [
+          {
+            "ro": "Vecinul care cântă e student.",
+            "ru": "Сосед, который поёт, студент."
+          },
+          {
+            "ro": "Am prieteni care lucrează aici.",
+            "ru": "У меня есть друзья, которые здесь работают."
+          },
+          {
+            "ro": "Caut un coleg care are mașină.",
+            "ru": "Ищу коллегу, у которого есть машина."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Поезд, который ты ждёшь",
+        "text": [
+          "Действует не он, а ты, поэтому pe care. Для слов с un добавь îl, с o — o."
+        ],
+        "lines": [
+          {
+            "ro": "Trenul pe care îl aștept întârzie.",
+            "ru": "Поезд, который я жду, опаздывает."
+          },
+          {
+            "ro": "Strada pe care o caut e aproape.",
+            "ru": "Улица, которую я ищу, рядом."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Друзья, которых ты зовёшь",
+        "text": [
+          "Если их много, для doi добавь îi, для două — le."
+        ],
+        "lines": [
+          {
+            "ro": "Prietenii pe care îi invit stau aproape.",
+            "ru": "Друзья, которых я приглашаю, живут рядом.",
+            "note": "doi prieteni"
+          },
+          {
+            "ro": "Biletele pe care le vreau sunt scumpe.",
+            "ru": "Билеты, которые я хочу, дорогие.",
+            "note": "două bilete"
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.3",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Отель, где ты живёшь",
+        "text": [
+          "Для места подходит unde (где) или în care (в котором). Când — это «когда»."
+        ],
+        "lines": [
+          {
+            "ro": "Hotelul unde stăm are piscină.",
+            "ru": "В отеле, где мы живём, есть бассейн."
+          },
+          {
+            "ro": "Camera în care dorm e mică.",
+            "ru": "Комната, в которой я сплю, маленькая."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.4"
+        ],
+        "title": "С которым, о котором, на которой",
+        "text": [
+          "Cu, la, despre стоят перед care, тогда îl, o не нужны."
+        ],
+        "lines": [
+          {
+            "ro": "Colegul cu care vorbesc e din Cluj.",
+            "ru": "Коллега, с которым я говорю, из Клужа."
+          },
+          {
+            "ro": "Stația la care cobor e aproape.",
+            "ru": "Остановка, на которой я выхожу, рядом."
+          }
+        ]
       }
     ],
     "sections": [
@@ -28029,6 +31302,185 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.o1.4"
+        ],
+        "title": "«Знаю, что» и «хочу, чтобы»",
+        "text": [
+          "Сообщаешь новость или факт — бери că. Хочешь, чтобы это случилось, — să."
+        ],
+        "lines": [
+          {
+            "ro": "Știu că Dan lucrează azi.",
+            "ru": "Я знаю, что Дан сегодня работает."
+          },
+          {
+            "ro": "Vreau să plece Dan.",
+            "ru": "Я хочу, чтобы Дан ушёл.",
+            "note": "pleacă, но să plece"
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Он говорит, я прошу",
+        "text": [
+          "После spune и cred («думаю») говори că. После te rog, trebuie и vrem — să."
+        ],
+        "lines": [
+          {
+            "ro": "Ana spune că e gata.",
+            "ru": "Ана говорит, что готова."
+          },
+          {
+            "ro": "Te rog să aștepți.",
+            "ru": "Подожди, пожалуйста."
+          },
+          {
+            "ro": "Trebuie să fim atenți.",
+            "ru": "Нам надо быть внимательными.",
+            "note": "a fi — să fim"
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "«Если» и «ли» — одно слово",
+        "text": [
+          "Dacă значит «если». Оно же значит «ли», когда ответом будет «да» или «нет»."
+        ],
+        "lines": [
+          {
+            "ro": "Dacă ninge, luăm metroul.",
+            "ru": "Если пойдёт снег, поедем на метро."
+          },
+          {
+            "ro": "Nu știu dacă plouă.",
+            "ru": "Не знаю, идёт ли дождь.",
+            "note": "Dacă стоит перед plouă."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Когда, почему и зачем",
+        "text": [
+          "Când — «когда», pentru că — «потому что», ca să — «чтобы»."
+        ],
+        "lines": [
+          {
+            "ro": "Mănânc când ajung acasă.",
+            "ru": "Поем, когда приду домой."
+          },
+          {
+            "ro": "Învăț româna pentru că locuiesc aici.",
+            "ru": "Учу румынский, потому что живу здесь."
+          },
+          {
+            "ro": "Învăț româna ca să lucrez aici.",
+            "ru": "Учу румынский, чтобы работать здесь."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a225",
+          "control.a225",
+          "retention.a225",
+          "control.a225-transfer"
+        ],
+        "title": "Точно будет или только может",
+        "text": [
+          "Событие точно случится — скажи când. Может и не случиться — dacă."
+        ],
+        "lines": [
+          {
+            "ro": "Te sun când vine curierul.",
+            "ru": "Позвоню, когда придёт курьер.",
+            "note": "Он точно придёт."
+          },
+          {
+            "ro": "Te sun dacă pierd trenul.",
+            "ru": "Позвоню, если опоздаю на поезд.",
+            "note": "Могу и успеть."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a284",
+          "control.a284",
+          "retention.a284",
+          "control.a284-transfer"
+        ],
+        "title": "Где запятая, когда есть când",
+        "text": [
+          "Начал с când — закрой эту часть запятой. Când в середине — запятая не нужна."
+        ],
+        "lines": [
+          {
+            "ro": "Când vine mama, mâncăm.",
+            "ru": "Когда придёт мама, поедим."
+          },
+          {
+            "ro": "Mâncăm când vine mama.",
+            "ru": "Поедим, когда придёт мама."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a285",
+          "control.a285",
+          "retention.a285",
+          "control.a285-transfer"
+        ],
+        "title": "Запятая не как в русском",
+        "text": [
+          "Перед că и dacă («ли») запятой нет. Перед dar («но») она нужна."
+        ],
+        "lines": [
+          {
+            "ro": "Știu că e târziu, dar mai stau.",
+            "ru": "Знаю, что уже поздно, но ещё посижу."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -29344,6 +32796,155 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.o1.4",
+          "control.o1.1"
+        ],
+        "title": "Сначала одно, потом другое",
+        "text": [
+          "Рассказываешь по шагам — начни с mai întâi («сначала»). Дальше добавляй apoi («потом»)."
+        ],
+        "lines": [
+          {
+            "ro": "Mai întâi am sunat la bancă.",
+            "ru": "Сначала я позвонил в банк."
+          },
+          {
+            "ro": "Apoi am vorbit cu directorul.",
+            "ru": "Потом я поговорил с директором.",
+            "note": "Ещё можно după aceea."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Чем всё закончилось",
+        "text": [
+          "Последний шаг начни с la final («в конце»). Получилось после многих попыток — până la urmă."
+        ],
+        "lines": [
+          {
+            "ro": "La final am semnat contractul.",
+            "ru": "В конце я подписал договор."
+          },
+          {
+            "ro": "Până la urmă am găsit cheile.",
+            "ru": "В конце концов я нашёл ключи."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.4",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.lectura-aplicata"
+        ],
+        "title": "После чего и после того как",
+        "text": [
+          "После după сразу назови событие. Если дальше действие, добавь ce."
+        ],
+        "lines": [
+          {
+            "ro": "După masă beau o cafea.",
+            "ru": "После еды я пью кофе."
+          },
+          {
+            "ro": "După ce am mâncat, am spălat vasele.",
+            "ru": "После того как я поел, я помыл посуду."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.4",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Что уже шло и что случилось",
+        "text": [
+          "Что уже шло или было — ploua, lucram, era. Что случилось — am ieșit, a sunat."
+        ],
+        "lines": [
+          {
+            "ro": "Ploua tare, dar am ieșit.",
+            "ru": "Шёл сильный дождь, но я вышел."
+          },
+          {
+            "ro": "Lucram când a sunat mama.",
+            "ru": "Я работал, когда позвонила мама."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o1.2",
+          "retention.o2.1"
+        ],
+        "title": "Перед чем и перед тем как",
+        "text": [
+          "Înainte de — «перед». Действие можно назвать двумя способами."
+        ],
+        "lines": [
+          {
+            "ro": "Înainte de somn citesc.",
+            "ru": "Перед сном читаю."
+          },
+          {
+            "ro": "Înainte de a ieși, am stins lumina.",
+            "ru": "Перед выходом я выключил свет."
+          },
+          {
+            "ro": "Am stins lumina înainte să ies.",
+            "ru": "Выключил свет, прежде чем выйти."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Никто не пришёл",
+        "text": [
+          "Nimeni — «никто». Говори с ним как про одного человека — a venit, a sunat."
+        ],
+        "lines": [
+          {
+            "ro": "Nu a deschis nimeni.",
+            "ru": "Никто не открыл."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Nu au venit nimeni.",
+            "right": "Nu a venit nimeni.",
+            "why": "Au — это «они», а nimeni как «он»."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -30469,6 +34070,224 @@
         "id": "G.A2.22.o3",
         "label": "Согласовать превосходную степень",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "control.o1.1",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Быстрее, дороже, чем…",
+        "text": [
+          "Mai — «более», decât — «чем». С чем сравниваешь, назови сразу после decât."
+        ],
+        "lines": [
+          {
+            "ro": "Metroul e mai rapid decât tramvaiul.",
+            "ru": "Метро быстрее трамвая."
+          },
+          {
+            "ro": "Cafeaua e mai scumpă decât ceaiul.",
+            "ru": "Кофе дороже чая."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.2",
+          "retention.o1.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Что меняется после mai",
+        "text": [
+          "Mai всегда одинаковое. Слово после него меняется вместе с предметом."
+        ],
+        "lines": [
+          {
+            "ro": "Rucsacul e mai ușor.",
+            "ru": "Рюкзак легче."
+          },
+          {
+            "ro": "Geanta e mai ușoară.",
+            "ru": "Сумка легче."
+          },
+          {
+            "ro": "Pantofii sunt mai ușori.",
+            "ru": "Туфли легче."
+          },
+          {
+            "ro": "Hainele sunt mai ușoare.",
+            "ru": "Одежда легче."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.3",
+          "practice.o2.4",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Такой же или слишком",
+        "text": [
+          "Такой же — la fel de, потом ca. Слишком — prea."
+        ],
+        "lines": [
+          {
+            "ro": "Ana e la fel de înaltă ca mama.",
+            "ru": "Ана такая же высокая, как мама.",
+            "note": "Ca, а не decât."
+          },
+          {
+            "ro": "Supa e prea sărată.",
+            "ru": "Суп слишком солёный."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Самый лучший",
+        "text": [
+          "Перед mai поставь cel, cea, cei или cele."
+        ],
+        "table": {
+          "headers": [
+            "Считаем",
+            "Лучшие"
+          ],
+          "rows": [
+            [
+              "un film",
+              "cel mai bun film · лучший фильм"
+            ],
+            [
+              "o cafea",
+              "cea mai bună cafea · лучший кофе"
+            ],
+            [
+              "doi prieteni",
+              "cei mai buni prieteni · лучшие друзья"
+            ],
+            [
+              "două cărți",
+              "cele mai bune cărți · лучшие книги"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a156",
+          "control.a156",
+          "retention.a156",
+          "control.a156-transfer"
+        ],
+        "title": "Какие они и как делают",
+        "text": [
+          "Говоришь о людях или предметах — окончание меняется. О том, как делают, — нет."
+        ],
+        "lines": [
+          {
+            "ro": "Fetele sunt mai atente.",
+            "ru": "Девочки внимательнее."
+          },
+          {
+            "ro": "Fetele ascultă mai atent.",
+            "ru": "Девочки слушают внимательнее."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a158",
+          "control.a158",
+          "retention.a158",
+          "control.a158-transfer"
+        ],
+        "title": "Быстрее всех",
+        "text": [
+          "Быстрее всех, чаще всех — cel mai. Здесь cel не меняется."
+        ],
+        "lines": [
+          {
+            "ro": "Ana învață mai repede decât mine.",
+            "ru": "Ана учится быстрее меня."
+          },
+          {
+            "ro": "Maria învață cel mai repede.",
+            "ru": "Мария учится быстрее всех."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a297",
+          "control.o2.1",
+          "control.o2.2",
+          "control.a297",
+          "retention.a297",
+          "control.a297-transfer"
+        ],
+        "title": "Очень или слишком",
+        "text": [
+          "Foarte — «очень», но ещё годится. Prea — уже не годится."
+        ],
+        "lines": [
+          {
+            "ro": "Valiza e foarte grea, dar o duc.",
+            "ru": "Чемодан очень тяжёлый, но я его донесу."
+          },
+          {
+            "ro": "Valiza e prea grea, o las aici.",
+            "ru": "Чемодан слишком тяжёлый, оставлю его здесь."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a298",
+          "control.a298",
+          "retention.a298",
+          "control.a298-transfer"
+        ],
+        "title": "Менее шумный",
+        "text": [
+          "Mai puțin — «менее», и puțin не меняется."
+        ],
+        "lines": [
+          {
+            "ro": "Strada e mai puțin zgomotoasă.",
+            "ru": "Улица менее шумная."
+          },
+          {
+            "ro": "Camerele sunt mai puțin zgomotoase.",
+            "ru": "Комнаты менее шумные."
+          }
+        ]
       }
     ],
     "sections": [
@@ -31992,6 +35811,176 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.o1.4",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Живу здесь уже год",
+        "text": [
+          "Началось раньше и идёт до сих пор? Возьми настоящее время и de."
+        ],
+        "lines": [
+          {
+            "ro": "Lucrez la spital de un an.",
+            "ru": "Я работаю в больнице уже год."
+          },
+          {
+            "ro": "Învăț româna de trei luni.",
+            "ru": "Я учу румынский три месяца."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.1"
+        ],
+        "title": "С какого дня",
+        "text": [
+          "После de можно назвать и день, когда это началось. Вопрос начни с de când."
+        ],
+        "lines": [
+          {
+            "ro": "De când ești aici?",
+            "ru": "С каких пор ты здесь?"
+          },
+          {
+            "ro": "Sunt aici de sâmbătă.",
+            "ru": "Я здесь с субботы."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.4",
+          "control.o2.1",
+          "retention.o2.1"
+        ],
+        "title": "До какого срока",
+        "text": [
+          "Срок назови после până. Перед часом добавь la."
+        ],
+        "lines": [
+          {
+            "ro": "Plătește factura până luni.",
+            "ru": "Оплати счёт до понедельника."
+          },
+          {
+            "ro": "Magazinul e deschis până la nouă.",
+            "ru": "Магазин открыт до девяти."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.2",
+          "practice.o2.4",
+          "control.o2.2",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Через сколько",
+        "text": [
+          "«Через» — peste. О будущем можно сказать и în."
+        ],
+        "lines": [
+          {
+            "ro": "Autobuzul vine peste trei minute.",
+            "ru": "Автобус придёт через три минуты."
+          },
+          {
+            "ro": "Vin în două minute.",
+            "ru": "Приду через две минуты."
+          },
+          {
+            "ro": "Vin într-o oră.",
+            "ru": "Приду через час.",
+            "note": "în + o — într-o"
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.4",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Как долго и за сколько",
+        "text": [
+          "Важно, как долго это длилось, — timp de. Важно, за сколько ты закончил, — în."
+        ],
+        "lines": [
+          {
+            "ro": "Am lucrat timp de cinci ore.",
+            "ru": "Я проработал пять часов."
+          },
+          {
+            "ro": "Am citit cartea în cinci ore.",
+            "ru": "Я прочитал книгу за пять часов.",
+            "note": "Книга дочитана."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4"
+        ],
+        "title": "Во сколько",
+        "text": [
+          "Точное время, когда что-то начнётся, назови с la."
+        ],
+        "lines": [
+          {
+            "ro": "Filmul începe la opt.",
+            "ru": "Фильм начинается в восемь."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Filmul începe în opt.",
+            "right": "Filmul începe la opt.",
+            "why": "По-русски «в восемь», а по-румынски la."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.1"
+        ],
+        "title": "Ещё или уже",
+        "text": [
+          "Încă — «ещё», дело не закончено. Deja — «уже», всё сделано."
+        ],
+        "lines": [
+          {
+            "ro": "Încă lucrez.",
+            "ru": "Я ещё работаю."
+          },
+          {
+            "ro": "Am mâncat deja.",
+            "ru": "Я уже поел."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -33031,6 +37020,157 @@
         "id": "G.A2.24.o3",
         "label": "Назвать причину и объект чувства",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.2",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Я рад, ты рад, мы рады",
+        "text": [
+          "Меняй оба слова, и короткое, и длинное."
+        ],
+        "table": {
+          "headers": [
+            "Один",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "mă bucur · я рад",
+              "ne bucurăm · мы рады"
+            ],
+            [
+              "te bucuri · ты рад",
+              "vă bucurați · вы рады"
+            ],
+            [
+              "se bucură · он рад",
+              "se bucură · они рады"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.2",
+          "practice.o1.4",
+          "control.o1.1",
+          "retention.o1.1"
+        ],
+        "title": "Мне жаль, тебе жаль",
+        "text": [
+          "Îmi — мне, îți — тебе, îi — ему или ей. Pare rău не меняется."
+        ],
+        "lines": [
+          {
+            "ro": "Îmi pare rău că nu vii.",
+            "ru": "Жаль, что ты не придёшь."
+          },
+          {
+            "ro": "Ne pare rău, e închis.",
+            "ru": "Нам жаль, закрыто."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Mă pare rău.",
+            "right": "Îmi pare rău.",
+            "why": "Перед pare нужно îmi."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.3",
+          "practice.o2.4",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Расстроен, расстроена, расстроены",
+        "text": [
+          "Obosit — уставший, bucuros — радостный, trist — грустный. Окончание меняй, как в примерах."
+        ],
+        "lines": [
+          {
+            "ro": "Andrei e supărat.",
+            "ru": "Андрей расстроен."
+          },
+          {
+            "ro": "Irina e supărată.",
+            "ru": "Ирина расстроена."
+          },
+          {
+            "ro": "Părinții sunt supărați.",
+            "ru": "Родители расстроены."
+          },
+          {
+            "ro": "Surorile sunt supărate.",
+            "ru": "Сёстры расстроены."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.4",
+          "control.o3.1",
+          "retention.o3.1"
+        ],
+        "title": "Рад, что… и скучаю по…",
+        "text": [
+          "Дальше целая фраза — поставь că. Скучаешь по кому-то — скажи mi-e dor de."
+        ],
+        "lines": [
+          {
+            "ro": "Mă bucur că te văd.",
+            "ru": "Рад тебя видеть."
+          },
+          {
+            "ro": "Mi-e dor de mare.",
+            "ru": "Я скучаю по морю."
+          },
+          {
+            "ro": "Ne este dor de tine.",
+            "ru": "Мы скучаем по тебе."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.2",
+          "retention.o1.1"
+        ],
+        "title": "Жаль из-за чего, удивлён чем",
+        "text": [
+          "Причину можно назвать одним словом. После îmi pare rău поставь pentru, после surprins — de."
+        ],
+        "lines": [
+          {
+            "ro": "Îmi pare rău pentru zgomot.",
+            "ru": "Извините за шум."
+          },
+          {
+            "ro": "Sunt surprins de veste.",
+            "ru": "Я удивлён новостью."
+          }
+        ]
       }
     ],
     "sections": [
@@ -35413,6 +39553,190 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.o1.4",
+          "control.o1.1",
+          "control.o1.2"
+        ],
+        "title": "Скажи, что сломалось",
+        "text": [
+          "Nu стоит впереди, даже перед se."
+        ],
+        "lines": [
+          {
+            "ro": "Laptopul nu pornește.",
+            "ru": "Ноутбук не включается.",
+            "note": "Здесь без se."
+          },
+          {
+            "ro": "Fierbătorul nu funcționează.",
+            "ru": "Чайник не работает."
+          },
+          {
+            "ro": "Televizorul se oprește singur.",
+            "ru": "Телевизор сам выключается."
+          },
+          {
+            "ro": "Dulapul nu se închide.",
+            "ru": "Шкаф не закрывается."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "retention.o1.1"
+        ],
+        "title": "Течёт вода, батареи холодные",
+        "text": [
+          "Говоришь об одном — curge, este rece. О нескольких — curg, sunt reci."
+        ],
+        "lines": [
+          {
+            "ro": "Din țeavă curge apă.",
+            "ru": "Из трубы течёт вода.",
+            "note": "Смотри на слово apă."
+          },
+          {
+            "ro": "Caloriferele sunt încă reci.",
+            "ru": "Батареи ещё холодные."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.4",
+          "control.o2.1",
+          "control.o2.2",
+          "retention.o2.1",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Что ты уже сделал",
+        "text": [
+          "Для «я» и «мы» бери am. После него глагол меняется, как в таблице."
+        ],
+        "table": {
+          "headers": [
+            "Делаю",
+            "Сделал"
+          ],
+          "rows": [
+            [
+              "verific · проверяю",
+              "am verificat priza"
+            ],
+            [
+              "trimit · отправляю",
+              "am trimis mesajul"
+            ],
+            [
+              "citesc · читаю",
+              "am citit manualul"
+            ],
+            [
+              "încerc · пробую",
+              "am încercat alt cablu"
+            ],
+            [
+              "notez · записываю",
+              "am notat numărul"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.4",
+          "control.o3.1",
+          "retention.o3.1"
+        ],
+        "title": "Попроси мастера",
+        "text": [
+          "Начни с vă rog să. Дальше нужна форма для «вы», на конце -ți."
+        ],
+        "lines": [
+          {
+            "ro": "Vă rog să verificați prețul.",
+            "ru": "Проверьте, пожалуйста, цену."
+          },
+          {
+            "ro": "Vă rog să trimiteți adresa.",
+            "ru": "Пришлите, пожалуйста, адрес."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.2",
+          "practice.o3.3",
+          "practice.o3.4",
+          "control.o3.2"
+        ],
+        "title": "Когда, как, где, сколько",
+        "text": [
+          "Cum — про способ, cât — про цену и количество."
+        ],
+        "lines": [
+          {
+            "ro": "Când vine meșterul?",
+            "ru": "Когда придёт мастер?"
+          },
+          {
+            "ro": "Cum ajungeți la mine?",
+            "ru": "Как вы ко мне доберётесь?"
+          },
+          {
+            "ro": "Unde trebuie să semnez?",
+            "ru": "Где мне нужно подписать?"
+          },
+          {
+            "ro": "Cât costă reparația?",
+            "ru": "Сколько стоит ремонт?"
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4"
+        ],
+        "title": "Я позвонил соседу",
+        "text": [
+          "Перед человеком стоит pe. Для него добавь l- впереди, для неё -o в конце."
+        ],
+        "lines": [
+          {
+            "ro": "L-am sunat pe vecin.",
+            "ru": "Я позвонил соседу."
+          },
+          {
+            "ro": "Am sunat-o pe Elena.",
+            "ru": "Я позвонил Елене."
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Am sunat vecinului.",
+            "right": "L-am sunat pe vecin.",
+            "why": "По-румынски звонят не «кому», а «кого»."
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -36568,6 +40892,235 @@
       "doom",
       "ubb-description",
       "ubb-a1a2"
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.t06",
+          "control.t06",
+          "retention.t06"
+        ],
+        "title": "Что входит в аренду",
+        "text": [
+          "Inclus меняется вместе с предметом."
+        ],
+        "lines": [
+          {
+            "ro": "Internetul este inclus în chirie?",
+            "ru": "Интернет входит в аренду?"
+          },
+          {
+            "ro": "Căldura este inclusă?",
+            "ru": "Отопление включено?"
+          },
+          {
+            "ro": "Taxele sunt incluse?",
+            "ru": "Сборы включены?"
+          },
+          {
+            "ro": "Cine plătește internetul?",
+            "ru": "Кто платит за интернет?"
+          }
+        ]
+      },
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.t07",
+          "control.t07",
+          "retention.t07"
+        ],
+        "title": "Больше не греет",
+        "text": [
+          "Nu mai — «больше не»."
+        ],
+        "lines": [
+          {
+            "ro": "Cuptorul nu pornește.",
+            "ru": "Духовка не включается."
+          },
+          {
+            "ro": "Caloriferul nu mai încălzește.",
+            "ru": "Батарея больше не греет."
+          },
+          {
+            "ro": "Aerul condiționat nu mai răcește.",
+            "ru": "Кондиционер больше не охлаждает."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.t12",
+          "control.t12",
+          "retention.t12",
+          "retention.f20"
+        ],
+        "title": "Обменять или вернуть",
+        "text": [
+          "Cer — «прошу», дальше что именно."
+        ],
+        "lines": [
+          {
+            "ro": "Vă rog să schimbați geanta.",
+            "ru": "Обменяйте, пожалуйста, сумку."
+          },
+          {
+            "ro": "Vreau să returnez telefonul.",
+            "ru": "Хочу вернуть телефон."
+          },
+          {
+            "ro": "Cer înlocuirea telefonului.",
+            "ru": "Прошу заменить телефон."
+          },
+          {
+            "ro": "Cer restituirea banilor pentru bilet.",
+            "ru": "Прошу вернуть деньги за билет."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.f20",
+          "control.f20"
+        ],
+        "title": "Жалоба и чего не хватает",
+        "text": [
+          "Lipsă — «недостающий», не меняется и стоит в конце."
+        ],
+        "lines": [
+          {
+            "ro": "Vreau să fac o reclamație.",
+            "ru": "Хочу подать жалобу."
+          },
+          {
+            "ro": "Aștept cele trei cărți lipsă.",
+            "ru": "Жду три недостающие книги."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.f23",
+          "practice.team",
+          "control.f23",
+          "retention.f23"
+        ],
+        "title": "Я обещаю",
+        "text": [
+          "Îți — тебе, vă — вам."
+        ],
+        "lines": [
+          {
+            "ro": "Promit să vin la timp.",
+            "ru": "Обещаю прийти вовремя."
+          },
+          {
+            "ro": "Promitem să sunăm.",
+            "ru": "Обещаем позвонить."
+          },
+          {
+            "ro": "Îți promit că nu uit.",
+            "ru": "Обещаю тебе не забыть."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.f67",
+          "practice.plan",
+          "control.f67",
+          "retention.f67"
+        ],
+        "title": "Я собираюсь или передумал",
+        "lines": [
+          {
+            "ro": "Am de gând să mă mut.",
+            "ru": "Я собираюсь переехать."
+          },
+          {
+            "ro": "Ai de gând să dormi?",
+            "ru": "Ты собираешься спать?"
+          },
+          {
+            "ro": "Nu mai am de gând să plec.",
+            "ru": "Я больше не собираюсь уезжать."
+          },
+          {
+            "ro": "M-am răzgândit, rămân.",
+            "ru": "Я передумал, остаюсь."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.f24",
+          "control.f24",
+          "retention.f24"
+        ],
+        "title": "Предупреди, что будет",
+        "text": [
+          "Ratezi — «пропустишь», pierzi — «потеряешь». На «мы» — ratăm, pierdem."
+        ],
+        "lines": [
+          {
+            "ro": "Dacă nu pleci acum, ratezi avionul.",
+            "ru": "Если не выйдешь сейчас, опоздаешь на самолёт."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.t25",
+          "control.t25",
+          "retention.t25"
+        ],
+        "title": "Очки в игре",
+        "lines": [
+          {
+            "ro": "Cine cade pierde un punct.",
+            "ru": "Кто упадёт, теряет очко."
+          },
+          {
+            "ro": "Ana primește două puncte.",
+            "ru": "Ана получает два очка."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.c04",
+          "practice.order",
+          "control.c04",
+          "retention.c04"
+        ],
+        "title": "Что сделать сначала",
+        "text": [
+          "Ia — «возьми», iau — «беру». O listă при повторе станет lista."
+        ],
+        "lines": [
+          {
+            "ro": "Mai întâi ia lista!",
+            "ru": "Сначала возьми список!"
+          },
+          {
+            "ro": "Luăm lista și așteptăm.",
+            "ru": "Берём список и ждём."
+          },
+          {
+            "ro": "Mâncăm după antrenament.",
+            "ru": "Поедим после тренировки."
+          }
+        ]
+      }
     ],
     "sections": [
       {
@@ -40159,6 +44712,182 @@
         "id": "G.A2.28.o3",
         "label": "Сформулировать конкретный шаг",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.o1.1",
+          "practice.o1.2",
+          "practice.o1.4",
+          "control.o1.1"
+        ],
+        "title": "Скажи, о чём пишешь",
+        "text": [
+          "Тему начни с în legătură cu. Нужна вещь — am nevoie de."
+        ],
+        "lines": [
+          {
+            "ro": "Vă scriu în legătură cu plata.",
+            "ru": "Пишу вам по поводу оплаты."
+          },
+          {
+            "ro": "Am nevoie de o adeverință.",
+            "ru": "Мне нужна справка."
+          },
+          {
+            "ro": "Vă mulțumesc pentru informații.",
+            "ru": "Спасибо вам за информацию."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.o1.3",
+          "practice.o1.4",
+          "control.o1.2",
+          "retention.o1.1"
+        ],
+        "title": "Кому пишешь и чей адрес",
+        "text": [
+          "У женских слов возьми форму для нескольких и добавь -i."
+        ],
+        "table": {
+          "headers": [
+            "Несколько",
+            "Кому или чей"
+          ],
+          "rows": [
+            [
+              "vecine · соседки",
+              "îi scriu vecinei · пишу соседке"
+            ],
+            [
+              "profesoare · учительницы",
+              "îi scriu profesoarei · пишу учительнице"
+            ],
+            [
+              "fabrici · фабрики",
+              "adresa fabricii · адрес фабрики"
+            ],
+            [
+              "săli · залы",
+              "numărul sălii · номер зала"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.o2.1",
+          "practice.o2.2",
+          "practice.o2.4",
+          "control.o2.2",
+          "retention.o2.1"
+        ],
+        "title": "Что сделано и что уже есть",
+        "text": [
+          "Am trimis — «я отправил». Am и сразу предмет — «у меня есть»."
+        ],
+        "lines": [
+          {
+            "ro": "Luni am trimis contractul.",
+            "ru": "В понедельник я отправил договор."
+          },
+          {
+            "ro": "Acum am adeverința.",
+            "ru": "Теперь у меня есть справка."
+          },
+          {
+            "ro": "Am completat deja formularul.",
+            "ru": "Я уже заполнил бланк."
+          }
+        ]
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.o3.1",
+          "practice.o3.2",
+          "practice.o3.4",
+          "control.o2.1",
+          "control.o3.1",
+          "control.o3.2",
+          "retention.o3.1"
+        ],
+        "title": "Попроси и спроси",
+        "text": [
+          "После vă rog să глагол кончается на -ți."
+        ],
+        "lines": [
+          {
+            "ro": "Vă rog să confirmați ora.",
+            "ru": "Подтвердите, пожалуйста, время."
+          },
+          {
+            "ro": "Vă rog să semnați aici.",
+            "ru": "Распишитесь, пожалуйста, здесь."
+          },
+          {
+            "ro": "Nu știu unde pot plăti.",
+            "ru": "Не знаю, где заплатить."
+          },
+          {
+            "ro": "Nu știu dacă e gata.",
+            "ru": "Не знаю, готово ли."
+          }
+        ]
+      },
+      {
+        "section": "limits",
+        "tasks": [
+          "practice.o2.3",
+          "practice.o2.4",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Ответа ещё нет",
+        "text": [
+          "Încă nu — «ещё не», ты ждёшь. Nu mai — «больше не»."
+        ],
+        "lines": [
+          {
+            "ro": "Încă nu am primit factura.",
+            "ru": "Я ещё не получил счёт."
+          },
+          {
+            "ro": "Nu am primit încă factura.",
+            "ru": "Я ещё не получил счёт.",
+            "note": "Так тоже можно."
+          },
+          {
+            "ro": "Nu mai primesc mesaje.",
+            "ru": "Мне больше не приходят сообщения."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.o3.3",
+          "practice.o3.4"
+        ],
+        "title": "Чего хочешь ты сам",
+        "text": [
+          "Aș dori să — «я хотел бы». Дальше глагол для «я», например trimit."
+        ],
+        "lines": [
+          {
+            "ro": "Aș dori să trimit o copie.",
+            "ru": "Я хотел бы отправить копию."
+          },
+          {
+            "ro": "Aș dori să verific suma.",
+            "ru": "Я хотел бы проверить сумму."
+          }
+        ]
       }
     ],
     "sections": [

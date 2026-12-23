@@ -3049,7 +3049,8 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
   assert.equal(empty, 223);
   assert.equal(authored, 586);
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '651daddcd480c7b709f2119239008f8cf692e1b589e3e07436756ea1ec85cadf');
+    // Rules 13 reworded 30 of these tasks and corrected 15 word translations; the other output is unchanged.
+    'ab08691b9e7b9163465002961129835662eac57cb81ff3b50d36e83ffe32cf61');
 });
 
 test('all practice help triggers match the glossary and the panel shows authored phrases and word notes', async () => {

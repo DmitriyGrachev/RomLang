@@ -742,7 +742,7 @@
       {
         "id": "feminine",
         "label": "Женское единственное: o после",
-        "caption": "El mi-a dat-o: mie, cartea.",
+        "caption": "Cartea? El mi-a dat-o mie.",
         "nodes": [
           {
             "id": "receiveraux",

@@ -9,9 +9,9 @@ type Scenario = 'main' | 'transfer';
 type ExerciseText = DeepAnswerKey & Pick<DeepExercise, 'prompt' | 'context' | 'choices' | 'translation' | 'explanation' | 'hint'>;
 type ProductiveTask = ReturnType<typeof writingAssignment> | DeepChapter['speaking'];
 
-// undefined inherits the shared task (pre-11 feedback on A2), null means absent.
+// undefined inherits the shared task (the text before rules 13 or pre-11 feedback on A2), null means absent.
 type History<T> = {published?: T | null; base?: T | 'published' | null};
-type ExerciseHistory<T> = History<T> & {before7?: T | null};
+type ExerciseHistory<T> = History<T> & {before7?: T | null; before13?: T};
 type WorkIndex = {
   edition: number;
   changedAt?: string;
@@ -40,7 +40,8 @@ export type ChapterEditions = {
 export const previousEditionNote = 'Ответ дан на прежнюю редакцию задания';
 export const draftEditionNote = 'Задание изменилось. Черновик прежней редакции не перенесён.';
 
-function historical<T>(entry: ExerciseHistory<T> | undefined, rules: unknown): T | null | undefined {
+/** The text of one early edition. undefined means that this edition had no text of its own. */
+function ownEdition<T>(entry: ExerciseHistory<T> | undefined, rules: unknown): T | null | undefined {
   if (rules === undefined) return entry?.published;
   if (typeof rules !== 'number' || !Number.isSafeInteger(rules) || rules < 2) return null;
   if (rules >= 7) return undefined;
@@ -48,10 +49,20 @@ function historical<T>(entry: ExerciseHistory<T> | undefined, rules: unknown): T
   return entry?.base === 'published' ? entry.published : entry?.base;
 }
 
-function archivedKey(chapter: Chapter, id: string, rules: unknown) {
+function historical<T>(entry: ExerciseHistory<T> | undefined, rules: unknown): T | null | undefined {
+  if (typeof rules === 'number' && rules >= 13) return ownEdition(entry, rules);
+  const own = ownEdition(entry, rules);
+  return own === undefined ? entry?.before13 : own;
+}
+
+function exerciseIndex(chapter: Chapter, id: string) {
   const entry = chapter.editionIndex?.[id];
-  const exercise = entry && !('edition' in entry) ? entry : undefined;
-  if (rules === 7 || rules === 8 || rules === 9) return exercise?.before10;
+  return entry && !('edition' in entry) ? entry : undefined;
+}
+
+function archivedKey(chapter: Chapter, id: string, rules: unknown) {
+  const exercise = exerciseIndex(chapter, id);
+  if ((rules === 7 || rules === 8 || rules === 9) && exercise?.before10) return exercise.before10;
   return historical(exercise, rules);
 }
 
@@ -61,12 +72,11 @@ export function importAnswerKey(chapter: Chapter, item: DeepAnswerKey & {id: str
 }
 
 export function previousExercise(chapter: Chapter, id: string, rules: unknown) {
-  // Adding a synonym leaves the question and all previously valid inputs intact.
-  if (rules === 7 || rules === 8 || rules === 9) return false;
-  if (!archivedKey(chapter, id, rules)) return false;
-  const entry = chapter.editionIndex?.[id];
+  const entry = exerciseIndex(chapter, id);
+  // Rules 10 and 13 only added answers and clarified wording: the question and all previously valid inputs stay.
+  if (!ownEdition(entry, rules)) return false;
   const snapshot = rules === undefined ? 'published' : rules === 5 || rules === 6 ? 'before7' : 'base';
-  return !(entry && 'compatibleDrafts' in entry && entry.compatibleDrafts?.includes(snapshot));
+  return !entry?.compatibleDrafts?.includes(snapshot);
 }
 
 export function previousExerciseText(chapter: Chapter, id: string, rules: unknown) {
@@ -89,8 +99,10 @@ export function withPreviousWording(item: DeepExercise, wording: PreviousWording
 }
 
 // Preserve property order for the serialized practice round fingerprint.
-export function priorPracticeExercise(item: DeepExercise, editions: ChapterEditions | undefined, rules: 8 | 9 | 10) {
+export function priorPracticeExercise(item: DeepExercise, editions: ChapterEditions | undefined, rules: 8 | 9 | 10 | 12) {
   const entry = editions?.exercises[item.id];
+  if (entry?.before13) return {...item, ...entry.before13};
+  if (rules === 12) return item;
   const wording = entry?.before11 ? {...item, ...entry.before11} : item;
   const prior = rules < 10 && entry?.before10 ? {...wording, answers: entry.before10.answers} : wording;
   return rules === 8 && entry?.before9 ? withPreviousWording(prior, entry.before9) : prior;
@@ -102,7 +114,9 @@ export function attemptReview(item: DeepExercise, receipt: StudyEvidence, editio
   const rules = receipt.rules === 7 ? 8 : receipt.rules;
   const prior = rules === 8 || rules === 9 || rules === 10
     ? priorPracticeExercise(item, editions, rules)
-    : entry?.before11 && inheritsFeedback(entry, rules) ? {...item, ...entry.before11} : item;
+    : entry?.before11 && inheritsFeedback(entry, rules) ? {...item, ...entry.before11}
+    // The task did not exist in that early edition: show the wording closest to it.
+    : old === null && entry?.before13 ? {...item, ...entry.before13} : item;
   // Optional fields absent in the original must not leak in from the revised task.
   const exercise = old
     ? {...item, context: undefined, translation: undefined, choices: undefined,

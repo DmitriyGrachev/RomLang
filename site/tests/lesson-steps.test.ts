@@ -227,7 +227,7 @@ test('rules and examples precede the audited exercises on the paginated path', (
       assert.match(text, suffix === 'extra1' ? /pentru tine.*Mă bucur pentru/iu : /Mi-e teamă că.*Mă tem de/u);
     }
     // The full article must still cover these rules in its original order.
-    const steps = buildLessonSteps(chapterId === 'G.A2.33' ? {...chapter, brief: undefined} : chapter, [], publishedCoverage);
+    const steps = buildLessonSteps({...chapter, brief: undefined}, [], publishedCoverage);
     const index = steps.findIndex(step => step.id === id);
     assert.ok(index > 0);
     const cards = steps.slice(0, index).filter(step => step.kind === 'theory').flatMap(theoryScreens);
@@ -250,7 +250,7 @@ test('a key found only in a later rule or table appears before practice, even wi
   const chapter = deepChapters.find(item => item.id === 'G.A2.01')!;
   const exercise = chapter.exercises.find(item => item.mode === 'practice')!;
   const form = {title: 'Формы', headers: ['Лицо', 'Форма'], rows: [['eu', 'fiu'], ['tu', 'fii']], note: ''};
-  const fixture = {...chapter, forms: [form], sections: [
+  const fixture = {...chapter, brief: undefined, forms: [form], sections: [
     {...chapter.sections[0], body: ['Вводная часть']},
     {...chapter.sections[1], body: ['Условие вводится через dacă.']},
   ], exercises: [{...exercise, answers: ['fiu']}, {...exercise, id: 'later', answers: ['dacă']}]};

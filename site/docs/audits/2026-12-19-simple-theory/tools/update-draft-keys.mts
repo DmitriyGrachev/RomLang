@@ -22,7 +22,10 @@ try {
   const ids = process.argv.slice(2);
   if (!ids.length) ids.push(...JSON.parse(readFileSync('content/deep/A1.json', 'utf8')).map((chapter: {id: string}) => chapter.id));
   for (const id of ids) {
-    const content = JSON.stringify(await loadChapter(id));
+    // Как в lessonStorageKey: показ заданий (presentation) в отпечаток не входит.
+    const identity: {presentation?: unknown} = {...await loadChapter(id)};
+    delete identity.presentation;
+    const content = JSON.stringify(identity);
     let hash = 2166136261;
     for (let i = 0; i < content.length; i++) hash = Math.imul(hash ^ content.charCodeAt(i), 16777619);
     const next = `['${(hash >>> 0).toString(16)}', ${content.length}, `;

@@ -748,6 +748,8 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ["G.B2.26.retention.01","Pe baza ambelor texte"],
     ['G.B2.15.control.03', 'să completați'],
     ['G.B2.17.control.03', 'Organizarea'],
+    ['G.B2.21.practice.04', 'Stimate domn'],
+    ['G.B2.21.practice.12', 'Stimate domn'],
   ]);
   // Keep the original inputs for the two rewritten B1 recovery tasks.
   historicalKeys.set('G.B1.20.o2.recovery', 'ceea ce');

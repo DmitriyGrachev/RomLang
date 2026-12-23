@@ -76,6 +76,8 @@ const priorWork = read('editions', priorRef).productive;
 const wordingRef = '68e3813';
 const baseline = new Map(chapters(wordingRef).map(chapter => [chapter.id, chapter]));
 const baselineWork = read('editions', wordingRef).productive;
+// Rules 13 only added answers and clarified wording. The shared earlier text is archived once.
+const before13 = new Map(chapters('29b421a').flatMap(chapter => chapter.exercises.map(item => [item.id, exerciseText(item)])));
 const shortA2 = new Set(['02', '03', '08', '13', '14', '26', '27', '31', '33', '35'].map(n => 'G.A2.' + n));
 
 function revisedWork(id, previous, current) {
@@ -110,12 +112,14 @@ for (const chapter of chapters()) {
     const current = exerciseText(item);
     // For A2 a missing older snapshot inherits the pre-11 wording, so identical
     // tasks do not need three extra copies of the old text and grading key.
+    const shared = before13.get(item.id) ?? current;
+    const revised = !equal(shared, current);
     const feedback = previousA2?.get(item.id);
-    const reference = feedback ?? current;
+    const reference = feedback ?? shared;
     const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, reference);
     const previous = third.get(item.id) ?? null;
     if (!equal(previous, reference)) entry.before7 = previous;
-    const priorText = item.id === expandedId ? rules9 : current;
+    const priorText = item.id === expandedId ? rules9 : shared;
     if (item.id === expandedId) {
       if (!equal(current, {...rules9, answers: [...rules9.answers, 'după care']})) {
         throw new Error('Expected only the additional answer după care for ' + item.id);
@@ -123,14 +127,21 @@ for (const chapter of chapters()) {
       entry.before10 = gradingKey(rules9);
     }
     const earlier = before9.get(item.id);
-    if (previousA2 && !equal(feedback, current)) {
-      if (!feedback || !shortA2.has(chapter.id)
-        || !equal(current, {...feedback, hint: current.hint, explanation: current.explanation})) {
+    if (revised) {
+      if (shared.answers.some(answer => !current.answers.includes(answer)) || shared.kind !== current.kind) {
+        throw new Error('Rules 13 may only add answers to ' + item.id);
+      }
+      entry.before13 = shared;
+    }
+    if (previousA2 && !equal(feedback, shared)) {
+      if (!feedback || !shortA2.has(chapter.id) || revised
+        || !equal(shared, {...feedback, hint: shared.hint, explanation: shared.explanation})) {
         throw new Error('Review changes beyond A2 feedback for ' + item.id);
       }
       entry.before11 = {hint: feedback.hint, explanation: feedback.explanation};
     }
     if (earlier && !equal(earlier, priorText)) {
+      if (revised) throw new Error('Review two later editions of ' + item.id);
       const {prompt, hint, explanation} = earlier;
       const wording = {prompt, hint, explanation};
       if (correctedTranslations.has(item.id) && earlier.translation !== current.translation
@@ -147,6 +158,7 @@ for (const chapter of chapters()) {
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base), before7: gradingKey(entry.before7)};
     if (entry.before10) ids[item.id].before10 = entry.before10;
     if (entry.before11) ids[item.id].before11 = true;
+    if (entry.before13) ids[item.id].before13 = gradingKey(entry.before13);
     if (entry.before9) {
       ids[item.id].before9 = true;
       // Only editions identical to the last A1 bank can keep drafts across this wording change.
@@ -226,6 +238,6 @@ writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exerc
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
-  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10, ${count('before11')} before rules 11` : '';
+  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10, ${count('before11')} before rules 11, ${count('before13')} before rules 13` : '';
   console.log(`${label}: ${count('published')} published, ${count('base')} base${extra}`);
 }

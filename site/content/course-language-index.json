@@ -36041,7 +36041,7 @@
     },
     {
       "word": "caut",
-      "ru": "ищу; ищут",
+      "ru": "ищу",
       "note": "",
       "scope": "G.A2.01",
       "source": "content/deep/A2.json"
@@ -36524,8 +36524,8 @@
     },
     {
       "word": "aștept",
-      "ru": "жду; ждут",
-      "note": "Настоящее eu / ei / ele.",
+      "ru": "жду",
+      "note": "Форма для eu. Они — ei așteaptă.",
       "scope": "G.A2.02",
       "source": "content/deep/A2.json"
     },
@@ -36538,7 +36538,7 @@
     },
     {
       "word": "caut",
-      "ru": "ищу; ищут",
+      "ru": "ищу",
       "note": "",
       "scope": "G.A2.02",
       "source": "content/deep/A2.json"
@@ -36951,8 +36951,8 @@
     },
     {
       "word": "sun",
-      "ru": "звоню; звонят",
-      "note": "Форма eu и ei/ele совпадает.",
+      "ru": "звоню",
+      "note": "Форма для eu. Они — ei sună.",
       "scope": "G.A2.04",
       "source": "content/deep/A2.json"
     },
@@ -36965,7 +36965,7 @@
     },
     {
       "word": "caut",
-      "ru": "ищу; ищут",
+      "ru": "ищу",
       "note": "",
       "scope": "G.A2.04",
       "source": "content/deep/A2.json"
@@ -36986,8 +36986,8 @@
     },
     {
       "word": "aștept",
-      "ru": "жду; ждут",
-      "note": "Настоящее eu / ei / ele.",
+      "ru": "жду",
+      "note": "Форма для eu. Они — ei așteaptă.",
       "scope": "G.A2.04",
       "source": "content/deep/A2.json"
     },
@@ -39149,8 +39149,8 @@
     },
     {
       "word": "plec",
-      "ru": "ухожу; уезжаю; уходят/уезжают",
-      "note": "Форма eu и ei/ele совпадает.",
+      "ru": "ухожу; уезжаю",
+      "note": "Форма для eu. Они — ei pleacă.",
       "scope": "G.A2.12",
       "source": "content/deep/A2.json"
     },
@@ -39345,8 +39345,8 @@
     },
     {
       "word": "sun",
-      "ru": "звоню; звонят",
-      "note": "Форма eu и ei/ele совпадает.",
+      "ru": "звоню",
+      "note": "Форма для eu. Они — ei sună.",
       "scope": "G.A2.11",
       "source": "content/deep/A2.json"
     },
@@ -41102,8 +41102,8 @@
     },
     {
       "word": "aștept",
-      "ru": "жду; ждут",
-      "note": "Настоящее eu / ei / ele.",
+      "ru": "жду",
+      "note": "Форма для eu. Они — ei așteaptă.",
       "scope": "G.A2.17",
       "source": "content/deep/A2.json"
     },
@@ -41550,8 +41550,8 @@
     },
     {
       "word": "aștept",
-      "ru": "жду; ждут",
-      "note": "Настоящее eu / ei / ele.",
+      "ru": "жду",
+      "note": "Форма для eu. Они — ei așteaptă.",
       "scope": "G.A2.18",
       "source": "content/deep/A2.json"
     },
@@ -45176,7 +45176,7 @@
     },
     {
       "word": "caut",
-      "ru": "ищу; ищут",
+      "ru": "ищу",
       "note": "",
       "scope": "G.B1.03",
       "source": "content/deep/B1.json"
@@ -46394,8 +46394,8 @@
     },
     {
       "word": "aștept",
-      "ru": "жду; ждут",
-      "note": "Настоящее eu / ei / ele.",
+      "ru": "жду",
+      "note": "Форма для eu. Они — ei așteaptă.",
       "scope": "G.B1.06",
       "source": "content/deep/B1.json"
     },
@@ -55718,7 +55718,7 @@
     },
     {
       "word": "ți",
-      "ru": "тебе; краткая дательная форма перед другой клитикой",
+      "ru": "тебе; короткая форма перед другим коротким словом: ți-l",
       "note": "",
       "scope": "G.B2.05",
       "source": "content/deep/B2.json"
@@ -55816,7 +55816,7 @@
     },
     {
       "word": "li",
-      "ru": "им; дательная форма перед другой клитикой",
+      "ru": "им; короткая форма перед другим коротким словом: li-l",
       "note": "",
       "scope": "G.B2.05",
       "source": "content/deep/B2.json"
@@ -56222,7 +56222,7 @@
     },
     {
       "word": "vi",
-      "ru": "вам; краткая дательная форма в сочетании с другой клитикой",
+      "ru": "вам; короткая форма перед другим коротким словом: vi-l",
       "note": "",
       "scope": "G.B2.06",
       "source": "content/deep/B2.json"
@@ -56313,7 +56313,7 @@
     },
     {
       "word": "li",
-      "ru": "им; дательная форма перед другой клитикой",
+      "ru": "им; короткая форма перед другим коротким словом: li-l",
       "note": "",
       "scope": "G.B2.06",
       "source": "content/deep/B2.json"
@@ -57951,7 +57951,7 @@
     },
     {
       "word": "tem",
-      "ru": "боюсь; обычно в возвратной конструкции: mă tem / se tem: mă tem / se tem",
+      "ru": "боюсь; обычно с mă или se: mă tem — я боюсь, se tem — они боятся",
       "note": "",
       "scope": "G.B2.10",
       "source": "content/deep/B2.json"
@@ -58371,7 +58371,7 @@
     },
     {
       "word": "spălând",
-      "ru": "стирая / моя; gerunziu от a spăla",
+      "ru": "стирая; моя посуду; gerunziu от a spăla",
       "note": "",
       "scope": "G.B2.11",
       "source": "content/deep/B2.json"
@@ -60429,7 +60429,7 @@
     },
     {
       "word": "se",
-      "ru": "возвратная или безличная клитика; se verifică — проверяется / проверяют",
+      "ru": "короткое слово перед глаголом; se verifică — проверяется / проверяют",
       "note": "",
       "scope": "G.B2.16",
       "source": "content/deep/B2.json"
@@ -61556,14 +61556,14 @@
     },
     {
       "word": "citit-o",
-      "ru": "прочитал(а) её или прочитали её, в сочетании с am. Причастие citit и клитика o",
+      "ru": "прочитал(а) её или прочитали её, в сочетании с am. Citit и короткое o",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "întâlnit-o",
-      "ru": "встретил(а) её или встретили её, в сочетании с am. Причастие întâlnit и клитика o",
+      "ru": "встретил(а) её или встретили её, в сочетании с am. Întâlnit и короткое o",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -63215,7 +63215,7 @@
     },
     {
       "word": "plec",
-      "ru": "я ухожу / уезжаю; они уходят / уезжают — pleacă",
+      "ru": "я ухожу / уезжаю",
       "note": "",
       "scope": "G.B2.22",
       "source": "content/deep/B2.json"
@@ -119229,7 +119229,7 @@
     },
     {
       "word": "Pe semn văd o veveriță cu o ghindă.",
-      "ru": "На знаке я вижу белку с желудем.",
+      "ru": "На знаке я вижу белку с жёлудем.",
       "note": "",
       "scope": "G.A2.32",
       "source": "content/deep/A2.json"
@@ -130554,14 +130554,14 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "El mi l-a dat: mie, contractul.",
+      "word": "Contractul? El mi l-a dat mie.",
       "ru": "Он дал мне договор.",
       "note": "Один contractul требует l при вспомогательном a. Адресат mie выражен отдельным словом mi.",
       "scope": "G.B2.06",
       "source": "content/deep/B2.json"
     },
     {
-      "word": "El mi-a dat-o: mie, cartea.",
+      "word": "Cartea? El mi-a dat-o mie.",
       "ru": "Он дал мне книгу.",
       "note": "Книга cartea имеет женский род; o следует за dat. Первая часть mi-a обозначает получателя и прошедшее для el.",
       "scope": "G.B2.06",
@@ -130624,8 +130624,8 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "Coletul? Vi l-ai expediat ieri?",
-      "ru": "Посылка? Ты вчера отправил её на ваш общий адрес?",
+      "word": "Coletul? Ni l-ai expediat ieri?",
+      "ru": "Посылка? Ты вчера отправил её нам?",
       "note": "",
       "scope": "G.B2.06",
       "source": "content/deep/B2.json"
@@ -133495,7 +133495,7 @@
     },
     {
       "word": "Scrisorile au fost trimise de către secretară.",
-      "ru": "Письма отправлены секретарём-женщиной",
+      "ru": "Письма отправила секретарь",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.16",
       "source": "content/deep/B2.json"
@@ -134754,7 +134754,7 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "Stimate domn, vă mulțumesc.",
+      "word": "Stimate domnule, vă mulțumesc.",
       "ru": "Уважаемый господин, благодарю",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.21",
@@ -135671,7 +135671,7 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "Nu toate soluțiile, ci unele sunt potrivite.",
+      "word": "Nu toate soluțiile sunt potrivite, ci doar unele.",
       "ru": "Подходят не все решения, а лишь некоторые. / Подходят не все решения, а некоторые",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",

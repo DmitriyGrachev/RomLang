@@ -259,6 +259,11 @@ try {
         assert.deepEqual(Object.keys(entry.before11).sort(), ['explanation', 'hint'], id);
         assert.notDeepEqual(entry.before11, {hint: exercise.hint, explanation: exercise.explanation}, id);
       }
+      if (entry.before13) {
+        assert(!entry.before9 && !entry.before10 && !entry.before11, id);
+        assert.equal(entry.before13.kind, exercise.kind, id);
+        assert(entry.before13.answers.every(answer => exercise.answers.includes(answer)), id);
+      }
       if (entry.before9) {
         const {context, translation, choices} = exercise;
         const earlier = serialized({...(entry.before10 ?? answerKey(exercise)), context, translation, choices, ...entry.before9});
@@ -271,6 +276,7 @@ try {
         before9: entry.before9 && true,
         before10: entry.before10,
         before11: entry.before11 && true,
+        before13: answerKey(entry.before13),
         compatibleDrafts,
       };
     }
