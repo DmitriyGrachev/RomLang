@@ -114,13 +114,14 @@ test(`${chapterId} was added after both snapshots and has no published work or v
   for (const exercise of chapter.exercises) {
     const exerciseId = exercise.id;
     // The wording shared by all earlier rules is archived once. It is not one of the two snapshots.
-    const {before13, ...entry} = editions.exercises[exerciseId];
+    const {before13, before14, ...entry} = editions.exercises[exerciseId];
+    if (before14?.answers) assert.ok(before14.answers.every(answer => exercise.answers.includes(answer)), exerciseId);
     if (before13) assert.ok(before13.answers.every(answer => exercise.answers.includes(answer)), exerciseId);
     if (chapter.level === 'A1' && entry.before9) {
       const {before7, before9, ...early} = entry;
       assert.deepEqual(early, {published: null, base: null}, exerciseId);
       assert.ok(before7);
-      assert.deepEqual(before7.answers, exercise.answers, exerciseId);
+      assert.deepEqual(before7.answers, before14?.answers ?? exercise.answers, exerciseId);
       assert.deepEqual({prompt: before7.prompt, hint: before7.hint, explanation: before7.explanation}, before9);
     } else if (chapter.level === 'A2' && entry.before11) {
       assert.deepEqual(entry, {published: null, base: null, before11: entry.before11}, exerciseId);

@@ -4,9 +4,11 @@ import {lexiconLookupKey} from '../lib/course/lexicon.ts';
 const meaning = word => word.lexTranslation && lexiconLookupKey(word.word) === lexiconLookupKey(word.lexLemma ?? '')
   ? word.lexTranslation : word.ru;
 
-/** Everything a card of a word set shows, taken from the dictionary, so review asks about the same word. */
-export function wordSetCard(word, picture) {
-  const example = word.lexExample ?? word.examples[0];
+/**
+ * Everything a card of a word set shows. The word and its translation come from the dictionary, so review asks about
+ * the same word. A set may bring its own example when the dictionary one is too hard for a card.
+ */
+export function wordSetCard(word, picture, example = word.lexExample ?? word.examples[0]) {
   return {
     ro: word.word, ru: meaning(word), picture,
     ...(word.lexGrammar ? {grammar: word.lexGrammar} : {}),
@@ -14,8 +16,9 @@ export function wordSetCard(word, picture) {
   };
 }
 
-export function wordSetCards({words}, dictionary) {
-  return Object.fromEntries(Object.entries(words).map(([id, picture]) => [id, wordSetCard(dictionary.get(id), picture)]));
+export function wordSetCards({words, examples = {}}, dictionary) {
+  return Object.fromEntries(Object.entries(words)
+    .map(([id, picture]) => [id, wordSetCard(dictionary.get(id), picture, examples[id])]));
 }
 
 export const firstMeaning = word => meaning(word).toLowerCase().replace(/\(.*?\)/g, '').split(/[;,]/)[0].trim();

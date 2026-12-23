@@ -417,7 +417,8 @@
           "Bună ziua, mulțumesc!",
           "Bună ziua, mersi!",
           "Bună ziua. Mulțumesc!",
-          "Bună ziua. Mersi!"
+          "Bună ziua. Mersi!",
+          "Bună ziua! Vă mulțumesc!"
         ],
         "explanation": "После Bună ziua поблагодари словом Mulțumesc или Mersi.",
         "hint": "Сосед пропустил тебя вперёд.",
@@ -501,7 +502,8 @@
         "kind": "transform",
         "prompt": "Mara — Mersi pentru carte! Ответь «Пожалуйста, Мара».",
         "answers": [
-          "Cu plăcere, Mara!"
+          "Cu plăcere, Mara!",
+          "Pentru puțin, Mara!"
         ],
         "explanation": "Mersi выражает благодарность за книгу, поэтому подходит Cu plăcere.",
         "hint": "Мара благодарит тебя за книгу.",
@@ -1021,7 +1023,10 @@
         "prompt": "Prima ușă pe stânga. Спроси «Можете повторить?»",
         "answers": [
           "Puteți să repetați?",
-          "Puteți repeta?"
+          "Puteți repeta?",
+          "Puteți repeta, vă rog?",
+          "Puteți să repetați, vă rog?",
+          "Puteți să mai repetați?"
         ],
         "explanation": "После puteți подходит и să repetați, и repeta.",
         "hint": "Хочешь услышать те же слова.",
@@ -1095,7 +1100,8 @@
           "Puteți să repetați, vă rog?",
           "Vă rog, puteți să repetați?",
           "Puteți repeta, vă rog?",
-          "Vă rog, puteți repeta?"
+          "Vă rog, puteți repeta?",
+          "Puteți să mai repetați, vă rog?"
         ],
         "explanation": "Vă rog делает вопрос о повторе вежливее.",
         "hint": "Нужно услышать вопрос ещё раз.",
@@ -1115,7 +1121,8 @@
           "Ce înseamnă pungă?",
           "Ce înseamnă \"pungă\"?",
           "Ce înseamnă «pungă»?",
-          "Ce înseamnă “pungă”?"
+          "Ce înseamnă “pungă”?",
+          "Ce înseamnă cuvântul „pungă”?"
         ],
         "explanation": "После Ce înseamnă назови слово, которое осталось непонятным.",
         "hint": "Вслушайся в слово после o.",
@@ -1189,7 +1196,8 @@
           "Ce înseamnă acces?",
           "Ce înseamnă \"acces\"?",
           "Ce înseamnă «acces»?",
-          "Ce înseamnă “acces”?"
+          "Ce înseamnă “acces”?",
+          "Ce înseamnă cuvântul „acces”?"
         ],
         "explanation": "После Ce înseamnă поставь непонятное слово acces.",
         "hint": "Тебя интересует первое слово надписи.",
@@ -1209,7 +1217,10 @@
           "Scuzați-mă, eu nu știu.",
           "Scuzați-mă! Nu știu.",
           "Scuzați-mă. Nu știu.",
-          "Scuzați! Nu știu."
+          "Scuzați! Nu știu.",
+          "Îmi pare rău, nu știu.",
+          "Mă scuzați, nu știu.",
+          "Nu știu, scuzați-mă."
         ],
         "explanation": "Nu știu подходит, когда тебе неизвестен номер автобуса.",
         "hint": "Вежливо признай, что ответа нет.",
@@ -1723,7 +1734,9 @@
           "Nu am.",
           "N-am.",
           "Eu nu am.",
-          "Eu n-am."
+          "Eu n-am.",
+          "Nu, nu am.",
+          "Nu, n-am."
         ],
         "explanation": "В разговоре Nu am часто сокращают до N-am.",
         "hint": "Кассир спрашивает о карте магазина.",
@@ -1808,7 +1821,10 @@
           "Da, o pungă, vă rog. Plătesc în numerar.",
           "Da, o pungă, vă rog. Plătesc cash.",
           "Da, o pungă, vă rog! Plătesc în numerar.",
-          "Da, o pungă, vă rog! Plătesc cash."
+          "Da, o pungă, vă rog! Plătesc cash.",
+          "Da, o pungă, vă rog. Plătesc numerar.",
+          "O pungă, vă rog. Plătesc numerar.",
+          "Da, una, vă rog. Plătesc numerar."
         ],
         "explanation": "Вместо o pungă можно сказать una, ведь пакет уже упомянули.",
         "hint": "Сначала ответь на предложение кассира.",
@@ -1825,7 +1841,10 @@
         "prompt": "La ieșirea din magazin. Поблагодари и пожелай того же.",
         "answers": [
           "Mulțumesc, la fel!",
-          "Mersi, la fel!"
+          "Mersi, la fel!",
+          "Vă mulțumesc, la fel!",
+          "Mulțumesc, și dumneavoastră!",
+          "Mulțumesc, asemenea!"
         ],
         "explanation": "La fel возвращает пожелание хорошего дня.",
         "hint": "Кассир желает тебе хорошего дня.",
@@ -1863,7 +1882,8 @@
         "prompt": "На рынке. Vreți o pungă? Скажи «Да, спасибо».",
         "answers": [
           "Da, mulțumesc.",
-          "Da, mersi."
+          "Da, mersi.",
+          "Da, vă mulțumesc."
         ],
         "explanation": "Da означает согласие, mulțumesc — благодарность за пакет.",
         "hint": "Прими предложенный пакет и поблагодари.",
@@ -1899,7 +1919,8 @@
           "Cash, mulțumesc.",
           "În numerar, mersi.",
           "Numerar, mersi.",
-          "Cash, mersi."
+          "Cash, mersi.",
+          "Plătesc numerar, mulțumesc."
         ],
         "explanation": "Слово numerar означает наличные деньги при оплате поездки.",
         "hint": "Речь о купюрах и монетах.",
@@ -1917,7 +1938,9 @@
           "Nu am card.",
           "N-am card.",
           "Eu nu am card.",
-          "Eu n-am card."
+          "Eu n-am card.",
+          "Nu, nu am card.",
+          "Nu, n-am card."
         ],
         "explanation": "Nu am card можно сократить до N-am card.",
         "hint": "Назови отсутствующий предмет.",
@@ -1933,7 +1956,9 @@
         "prompt": "В кафе. Cum doriți să plătiți? Скажи «Картой, пожалуйста».",
         "answers": [
           "Cu cardul, vă rog.",
-          "Vă rog, cu cardul."
+          "Vă rog, cu cardul.",
+          "Cu card, vă rog.",
+          "Card, vă rog."
         ],
         "explanation": "Cu cardul обозначает способ оплаты, vă rog смягчает просьбу.",
         "hint": "Платишь без наличных.",
@@ -2520,7 +2545,8 @@
           "Cât costă o apă?",
           "Cât e o apă?",
           "Cât este o apă?",
-          "Cât face o apă?"
+          "Cât face o apă?",
+          "Cât costă apa plată?"
         ],
         "explanation": "В вопросе о конкретной воде apă меняется на apa.",
         "hint": "Спроси о товаре, который видишь.",
@@ -2544,7 +2570,10 @@
           "Cea de zece lei, vă rog.",
           "Apa de zece lei, vă rog.",
           "Cea de zece, vă rog.",
-          "De zece lei, vă rog."
+          "De zece lei, vă rog.",
+          "Cea cu zece lei, vă rog.",
+          "Apa cu zece lei, vă rog.",
+          "La 10 lei, vă rog."
         ],
         "explanation": "La zece lei значит «за десять леев».",
         "hint": "Сравни цены. Как по-румынски сказать «за» перед ценой?",
@@ -2589,7 +2618,9 @@
           "Cât costă un suc?",
           "Cât e un suc?",
           "Cât este un suc?",
-          "Cât face un suc?"
+          "Cât face un suc?",
+          "Cât costă sucul de mere?",
+          "Cât e sucul de mere?"
         ],
         "explanation": "Для вопроса об этом соке используй форму sucul.",
         "hint": "Речь о конкретном соке.",
@@ -2620,7 +2651,10 @@
         "kind": "transform",
         "prompt": "Meniu • Supă de legume — 11 lei. Скажи «Стоит одиннадцать леев».",
         "answers": [
-          "Costă unsprezece lei."
+          "Costă unsprezece lei.",
+          "Costă 11 lei.",
+          "Supa costă unsprezece lei.",
+          "Supa costă 11 lei."
         ],
         "explanation": "После unsprezece сразу идёт lei, ведь цена меньше двадцати.",
         "hint": "Назови стоимость супа целой фразой.",
@@ -2643,7 +2677,8 @@
           "Cât costă o cafea?",
           "Cât e o cafea?",
           "Cât este o cafea?",
-          "Cât face o cafea?"
+          "Cât face o cafea?",
+          "Cât costă cafeaua la pachet?"
         ],
         "explanation": "В вопросе о выбранном кофе используй форму cafeaua.",
         "hint": "Спроси о кофе на вынос.",
@@ -2658,7 +2693,10 @@
         "kind": "transform",
         "prompt": "Oficiul poștal • Plic mare — 12 lei. Скажи «Стоит двенадцать леев».",
         "answers": [
-          "Costă doisprezece lei."
+          "Costă doisprezece lei.",
+          "Costă 12 lei.",
+          "Plicul costă doisprezece lei.",
+          "Plicul costă 12 lei."
         ],
         "explanation": "Для цены в леях выбирай мужскую форму doisprezece.",
         "hint": "Назови стоимость конверта целой фразой.",
@@ -3126,7 +3164,9 @@
           "La apartamentul 10, etajul 2.",
           "La apartamentul 10, la etajul 2.",
           "Apartamentul 10 etajul 2.",
-          "Apartamentul zece etajul doi."
+          "Apartamentul zece etajul doi.",
+          "Zece, etajul doi.",
+          "Apartamentul zece, etaj doi."
         ],
         "hint": "Начни с квартиры.",
         "explanation": "Zece означает десять, а doi указывает второй этаж.",
@@ -3223,7 +3263,9 @@
         "prompt": "La intrare · Скажи, что сейчас спустишься.",
         "answers": [
           "Cobor acum.",
-          "Acum cobor."
+          "Acum cobor.",
+          "Cobor imediat.",
+          "Eu cobor acum."
         ],
         "hint": "Ты сам идёшь вниз.",
         "explanation": "Cobor передаёт движение вниз, а acum значит «сейчас».",
@@ -3310,7 +3352,9 @@
           "Lăsați comanda la ușă.",
           "Lăsați la ușă, vă rog.",
           "Vă rog, lăsați comanda la ușă.",
-          "La ușă."
+          "La ușă.",
+          "Lăsați-o la ușă, vă rog.",
+          "Puteți lăsa comanda la ușă, vă rog?"
         ],
         "hint": "Уточни место получения.",
         "explanation": "Comanda означает конкретный заказ, а la ușă указывает место.",
@@ -3353,7 +3397,8 @@
           "Nu, acum cobor.",
           "Nu, mulțumesc. Cobor acum.",
           "Nu, mulțumesc. Acum cobor.",
-          "Nu. Cobor acum."
+          "Nu. Cobor acum.",
+          "Nu, cobor imediat."
         ],
         "hint": "Начни с отказа.",
         "explanation": "Nu значит «нет», а cobor указывает движение вниз.",
@@ -3816,7 +3861,10 @@
           "Mă cheamă Ana.",
           "Mă numesc Ana.",
           "Sunt Ana.",
-          "Eu sunt Ana."
+          "Eu sunt Ana.",
+          "Eu mă numesc Ana.",
+          "Numele meu este Ana.",
+          "Numele meu e Ana."
         ],
         "hint": "Ответь от своего лица.",
         "explanation": "После Mă cheamă идёт имя того, кто говорит.",
@@ -3925,7 +3973,10 @@
           "Mă cheamă Dan.",
           "Mă numesc Dan.",
           "Sunt Dan.",
-          "Eu sunt Dan."
+          "Eu sunt Dan.",
+          "Eu mă numesc Dan.",
+          "Numele meu este Dan.",
+          "Numele meu e Dan."
         ],
         "hint": "Назови себя в ответ.",
         "explanation": "После Mă cheamă назови своё имя, здесь Dan.",
@@ -3965,7 +4016,10 @@
           "Mă cheamă Ion.",
           "Mă numesc Ion.",
           "Sunt Ion.",
-          "Eu sunt Ion."
+          "Eu sunt Ion.",
+          "Eu mă numesc Ion.",
+          "Numele meu este Ion.",
+          "Numele meu e Ion."
         ],
         "hint": "Назови себя при знакомстве.",
         "explanation": "После Mă cheamă назови своё имя, здесь Ion.",
@@ -4011,7 +4065,8 @@
           "Locuiesc la 2.",
           "Stau la 2.",
           "Eu locuiesc la 2.",
-          "Eu stau la 2."
+          "Eu stau la 2.",
+          "Locuiesc la al doilea etaj."
         ],
         "hint": "Ответь с глаголом «живу».",
         "explanation": "Doi после etajul указывает на второй этаж.",
@@ -4029,7 +4084,10 @@
           "Da, sunt Elena.",
           "Da, mă cheamă Elena.",
           "Da, mă numesc Elena.",
-          "Da, eu sunt Elena."
+          "Da, eu sunt Elena.",
+          "Da, am rezervare. Sunt Elena.",
+          "Da, am o rezervare. Sunt Elena.",
+          "Da, am rezervare. Mă numesc Elena."
         ],
         "hint": "Сначала подтверди бронь.",
         "explanation": "Da подтверждает бронь, а sunt Elena называет гостью.",
@@ -4510,7 +4568,9 @@
           "Autobuzul ăsta merge la metrou?",
           "Merge până la metrou?",
           "Acest autobuz merge la metrou?",
-          "Merge autobuzul la metrou?"
+          "Merge autobuzul la metrou?",
+          "Autobuzul ajunge la metrou?",
+          "Ajunge la metrou?"
         ],
         "hint": "Назови цель движения.",
         "explanation": "После merge la поставь metrou как цель поездки.",
@@ -4583,7 +4643,9 @@
         "answers": [
           "Mă lăsați la intrare?",
           "Mă puteți lăsa la intrare?",
-          "Puteți să mă lăsați la intrare?"
+          "Puteți să mă lăsați la intrare?",
+          "Mă lăsați la intrare, vă rog?",
+          "Mă puteți lăsa la intrare, vă rog?"
         ],
         "hint": "Обратись к водителю на «вы».",
         "explanation": "Mă lăsați позволяет попросить водителя высадить тебя.",
@@ -4644,7 +4706,11 @@
         "prompt": "«Vă pot ajuta?» Узнай, где вокзал.",
         "answers": [
           "Unde e gara?",
-          "Unde este gara?"
+          "Unde este gara?",
+          "Unde e gara, vă rog?",
+          "Scuzați-mă, unde este gara?",
+          "Unde se află gara?",
+          "Scuzați-mă, unde e gara?"
         ],
         "hint": "Спроси о месте, где находится вокзал.",
         "explanation": "В вопросе о конкретном вокзале нужна форма gara.",
@@ -4680,7 +4746,9 @@
           "Cât durează drumul până la metrou?",
           "Cât durează călătoria până la metrou?",
           "Cât timp durează până la metrou?",
-          "Cât timp facem până la metrou?"
+          "Cât timp facem până la metrou?",
+          "Cât mai durează până la metrou?",
+          "Cât durează până la metrou, vă rog?"
         ],
         "hint": "Укажи конечную точку поездки.",
         "explanation": "Până la metrou значит «до метро».",
@@ -4698,7 +4766,9 @@
           "Unde e intrarea la metrou?",
           "Unde este intrarea la metrou?",
           "Unde e intrarea în metrou?",
-          "Unde este intrarea în metrou?"
+          "Unde este intrarea în metrou?",
+          "Unde e intrarea de la metrou?",
+          "Unde este intrarea de la metrou?"
         ],
         "hint": "Ты ищешь конкретный вход.",
         "explanation": "Intrarea обозначает вход, а la metrou уточняет, куда он ведёт.",
@@ -4715,7 +4785,9 @@
         "answers": [
           "Mă lăsați la poartă?",
           "Mă puteți lăsa la poartă?",
-          "Puteți să mă lăsați la poartă?"
+          "Puteți să mă lăsați la poartă?",
+          "Mă lăsați la poartă, vă rog?",
+          "Mă puteți lăsa la poartă, vă rog?"
         ],
         "hint": "Спроси водителя на «вы».",
         "explanation": "После la слово poartă обозначает место у ворот.",
@@ -5176,7 +5248,9 @@
         "answers": [
           "Un ceai, vă rog.",
           "Aș dori un ceai, vă rog.",
-          "Un ceai, vă rog frumos."
+          "Un ceai, vă rog frumos.",
+          "Vă rog, un ceai.",
+          "Aș vrea un ceai, vă rog."
         ],
         "hint": "Обратись к официанту на «вы».",
         "explanation": "Перед ceai нужен un, а vă rog делает просьбу вежливой.",
@@ -5256,7 +5330,9 @@
           "Nu, vă mulțumesc.",
           "Nu, atât. Mulțumesc.",
           "Atât. Mulțumesc.",
-          "Nu, mersi."
+          "Nu, mersi.",
+          "Doar atât, mulțumesc.",
+          "Atât, mersi."
         ],
         "hint": "Откажись от добавки.",
         "explanation": "Atât означает «это всё». Можно отказаться словами Nu, mulțumesc.",
@@ -5277,7 +5353,9 @@
           "Se poate plăti cu cardul?",
           "Pot achita cu cardul?",
           "Pot să achit cu cardul?",
-          "Se poate cu cardul?"
+          "Se poate cu cardul?",
+          "Se poate achita cu cardul?",
+          "Pot să plătesc cu card?"
         ],
         "hint": "Начни с вопроса о разрешении.",
         "explanation": "Спросить об оплате можно с Pot să plătesc или Pot plăti.",
@@ -5316,7 +5394,9 @@
         "answers": [
           "Două cafele, vă rog.",
           "Aș dori două cafele, vă rog.",
-          "Două cafele, vă rog frumos."
+          "Două cafele, vă rog frumos.",
+          "Vă rog, două cafele.",
+          "Aș vrea două cafele, vă rog."
         ],
         "hint": "Для нескольких чашек кофе используй cafele.",
         "explanation": "Cafea женского рода, поэтому для двух чашек нужно două.",
@@ -5358,7 +5438,9 @@
           "Se poate plăti cash?",
           "Se poate în numerar?",
           "Se poate numerar?",
-          "Se poate cash?"
+          "Se poate cash?",
+          "Pot achita în numerar?",
+          "Pot să achit în numerar?"
         ],
         "hint": "Наличные можно назвать numerar или cash.",
         "explanation": "Numerar значит «наличными». В разговоре подходит и cash.",
@@ -5374,7 +5456,9 @@
         "prompt": "«Avem și lămâie.» Попроси чай с лимоном, добавь «пожалуйста».",
         "answers": [
           "Un ceai cu lămâie, vă rog.",
-          "Aș dori un ceai cu lămâie, vă rog."
+          "Aș dori un ceai cu lămâie, vă rog.",
+          "Vă rog, un ceai cu lămâie.",
+          "Aș vrea un ceai cu lămâie, vă rog."
         ],
         "hint": "Лимон добавляют к напитку.",
         "explanation": "Cu lămâie уточняет, с чем подать чай.",
@@ -5395,7 +5479,8 @@
           "Nu, aici, vă rog.",
           "Nu, mulțumesc. Rămân aici.",
           "Nu, aici.",
-          "Nu, rămân aici, mulțumesc."
+          "Nu, rămân aici, mulțumesc.",
+          "Nu, stau aici."
         ],
         "hint": "Начни с отказа.",
         "explanation": "Aici указывает, что ты останешься в кафе.",
@@ -5881,7 +5966,9 @@
           "Bine. La ce oră?",
           "Bine, la ce oră?",
           "Da, bine. La ce oră?",
-          "Da! La ce oră?"
+          "Da! La ce oră?",
+          "Da, la ce oră ne vedem?",
+          "Bine, la ce oră ne vedem?"
         ],
         "hint": "День уже известен. Спроси о часе.",
         "explanation": "Da подтверждает встречу, la ce oră уточняет время.",
@@ -5902,7 +5989,8 @@
           "Bine! Pe mâine!",
           "Da, pe mâine!",
           "De acord, pe mâine!",
-          "Bine, la zece. Pe mâine!"
+          "Bine, la zece. Pe mâine!",
+          "Bine, ne vedem mâine!"
         ],
         "hint": "Начни со слова «хорошо».",
         "explanation": "Pe mâine подходит для встречи на следующий день.",
@@ -5944,7 +6032,11 @@
           "E ora patru și jumătate.",
           "Este ora patru și jumătate.",
           "Patru și jumătate.",
-          "Ora patru și jumătate."
+          "Ora patru și jumătate.",
+          "Acum e patru și jumătate.",
+          "Acum este ora patru și jumătate.",
+          "E ora 4 și jumătate.",
+          "Acum e ora patru și jumătate."
         ],
         "hint": "Прибавь полчаса к четырём.",
         "explanation": "Patru și jumătate на часах означает 4:30.",
@@ -6002,7 +6094,9 @@
           "Ora patru.",
           "Patru.",
           "Acum e ora patru.",
-          "Acum este ora patru."
+          "Acum este ora patru.",
+          "E ora 4.",
+          "Acum e patru."
         ],
         "hint": "Назови текущий час.",
         "explanation": "В ответе о времени patru означает «четыре».",
@@ -6022,7 +6116,10 @@
           "Ne întâlnim mâine la trei.",
           "La trei mâine.",
           "Ne vedem la trei mâine.",
-          "Ne întâlnim la trei mâine."
+          "Ne întâlnim la trei mâine.",
+          "Mâine la ora trei?",
+          "Ne vedem mâine la ora trei?",
+          "Mâine la 3?"
         ],
         "hint": "Укажи день и час.",
         "explanation": "Mâine la trei задаёт день и время прогулки.",
@@ -6589,7 +6686,8 @@
           "Nu mă simt bine.",
           "Mi-e rău.",
           "Îmi este rău.",
-          "Nu mă simt prea bine."
+          "Nu mă simt prea bine.",
+          "Îmi e rău."
         ],
         "hint": "Опиши самочувствие, не называя болезнь.",
         "explanation": "Rău после mă simt означает плохое самочувствие.",
@@ -6651,7 +6749,8 @@
         "answers": [
           "Mă doare spatele.",
           "Mă doare spatele acum.",
-          "Mă doare la spate."
+          "Mă doare la spate.",
+          "Am dureri de spate."
         ],
         "hint": "Назови часть тела.",
         "explanation": "Spatele после mă doare указывает на боль в спине.",
@@ -6698,7 +6797,9 @@
           "Farmacia este deschisă zi și noapte.",
           "Farmacia este deschisă și pe timp de noapte.",
           "E deschisă zi și noapte.",
-          "Este deschisă zi și noapte."
+          "Este deschisă zi și noapte.",
+          "Farmacia e nonstop.",
+          "Farmacia e deschisă și pe timp de noapte."
         ],
         "hint": "Подумай о часах работы.",
         "explanation": "Nonstop означает, что аптека открыта и ночью.",
@@ -7218,7 +7319,8 @@
           "Administratorul când vine?",
           "Când va veni administratorul?",
           "Administratorul când va veni?",
-          "Când o să vină administratorul?"
+          "Când o să vină administratorul?",
+          "Când ajunge administratorul?"
         ],
         "hint": "Узнай время прихода.",
         "explanation": "Când в начале вопроса означает «когда».",
@@ -7361,7 +7463,9 @@
           "Nu este curent.",
           "Nu e curent.",
           "Nu avem curent electric.",
-          "N-avem curent electric."
+          "N-avem curent electric.",
+          "Nu avem lumină.",
+          "Nu avem electricitate."
         ],
         "hint": "Опиши, чего нет.",
         "explanation": "Curent здесь означает электричество, nu avem — «у нас нет».",
@@ -7405,7 +7509,9 @@
           "Unde pot plăti pentru apă?",
           "Unde pot să plătesc pentru apă?",
           "Unde pot plăti apa?",
-          "Unde pot să plătesc apa?"
+          "Unde pot să plătesc apa?",
+          "Unde pot plăti factura la apă?",
+          "Unde plătesc factura la apă?"
         ],
         "hint": "Уточни место оплаты.",
         "explanation": "Unde спрашивает о месте, plătesc значит «я оплачиваю».",
@@ -7423,7 +7529,8 @@
           "Nu avem apă rece.",
           "N-avem apă rece.",
           "Noi nu avem apă rece.",
-          "Noi n-avem apă rece."
+          "Noi n-avem apă rece.",
+          "La noi nu e apă rece."
         ],
         "hint": "Отвечай за жильцов.",
         "explanation": "Rece означает «холодная», nu avem — «у нас нет».",
@@ -7935,7 +8042,9 @@
           "Îmi puteți scrie un mesaj, vă rog?",
           "Îmi puteți trimite un mesaj, vă rog?",
           "Vă rog să-mi scrieți un mesaj.",
-          "Vă rog să îmi scrieți un mesaj."
+          "Vă rog să îmi scrieți un mesaj.",
+          "Puteți să-mi scrieți un mesaj, vă rog?",
+          "Puteți să-mi trimiteți un mesaj, vă rog?"
         ],
         "hint": "Укажи получателя.",
         "explanation": "Îmi указывает получателя, puteți делает просьбу вежливой.",
@@ -8135,7 +8244,9 @@
           "Îmi puteți trimite adresa, vă rog?",
           "Vă rog să-mi scrieți adresa.",
           "Vă rog să îmi scrieți adresa.",
-          "Îmi scrieți adresa, vă rog?"
+          "Îmi scrieți adresa, vă rog?",
+          "Puteți să-mi scrieți adresa, vă rog?",
+          "Puteți să-mi trimiteți adresa, vă rog?"
         ],
         "hint": "Уточни, что написать.",
         "explanation": "Adresa обозначает адрес, а îmi значит «мне».",
@@ -8186,7 +8297,9 @@
           "Îmi puteți trimite un număr de contact?",
           "Vă rog să-mi scrieți numărul de telefon.",
           "Vă rog să îmi scrieți numărul de telefon.",
-          "Îmi scrieți numărul de telefon, vă rog?"
+          "Îmi scrieți numărul de telefon, vă rog?",
+          "Puteți să-mi scrieți numărul de telefon, vă rog?",
+          "Puteți să-mi trimiteți numărul de telefon, vă rog?"
         ],
         "hint": "Уточни, что тебе нужно.",
         "explanation": "Numărul de telefon указывает, какие данные ты просишь.",
@@ -16421,7 +16534,7 @@
           "2 4 3 9"
         ],
         "explanation": "В casă выделены два слога и четыре буквы. В București три слога, а при подсчёте букв учитываются также ș, t и конечное i. Дефисы в число букв не входят.",
-        "hint": "Сначала считайте части между дефисами, затем буквы внутри каждой части."
+        "hint": "Сначала сосчитайте части между дефисами, затем все буквы слова. Дефисы не считайте."
       },
       {
         "id": "G.A0.07.retention.03",
@@ -16593,7 +16706,8 @@
         "sinceSchedulePolicy": 5,
         "prompt": "Составь фразу из cafea, Ana, cere. Начни с Аны, затем назови действие.",
         "answers": [
-          "Ana cere cafea."
+          "Ana cere cafea.",
+          "Ana cere o cafea."
         ],
         "explanation": "Ana cere cafea сообщает о просьбе Аны. Глагол cere отделяется пробелами от имени и названия напитка.",
         "hint": "Начни с имени, затем назови действие."

@@ -898,7 +898,8 @@
         "kind": "transform",
         "prompt": "Напиши «Мара устала». Перепиши «Mara este la birou», замени только место на obosită.",
         "answers": [
-          "Mara este obosită"
+          "Mara este obosită",
+          "Mara e obosită"
         ],
         "explanation": "Mara este obosită. Вместо la birou («в офисе») ставим obosită («устала»), а este оставляем.",
         "hint": "Найди два слова, которые отвечают на вопрос «где?»."
@@ -3811,7 +3812,8 @@
         "kind": "edit",
         "prompt": "Переставь nu и напиши фразу целиком.\nEu am nu timp.",
         "answers": [
-          "Eu nu am timp."
+          "Eu nu am timp.",
+          "Eu n-am timp."
         ],
         "explanation": "Eu nu am timp. Чтобы сказать «у меня нет», ставим nu перед am.",
         "hint": "Подумай, с какой стороны от am поставить «не»."
@@ -3849,7 +3851,9 @@
         "prompt": "Скажи, что времени нет. Переделай фразу.\n«Noi avem timp.»",
         "answers": [
           "Noi nu avem timp.",
-          "Nu avem timp."
+          "Nu avem timp.",
+          "Noi n-avem timp.",
+          "N-avem timp."
         ],
         "explanation": "Noi nu avem timp. Слово nu перед avem меняет смысл на «нет». По avem уже понятно «мы».",
         "hint": "Поставь слово со смыслом «не» перед avem."
@@ -8026,7 +8030,8 @@
         "kind": "transform",
         "prompt": "Оставь простое сообщение о профессии. Убери лишнее слово и напиши фразу целиком.\n«El este un profesor».",
         "answers": [
-          "El este profesor."
+          "El este profesor.",
+          "El e profesor."
         ],
         "explanation": "El este profesor. Мы просто называем профессию, поэтому перед profesor не ставим un.",
         "hint": "После este достаточно назвать профессию."
@@ -8129,7 +8134,8 @@
         "kind": "transform",
         "prompt": "Просто назови профессию Аны. Убери лишнее слово и напиши фразу целиком.\n«Ana este o profesoară».",
         "answers": [
-          "Ana este profesoară."
+          "Ana este profesoară.",
+          "Ana e profesoară."
         ],
         "explanation": "Ana este profesoară. Когда просто называем профессию Аны, перед profesoară ничего не ставим.",
         "hint": "Посмотри, что стоит между este и названием профессии."
@@ -8231,7 +8237,8 @@
         "kind": "transform",
         "prompt": "«Ea este o profesoară bună». Убери оценку и слово перед профессией. Напиши фразу целиком.",
         "answers": [
-          "Ea este profesoară"
+          "Ea este profesoară",
+          "Ea e profesoară"
         ],
         "explanation": "Ea este profesoară. Без bună мы просто называем профессию, поэтому убираем и o.",
         "hint": "Оставь после este одно название профессии."
@@ -16638,7 +16645,9 @@
         "kind": "transform",
         "prompt": "Переделай «Lucrez acum» в «работаю по понедельникам». Замени acum словом от luni. Напиши фразу целиком.",
         "answers": [
-          "Lucrez lunea"
+          "Lucrez lunea",
+          "Eu lucrez lunea",
+          "Lunea lucrez"
         ],
         "explanation": "Lucrez lunea значит «работаю по понедельникам». Lunea показывает, что так бывает каждый понедельник.",
         "hint": "Выбери слово для дня, который повторяется каждую неделю."
@@ -21023,7 +21032,7 @@
         "familyId": "G.A1.12.transfer.object-versus-self-in-two-actions",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Вместо «Mă spăl» скажи «Я мою тарелку» (farfuria). Напиши фразу целиком без eu, начав со слова «мою» из исходной фразы.",
+        "prompt": "Вместо «Mă spăl» скажи «Я мою тарелку» (farfuria). Напиши фразу целиком без eu и начни с глагола.",
         "answers": [
           "Spăl farfuria"
         ],
@@ -22295,7 +22304,8 @@
         "prompt": "Заполни пропуск.\nGeanta este ___ ușă. Перевод: Сумка рядом с дверью.",
         "answers": [
           "lângă",
-          "aproape de"
+          "aproape de",
+          "alături de"
         ],
         "explanation": "Lângă ușă значит «рядом с дверью». Aproape de ușă тоже подходит, если сумка недалеко.",
         "hint": "Представь сумку сбоку от двери, совсем близко."
@@ -22376,7 +22386,8 @@
         "kind": "edit",
         "prompt": "Исправь фразу и напиши её целиком. Geanta este la masa. (на поверхности)",
         "answers": [
-          "Geanta este pe masă."
+          "Geanta este pe masă.",
+          "Geanta e pe masă."
         ],
         "explanation": "Geanta este pe masă. Сумка лежит сверху, поэтому пишем pe. В слове masă на конце ă.",
         "hint": "Проверь слово перед masa и последнюю букву в masa."
@@ -22453,7 +22464,8 @@
         "kind": "transform",
         "prompt": "«Cheia este pe scaun». Теперь ключ под стулом. Перепиши фразу целиком.",
         "answers": [
-          "Cheia este sub scaun"
+          "Cheia este sub scaun",
+          "Cheia e sub scaun"
         ],
         "explanation": "Cheia este sub scaun. Sub значит «под», а pe — «на».",
         "hint": "Замени слово перед scaun, чтобы ключ оказался внизу."
@@ -22575,7 +22587,10 @@
         "answers": [
           "Lampa este lângă pat",
           "Lampa este alături de pat",
-          "Lampa este aproape de pat"
+          "Lampa este aproape de pat",
+          "Lampa e lângă pat",
+          "Lampa e alături de pat",
+          "Lampa e aproape de pat"
         ],
         "explanation": "Lampa este lângă pat. Лампа стоит рядом с кроватью, поэтому перед pat подходит lângă.",
         "hint": "Сохрани начало и замени оба слова после este."
@@ -23961,7 +23976,7 @@
         "familyId": "G.A1.14.practice.a160",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Я стою у школы и показываю на парк. ___ merg ___. Замени названия мест словами «отсюда» и «туда», разделив ответы запятой.",
+        "prompt": "Я стою у школы и показываю на парк. Впиши в «___ merg ___.» слова «отсюда» и «туда», разделив ответы запятой.",
         "answers": [
           "de aici, acolo",
           "de aici,acolo",
@@ -26870,7 +26885,8 @@
         "kind": "edit",
         "prompt": "Исправь ошибку и напиши фразу целиком: Este ora doi.",
         "answers": [
-          "Este ora două."
+          "Este ora două.",
+          "E ora două."
         ],
         "explanation": "Este ora două. Когда называем время, для двух часов берём două.",
         "hint": "Проверь, как звучит «два» после ora."
@@ -26908,7 +26924,8 @@
         "prompt": "Напиши 07:30 словами. Начни с șapte. Слово minute не добавляй.",
         "answers": [
           "șapte și jumătate",
-          "șapte și treizeci"
+          "șapte și treizeci",
+          "șapte treizeci"
         ],
         "explanation": "Șapte și jumătate — половина восьмого. Можно назвать и число минут после семи — șapte și treizeci.",
         "hint": "После семи прошло полчаса. Вспомни пример с половиной десятого."
@@ -28337,7 +28354,8 @@
         "kind": "edit",
         "prompt": "Спроси о месте. В «De ce este gara?» замени только De ce. Напиши вопрос целиком.",
         "answers": [
-          "Unde este gara?"
+          "Unde este gara?",
+          "Unde e gara?"
         ],
         "explanation": "Unde este gara? О месте спрашивают unde, а de ce значит «почему».",
         "hint": "Как начать вопрос, чтобы в ответ узнать адрес?",
@@ -28549,7 +28567,8 @@
         "kind": "gap",
         "prompt": "В ответ ты слышишь «La bibliotecă». Заполни пропуск в вопросе о месте: «___ mergem?»",
         "answers": [
-          "Unde"
+          "Unde",
+          "Încotro"
         ],
         "explanation": "Unde mergem? С mergem слово unde значит «куда». La bibliotecă — «в библиотеку».",
         "hint": "С mergem нужно спросить «куда»."
@@ -30062,7 +30081,9 @@
         "prompt": "В списке дел «abonament» (проездной). Начни с trebuie и скажи о себе «Нужно купить проездной», используя a cumpăra без eu.",
         "answers": [
           "Trebuie să cumpăr un abonament",
-          "Trebuie să cumpăr abonament"
+          "Trebuie să cumpăr abonament",
+          "Trebuie să-mi cumpăr un abonament",
+          "Trebuie să-mi cumpăr abonament"
         ],
         "explanation": "Trebuie să cumpăr un abonament. Покупаю я, поэтому после să ставим cumpăr.",
         "hint": "После să скажи «покупаю» от своего имени."
@@ -31682,7 +31703,8 @@
         "context": "___ atent! Trebuie să ___ atent.",
         "translation": "Будь внимателен! Тебе нужно быть внимательным.",
         "answers": [
-          "Fii atent! Trebuie să fii atent."
+          "Fii atent! Trebuie să fii atent.",
+          "Fii atent. Trebuie să fii atent."
         ],
         "punctuationSensitive": true,
         "explanation": "В призыве Fii atent! пишем две i. После să для tu тоже нужны две i — să fii.",
@@ -31699,7 +31721,8 @@
         "context": "Nu ___ nervos! Vreau să ___ relaxat.",
         "translation": "Не нервничай! Я хочу, чтобы ты был расслаблен.",
         "answers": [
-          "Nu fi nervos! Vreau să fii relaxat."
+          "Nu fi nervos! Vreau să fii relaxat.",
+          "Nu fi nervos. Vreau să fii relaxat."
         ],
         "punctuationSensitive": true,
         "explanation": "В запрете Nu fi пишем одну i. Тренер хочет, чтобы расслабился ты, поэтому дальше пишем să fii.",
@@ -31716,7 +31739,8 @@
         "context": "Poți ___ sincer. ___ politicos! Aș vrea să ___ calm.",
         "translation": "Ты можешь быть искренним. Будь вежлив! Я хотел бы, чтобы ты был спокоен.",
         "answers": [
-          "Poți fi sincer. Fii politicos! Aș vrea să fii calm."
+          "Poți fi sincer. Fii politicos! Aș vrea să fii calm.",
+          "Poți fi sincer. Fii politicos. Aș vrea să fii calm."
         ],
         "punctuationSensitive": true,
         "explanation": "После poți пишем fi, в совете и после să для tu — fii. Aș vrea значит «я хотел бы».",
@@ -34907,12 +34931,12 @@
         "familyId": "G.A1.21.read-evidence-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Свяжите пары «fi, lua» с причастиями; ответ по порядку через пробел.",
+        "prompt": "Напиши причастия от a fi и a lua в этом порядке, через пробел.",
         "answers": [
           "fost luat"
         ],
         "explanation": "Fost берём от a fi «быть», а luat — от a lua «брать». Порядок важен: первым записываем слово от «быть», вторым слово от «брать».",
-        "hint": "Ищите обе пары по словарным формам и сохраните их порядок из задания."
+        "hint": "Вспомни, как после am сказать «я был» и «я взял»."
       },
       {
         "id": "G.A1.21.control.05",
@@ -37449,7 +37473,8 @@
         "kind": "gap",
         "prompt": "Кофе закончился. Закажи вместо него чай. Впиши только напиток. Iau ___ în loc de cafea.",
         "answers": [
-          "ceai"
+          "ceai",
+          "un ceai"
         ],
         "hint": "После iau назови то, что берёшь.",
         "explanation": "Iau ceai значит «беру чай». После în loc de остаётся кофе."
@@ -40442,7 +40467,8 @@
         "kind": "transform",
         "prompt": "Перепиши обе фразы «Ana are o geantă. Ea este mică». Замени только Ea на название предмета.",
         "answers": [
-          "Ana are o geantă. Geanta este mică"
+          "Ana are o geantă. Geanta este mică",
+          "Ana are o geantă. Geanta e mică"
         ],
         "explanation": "Geanta este mică. О сумке уже говорили, поэтому в конце geantă меняем ă на a.",
         "hint": "Как сказать «та самая сумка», если её уже упомянули?"
@@ -40517,7 +40543,8 @@
         "kind": "transform",
         "prompt": "В парке Лия. Перепиши обе фразы «Lia are o bicicletă. Ea este în parc», заменив только Ea именем.",
         "answers": [
-          "Lia are o bicicletă. Lia este în parc"
+          "Lia are o bicicletă. Lia este în parc",
+          "Lia are o bicicletă. Lia e în parc"
         ],
         "explanation": "Lia este în parc. Имя проясняет, кто в парке, ведь ea подходит и для слова bicicletă.",
         "hint": "Возьми имя из начала первой фразы."
@@ -40575,7 +40602,8 @@
         "kind": "transform",
         "prompt": "Выпиши имя того, кто придёт, день и время. Между словами поставь пробел. Учти изменение планов: сначала «Ana vine joi la zece», затем «Ana nu poate joi. Maria vine vineri la unsprezece».",
         "answers": [
-          "Maria vineri la unsprezece"
+          "Maria vineri la unsprezece",
+          "Maria vineri unsprezece"
         ],
         "explanation": "Maria vineri la unsprezece — Мария в пятницу в одиннадцать. Ана в четверг не может.",
         "hint": "Найди новый план после слов nu poate joi."

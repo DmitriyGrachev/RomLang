@@ -246,8 +246,14 @@ try {
     if (!part || !chapter) continue;
     const gradingIndex = {};
     for (const [id, entry] of Object.entries(part.exercises)) {
-      const exercise = chapter.exercises.find(item => item.id === id);
-      assert(exercise, id);
+      const latest = chapter.exercises.find(item => item.id === id);
+      assert(latest, id);
+      if (entry.before14) {
+        assert(Object.keys(entry.before14).every(key => ['answers', 'prompt', 'hint', 'explanation'].includes(key)), id);
+        assert((entry.before14.answers ?? []).every(answer => latest.answers.includes(answer)), id);
+      }
+      // Every older edition is compared with the last text before rules 14.
+      const exercise = {...latest, ...entry.before14};
       if (entry.before10 || id === 'G.A1.24.practice.04') {
         assert.equal(id, 'G.A1.24.practice.04');
         assert.deepEqual(entry.before10, {kind: 'gap', answers: ['apoi', 'după aceea', 'pe urmă']}, id);
@@ -290,6 +296,7 @@ try {
         before10: entry.before10,
         before11: entry.before11 && true,
         before13: answerKey(entry.before13),
+        before14: entry.before14 && (entry.before14.answers ? {answers: entry.before14.answers} : {}),
         compatibleDrafts,
       };
     }

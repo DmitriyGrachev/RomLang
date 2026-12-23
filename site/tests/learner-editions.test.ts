@@ -60,7 +60,7 @@ test('A1.24 keeps the three rule-9 answers on import and offline sync until rule
   assert.deepEqual(item.answers, [...old, answer]);
   for (const source of [catalog, serverCatalog()]) {
     const live = validateEvent(attempt(id, 9, answer), source, emptySnapshot(), false);
-    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [13, 'correct', answer]);
+    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [GRADING_RULES, 'correct', answer]);
     for (const rules of [undefined, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
       const expected = rules === undefined ? ['apoi'] : rules >= 10 ? item.answers : old;
       for (const candidate of item.answers) {
@@ -199,8 +199,11 @@ test('A1 preserves wording, grading and draft compatibility from 57393dc across 
     const current = deepChapterMap.get(raw.id)!;
     const server = serverCatalog().studyChapters.get(raw.id)!;
     assert.deepEqual(current.exercises.map(e => e.id), earlier.exercises.map(e => e.id));
-    for (const [index, item] of current.exercises.entries()) {
+    for (const [index, latest] of current.exercises.entries()) {
       const old = earlier.exercises[index];
+      // Rules 14 only added answers and clarified a few tasks; tests/editions-rules14.test.ts covers that change.
+      const {before14} = editions.exercises[latest.id] ?? {};
+      const item = {...latest, ...before14};
       if (exercisePresentation(old).task) assert.ok(exercisePresentation(item).task, item.id);
       if (answerSentence(old, 'X') !== 'X') assert.notEqual(answerSentence(item, 'X'), 'X', item.id);
       const compact = server.exercises.find(key => key.id === item.id)!;
@@ -217,14 +220,15 @@ test('A1 preserves wording, grading and draft compatibility from 57393dc across 
       }
       for (const rules of [7, 8]) {
         const receipt = {rules, answer: old.answers[0], status: 'incorrect'} as StudyEvidence;
-        const review = attemptReview(item, receipt, editions);
+        const review = attemptReview(latest, receipt, editions);
         assert.deepEqual(review.exercise, old, item.id);
-        assert.equal(review.note, changed ? previousEditionNote : undefined, item.id);
-        assert.equal(previousExerciseText(current, item.id, rules), changed, item.id);
+        assert.equal(review.note, changed || before14 ? previousEditionNote : undefined, item.id);
+        assert.equal(previousExerciseText(current, item.id, rules), changed || Boolean(before14), item.id);
         assert.equal(previousExercise(current, item.id, rules), false, item.id);
         const priorKey = editions.exercises[item.id]?.before10;
         assert.deepEqual(importAnswerKey(current, item, rules), priorKey ?? item, item.id);
-        assert.deepEqual(importAnswerKey(server, compact, rules), priorKey ?? compact, item.id);
+        assert.deepEqual(importAnswerKey(server, compact, rules),
+          priorKey ?? {...compact, ...before14?.answers && {answers: before14.answers}}, item.id);
       }
     }
     const route = {source: raw.id, id: raw.id + '~15', size: 15} as const;

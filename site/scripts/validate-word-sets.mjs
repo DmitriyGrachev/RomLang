@@ -21,6 +21,7 @@ export function validateWordSets(sets, words = loadDictionary()) {
   const errors = [];
   const used = new Map();
   const titles = new Set();
+  const sentences = new Map();
   sets.forEach((set, i) => {
     const id = 'WS.' + String(i + 1).padStart(3, '0');
     if (set?.id !== id) errors.push('Набор ' + (i + 1) + ': нужен ID ' + id);
@@ -29,6 +30,14 @@ export function validateWordSets(sets, words = loadDictionary()) {
     if (!record(set?.words)) return errors.push(id + ': нужен объект words');
     const entries = Object.entries(set.words);
     if (entries.length < 10 || entries.length > 12) errors.push(id + ': нужно от 10 до 12 слов');
+    const examples = set.examples ?? {};
+    for (const [key, example] of Object.entries(examples)) {
+      const label = id + ' ' + key + ': ';
+      if (!set.words[key]) errors.push(label + 'пример без слова в наборе');
+      if (example?.ro?.split(' ').length > 8) errors.push(label + 'пример длиннее восьми слов');
+      if (sentences.has(example?.ro)) errors.push(label + 'пример уже есть у ' + sentences.get(example.ro));
+      sentences.set(example?.ro, key);
+    }
     const meanings = new Map();
     for (const [key, picture] of entries) {
       const word = words.get(key);
@@ -42,7 +51,7 @@ export function validateWordSets(sets, words = loadDictionary()) {
       used.set(lemma, id);
       const problem = pictureError(picture);
       if (problem) errors.push(label + ': ' + problem);
-      const card = wordSetCard(word, picture);
+      const card = wordSetCard(word, picture, examples[key]);
       if (!romanian(card.ro) || !russian(card.ru)) errors.push(label + ': проверь слово и перевод');
       if (!romanian(card.example.ro) || !russian(card.example.ru)) errors.push(label + ': нужен пример с переводом');
       if (meanings.has(card.ru)) errors.push(label + ': перевод как у «' + meanings.get(card.ru) + '»');

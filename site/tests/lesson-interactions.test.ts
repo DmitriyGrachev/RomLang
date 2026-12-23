@@ -3047,10 +3047,11 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
   }
   assert.equal(legacyOutput.length, 1874);
   assert.equal(empty, 223);
-  assert.equal(authored, 586);
+  assert.equal(authored, 587);
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    // Rules 13 reworded 30 of these tasks and corrected 15 word translations; the other output is unchanged.
-    'ab08691b9e7b9163465002961129835662eac57cb81ff3b50d36e83ffe32cf61');
+    // Rules 13 reworded 30 of these tasks and corrected 15 word translations. Rules 14 reworded 6 tasks of A2–B1,
+    // and «voi merge» in G.A2.11.practice.a045-voi is an authored phrase. The other output is unchanged.
+    'a7f1702a4bd973422fa43b30f99ecd5b4318a44235f34b11536a6b13f3032e3b');
 });
 
 test('all practice help triggers match the glossary and the panel shows authored phrases and word notes', async () => {
@@ -3147,7 +3148,7 @@ test('all practice help triggers match the glossary and the panel shows authored
   // A1.05.practice.15 now has a glossary entry. The simpler A1 instructions
   // introduce five phrase matches and remove two dictionary labels.
   assert.equal(empty, 238 - newlyCovered);
-  assert.equal(originalAuthored, 749);
+  assert.equal(originalAuthored, 750);
   assert.equal(phraseChapterAuthored, 46);
 });
 

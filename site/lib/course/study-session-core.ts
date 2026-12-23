@@ -135,7 +135,7 @@ export function studySessionPreparation(chapter: DeepChapter, current: DeepExerc
 }
 
 /** Detect changed authored exercises even when a content edit preserves DEEP_VERSION. */
-function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepChapter[], archive?: Options['archive'], rules?: 8 | 9 | 10 | 12) {
+function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepChapter[], archive?: Options['archive'], rules?: 8 | 9 | 10 | 12 | 13) {
   const index = chapterIndex(chapters);
   const text = JSON.stringify(items.map(({chapterId, exerciseId}) => {
     const exercise = index.get(chapterId)?.exercises.find(item => item.id === exerciseId);
@@ -338,7 +338,8 @@ export function sessionArchiveIds(storage: StorageReader, accountScope: string |
       for (const {chapterId, exerciseId} of saved.items) {
         const entry = index.get(chapterId)?.editionIndex?.[exerciseId];
         if (entry && (('before9' in entry && entry.before9) || ('before10' in entry && entry.before10)
-          || ('before11' in entry && entry.before11) || ('before13' in entry && entry.before13))) ids.add(chapterId);
+          || ('before11' in entry && entry.before11) || ('before13' in entry && entry.before13)
+          || ('before14' in entry && entry.before14))) ids.add(chapterId);
       }
     } catch { /* Ignore malformed storage, as in storedRound. */ }
   }
@@ -364,7 +365,7 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
     if (saved.contentKey !== currentKey) {
       // Match the entire saved round against one edition, including mixed A1/A2 rounds.
       const archive = options.archive;
-      if (!archive || !([12, 10, 9, 8] as const).some(rules =>
+      if (!archive || !([13, 12, 10, 9, 8] as const).some(rules =>
         saved.contentKey === contentKey(saved.items, chapters, archive, rules))) return null;
     }
     const byId = new Map(history.map(evidence => [evidence.id, evidence]));

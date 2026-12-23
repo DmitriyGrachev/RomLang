@@ -10,4 +10,5 @@
 // 11: before a typed sentence could lack its final mark. The grading keys are unchanged.
 // 12: before reviews came due by study day instead of exactly 24 hours later,
 // and before G.B2.21.control.09 and G.B2.22.retention.06 asked for their question mark.
-export const GRADING_RULES = 13;
+// 13: before about 370 A0–B2 tasks accepted more right answers, for example «E ora 4» or «N-avem timp».
+export const GRADING_RULES = 14;

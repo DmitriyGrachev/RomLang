@@ -52,7 +52,7 @@ test('a compact answer key preserves the explicit flag and leaves older keys unt
 });
 
 test('live, queued and imported attempts use the catalog flag and return the matched spelling', () => {
-  assert.equal(GRADING_RULES, 13);
+  assert.equal(GRADING_RULES, 14);
   for (const mode of ['practice', 'control', 'retention'] as const) {
     const item = phrase(mode);
     for (const source of sources(item)) {

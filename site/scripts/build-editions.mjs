@@ -78,6 +78,17 @@ const baseline = new Map(chapters(wordingRef).map(chapter => [chapter.id, chapte
 const baselineWork = read('editions', wordingRef).productive;
 // Rules 13 only added answers and clarified wording. The shared earlier text is archived once.
 const before13 = new Map(chapters('29b421a').flatMap(chapter => chapter.exercises.map(item => [item.id, exerciseText(item)])));
+// Rules 14 only added answers and clarified a few tasks. Only the changed fields are archived.
+const rules13 = new Map(chapters('c2fc887').flatMap(chapter => chapter.exercises.map(item => [item.id, exerciseText(item)])));
+
+function changedFields(earlier, current, id) {
+  const changed = Object.fromEntries(Object.entries(earlier).filter(([key, value]) => !equal(value, current[key])));
+  if (Object.keys(changed).some(key => !['answers', 'prompt', 'hint', 'explanation'].includes(key))
+    || earlier.answers.some(answer => !current.answers.includes(answer))) {
+    throw new Error('Rules 14 may only add answers and clarify wording: ' + id);
+  }
+  return changed;
+}
 const shortA2 = new Set(['02', '03', '08', '13', '14', '26', '27', '31', '33', '35'].map(n => 'G.A2.' + n));
 
 function revisedWork(id, previous, current) {
@@ -109,7 +120,9 @@ for (const chapter of chapters()) {
   const previousChapter = baseline.get(chapter.id);
   const previousA2 = chapter.level === 'A2' ? items(previousChapter) : undefined;
   for (const item of chapter.exercises) {
-    const current = exerciseText(item);
+    const latest = exerciseText(item);
+    // Every older edition is compared with the last text before rules 14.
+    const current = rules13.get(item.id) ?? latest;
     // For A2 a missing older snapshot inherits the pre-11 wording, so identical
     // tasks do not need three extra copies of the old text and grading key.
     const shared = before13.get(item.id) ?? current;
@@ -153,12 +166,14 @@ for (const chapter of chapters()) {
       }
       entry.before9 = wording;
     }
+    if (!equal(current, latest)) entry.before14 = changedFields(current, latest, item.id);
     if (!Object.keys(entry).length) continue;
     exercises[item.id] = entry;
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base), before7: gradingKey(entry.before7)};
     if (entry.before10) ids[item.id].before10 = entry.before10;
     if (entry.before11) ids[item.id].before11 = true;
     if (entry.before13) ids[item.id].before13 = gradingKey(entry.before13);
+    if (entry.before14) ids[item.id].before14 = entry.before14.answers ? {answers: entry.before14.answers} : {};
     if (entry.before9) {
       ids[item.id].before9 = true;
       // Only editions identical to the last A1 bank can keep drafts across this wording change.
@@ -238,6 +253,6 @@ writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exerc
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
-  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10, ${count('before11')} before rules 11, ${count('before13')} before rules 13` : '';
+  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10, ${count('before11')} before rules 11, ${count('before13')} before rules 13, ${count('before14')} before rules 14` : '';
   console.log(`${label}: ${count('published')} published, ${count('base')} base${extra}`);
 }

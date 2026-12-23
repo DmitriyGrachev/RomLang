@@ -44,7 +44,7 @@ function validate(payload: Record<string, unknown>, context: 'receipt' | 'import
 }
 
 test('queued and imported rules 10 answers preserve the stamp and use the unchanged keys', () => {
-  assert.equal(GRADING_RULES, 13);
+  assert.equal(GRADING_RULES, 14);
   const attempt = {...stamp, action: 'attempt', exerciseId: id, rules: 10, answer: 'după care', status: 'incorrect'};
   for (const context of ['receipt', 'import'] as const) {
     const saved = validate(attempt, context);

@@ -13,7 +13,7 @@ const reserves = phrases.filter(item => item.recovery);
 test('вопросительные T5 принимают ответы без конечного знака в уроке и в резерве', () => {
   const questions = phrases.filter(item =>
     item.template === 'T5' && item.answers.some(answer => answer.endsWith('?')));
-  assert.equal(questions.filter(item => !item.recovery).length, 20);
+  assert.equal(questions.filter(item => !item.recovery).length, 22);
   assert.equal(questions.filter(item => item.recovery).length, 6);
   for (const item of questions) {
     for (const answer of item.answers) {
