@@ -8,7 +8,7 @@ import {shownMeaning, shownNote} from '../lib/course/word-meaning.ts';
 import {tapSegments} from '../lib/course/word-tap.ts';
 
 type Dialogue = {id: string; chapterId?: string; lines: {ro: string; ru: string}[]};
-const dialogues: Dialogue[] = ['A0', 'A1', 'A2', 'topics'].flatMap(name =>
+const dialogues: Dialogue[] = ['A0', 'A1', 'A2', 'B1', 'B2', 'topics'].flatMap(name =>
   JSON.parse(readFileSync(new URL(`../content/dialogues/${name}.json`, import.meta.url), 'utf8')));
 const spoken = dialogues.flatMap(({id, chapterId, lines}) => lines.flatMap(line =>
   romanianTextSegments(line.ro, {chapterId}).filter(({text}) => /\p{L}/u.test(text)).map(word => ({...word, id, line: line.ro}))));

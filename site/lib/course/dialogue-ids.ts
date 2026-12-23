@@ -14,12 +14,19 @@ function register(level: string, first: number, last: number, doubles?: readonly
 register('A0', 9, 20);
 register('A1', 1, 26, [1, 2, 3, 4, 5, 6, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26]);
 register('A2', 1, 35, [2, 3, 8, 13, 14, 26, 27, 31, 33, 35]);
+register('B1', 1, 35, []);
+register('B2', 1, 40, []);
 for (const topic of [
   'FAMILY', 'HOME', 'COLORS', 'JOBS', 'CHORES', 'FOOD', 'WEATHER',
   'CITY', 'HOBBIES', 'BODY', 'CLOTHES', 'ANIMALS', 'HOLIDAYS',
 ]) {
   chapters.set('D.T.' + topic + '.1', 'T.' + topic);
 }
+
+const lessons = new Set(chapters.values());
+
+/** Lessons followed by a conversation. The first eight about sounds and letters have none. */
+export const hasDialogue = (chapterId: string) => lessons.has(chapterId);
 
 export function dialoguePayload(payload: Record<string, unknown>): DialoguePayload {
   const {dialogueId, chapterId, step, ok} = payload;

@@ -87,8 +87,10 @@ test('review → lesson → talk → optional topic or next lesson, and end of c
   assert.equal(plan().action?.page, 'talk');
   s.dialogues = {[dialogue.dialogueId]: {...dialogue, at: at(0)}};
   assert.equal(speakingRoutePlan(s, ids, {now, completed, topicAfter: () => 'T.FAMILY'}).action?.page, 'topic');
-  assert.deepEqual(plan().steps.map(step => step.page), ['learn']);
-  completed.set('G.B1.01', now);
+  assert.deepEqual(plan().steps.map(step => step.page), ['learn', 'talk']);
+  completed.set(chapterId, now - 1000).set('G.B1.01', now);
+  assert.equal(plan().action?.page, 'talk');
+  s.dialogues['D.B1.01.1'] = {...dialogue, dialogueId: 'D.B1.01.1', chapterId: 'G.B1.01', at: at(0)};
   assert.equal(plan().action, undefined);
 });
 

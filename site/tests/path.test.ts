@@ -707,7 +707,7 @@ test('every chapter lists listening, speaking and writing after the chapter chec
   for (const chapter of deepChapters) {
     const rows = chapterRows(pathChapter(chapter.id), index);
     const keys = rows.map(row => row.key);
-    const talk = /^A[012]$/.test(chapter.level) && !isOptionalChapter(chapter.id);
+    const talk = !isOptionalChapter(chapter.id);
     assert.equal(keys.indexOf('talk'), talk ? 1 : -1);
     if (talk) assert.deepEqual(rows[1].actions, [{ title: 'Разговор вслух', page: 'talk', id: chapter.id }]);
     assert.deepEqual(keys.filter(key => !['talk', 'topic', 'extra'].includes(key)).slice(0, 5), ['lesson', 'check', 'listening', 'speaking', 'writing'], chapter.id);

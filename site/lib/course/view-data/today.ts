@@ -1,3 +1,4 @@
+import { hasDialogue } from '../dialogue-ids.ts';
 import { dialogueCompleted } from '../dialogues.ts';
 import { lessonCompletions, lessonWordIds } from '../lesson-words.ts';
 import { activeMinutes, routeLessonIds } from '../speaking-route.ts';
@@ -454,7 +455,7 @@ export function speakingPlan(
     now: +now, completed, resumeId: content.bookmarked && saved && !finished(saved.chapter.id) ? saved.chapter.id : undefined,
   });
   const nextId = session?.chapter.id ?? resume ?? ids.find(id => !finished(id));
-  const pendingTalk = last && /^G\.A[012]\./.test(last) && !dialogueCompleted(snapshot, last)
+  const pendingTalk = last && hasDialogue(last) && !dialogueCompleted(snapshot, last)
     && !resume && !session && !skipped.has(last);
   const topic = !resume && !session && last ? findTopic(last) : undefined;
   const availableTopic = topic && !skipped.has(topic.id) ? topic : undefined;
@@ -510,7 +511,6 @@ export function speakingPlan(
     id: item.id, level: item.level, preview: item.examples?.[0]?.ro,
     title: index.deep.find(d => d.id === item.id)?.title ?? 'Урок румынского',
   });
-  const direct = (id: string) => /^G\.A[012]\./.test(id);
   const topicMinutes = (item: NonNullable<typeof topic>) => Math.min(10, Math.max(3, item.words.length));
   if (chapter) {
     const lesson = currentTopic?.id ?? chapter.id;
@@ -534,7 +534,7 @@ export function speakingPlan(
         done: !!pendingTalk, action: resume || session ? 'Продолжить урок' : 'Начать урок',
       });
     }
-    const withTalk = !!currentTopic || direct(lesson);
+    const withTalk = !!currentTopic || hasDialogue(lesson);
     const started = Object.values(snapshot.dialogues ?? {}).some(d => d.chapterId === lesson);
     block.push({
       page: 'talk', id: withTalk ? lesson : undefined, label: 'Разговор вслух',
@@ -591,7 +591,7 @@ export function speakingPlan(
       if (!item || finished(id) || id === current || listed.has('learn' + id)) continue;
       const fits = add({
         page: 'learn', id, title: caption(item).title, label: lessonLabel(ids, id), description: '', action: '',
-        minutes: lessonMinutes(item) + (direct(id) ? 2 : 0),
+        minutes: lessonMinutes(item) + (hasDialogue(id) ? 2 : 0),
       });
       if (!fits || !addTopic(id)) break;
     }

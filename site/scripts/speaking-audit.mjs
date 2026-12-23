@@ -51,7 +51,7 @@ for (const level of levels) {
   }
   rows.push(counts);
 }
-const talks = ['A0','A1','A2','topics'].flatMap(level => read('dialogues/' + level));
+const talks = ['A0','A1','A2','B1','B2','topics'].flatMap(level => read('dialogues/' + level));
 for (const {lines,chapterId} of talks) for (const {ro} of lines) measure(ro,chapterId,'Разговоры');
 function row(level, counts) {
   const {type, choice, tiles, listen} = counts;

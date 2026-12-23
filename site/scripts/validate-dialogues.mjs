@@ -6,7 +6,11 @@ import {schedule, topicLinks} from './validate-topics.mjs';
 const fast = {
   A1: [1, 2, 3, 25, 4, 5, 6, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 26, 23],
   A2: [2, 3, 8, 13, 14, 31, 33, 26, 27, 35],
+  B1: [],
+  B2: [],
 };
+const wordLimits = {A1: 8, A2: 12, B1: 16, B2: 22};
+const levels = ['A0', 'A1', 'A2', 'B1', 'B2', 'topics'];
 
 function expectedDialogues(level) {
   const expected = new Map();
@@ -51,7 +55,7 @@ function checkDialogue(dialogue, expected, errors) {
     fail('нужно реплик: ' + (source?.length ?? '6–8'));
   }
   const speakers = new Set();
-  const limit = expected.level === 'A1' ? 8 : 12;
+  const limit = wordLimits[expected.level];
   for (const [index, line] of lines.entries()) {
     const {who, ro, ru, cue} = line ?? {};
     const label = 'реплика ' + (index + 1) + ' — ';
@@ -69,7 +73,7 @@ function checkDialogue(dialogue, expected, errors) {
 
 export function validateDialogues(files, topics) {
   const errors = topicLinks(topics, files.topics);
-  for (const level of ['A0', 'A1', 'A2', 'topics']) {
+  for (const level of levels) {
     const expected = expectedDialogues(level);
     if (!Array.isArray(files[level])) {
       errors.push(level + ': нужен массив разговоров');
@@ -95,7 +99,7 @@ export function validateDialogues(files, topics) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const files = Object.fromEntries(['A0', 'A1', 'A2', 'topics'].map(level => [level, read('dialogues/' + level)]));
+  const files = Object.fromEntries(levels.map(level => [level, read('dialogues/' + level)]));
   finish('Разговоров', validateDialogues(files, read('topics')),
     Object.values(files).reduce((sum, list) => sum + (list?.length ?? 0), 0));
 }

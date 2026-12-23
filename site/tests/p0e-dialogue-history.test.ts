@@ -49,10 +49,10 @@ test('old snapshots stay identical and preference patches preserve other setting
   }
 });
 
-test('only the 127 agreed dialogue and chapter pairs are accepted', () => {
+test('only the 202 agreed dialogue and chapter pairs are accepted', () => {
   const accepted: string[] = [];
-  for (const level of ['A0', 'A1', 'A2', 'B1']) {
-    for (let i = 0; i <= 36; i++) {
+  for (const level of ['A0', 'A1', 'A2', 'B1', 'B2', 'C1']) {
+    for (let i = 0; i <= 41; i++) {
       const key = level + '.' + String(i).padStart(2, '0');
       for (const n of [1, 2, 3]) {
         const dialogueId = 'D.' + key + '.' + n;
@@ -63,7 +63,12 @@ test('only the 127 agreed dialogue and chapter pairs are accepted', () => {
       }
     }
   }
-  assert.equal(accepted.length, 114);
+  assert.equal(accepted.length, 189);
+  for (const [level, count] of [['B1', 35], ['B2', 40]] as const) {
+    const ids = accepted.filter(id => id.startsWith('D.' + level));
+    assert.equal(ids.length, count);
+    assert.ok(ids.every(id => id.endsWith('.1')), 'one conversation per lesson');
+  }
   assert.deepEqual(accepted.filter(id => id.startsWith('D.A1') && id.endsWith('.2')).map(id => Number(id.split('.')[2])),
     [1, 2, 3, 4, 5, 6, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26]);
   assert.deepEqual(accepted.filter(id => id.startsWith('D.A2') && id.endsWith('.2')).map(id => Number(id.split('.')[2])),

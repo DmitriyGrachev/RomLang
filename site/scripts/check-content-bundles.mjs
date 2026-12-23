@@ -13,6 +13,8 @@ import {catalog, lifeUnits, modules, wordMap} from '../lib/course/data.ts';
 import d0 from '../content/dialogues/A0.json' with {type: 'json'};
 import d1 from '../content/dialogues/A1.json' with {type: 'json'};
 import d2 from '../content/dialogues/A2.json' with {type: 'json'};
+import d3 from '../content/dialogues/B1.json' with {type: 'json'};
+import d4 from '../content/dialogues/B2.json' with {type: 'json'};
 import dt from '../content/dialogues/topics.json' with {type: 'json'};
 import extraPractice from '../content/extra-practice.json' with {type: 'json'};
 import topics from '../content/topics.json' with {type: 'json'};
@@ -216,7 +218,7 @@ try {
     'Module lexical coverage differs from the curriculum',
   );
   const items = verifyHash(files);
-  assert.deepStrictEqual(items.get('dialogues/all.json'), [...d0, ...d1, ...d2, ...dt]);
+  assert.deepStrictEqual(items.get('dialogues/all.json'), [...d0, ...d1, ...d2, ...d3, ...d4, ...dt]);
   assert.deepStrictEqual(items.get('extra-practice/all.json'), extraPractice);
   assert.deepStrictEqual(topicIndex, topics.map(({id, title, after, dialogue, words}) =>
     ({id, title, after, dialogue, words})), 'Update topic-index.json');

@@ -105,7 +105,10 @@ test('P5b: a completed review belongs to its Bucharest day, then drops out', () 
 });
 
 test('P5b: no missing chapter destination after the last lesson', () => {
-  const plan = speakingPlan(fixture(), emptySnapshot(), now, new Map(ids.map(id => [id, +now])));
+  const finished = new Map(ids.map(id => [id, +now]));
+  const last = speakingPlan(fixture(), emptySnapshot(), now, finished);
+  assert.deepEqual(last.steps.map(step => [step.page, step.done]), [['learn', true], ['talk', undefined]]);
+  const plan = speakingPlan(fixture(), emptySnapshot(), now, finished, new Set(ids));
   assert.deepEqual(plan.steps.map(step => step.page), ['course']);
   assert.equal(plan.nextId, undefined);
 });

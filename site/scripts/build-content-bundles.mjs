@@ -7,6 +7,8 @@ import {parseArgs} from 'node:util';
 import d0 from '../content/dialogues/A0.json' with {type: 'json'};
 import d1 from '../content/dialogues/A1.json' with {type: 'json'};
 import d2 from '../content/dialogues/A2.json' with {type: 'json'};
+import d3 from '../content/dialogues/B1.json' with {type: 'json'};
+import d4 from '../content/dialogues/B2.json' with {type: 'json'};
 import dt from '../content/dialogues/topics.json' with {type: 'json'};
 import extraPractice from '../content/extra-practice.json' with {type: 'json'};
 import topics from '../content/topics.json' with {type: 'json'};
@@ -302,7 +304,7 @@ export function buildContentBundles(out) {
     const words = dictionary.filter(word => word.moduleId.split('.')[0] === level);
     add('dict', level, {words, recall: words.map(({id}) => catalog.wordRecall.get(id))});
   }
-  add('dialogues', 'all', [...d0, ...d1, ...d2, ...dt]);
+  add('dialogues', 'all', [...d0, ...d1, ...d2, ...d3, ...d4, ...dt]);
   add('extra-practice', 'all', extraPractice);
   for (const {id, cards} of topics) add('topics', id, cards);
   add('phrases', 'A0', {words: [...phraseMap.values()], recall: [...phraseRecall.values()]});

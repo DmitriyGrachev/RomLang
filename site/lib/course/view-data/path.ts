@@ -1,4 +1,5 @@
 import { fastLessonIds, routeLessonIds } from '../speaking-route.ts';
+import { hasDialogue } from '../dialogue-ids.ts';
 import { dialogueCompleted } from '../dialogues.ts';
 import { workbookChapters } from '../workbook-index.ts';
 import { topicAfter, topicDone } from '../topics.ts';
@@ -155,7 +156,7 @@ export function chapterRows(
   index: Pick<ContentIndex, 'lessons' | 'academy'>,
 ): PathRow[] {
   const rows = [actionRow('lesson', 'Урок', 'learn', chapter.id, chapter.optional ? 'по желанию' : undefined)];
-  if (/^G\.A[012]\./.test(chapter.id) && !isOptionalChapter(chapter.id)) {
+  if (hasDialogue(chapter.id)) {
     rows.push(actionRow('talk', 'Разговор вслух', 'talk', chapter.id));
   }
   rows.push(actionRow('check', 'Проверить себя', 'check', chapter.id));

@@ -1,3 +1,4 @@
+import {hasDialogue} from './dialogue-ids.ts';
 import {isOptionalChapter, isRetiredExercise} from './learner-path.ts';
 import members from './lesson-members.json' with {type: 'json'};
 import {speakingPath} from './speaking-route.ts';
@@ -184,7 +185,6 @@ export function speakingRoutePlan(snapshot: Snapshot, ids: readonly string[], op
   for (const event of snapshot.events ?? []) if (event.type === 'dialogue') recordTalk(event.at, event.payload);
   for (const dialogue of Object.values(snapshot.dialogues ?? {})) recordTalk(dialogue.at, dialogue);
   const spoken = new Set([...talks.values()].filter(item => item.done).map(item => item.chapter));
-  const hasTalk = (id: string) => /^G\.A[012]\./.test(id);
   const steps: SpeakingPlanStep[] = [];
   if (review && (review.count > 0 || review.done)) {
     steps.push({page: 'review', minutes: review.minutes, done: !!review.done});
@@ -193,7 +193,7 @@ export function speakingRoutePlan(snapshot: Snapshot, ids: readonly string[], op
   const draft = speakingResumeId(snapshot, ids, options);
   const next = required.find(id => !done(id));
   const previous = required.filter(done).sort((a, b) => completed.get(b)! - completed.get(a)!)[0];
-  const pendingTalk = previous && hasTalk(previous) && !spoken.has(previous) && !options.skipped?.has(previous);
+  const pendingTalk = previous && hasDialogue(previous) && !spoken.has(previous) && !options.skipped?.has(previous);
   const chapterId = draft ?? (pendingTalk ? previous : next);
   const topic = !draft && previous && !pendingTalk ? options.topicAfter?.(previous) : undefined;
   if (topic && !options.skipped?.has(topic)) {
@@ -201,7 +201,7 @@ export function speakingRoutePlan(snapshot: Snapshot, ids: readonly string[], op
     steps.push({page: 'talk', id: topic, minutes: 2, done: spoken.has(topic)});
   } else if (chapterId) {
     steps.push({page: 'learn', id: chapterId, minutes: 6, done: !draft && done(chapterId)});
-    if (hasTalk(chapterId)) {
+    if (hasDialogue(chapterId)) {
       steps.push({page: 'talk', id: chapterId, minutes: 2, done: spoken.has(chapterId)});
     }
   }

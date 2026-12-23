@@ -51,7 +51,8 @@ test('display changes keep the queue, identity, A0 options and authored conditio
   assert.match(lessonQuestion(item, overlay[id].ask), /Послушай.*только местоимение во множественном числе/u);
   assert.equal(lessonSpeech(item, 'Noi'), 'Noi suntem aici.');
   assert.equal(lessonNext(chapter).page, 'talk');
-  assert.equal(lessonNext({...chapter, level: 'B1'}, 'G.B1.02').id, 'G.B1.02');
+  assert.equal(lessonNext({...chapter, id: 'G.B2.40', level: 'B2'}, 'G.B2.32').page, 'talk');
+  assert.equal(lessonNext({...chapter, id: 'G.A0.01', level: 'A0'}, 'G.A0.02').id, 'G.A0.02');
 });
 
 test('restore by text, including partial tiles, and keep typing even after clearing an unmatched draft', () => {

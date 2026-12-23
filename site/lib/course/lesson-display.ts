@@ -1,7 +1,7 @@
 import {courseSpeech, lessonExampleSpeech} from './audio-manifest.ts';
 import {exercisePresentation} from './exercise-presentation.ts';
 import {gapWord} from './gap-word.ts';
-import {isOptionalChapter} from './learner-path.ts';
+import {hasDialogue} from './dialogue-ids.ts';
 import {gradeDeepAnswer, normalizeForAnswerKey} from './deep-grading.ts';
 import type {Presentation} from './lesson-steps.ts';
 import {nextStudyReview, retentionAccess} from './deep-progress.ts';
@@ -86,7 +86,7 @@ export function lessonSpeech(item: DeepExercise, canonical: string, say?: string
 }
 
 export function lessonNext(chapter: DeepChapter, nextId?: string) {
-  if (!isOptionalChapter(chapter.id) && ['A0', 'A1', 'A2'].includes(chapter.level)) {
+  if (hasDialogue(chapter.id)) {
     return {page: 'talk', id: chapter.id, label: 'Разговор · 2 мин'};
   }
   return nextId ? {page: 'learn', id: nextId, label: 'Следующий урок'}
