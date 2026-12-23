@@ -316,7 +316,7 @@ test('completed practice opens control separately after the daily target', () =>
   assert.equal(control.next?.action, 'Проверить себя');
   assert.ok(control.plan.some(step => step.done && step.title === 'Дневная порция выполнена'));
   assert.doesNotMatch(render(control), /выполнено \d+%/);
-  assert.deepEqual(control.speaking.steps.map(s => [s.page, !!s.done]), [['learn', true], ['talk', false]]);
+  assert.deepEqual(control.speaking.steps.map(s => [s.page, !!s.done]), [['learn', true], ['talk', false], ['sets', false]]);
   assert.equal(render(control).match(/class="rl-day-primary"/g)?.length, 1);
   assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>Начать разговор/);
 });

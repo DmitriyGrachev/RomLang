@@ -23,7 +23,7 @@
 | Тесты | `npm test` (node:test, `tests/*.test.ts`) и `npm run test:local` |
 | Типы | `npx --no-install tsc --noEmit` |
 | Линт | `npm run lint` |
-| Валидаторы контента | `npm run check:content`, `check:teaching`, `check:language`, `check:depth`, `check:deep`, `check:visuals`, `check:explanations`, `check:practice`, `check:bundles`, `check:lexicon`, `check:style`, `check:terms`, `npm run check:brief`, `check:presentation`, `check:dialogues`, `check:lesson-words`, `check:topics` |
+| Валидаторы контента | `npm run check:content`, `check:teaching`, `check:language`, `check:depth`, `check:deep`, `check:visuals`, `check:explanations`, `check:practice`, `check:bundles`, `check:lexicon`, `check:style`, `check:terms`, `npm run check:brief`, `check:presentation`, `check:dialogues`, `check:lesson-words`, `check:topics`, `check:word-sets` |
 | Миграции | `npm run db:generate` после изменения `db/schema.ts` |
 
 `npm run install:ci`, `scripts/*.sh`, `.sites-runtime/` — для управляемого Linux Sites, на Windows не использовать. Публикацию на Sites выполняет только владелец; push в GitHub сайт не обновляет.

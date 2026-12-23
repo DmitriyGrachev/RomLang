@@ -1,0 +1,357 @@
+[
+  {
+    "id": "LX.B1.7601",
+    "lemma": "evident",
+    "stress": "evidént",
+    "ru": "очевидный; очевидно",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "abstract",
+    "adj": {
+      "f": "evidentă",
+      "mpl": "evidenți",
+      "fpl": "evidente"
+    },
+    "example": {
+      "ro": "E evident că nu știe.",
+      "ru": "Очевидно, что он не знает."
+    }
+  },
+  {
+    "id": "LX.B1.7602",
+    "lemma": "real",
+    "stress": "reál",
+    "ru": "реальный, настоящий",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "abstract",
+    "adj": {
+      "f": "reală",
+      "mpl": "reali",
+      "fpl": "reale"
+    },
+    "example": {
+      "ro": "Povestea este reală.",
+      "ru": "История реальная."
+    }
+  },
+  {
+    "id": "LX.B1.7603",
+    "lemma": "privire",
+    "stress": "privíre",
+    "ru": "взгляд",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "priviri",
+      "definite": "privirea"
+    },
+    "example": {
+      "ro": "Are o privire tristă.",
+      "ru": "У него грустный взгляд."
+    }
+  },
+  {
+    "id": "LX.B1.7604",
+    "lemma": "libertate",
+    "stress": "libertáte",
+    "ru": "свобода",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "libertăți",
+      "definite": "libertatea"
+    },
+    "example": {
+      "ro": "Libertatea este importantă pentru mine.",
+      "ru": "Свобода важна для меня."
+    }
+  },
+  {
+    "id": "LX.B1.7605",
+    "lemma": "realitate",
+    "stress": "realitáte",
+    "ru": "реальность",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "realități",
+      "definite": "realitatea"
+    },
+    "example": {
+      "ro": "Visul a devenit realitate.",
+      "ru": "Мечта стала реальностью."
+    }
+  },
+  {
+    "id": "LX.B1.7606",
+    "lemma": "sentiment",
+    "stress": "sentimént",
+    "ru": "чувство",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "n",
+      "plural": "sentimente",
+      "definite": "sentimentul"
+    },
+    "example": {
+      "ro": "Am un sentiment ciudat.",
+      "ru": "У меня странное чувство."
+    }
+  },
+  {
+    "id": "LX.B1.7607",
+    "lemma": "distruge",
+    "stress": "distrúge",
+    "ru": "разрушать, уничтожать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "distrug",
+      "el": "distruge",
+      "participle": "distrus"
+    },
+    "example": {
+      "ro": "Furtuna a distrus acoperișul.",
+      "ru": "Буря разрушила крышу."
+    }
+  },
+  {
+    "id": "LX.B1.7608",
+    "lemma": "suferi",
+    "stress": "suferí",
+    "ru": "страдать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "body-health",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "sufăr",
+      "el": "suferă",
+      "participle": "suferit"
+    },
+    "example": {
+      "ro": "Ea suferă din cauza lui.",
+      "ru": "Она страдает из-за него."
+    }
+  },
+  {
+    "id": "LX.B1.7609",
+    "lemma": "lupta",
+    "stress": "luptá",
+    "ru": "бороться",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "lupt",
+      "el": "luptă",
+      "participle": "luptat"
+    },
+    "example": {
+      "ro": "Luptă pentru familia lui.",
+      "ru": "Он борется за свою семью."
+    }
+  },
+  {
+    "id": "LX.B1.7610",
+    "lemma": "convinge",
+    "stress": "convínge",
+    "ru": "убеждать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "III",
+      "eu": "conving",
+      "el": "convinge",
+      "participle": "convins"
+    },
+    "example": {
+      "ro": "M-ai convins!",
+      "ru": "Ты меня убедил!"
+    }
+  },
+  {
+    "id": "LX.B1.7611",
+    "lemma": "despărți",
+    "stress": "despărțí",
+    "ru": "расставаться",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "family",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "despart",
+      "el": "desparte",
+      "participle": "despărțit",
+      "reflexive": "se"
+    },
+    "example": {
+      "ro": "S-au despărțit anul trecut.",
+      "ru": "Они расстались в прошлом году."
+    }
+  },
+  {
+    "id": "LX.B1.7612",
+    "lemma": "obține",
+    "stress": "obțíne",
+    "ru": "получать, добиваться",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "III",
+      "eu": "obțin",
+      "el": "obține",
+      "participle": "obținut"
+    },
+    "example": {
+      "ro": "Am obținut viza.",
+      "ru": "Я получил визу."
+    }
+  },
+  {
+    "id": "LX.B1.7613",
+    "lemma": "rezista",
+    "stress": "rezistá",
+    "ru": "выдерживать; устоять",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "rezist",
+      "el": "rezistă",
+      "participle": "rezistat"
+    },
+    "example": {
+      "ro": "Nu pot rezista la ciocolată.",
+      "ru": "Не могу устоять перед шоколадом."
+    }
+  },
+  {
+    "id": "LX.B1.7614",
+    "lemma": "suporta",
+    "stress": "suportá",
+    "ru": "терпеть, выносить",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "I",
+      "eu": "suport",
+      "el": "suportă",
+      "participle": "suportat"
+    },
+    "example": {
+      "ro": "Nu suport zgomotul.",
+      "ru": "Я не выношу шум."
+    }
+  },
+  {
+    "id": "LX.B1.7615",
+    "lemma": "acoperi",
+    "stress": "acoperí",
+    "ru": "покрывать, накрывать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "home",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "acopăr",
+      "el": "acoperă",
+      "participle": "acoperit"
+    },
+    "example": {
+      "ro": "Zăpada acoperă orașul.",
+      "ru": "Снег покрывает город."
+    }
+  },
+  {
+    "id": "LX.B1.7616",
+    "lemma": "ucide",
+    "stress": "ucíde",
+    "ru": "убивать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "III",
+      "eu": "ucid",
+      "el": "ucide",
+      "participle": "ucis"
+    },
+    "example": {
+      "ro": "În film, cineva ucide un rege.",
+      "ru": "В фильме кто-то убивает короля."
+    }
+  },
+  {
+    "id": "LX.B1.7617",
+    "lemma": "părăsi",
+    "stress": "părăsí",
+    "ru": "покидать, бросать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "părăsesc",
+      "el": "părăsește",
+      "participle": "părăsit"
+    },
+    "example": {
+      "ro": "A părăsit orașul ieri.",
+      "ru": "Он покинул город вчера."
+    }
+  },
+  {
+    "id": "LX.B1.7618",
+    "lemma": "bănui",
+    "stress": "bănuí",
+    "ru": "подозревать; предполагать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "bănuiesc",
+      "el": "bănuiește",
+      "participle": "bănuit"
+    },
+    "example": {
+      "ro": "Bănuiesc că ai dreptate.",
+      "ru": "Полагаю, ты прав."
+    }
+  },
+  {
+    "id": "LX.B1.7619",
+    "lemma": "sincer",
+    "stress": "síncer",
+    "ru": "искренний, честный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "sinceră",
+      "mpl": "sinceri",
+      "fpl": "sincere"
+    },
+    "example": {
+      "ro": "E un om sincer.",
+      "ru": "Он искренний человек."
+    }
+  }
+]

@@ -63,6 +63,8 @@ export type LexEntry = {
    * A card whose word is one of these counts as a form card of the lemma, like the forms in the grammar block.
    */
   cardForms?: string[];
+  /** The existing card holds only another form or sense of the lemma, so this entry adds a card for the plain word. */
+  ownCard?: string;
   /** A linked card may teach a different sense, e.g. a measure vs a road sign. */
   cardSenses?: Record<string, Pick<LexEntry, 'pos' | 'ru' | 'example' | 'note' | 'noun' | 'verb' | 'adj'>>;
 };
@@ -130,7 +132,7 @@ const cardShard = (level: LexLevel) => (level === 'A0' ? 'A1' : level);
 export function cardWord(entry: LexEntry): string {
   if (entry.cardPluralStress && entry.noun?.plural) return entry.noun.plural;
   if (entry.pos !== 'verb') return entry.lemma;
-  const marker = entry.verb?.reflexive === 'se' ? 'a se ' : entry.verb?.reflexive === 'și' ? 'a și ' : 'a ';
+  const marker = entry.verb?.reflexive === 'se' ? 'a se ' : entry.verb?.reflexive === 'și' ? 'a-și ' : 'a ';
   return marker + entry.lemma;
 }
 
@@ -161,7 +163,7 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
 export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim().split(' / ')[0]
   .replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
 
-export const lexiconLookupKey = (word: string) => lexLemmaKey(word.replace(/^a\s+și\s+/iu, ''));
+export const lexiconLookupKey = (word: string) => lexLemmaKey(word.replace(/^a(?:\s+|-)și\s+/iu, ''));
 
 /** Keys of the inflected forms the entry lists (verb eu/el/participle, noun plural/definite, adjective f/mpl/fpl). */
 export function entryFormKeys(entry: LexEntry): string[] {

@@ -86,7 +86,7 @@ function visit(dir) {
   for (const name of fs.readdirSync(dir).sort()) {
     // Practice phrases and dialogue turns are complete tasks, not dictionary
     // definitions. Keep them with their own translations and attribution.
-    if (dir === content && ['dialogues', 'topics.json', 'extra-practice.json', 'workbook', 'workbook-words'].includes(name)) continue;
+    if (dir === content && ['dialogues', 'topics.json', 'word-sets.json', 'extra-practice.json', 'workbook', 'workbook-words'].includes(name)) continue;
     const file=path.join(dir,name);
     if (fs.statSync(file).isDirectory()) {if(name!=='visuals' && name!=='exams')visit(file);continue;}
     if (!name.endsWith('.json') || file===target || name==='romanian-glossary.json') continue;
@@ -97,7 +97,7 @@ function visit(dir) {
 visit(content);
 // Prefer existing translations for common words. Fill missing forms from the
 // additional dictionary batches without borrowing a sentence translation.
-for (const batch of ['A1-05', 'A2-07', 'B1-09']) {
+for (const batch of ['A1-05', 'A1-06', 'A2-07', 'A2-08', 'B1-09', 'B1-10']) {
   const source = 'content/lexicon/' + batch + '.json';
   for (const entry of JSON.parse(fs.readFileSync(source, 'utf8'))) {
     const forms = [entry.lemma, entry.noun?.plural, entry.noun?.definite,

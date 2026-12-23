@@ -21,12 +21,13 @@ export function dueMinutes(items: readonly Pick<ReviewItem, 'due' | 'estSeconds'
   return seconds / 60;
 }
 
-/** Estimate of today's review with the same seconds per card as the queue. */
-export function reviewedMinutes(snapshot: Snapshot, now: number) {
+/** Estimate of today's review with the same seconds per card as the queue. Words in `met` were new, not repeated. */
+export function reviewedMinutes(snapshot: Snapshot, now: number, met: ReadonlySet<string> = new Set()) {
   const day = bucharestDay(now);
   const today = (at: string) => Date.parse(at) <= now && bucharestDay(at) === day;
   let seconds = 0;
-  for (const attempts of Object.values(snapshot.wordAttempts)) {
+  for (const [id, attempts] of Object.entries(snapshot.wordAttempts)) {
+    if (met.has(id)) continue;
     for (const {at, mode} of attempts) if (today(at)) seconds += mode === 'recall' ? 20 : 10;
   }
   for (const attempts of Object.values(snapshot.attempts)) {

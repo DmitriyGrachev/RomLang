@@ -44,6 +44,7 @@ export function navPage(page: string): NavPage {
     case 'legacy-progress':
       return 'progress';
     case 'cards':
+    case 'sets':
       return 'dictionary';
     case 'training':
     case 'legacy-review':

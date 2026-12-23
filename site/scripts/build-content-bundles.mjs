@@ -12,6 +12,7 @@ import d4 from '../content/dialogues/B2.json' with {type: 'json'};
 import dt from '../content/dialogues/topics.json' with {type: 'json'};
 import extraPractice from '../content/extra-practice.json' with {type: 'json'};
 import topics from '../content/topics.json' with {type: 'json'};
+import wordSets from '../content/word-sets.json' with {type: 'json'};
 import editions from '../content/deep/editions.json' with {type: 'json'};
 import A1 from '../content/presentation/A1.json' with {type: 'json'};
 import A2 from '../content/presentation/A2.json' with {type: 'json'};
@@ -38,6 +39,7 @@ import {examPaperMap} from '../lib/course/exams.ts';
 import {romanianGlossary} from '../lib/course/romanian-glossary.ts';
 import {teachingForLesson, teachingForMission} from '../lib/course/support.ts';
 import {buildTextbookIndex, normalizeTextbookSearch} from '../lib/course/textbook.ts';
+import {wordPictures, wordSetCards} from './word-set-cards.mjs';
 import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 import {requiredUnitWritingId} from '../lib/course/writing.ts';
 
@@ -307,6 +309,9 @@ export function buildContentBundles(out) {
   add('dialogues', 'all', [...d0, ...d1, ...d2, ...d3, ...d4, ...dt]);
   add('extra-practice', 'all', extraPractice);
   for (const {id, cards} of topics) add('topics', id, cards);
+  const wordById = new Map(dictionary.map(word => [word.id, word]));
+  for (const set of wordSets) add('sets', set.id, wordSetCards(set, wordById));
+  add('sets', 'pictures', wordPictures(wordSets, wordById));
   add('phrases', 'A0', {words: [...phraseMap.values()], recall: [...phraseRecall.values()]});
   for (const group of endingGroups) add('endings', group, endingCards.filter(card => card.group === group));
 

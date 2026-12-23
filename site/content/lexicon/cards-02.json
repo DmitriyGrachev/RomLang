@@ -937,7 +937,7 @@
     "id": "ACA.B1.07.w11",
     "lemma": "bancă",
     "stress": "báncă",
-    "ru": "скамья; банк",
+    "ru": "банк; скамья",
     "pos": "noun",
     "level": "B1",
     "theme": "shopping-money",
@@ -947,8 +947,8 @@
       "definite": "banca"
     },
     "example": {
-      "ro": "Ne așezăm pe o bancă în parc.",
-      "ru": "Мы садимся на скамейку в парке."
+      "ro": "Banca e închisă azi.",
+      "ru": "Банк сегодня закрыт."
     },
     "note": "Bancă — и «банк», и «скамья» (bancă în parc); мн. ч. bănci одно для обоих значений."
   },

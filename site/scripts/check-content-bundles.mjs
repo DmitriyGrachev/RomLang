@@ -18,6 +18,8 @@ import d4 from '../content/dialogues/B2.json' with {type: 'json'};
 import dt from '../content/dialogues/topics.json' with {type: 'json'};
 import extraPractice from '../content/extra-practice.json' with {type: 'json'};
 import topics from '../content/topics.json' with {type: 'json'};
+import wordSets from '../content/word-sets.json' with {type: 'json'};
+import wordSetIndex from '../lib/course/word-set-index.json' with {type: 'json'};
 import editions from '../content/deep/editions.json' with {type: 'json'};
 import {isOptionalChapter, pathOrder, pathPrerequisites} from '../lib/course/learner-path.ts';
 import {deepSources} from '../lib/course/deep.ts';
@@ -225,6 +227,17 @@ try {
   for (const {id, cards} of topics) {
     assert.ok(cards, id);
     assert.deepStrictEqual(items.get('topics/' + id + '.json'), cards, id);
+  }
+  assert.deepStrictEqual(wordSetIndex, wordSets.map(({id, title, words}) =>
+    ({id, title, words: Object.keys(words)})), 'Update word-set-index.json');
+  const pictures = items.get('sets/pictures.json');
+  for (const {id, words} of wordSets) {
+    const cards = items.get('sets/' + id + '.json');
+    assert.deepStrictEqual(Object.keys(cards), Object.keys(words), id);
+    for (const [word, picture] of Object.entries(words)) {
+      assert.equal(cards[word].picture, picture, word);
+      assert.equal(pictures[word], picture, word);
+    }
   }
   verifyMembership(items, index.fragmentOwners.exerciseBundles);
   verifyPath(items, index);

@@ -37,6 +37,7 @@
     "check:dialogues": "node --experimental-strip-types scripts/validate-dialogues.mjs",
     "check:lesson-words": "node --experimental-strip-types scripts/validate-lesson-words.mjs && node --experimental-strip-types scripts/build-lesson-indexes.mjs --check",
     "check:topics": "node --experimental-strip-types scripts/validate-topics.mjs",
+    "check:word-sets": "node --experimental-strip-types scripts/validate-word-sets.mjs",
     "check:brief": "node --experimental-strip-types scripts/validate-brief.mjs",
     "check:terms": "node --experimental-strip-types scripts/validate-terms.mjs",
     "check:lexicon": "node --experimental-strip-types scripts/validate-lexicon.mjs",

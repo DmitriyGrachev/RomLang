@@ -2,7 +2,7 @@
 // Usage: node --experimental-strip-types scripts/validate-lexicon.mjs [--dir <lexicon dir>]
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {POS_LABEL, POS_PLACEHOLDER, cardHoldsForm, lexiconForms, lexiconSense} from '../lib/course/lexicon.ts';
+import {POS_LABEL, POS_PLACEHOLDER, cardHoldsForm, cardWord, lexiconForms, lexiconSense} from '../lib/course/lexicon.ts';
 import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadDeepChapters, loadLexiconFiles, plain} from './lexicon-shared.mjs';
 
 export const POS = ['noun', 'verb', 'adj', 'adv', 'pron', 'num', 'prep', 'conj', 'interj', 'part', 'expr'];
@@ -30,7 +30,7 @@ const romanianWords = text => text.normalize('NFC').match(/[\p{L}]+/gu) ?? [];
 // A consonant followed by final i can mark palatalization or a full vowel.
 // Keep the exception to known monosyllables, including when a verb shares the spelling.
 const nonSyllabicFinalI = new Set([
-  'azi', 'bani', 'căci', 'cinci', 'deci', 'luni', 'marți', 'mușchi', 'nici',
+  'azi', 'bani', 'căci', 'cinci', 'deci', 'luni', 'marți', 'meci', 'mușchi', 'nici',
   'ochi', 'ori', 'pomi', 'unchi', 'vechi', 'zori',
 ]);
 function vowelGroups(word, pos) {
@@ -262,7 +262,13 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
         if (baseById.has(entry.id)) error('id already exists in the card dictionary');
         const nearCard = basePlain.get(plain(lemmaKey(entry.lemma)));
         if (nearCard && !baseLemmas.has(lemmaKey(entry.lemma))) warn(`lemma «${entry.lemma}» matches card «${nearCard}» once diacritics are ignored`, 'near homograph');
-        if (baseLemmas.has(lemmaKey(entry.lemma))) error(`lemma «${entry.lemma}» already has a card; enrich it by its id instead of adding a new one`);
+        if (entry.ownCard !== undefined) {
+          // The linked card holds only another form or sense («mașina», «a se vedea»), so the plain lemma gets its own card.
+          const linked = baseById.get(entry.ownCard);
+          if (!linked) error(`ownCard ${JSON.stringify(entry.ownCard)} does not exist in the current dictionary`);
+          else if (lemmaKey(enrichments.get(linked.id)?.lemma ?? linked.word) !== lemmaKey(entry.lemma)) error(`ownCard ${linked.id} belongs to another lemma`);
+          else if (linked.word === cardWord(entry)) error(`card ${linked.id} already holds «${linked.word}»`);
+        } else if (baseLemmas.has(lemmaKey(entry.lemma))) error(`lemma «${entry.lemma}» already has a card; enrich it by its id instead of adding a new one`);
       } else {
         const card = baseById.get(entry.id);
         if (!card) error('enrichment id does not exist in the current dictionary');
@@ -279,8 +285,8 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
 
       // Duplicates of lemma + pos inside the lexicon.
       const key = `${lemmaKey(entry.lemma)}|${entry.pos}`;
-      if (seenLemmas.has(key)) error(`duplicate lemma+pos, already used by ${seenLemmas.get(key)}`);
-      else {
+      if (entry.ownCard === undefined && seenLemmas.has(key)) error(`duplicate lemma+pos, already used by ${seenLemmas.get(key)}`);
+      else if (entry.ownCard === undefined) {
         const near = plainLemmas.get(`${plain(lemmaKey(entry.lemma))}|${entry.pos}`);
         if (near) warn(`lemma «${entry.lemma}» matches «${near.lemma}» (${near.id}) once diacritics are ignored; check that they are real homographs`, 'near homograph');
         seenLemmas.set(key, entry.id);

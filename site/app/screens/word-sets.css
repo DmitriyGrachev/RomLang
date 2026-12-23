@@ -1,0 +1,99 @@
+.rl-sets {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 20px 26px;
+  color: var(--rl-ds-ink);
+  font: 400 16px/1.45 var(--rl-ds-ui);
+  overflow-wrap: anywhere;
+}
+.rl-sets h1 { margin: 0; font: 600 clamp(18px, 4vw, 26px)/1.3 var(--rl-ds-display); }
+.rl-sets h2 { margin: 22px 0 8px; font: 600 20px/1.3 var(--rl-ds-ui); }
+.rl-sets h2:focus, .rl-sets-card:focus { outline: none; }
+.rl-sets p { margin: 10px 0 0; }
+.rl-sets small { display: block; font-size: 15px; color: var(--rl-ds-ink-2); }
+.rl-sets [lang="ro"] { font-family: var(--rl-ds-ro); font-weight: 500; }
+.rl-sets .rl-ds-button { white-space: normal; max-width: 100%; }
+.rl-sets progress { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 9px; overflow: hidden; background: var(--rl-ds-line-2); }
+.rl-sets progress::-webkit-progress-bar { background: var(--rl-ds-line-2); }
+.rl-sets progress::-webkit-progress-value { background: var(--rl-ds-green); }
+.rl-sets progress::-moz-progress-bar { background: var(--rl-ds-green); }
+
+.rl-sets-next, .rl-sets details, .rl-sets-card, .rl-sets-words {
+  background: var(--rl-ds-surface);
+  border-radius: 22px;
+  box-shadow: var(--rl-ds-shadow);
+}
+.rl-sets-next { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 20px; padding: 18px 20px; }
+.rl-sets-next > div { flex: 1 1 200px; display: grid; gap: 8px; }
+.rl-sets details { margin-top: 14px; padding: 4px 20px; }
+.rl-sets summary { padding: 14px 0; color: var(--rl-ds-ink); font-weight: 600; cursor: pointer; }
+.rl-sets summary small { display: inline; margin-left: 12px; font-weight: 400; }
+.rl-sets ul { list-style: none; margin: 0; padding: 0; }
+.rl-sets details li { border-top: 1px solid var(--rl-ds-line); }
+.rl-sets details a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; color: inherit; text-decoration: none; }
+.rl-sets details a:hover span { text-decoration: underline; }
+.rl-sets details a small { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rl-sets details [data-done="true"] small { color: var(--rl-ds-green-text); }
+
+.rl-sets-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--rl-ds-ink-2); font-size: 14px; white-space: nowrap; }
+.rl-sets-top progress { flex: 1; min-width: 40px; }
+.rl-sets-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 380px;
+  box-sizing: border-box;
+  margin-top: 18px;
+  padding: 24px 22px;
+  border: 2px solid transparent;
+  text-align: center;
+  touch-action: pan-y;
+}
+.rl-sets-card { cursor: pointer; }
+.rl-sets-card[data-open="true"] { cursor: grab; }
+.rl-sets-card[data-side="known"] { border-color: var(--rl-ds-green); }
+.rl-sets-card[data-side="again"] { border-color: var(--rl-ds-amber); }
+.rl-sets-card strong { font-size: 21px; font-weight: 600; }
+.rl-sets-picture {
+  display: grid;
+  place-items: center;
+  min-width: 132px;
+  height: 116px;
+  padding: 0 18px;
+  border-radius: 26px;
+  background: var(--rl-ds-yellow-soft);
+  font-size: 64px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rl-sets-picture, .rl-sets-icon, .rl-word-picture { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+.rl-sets-word { display: flex; align-items: center; gap: 14px; }
+.rl-sets-word [lang="ro"] { font-size: clamp(32px, 8vw, 46px); line-height: 1.15; }
+.rl-sets .rl-sets-play { flex: 0 0 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--rl-ds-blue-soft); }
+.rl-sets-example { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--rl-ds-line); text-align: left; }
+.rl-sets-example p { margin: 0; }
+.rl-sets-example [lang="ro"] { font-size: 21px; }
+.rl-sets-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
+.rl-sets-actions .rl-ds-button { min-height: 48px; }
+.rl-sets-words { margin: 18px 0 0; padding: 6px 20px; }
+.rl-sets .rl-sets-words { padding: 6px 20px; }
+.rl-sets-words li { display: flex; align-items: center; gap: 16px; padding: 10px 0; }
+.rl-sets-words li + li { border-top: 1px solid var(--rl-ds-line); }
+.rl-sets-words li > :nth-child(2) { flex: 1; }
+.rl-sets-words [lang="ro"] { font-size: 20px; }
+.rl-sets-icon { width: 58px; font-size: 26px; text-align: center; white-space: nowrap; }
+
+/* The picture beside a word in review and in the dictionary. */
+.rl-word-picture { font-size: 44px; line-height: 1.2; white-space: nowrap; }
+
+.rl-sets kbd { margin-left: 8px; font: 500 13px/1.5 var(--rl-ds-ui); opacity: .75; }
+@media (hover: none) { .rl-sets kbd { display: none; } }
+@media (max-width: 480px) {
+  .rl-sets { padding-inline: 14px; }
+  .rl-sets-card { min-height: 340px; padding-inline: 14px; }
+  .rl-sets-actions .rl-ds-button { flex: 1 1 130px; }
+}

@@ -11,6 +11,18 @@
     {
       "batch": "B1-09",
       "file": "content/lexicon/B1-09.json"
+    },
+    {
+      "batch": "A1-06",
+      "file": "content/lexicon/A1-06.json"
+    },
+    {
+      "batch": "A2-08",
+      "file": "content/lexicon/A2-08.json"
+    },
+    {
+      "batch": "B1-10",
+      "file": "content/lexicon/B1-10.json"
     }
   ],
   "lemmas": [
@@ -538,6 +550,1006 @@
       "id": "LX.B1.7513",
       "lemma": "natural",
       "batch": "B1-09"
+    },
+    {
+      "id": "LX.A1.7201",
+      "lemma": "viață",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7202",
+      "lemma": "lume",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7203",
+      "lemma": "treabă",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7204",
+      "lemma": "foc",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7205",
+      "lemma": "vis",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7206",
+      "lemma": "glumă",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7207",
+      "lemma": "chestie",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7208",
+      "lemma": "restaurant",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7209",
+      "lemma": "pizza",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7210",
+      "lemma": "animal",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7211",
+      "lemma": "televizor",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7212",
+      "lemma": "bancomat",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7213",
+      "lemma": "băutură",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7214",
+      "lemma": "prăjitură",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7215",
+      "lemma": "ceașcă",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7216",
+      "lemma": "jucărie",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7217",
+      "lemma": "ochelari",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7218",
+      "lemma": "meci",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7219",
+      "lemma": "concert",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7220",
+      "lemma": "pădure",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7221",
+      "lemma": "biserică",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7222",
+      "lemma": "salariu",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7223",
+      "lemma": "ambulanță",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7224",
+      "lemma": "mic dejun",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7225",
+      "lemma": "boală",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7226",
+      "lemma": "pastilă",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7227",
+      "lemma": "țigară",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7228",
+      "lemma": "serios",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7229",
+      "lemma": "interesant",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7230",
+      "lemma": "special",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7231",
+      "lemma": "minunat",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7232",
+      "lemma": "bolnav",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7233",
+      "lemma": "prost",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7234",
+      "lemma": "ocupat",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7235",
+      "lemma": "drag",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7236",
+      "lemma": "ciudat",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7237",
+      "lemma": "periculos",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7238",
+      "lemma": "imposibil",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7239",
+      "lemma": "delicios",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7240",
+      "lemma": "nebun",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7241",
+      "lemma": "plictisitor",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7242",
+      "lemma": "amuzant",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7243",
+      "lemma": "stricat",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7244",
+      "lemma": "inteligent",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7245",
+      "lemma": "complicat",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7246",
+      "lemma": "fierbinte",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7247",
+      "lemma": "pregătit",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7248",
+      "lemma": "haide",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7249",
+      "lemma": "uite",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7250",
+      "lemma": "doamne",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7251",
+      "lemma": "deloc",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7252",
+      "lemma": "poate",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7253",
+      "lemma": "bineînțeles",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7254",
+      "lemma": "câteva",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7255",
+      "lemma": "altceva",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7256",
+      "lemma": "parcă",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7257",
+      "lemma": "apropo",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7258",
+      "lemma": "cam",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7259",
+      "lemma": "cumva",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7260",
+      "lemma": "munci",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7261",
+      "lemma": "a se uita la",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7262",
+      "lemma": "naște",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7263",
+      "lemma": "glumi",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7264",
+      "lemma": "vedea",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7265",
+      "lemma": "închide",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7266",
+      "lemma": "mașină",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7267",
+      "lemma": "întrebare",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7268",
+      "lemma": "nuntă",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7269",
+      "lemma": "văr",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A1.7270",
+      "lemma": "curs",
+      "batch": "A1-06"
+    },
+    {
+      "id": "LX.A2.7501",
+      "lemma": "abia",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7502",
+      "lemma": "astfel",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7503",
+      "lemma": "într-adevăr",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7504",
+      "lemma": "degeaba",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7505",
+      "lemma": "scoate",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7506",
+      "lemma": "muri",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7507",
+      "lemma": "mișca",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7508",
+      "lemma": "minți",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7509",
+      "lemma": "scăpa",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7510",
+      "lemma": "rezolva",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7511",
+      "lemma": "deveni",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7512",
+      "lemma": "ascunde",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7513",
+      "lemma": "distra",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7514",
+      "lemma": "relaxa",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7515",
+      "lemma": "plictisi",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7516",
+      "lemma": "descurca",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7517",
+      "lemma": "săruta",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7518",
+      "lemma": "imagina",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7519",
+      "lemma": "zbura",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7520",
+      "lemma": "strica",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7521",
+      "lemma": "căsători",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7522",
+      "lemma": "petrece",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7523",
+      "lemma": "mirosi",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7524",
+      "lemma": "striga",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7525",
+      "lemma": "aranja",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7526",
+      "lemma": "semăna",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7527",
+      "lemma": "ghici",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7528",
+      "lemma": "păsa",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7529",
+      "lemma": "șansă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7530",
+      "lemma": "accident",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7531",
+      "lemma": "secret",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7532",
+      "lemma": "pericol",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7533",
+      "lemma": "rege",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7534",
+      "lemma": "prostie",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7535",
+      "lemma": "bar",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7536",
+      "lemma": "club",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7537",
+      "lemma": "suflet",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7538",
+      "lemma": "moarte",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7539",
+      "lemma": "dragoste",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7540",
+      "lemma": "formă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7541",
+      "lemma": "minte",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7542",
+      "lemma": "gând",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7543",
+      "lemma": "putere",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7544",
+      "lemma": "zbor",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7545",
+      "lemma": "pământ",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7546",
+      "lemma": "insulă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7547",
+      "lemma": "miros",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7548",
+      "lemma": "artă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7549",
+      "lemma": "operație",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7550",
+      "lemma": "pace",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7551",
+      "lemma": "planetă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7552",
+      "lemma": "minciună",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7553",
+      "lemma": "sărut",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7554",
+      "lemma": "speranță",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7555",
+      "lemma": "piatră",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7556",
+      "lemma": "porc",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7557",
+      "lemma": "fum",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7558",
+      "lemma": "ocean",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7559",
+      "lemma": "lacrimă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7560",
+      "lemma": "umbră",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7561",
+      "lemma": "desert",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7562",
+      "lemma": "plăcintă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7563",
+      "lemma": "bomboană",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7564",
+      "lemma": "grătar",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7565",
+      "lemma": "aripă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7566",
+      "lemma": "piscină",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7567",
+      "lemma": "concurs",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7568",
+      "lemma": "emoție",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7569",
+      "lemma": "dușman",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7570",
+      "lemma": "armată",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7571",
+      "lemma": "soldat",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7572",
+      "lemma": "armă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7573",
+      "lemma": "mizerie",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7574",
+      "lemma": "fericire",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7575",
+      "lemma": "cerc",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7576",
+      "lemma": "turn",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7577",
+      "lemma": "castel",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7578",
+      "lemma": "artist",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7579",
+      "lemma": "scriitor",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7580",
+      "lemma": "preot",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7581",
+      "lemma": "direcție",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7582",
+      "lemma": "modă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7583",
+      "lemma": "curățenie",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7584",
+      "lemma": "chef",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7585",
+      "lemma": "ghinion",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7586",
+      "lemma": "aventură",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7587",
+      "lemma": "eșarfă",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7588",
+      "lemma": "mort",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7589",
+      "lemma": "grozav",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7590",
+      "lemma": "incredibil",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7591",
+      "lemma": "groaznic",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7592",
+      "lemma": "excelent",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7593",
+      "lemma": "mândru",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7594",
+      "lemma": "distractiv",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7595",
+      "lemma": "plăcut",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7596",
+      "lemma": "gelos",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7597",
+      "lemma": "fantastic",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7598",
+      "lemma": "extraordinar",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7599",
+      "lemma": "obișnuit",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7600",
+      "lemma": "politicos",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7601",
+      "lemma": "grav",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7602",
+      "lemma": "curajos",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7603",
+      "lemma": "treaz",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7604",
+      "lemma": "sărac",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7605",
+      "lemma": "întreg",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7606",
+      "lemma": "uriaș",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7607",
+      "lemma": "simpatic",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7608",
+      "lemma": "enervant",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7609",
+      "lemma": "dori",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7610",
+      "lemma": "aprinde",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.A2.7611",
+      "lemma": "bec",
+      "batch": "A2-08"
+    },
+    {
+      "id": "LX.B1.7601",
+      "lemma": "evident",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7602",
+      "lemma": "real",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7603",
+      "lemma": "privire",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7604",
+      "lemma": "libertate",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7605",
+      "lemma": "realitate",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7606",
+      "lemma": "sentiment",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7607",
+      "lemma": "distruge",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7608",
+      "lemma": "suferi",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7609",
+      "lemma": "lupta",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7610",
+      "lemma": "convinge",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7611",
+      "lemma": "despărți",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7612",
+      "lemma": "obține",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7613",
+      "lemma": "rezista",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7614",
+      "lemma": "suporta",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7615",
+      "lemma": "acoperi",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7616",
+      "lemma": "ucide",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7617",
+      "lemma": "părăsi",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7618",
+      "lemma": "bănui",
+      "batch": "B1-10"
+    },
+    {
+      "id": "LX.B1.7619",
+      "lemma": "sincer",
+      "batch": "B1-10"
     }
   ]
 }

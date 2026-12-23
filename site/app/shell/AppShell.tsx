@@ -143,7 +143,7 @@ export function AppShell({
             </div>
           )}
           {/* Screens outside the design system keep their own styles; the solid surface keeps them readable on the sky. */}
-          {modalLesson || ['talk', 'topic', 'extra', 'workbook', 'check', 'deep-practice'].includes(page) ? children : (
+          {modalLesson || ['talk', 'topic', 'sets', 'extra', 'workbook', 'check', 'deep-practice'].includes(page) ? children : (
             <div className={themed ? 'rl-themed-surface' : 'rl-legacy-surface'}>{children}</div>
           )}
         </main>

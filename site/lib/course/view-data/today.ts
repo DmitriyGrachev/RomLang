@@ -3,6 +3,7 @@ import { dialogueCompleted } from '../dialogues.ts';
 import { lessonCompletions, lessonWordIds } from '../lesson-words.ts';
 import { activeMinutes, routeLessonIds } from '../speaking-route.ts';
 import { topicAfter, topicDone } from '../topics.ts';
+import { nextWordSet, wordSetFinishedToday, wordSetRound, wordsMetToday } from '../word-sets.ts';
 import { russianCount } from '../curriculum.ts';
 import { dayBudget, dueMinutes, fitsDay, reviewBudgetMinutes, reviewedMinutes, shortestRound } from '../day-plan.ts';
 import { bucharestDay, dailyMinuteTarget, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
@@ -415,7 +416,7 @@ type SpeakingStep = {
   title: string;
   description: string;
   action: string;
-  page: 'review' | 'learn' | 'talk' | 'topic' | 'session' | 'course';
+  page: 'review' | 'learn' | 'talk' | 'topic' | 'sets' | 'session' | 'course';
   id?: string;
   minutes: number;
   done?: boolean;
@@ -470,7 +471,8 @@ export function speakingPlan(
   const waiting = (review?.dueItems ?? []).filter(i => Date.parse(i.due) <= +now);
   const wordIds = [...new Set(waiting.filter(i => i.kind === 'word').map(i => i.refId))];
   const date = bucharestDay(now);
-  const reviewed = Object.entries(snapshot.wordAttempts).filter(([, list]) =>
+  const met = wordsMetToday(snapshot, +now, completed);
+  const reviewed = Object.entries(snapshot.wordAttempts).filter(([id, list]) => !met.has(id) &&
     list.some(a => Date.parse(a.at) <= +now && bucharestDay(a.at) === date)).map(([id]) => id);
   const target = dailyMinuteTarget(snapshot.preferences);
   const elapsed = activeMinutes(snapshot, +now);
@@ -480,10 +482,10 @@ export function speakingPlan(
     item.exercises.filter(e => e.mode === 'practice' && !isRetiredExercise(e.id));
   const lessonMinutes = (item: Parameters<typeof practiceOf>[0]) => Math.ceil(practiceOf(item).length / 2) + 1;
   const finishedToday = chapters.filter(c => finished(c.id) && bucharestDay(completed.get(c.id)!) === date);
-  const reviewedToday = reviewedMinutes(snapshot, +now);
+  const reviewedToday = reviewedMinutes(snapshot, +now, met);
   const budget = dayBudget({
     // The timer skips long pauses, for example reading. Finished work still uses up the day.
-    target, elapsed: Math.max(elapsed, finishedToday.reduce((sum, c) => sum + lessonMinutes(c), reviewedToday)),
+    target, elapsed: Math.max(elapsed, finishedToday.reduce((sum, c) => sum + lessonMinutes(c), reviewedMinutes(snapshot, +now))),
     due: dueMinutes(waiting, +now), reviewed: reviewedToday, lessonDone: !unfinished && finishedToday.length > 0,
   });
   const planned = () => steps.reduce((sum, step) => sum + (step.done ? 0 : step.minutes), 0);
@@ -512,6 +514,19 @@ export function speakingPlan(
     title: index.deep.find(d => d.id === item.id)?.title ?? 'Урок румынского',
   });
   const topicMinutes = (item: NonNullable<typeof topic>) => Math.min(10, Math.max(3, item.words.length));
+  // One set a day: with the words of a lesson this is already about twenty new words.
+  const setSkip = 'WS.' + date;
+  const finishedSet = wordSetFinishedToday(snapshot, +now, met);
+  const wordSet = finishedSet ?? (recent.length && !skipped.has(setSkip) ? nextWordSet(snapshot) : undefined);
+  const addWordSet = () => {
+    if (!wordSet) return;
+    const minutes = Math.ceil(wordSetRound(snapshot, wordSet).length / 4);
+    if (!finishedSet && !fitsDay(planned(), minutes, budget.left)) return;
+    steps.push({
+      page: 'sets', id: wordSet.id, title: 'Слова «' + wordSet.title + '»', label: 'Слова в картинках',
+      description: 'Самые частые слова с картинкой и примером.', action: 'Учить слова', minutes, done: !!finishedSet,
+    });
+  };
   if (chapter) {
     const lesson = currentTopic?.id ?? chapter.id;
     const block: SpeakingStep[] = [];
@@ -562,9 +577,12 @@ export function speakingPlan(
         }
       }
       // A few cards left for tomorrow do not leave the rest of the day empty.
-      if (waitingMinutes < shortestRound) steps.push(...moreLessons(lesson));
+      if (waitingMinutes < shortestRound) {
+        addWordSet();
+        steps.push(...moreLessons(lesson));
+      }
     }
-  }
+  } else addWordSet();
 
   function moreLessons(current: string): SpeakingStep[] {
     const list: SpeakingStep[] = [];
@@ -607,11 +625,13 @@ export function speakingPlan(
     page: 'course', title: 'Все уроки пройдены', label: 'Путь', minutes: 0,
     description: 'Выбери урок, чтобы ещё раз потренироваться.', action: 'Выбрать урок',
   });
+  const setIsNext = steps.find(step => !step.done)?.page === 'sets';
   const practiceIds = [...new Set([...recent, ...(chapter ? [chapter.id] : [])])];
   const examples = practiceIds.flatMap(id => byId.get(id)?.examples ?? []);
   return {
-    steps, route, nextId, skipId: pendingTalk ? last : currentTopic?.id,
-    showTopicAfterSkip: !!pendingTalk && !!upcoming,
+    steps, route, nextId,
+    skipId: setIsNext ? setSkip : pendingTalk ? last : currentTopic?.id,
+    showTopicAfterSkip: !setIsNext && !!pendingTalk && !!upcoming,
     minutes: target, elapsed,
     examples, wordIds: [...new Set([...wordIds, ...recent.slice(0, 3).flatMap(lessonWordIds)])], vocabularyId: practiceIds.at(0),
   };

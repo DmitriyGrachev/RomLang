@@ -52,6 +52,16 @@ export function useLessonSound(stepId?: string) {
     });
   }, [stop]);
 
+  /** Reads a card that has just appeared. It stays silent when the lesson sound is off. */
+  const say = useCallback((text: string) => {
+    if (!soundEnabled() || !text.trim()) return;
+    stop();
+    cancel.current = playCourseAudio({
+      cues: [{text}], browserOnly: true, automatic: true, rate: 1,
+      onFallback: setMessage,
+    });
+  }, [stop]);
+
   const feedback = useCallback((correct: boolean, text?: string) => {
     if (!soundEnabled()) return;
     stop();
@@ -63,7 +73,7 @@ export function useLessonSound(stepId?: string) {
     });
   }, [stop]);
 
-  return {enabled, toggle, play, stop, feedback, message};
+  return {enabled, toggle, play, say, stop, feedback, message};
 }
 
 export function hasLessonAudio(item: DeepExercise) {

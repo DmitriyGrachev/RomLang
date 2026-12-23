@@ -23,6 +23,7 @@ import { Panel } from '../ds/Panel.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
 import LexiconUsage from '../components/LexiconUsage.tsx';
 import { SayButton } from '../ds/SayButton.tsx';
+import { WordPicture } from './word-picture.tsx';
 import './dictionary.css';
 
 const pageSize = 100;
@@ -134,7 +135,10 @@ export function DictionaryPage({ learning, navigate, initialId }: Props) {
   return <section className="rl-ds rl-dictionary" aria-labelledby="dictionary-heading">
     <header className="rl-dictionary-header">
       <h1 id="dictionary-heading">Словарь</h1>
-      <Button onClick={() => navigate('cards')}>Свои карточки и импорт</Button>
+      <div className="rl-dictionary-options">
+        <Button variant="primary" onClick={() => navigate('sets')}>Слова в картинках</Button>
+        <Button onClick={() => navigate('cards')}>Свои карточки и импорт</Button>
+      </div>
     </header>
     <div className="rl-dictionary-controls">
       <input className="rl-ds-input" aria-label="Поиск в словаре" type="search" value={query}
@@ -241,6 +245,7 @@ function WordDetail({ word, learning, navigate, first, chapterId, retryChapter }
   const recent = snapshot.wordAttempts[word.id]?.slice(-5).reverse();
   const inflected = word.lexLemma && lexiconLookupKey(word.word) !== lexiconLookupKey(word.lexLemma);
   return <div className="rl-dictionary-detail">
+    <WordPicture id={word.id} />
     <div className="rl-dictionary-word">
       {(!word.lexGrammar || inflected) && word.stress && <RomanianText>{word.stress}</RomanianText>}
       <SayButton text={word.word} label={`Послушать: ${word.word}`} />

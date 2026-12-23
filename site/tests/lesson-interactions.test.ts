@@ -3023,7 +3023,7 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
   assert.deepEqual(new Set(stage11Glossary.map(entry => entry.word)), stage11Words);
   // Both sources add matches even in older chapters. Reconstruct the old
   // vocabulary for this snapshot only, then exercise the full index below.
-  const addedBatches = new Set(['A1-05', 'A2-07', 'B1-09'].map(id => 'content/lexicon/' + id + '.json'));
+  const addedBatches = new Set(['A1-05', 'A1-06', 'A2-07', 'A2-08', 'B1-09', 'B1-10'].map(id => 'content/lexicon/' + id + '.json'));
   const previous = createGlossaryMatcher(stage11Glossary, {
     words: languageIndex.words.filter(entry => !addedBatches.has(entry.source)),
     phrases: languageIndex.phrases.filter(entry => !addedBatches.has(entry.source) &&

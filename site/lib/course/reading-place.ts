@@ -43,7 +43,8 @@ export function planSkips(scope: string | null, local: ReadingStore | null, sess
   for (const storage of [local, session]) {
     try {
       for (const id of storage?.getItem(skipKey(scope))?.split(',') ?? []) {
-        if (chapterPattern.test(id) || /^T\.[A-Z0-9_]+$/.test(id)) skipped.add(id);
+        if (chapterPattern.test(id) || /^T\.[A-Z0-9_]+$/.test(id)
+          || /^WS\.\d{4}-\d{2}-\d{2}$/.test(id)) skipped.add(id);
       }
     } catch { /* The other store may still work. */ }
   }
@@ -52,6 +53,8 @@ export function planSkips(scope: string | null, local: ReadingStore | null, sess
 
 export function skipPlanStep(scope: string | null, id: string, local: ReadingStore | null, session = readingStorage()) {
   const skipped = planSkips(scope, local, session);
+  // A word set is put off for one day only, so earlier days are no longer needed.
+  if (id.startsWith('WS.')) for (const old of skipped) if (old.startsWith('WS.')) skipped.delete(old);
   skipped.add(id);
   for (const storage of [local, session]) {
     if (!storage) continue;

@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "LX.A1.7201",
+    "lemma": "viață",
+    "stress": "viáță",
+    "ru": "жизнь",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "vieți",
+      "definite": "viața"
+    },
+    "example": {
+      "ro": "Îmi place viața în oraș.",
+      "ru": "Мне нравится жизнь в городе."
+    }
+  },
+  {
+    "id": "LX.A1.7202",
+    "lemma": "lume",
+    "stress": "lúme",
+    "ru": "мир; люди, народ",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "lumi",
+      "definite": "lumea"
+    },
+    "example": {
+      "ro": "E multă lume în parc.",
+      "ru": "В парке много людей."
+    }
+  },
+  {
+    "id": "LX.A1.7203",
+    "lemma": "treabă",
+    "stress": "tréabă",
+    "ru": "дело; работа",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "treburi",
+      "definite": "treaba"
+    },
+    "example": {
+      "ro": "Am treabă acum.",
+      "ru": "У меня сейчас дела."
+    }
+  },
+  {
+    "id": "LX.A1.7204",
+    "lemma": "foc",
+    "stress": "foc",
+    "ru": "огонь; костёр",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "focuri",
+      "definite": "focul"
+    },
+    "example": {
+      "ro": "Stăm lângă foc.",
+      "ru": "Мы сидим у костра."
+    }
+  },
+  {
+    "id": "LX.A1.7205",
+    "lemma": "vis",
+    "stress": "vis",
+    "ru": "сон (то, что снится); мечта",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "vise",
+      "definite": "visul"
+    },
+    "example": {
+      "ro": "Am avut un vis frumos.",
+      "ru": "Мне приснился красивый сон."
+    }
+  },
+  {
+    "id": "LX.A1.7206",
+    "lemma": "glumă",
+    "stress": "glúmă",
+    "ru": "шутка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "glume",
+      "definite": "gluma"
+    },
+    "example": {
+      "ro": "E doar o glumă.",
+      "ru": "Это просто шутка."
+    }
+  },
+  {
+    "id": "LX.A1.7207",
+    "lemma": "chestie",
+    "stress": "chéstie",
+    "ru": "штука, вещь (разг.)",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "chestii",
+      "definite": "chestia"
+    },
+    "example": {
+      "ro": "Ce e chestia asta?",
+      "ru": "Что это за штука?"
+    }
+  },
+  {
+    "id": "LX.A1.7208",
+    "lemma": "restaurant",
+    "stress": "restauránt",
+    "ru": "ресторан",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "restaurante",
+      "definite": "restaurantul"
+    },
+    "example": {
+      "ro": "Mâncăm la restaurant diseară.",
+      "ru": "Сегодня вечером мы едим в ресторане."
+    }
+  },
+  {
+    "id": "LX.A1.7209",
+    "lemma": "pizza",
+    "stress": "pízza",
+    "ru": "пицца",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "pizze",
+      "definite": "pizza"
+    },
+    "example": {
+      "ro": "Vreau o pizza cu brânză.",
+      "ru": "Я хочу пиццу с сыром."
+    }
+  },
+  {
+    "id": "LX.A1.7210",
+    "lemma": "animal",
+    "stress": "animál",
+    "ru": "животное",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "animale",
+      "definite": "animalul"
+    },
+    "example": {
+      "ro": "Ai un animal acasă?",
+      "ru": "У тебя дома есть животное?"
+    }
+  },
+  {
+    "id": "LX.A1.7211",
+    "lemma": "televizor",
+    "stress": "televizór",
+    "ru": "телевизор",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "televizoare",
+      "definite": "televizorul"
+    },
+    "example": {
+      "ro": "Televizorul este în cameră.",
+      "ru": "Телевизор в комнате."
+    }
+  },
+  {
+    "id": "LX.A1.7212",
+    "lemma": "bancomat",
+    "stress": "bancomát",
+    "ru": "банкомат",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "bancomate",
+      "definite": "bancomatul"
+    },
+    "example": {
+      "ro": "Unde este un bancomat?",
+      "ru": "Где здесь банкомат?"
+    }
+  },
+  {
+    "id": "LX.A1.7213",
+    "lemma": "băutură",
+    "stress": "băutúră",
+    "ru": "напиток",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "băuturi",
+      "definite": "băutura"
+    },
+    "example": {
+      "ro": "Ce băutură vrei?",
+      "ru": "Какой напиток ты хочешь?"
+    }
+  },
+  {
+    "id": "LX.A1.7214",
+    "lemma": "prăjitură",
+    "stress": "prăjitúră",
+    "ru": "пирожное; кусок торта",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "prăjituri",
+      "definite": "prăjitura"
+    },
+    "example": {
+      "ro": "Prăjitura asta e foarte bună.",
+      "ru": "Это пирожное очень вкусное."
+    }
+  },
+  {
+    "id": "LX.A1.7215",
+    "lemma": "ceașcă",
+    "stress": "céașcă",
+    "ru": "чашка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "cești",
+      "definite": "ceașca"
+    },
+    "example": {
+      "ro": "Vreau o ceașcă de ceai.",
+      "ru": "Я хочу чашку чая."
+    }
+  },
+  {
+    "id": "LX.A1.7216",
+    "lemma": "jucărie",
+    "stress": "jucăríe",
+    "ru": "игрушка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "jucării",
+      "definite": "jucăria"
+    },
+    "example": {
+      "ro": "Copilul are multe jucării.",
+      "ru": "У ребёнка много игрушек."
+    }
+  },
+  {
+    "id": "LX.A1.7217",
+    "lemma": "ochelari",
+    "stress": "ochelári",
+    "ru": "очки",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "m",
+      "plural": "ochelari",
+      "definite": "ochelarii"
+    },
+    "example": {
+      "ro": "Nu-mi găsesc ochelarii.",
+      "ru": "Я не могу найти свои очки."
+    },
+    "note": "Только мн. ч.: ochelari de soare — солнечные очки."
+  },
+  {
+    "id": "LX.A1.7218",
+    "lemma": "meci",
+    "stress": "meci",
+    "ru": "матч",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "meciuri",
+      "definite": "meciul"
+    },
+    "example": {
+      "ro": "Diseară este un meci de fotbal.",
+      "ru": "Сегодня вечером футбольный матч."
+    }
+  },
+  {
+    "id": "LX.A1.7219",
+    "lemma": "concert",
+    "stress": "concért",
+    "ru": "концерт",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "concerte",
+      "definite": "concertul"
+    },
+    "example": {
+      "ro": "Sâmbătă mergem la un concert.",
+      "ru": "В субботу мы идём на концерт."
+    }
+  },
+  {
+    "id": "LX.A1.7220",
+    "lemma": "pădure",
+    "stress": "pădúre",
+    "ru": "лес",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "păduri",
+      "definite": "pădurea"
+    },
+    "example": {
+      "ro": "Ne plimbăm prin pădure.",
+      "ru": "Мы гуляем по лесу."
+    }
+  },
+  {
+    "id": "LX.A1.7221",
+    "lemma": "biserică",
+    "stress": "bisérică",
+    "ru": "церковь",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "biserici",
+      "definite": "biserica"
+    },
+    "example": {
+      "ro": "Biserica este lângă piață.",
+      "ru": "Церковь находится рядом с площадью."
+    }
+  },
+  {
+    "id": "LX.A1.7222",
+    "lemma": "salariu",
+    "stress": "saláriu",
+    "ru": "зарплата",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "salarii",
+      "definite": "salariul"
+    },
+    "example": {
+      "ro": "Primesc salariul vineri.",
+      "ru": "Я получаю зарплату в пятницу."
+    }
+  },
+  {
+    "id": "LX.A1.7223",
+    "lemma": "ambulanță",
+    "stress": "ambulánță",
+    "ru": "скорая помощь (машина)",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "ambulanțe",
+      "definite": "ambulanța"
+    },
+    "example": {
+      "ro": "Chemați o ambulanță, vă rog!",
+      "ru": "Вызовите скорую, пожалуйста!"
+    },
+    "note": "Единый номер экстренной помощи в Румынии — 112."
+  },
+  {
+    "id": "LX.A1.7224",
+    "lemma": "mic dejun",
+    "stress": "mic dejún",
+    "ru": "завтрак",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "uncountable": true,
+      "definite": "micul dejun"
+    },
+    "example": {
+      "ro": "Ce mănânci la mic dejun?",
+      "ru": "Что ты ешь на завтрак?"
+    }
+  },
+  {
+    "id": "LX.A1.7225",
+    "lemma": "boală",
+    "stress": "bóală",
+    "ru": "болезнь",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "boli",
+      "definite": "boala"
+    },
+    "example": {
+      "ro": "Este o boală ușoară.",
+      "ru": "Это лёгкая болезнь."
+    }
+  },
+  {
+    "id": "LX.A1.7226",
+    "lemma": "pastilă",
+    "stress": "pastílă",
+    "ru": "таблетка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "pastile",
+      "definite": "pastila"
+    },
+    "example": {
+      "ro": "Ia o pastilă după masă.",
+      "ru": "Прими таблетку после еды."
+    }
+  },
+  {
+    "id": "LX.A1.7227",
+    "lemma": "țigară",
+    "stress": "țigáră",
+    "ru": "сигарета",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "țigări",
+      "definite": "țigara"
+    },
+    "example": {
+      "ro": "Fumează o țigară afară.",
+      "ru": "Он курит сигарету на улице."
+    }
+  },
+  {
+    "id": "LX.A1.7228",
+    "lemma": "serios",
+    "stress": "seriós",
+    "ru": "серьёзный; серьёзно",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "serioasă",
+      "mpl": "serioși",
+      "fpl": "serioase"
+    },
+    "example": {
+      "ro": "Vorbești serios?",
+      "ru": "Ты серьёзно?"
+    }
+  },
+  {
+    "id": "LX.A1.7229",
+    "lemma": "interesant",
+    "stress": "interesánt",
+    "ru": "интересный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "interesantă",
+      "mpl": "interesanți",
+      "fpl": "interesante"
+    },
+    "example": {
+      "ro": "Filmul este foarte interesant.",
+      "ru": "Фильм очень интересный."
+    }
+  },
+  {
+    "id": "LX.A1.7230",
+    "lemma": "special",
+    "stress": "speciál",
+    "ru": "особенный; специальный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "abstract",
+    "adj": {
+      "f": "specială",
+      "mpl": "speciali",
+      "fpl": "speciale"
+    },
+    "example": {
+      "ro": "Azi este o zi specială.",
+      "ru": "Сегодня особенный день."
+    }
+  },
+  {
+    "id": "LX.A1.7231",
+    "lemma": "minunat",
+    "stress": "minunát",
+    "ru": "чудесный, замечательный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "minunată",
+      "mpl": "minunați",
+      "fpl": "minunate"
+    },
+    "example": {
+      "ro": "E o zi minunată!",
+      "ru": "Чудесный день!"
+    }
+  },
+  {
+    "id": "LX.A1.7232",
+    "lemma": "bolnav",
+    "stress": "bolnáv",
+    "ru": "больной",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "body-health",
+    "adj": {
+      "f": "bolnavă",
+      "mpl": "bolnavi",
+      "fpl": "bolnave"
+    },
+    "example": {
+      "ro": "Sunt bolnav și stau acasă.",
+      "ru": "Я болею и сижу дома."
+    }
+  },
+  {
+    "id": "LX.A1.7233",
+    "lemma": "prost",
+    "stress": "prost",
+    "ru": "плохой; глупый",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "proastă",
+      "mpl": "proști",
+      "fpl": "proaste"
+    },
+    "example": {
+      "ro": "Vremea este proastă azi.",
+      "ru": "Погода сегодня плохая."
+    },
+    "note": "О человеке это «глупый», звучит грубо."
+  },
+  {
+    "id": "LX.A1.7234",
+    "lemma": "ocupat",
+    "stress": "ocupát",
+    "ru": "занятой; занято",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "work",
+    "adj": {
+      "f": "ocupată",
+      "mpl": "ocupați",
+      "fpl": "ocupate"
+    },
+    "example": {
+      "ro": "Sunt ocupat acum.",
+      "ru": "Я сейчас занят."
+    },
+    "note": "Женщина говорит: Sunt ocupată."
+  },
+  {
+    "id": "LX.A1.7235",
+    "lemma": "drag",
+    "stress": "drag",
+    "ru": "дорогой, милый",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "dragă",
+      "mpl": "dragi",
+      "fpl": "dragi"
+    },
+    "example": {
+      "ro": "Dragă Ana, îți mulțumesc!",
+      "ru": "Дорогая Ана, спасибо тебе!"
+    }
+  },
+  {
+    "id": "LX.A1.7236",
+    "lemma": "ciudat",
+    "stress": "ciudát",
+    "ru": "странный; странно",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "ciudată",
+      "mpl": "ciudați",
+      "fpl": "ciudate"
+    },
+    "example": {
+      "ro": "Ce ciudat!",
+      "ru": "Как странно!"
+    }
+  },
+  {
+    "id": "LX.A1.7237",
+    "lemma": "periculos",
+    "stress": "periculós",
+    "ru": "опасный; опасно",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "abstract",
+    "adj": {
+      "f": "periculoasă",
+      "mpl": "periculoși",
+      "fpl": "periculoase"
+    },
+    "example": {
+      "ro": "E periculos aici.",
+      "ru": "Здесь опасно."
+    }
+  },
+  {
+    "id": "LX.A1.7238",
+    "lemma": "imposibil",
+    "stress": "imposíbil",
+    "ru": "невозможный; невозможно",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "abstract",
+    "adj": {
+      "f": "imposibilă",
+      "mpl": "imposibili",
+      "fpl": "imposibile"
+    },
+    "example": {
+      "ro": "Fără tine e imposibil.",
+      "ru": "Без тебя это невозможно."
+    }
+  },
+  {
+    "id": "LX.A1.7239",
+    "lemma": "delicios",
+    "stress": "deliciós",
+    "ru": "очень вкусный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "food",
+    "adj": {
+      "f": "delicioasă",
+      "mpl": "delicioși",
+      "fpl": "delicioase"
+    },
+    "example": {
+      "ro": "Supa este delicioasă!",
+      "ru": "Суп очень вкусный!"
+    }
+  },
+  {
+    "id": "LX.A1.7240",
+    "lemma": "nebun",
+    "stress": "nebún",
+    "ru": "сумасшедший",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "nebună",
+      "mpl": "nebuni",
+      "fpl": "nebune"
+    },
+    "example": {
+      "ro": "Ești nebun?",
+      "ru": "Ты с ума сошёл?"
+    }
+  },
+  {
+    "id": "LX.A1.7241",
+    "lemma": "plictisitor",
+    "stress": "plictisitór",
+    "ru": "скучный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "plictisitoare",
+      "mpl": "plictisitori",
+      "fpl": "plictisitoare"
+    },
+    "example": {
+      "ro": "Filmul e plictisitor.",
+      "ru": "Фильм скучный."
+    }
+  },
+  {
+    "id": "LX.A1.7242",
+    "lemma": "amuzant",
+    "stress": "amuzánt",
+    "ru": "забавный, смешной",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "amuzantă",
+      "mpl": "amuzanți",
+      "fpl": "amuzante"
+    },
+    "example": {
+      "ro": "Ești foarte amuzant!",
+      "ru": "Ты очень забавный!"
+    }
+  },
+  {
+    "id": "LX.A1.7243",
+    "lemma": "stricat",
+    "stress": "stricát",
+    "ru": "сломанный; испорченный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "home",
+    "adj": {
+      "f": "stricată",
+      "mpl": "stricați",
+      "fpl": "stricate"
+    },
+    "example": {
+      "ro": "Liftul este stricat.",
+      "ru": "Лифт сломан."
+    }
+  },
+  {
+    "id": "LX.A1.7244",
+    "lemma": "inteligent",
+    "stress": "inteligént",
+    "ru": "умный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "inteligentă",
+      "mpl": "inteligenți",
+      "fpl": "inteligente"
+    },
+    "example": {
+      "ro": "Fiica ta e foarte inteligentă.",
+      "ru": "Твоя дочь очень умная."
+    }
+  },
+  {
+    "id": "LX.A1.7245",
+    "lemma": "complicat",
+    "stress": "complicát",
+    "ru": "сложный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "abstract",
+    "adj": {
+      "f": "complicată",
+      "mpl": "complicați",
+      "fpl": "complicate"
+    },
+    "example": {
+      "ro": "Drumul e complicat.",
+      "ru": "Дорога сложная."
+    }
+  },
+  {
+    "id": "LX.A1.7246",
+    "lemma": "fierbinte",
+    "stress": "fierbínte",
+    "ru": "горячий",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "food",
+    "adj": {
+      "f": "fierbinte",
+      "mpl": "fierbinți",
+      "fpl": "fierbinți"
+    },
+    "example": {
+      "ro": "Atenție, ceaiul e fierbinte!",
+      "ru": "Осторожно, чай горячий!"
+    }
+  },
+  {
+    "id": "LX.A1.7247",
+    "lemma": "pregătit",
+    "stress": "pregătít",
+    "ru": "готовый, подготовленный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "abstract",
+    "adj": {
+      "f": "pregătită",
+      "mpl": "pregătiți",
+      "fpl": "pregătite"
+    },
+    "example": {
+      "ro": "Ești pregătit?",
+      "ru": "Ты готов?"
+    }
+  },
+  {
+    "id": "LX.A1.7248",
+    "lemma": "haide",
+    "stress": "háide",
+    "ru": "давай; пошли",
+    "pos": "interj",
+    "level": "A1",
+    "theme": "communication",
+    "example": {
+      "ro": "Haide, plecăm!",
+      "ru": "Давай, уходим!"
+    },
+    "note": "Короткая форма — hai: Hai acasă! — Пошли домой!"
+  },
+  {
+    "id": "LX.A1.7249",
+    "lemma": "uite",
+    "stress": "úite",
+    "ru": "смотри; вот",
+    "pos": "interj",
+    "level": "A1",
+    "theme": "communication",
+    "example": {
+      "ro": "Uite, vine autobuzul!",
+      "ru": "Смотри, автобус едет!"
+    },
+    "note": "Вежливо или нескольким людям: uitați."
+  },
+  {
+    "id": "LX.A1.7250",
+    "lemma": "doamne",
+    "stress": "dóamne",
+    "ru": "боже!; господи!",
+    "pos": "interj",
+    "level": "A1",
+    "theme": "communication",
+    "example": {
+      "ro": "Doamne, ce frumos!",
+      "ru": "Боже, как красиво!"
+    }
+  },
+  {
+    "id": "LX.A1.7251",
+    "lemma": "deloc",
+    "stress": "delóc",
+    "ru": "совсем (не), нисколько",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Nu mi-e foame deloc.",
+      "ru": "Я совсем не голоден."
+    }
+  },
+  {
+    "id": "LX.A1.7252",
+    "lemma": "poate",
+    "stress": "póate",
+    "ru": "может быть",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Poate vin și eu.",
+      "ru": "Может быть, я тоже приду."
+    }
+  },
+  {
+    "id": "LX.A1.7253",
+    "lemma": "bineînțeles",
+    "stress": "bineînțelés",
+    "ru": "конечно",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "communication",
+    "example": {
+      "ro": "Bineînțeles că vin!",
+      "ru": "Конечно, приду!"
+    }
+  },
+  {
+    "id": "LX.A1.7254",
+    "lemma": "câteva",
+    "stress": "câtevá",
+    "ru": "несколько",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Am câteva întrebări.",
+      "ru": "У меня есть несколько вопросов."
+    },
+    "note": "Câteva — с женским и средним родом, câțiva — с мужским: câțiva prieteni."
+  },
+  {
+    "id": "LX.A1.7255",
+    "lemma": "altceva",
+    "stress": "altcevá",
+    "ru": "что-то другое; ещё что-нибудь",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Mai doriți altceva?",
+      "ru": "Желаете ещё что-нибудь?"
+    }
+  },
+  {
+    "id": "LX.A1.7256",
+    "lemma": "parcă",
+    "stress": "párcă",
+    "ru": "кажется; как будто",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Parcă plouă.",
+      "ru": "Кажется, идёт дождь."
+    }
+  },
+  {
+    "id": "LX.A1.7257",
+    "lemma": "apropo",
+    "stress": "apropó",
+    "ru": "кстати",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "communication",
+    "example": {
+      "ro": "Apropo, ce faci mâine?",
+      "ru": "Кстати, что ты делаешь завтра?"
+    }
+  },
+  {
+    "id": "LX.A1.7258",
+    "lemma": "cam",
+    "stress": "cam",
+    "ru": "примерно; немного слишком",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "E cam scump.",
+      "ru": "Это дороговато."
+    }
+  },
+  {
+    "id": "LX.A1.7259",
+    "lemma": "cumva",
+    "stress": "cumvá",
+    "ru": "случайно; как-нибудь",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Ai cumva un pix?",
+      "ru": "У тебя случайно нет ручки?"
+    }
+  },
+  {
+    "id": "LX.A1.7260",
+    "lemma": "munci",
+    "stress": "muncí",
+    "ru": "работать, трудиться",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "muncesc",
+      "el": "muncește",
+      "participle": "muncit"
+    },
+    "example": {
+      "ro": "Muncesc de luni până vineri.",
+      "ru": "Я работаю с понедельника по пятницу."
+    }
+  },
+  {
+    "id": "LX.A1.7261",
+    "lemma": "a se uita la",
+    "stress": "a se uitá la",
+    "ru": "смотреть на",
+    "pos": "expr",
+    "level": "A1",
+    "theme": "leisure-sport",
+    "example": {
+      "ro": "Nu te uita la mine!",
+      "ru": "Не смотри на меня!"
+    },
+    "note": "Mă uit la un film — я смотрю фильм. Без se слово a uita значит «забывать»."
+  },
+  {
+    "id": "LX.A1.7262",
+    "lemma": "naște",
+    "stress": "náște",
+    "ru": "рождаться",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "family",
+    "verb": {
+      "conjugation": "III",
+      "eu": "nasc",
+      "el": "naște",
+      "participle": "născut",
+      "reflexive": "se"
+    },
+    "example": {
+      "ro": "M-am născut în mai.",
+      "ru": "Я родился в мае."
+    },
+    "note": "Без se: a naște — рожать."
+  },
+  {
+    "id": "LX.A1.7263",
+    "lemma": "glumi",
+    "stress": "glumí",
+    "ru": "шутить",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "glumesc",
+      "el": "glumește",
+      "participle": "glumit"
+    },
+    "example": {
+      "ro": "Glumești?",
+      "ru": "Ты шутишь?"
+    }
+  },
+  {
+    "id": "LX.A1.7264",
+    "lemma": "vedea",
+    "stress": "vedeá",
+    "ru": "видеть",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "II",
+      "eu": "văd",
+      "el": "vede",
+      "participle": "văzut"
+    },
+    "ownCard": "ACA.B1.03.w10",
+    "example": {
+      "ro": "Văd un tramvai.",
+      "ru": "Я вижу трамвай."
+    }
+  },
+  {
+    "id": "LX.A1.7265",
+    "lemma": "închide",
+    "stress": "închíde",
+    "ru": "закрывать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "home",
+    "verb": {
+      "conjugation": "III",
+      "eu": "închid",
+      "el": "închide",
+      "participle": "închis"
+    },
+    "ownCard": "ACA.A1.15.w6",
+    "example": {
+      "ro": "Închid fereastra, e frig.",
+      "ru": "Я закрываю окно, холодно."
+    }
+  },
+  {
+    "id": "LX.A1.7266",
+    "lemma": "mașină",
+    "stress": "mașínă",
+    "ru": "машина; автомобиль",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "mașini",
+      "definite": "mașina"
+    },
+    "ownCard": "A2.d2024",
+    "example": {
+      "ro": "Avem o mașină roșie.",
+      "ru": "У нас красная машина."
+    }
+  },
+  {
+    "id": "LX.A1.7267",
+    "lemma": "întrebare",
+    "stress": "întrebáre",
+    "ru": "вопрос",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "întrebări",
+      "definite": "întrebarea"
+    },
+    "ownCard": "A2.d2079",
+    "example": {
+      "ro": "Am o întrebare.",
+      "ru": "У меня есть вопрос."
+    }
+  },
+  {
+    "id": "LX.A1.7268",
+    "lemma": "nuntă",
+    "stress": "núntă",
+    "ru": "свадьба",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "nunți",
+      "definite": "nunta"
+    },
+    "ownCard": "A2.d2004",
+    "example": {
+      "ro": "Mergem la o nuntă sâmbătă.",
+      "ru": "В субботу мы идём на свадьбу."
+    }
+  },
+  {
+    "id": "LX.A1.7269",
+    "lemma": "văr",
+    "stress": "văr",
+    "ru": "двоюродный брат",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "veri",
+      "definite": "vărul"
+    },
+    "ownCard": "A2.d2005",
+    "example": {
+      "ro": "Am un văr în Cluj.",
+      "ru": "У меня есть двоюродный брат в Клуже."
+    }
+  },
+  {
+    "id": "LX.A1.7270",
+    "lemma": "curs",
+    "stress": "curs",
+    "ru": "курс; занятия",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "cursuri",
+      "definite": "cursul"
+    },
+    "ownCard": "A2.d2097",
+    "example": {
+      "ro": "Fac un curs de română.",
+      "ru": "Я хожу на курс румынского."
+    }
+  }
+]

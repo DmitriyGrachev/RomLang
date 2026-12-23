@@ -31,6 +31,7 @@ import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 import {TypedAnswer} from '../ds/TypedAnswer.tsx';
 import '../ds/tokens.css';
+import {WordPicture} from './word-picture.tsx';
 import './review.css';
 
 type Props = {learning: Learning; navigate: Navigate};
@@ -632,6 +633,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     </>;
   } else if (recognition && word) {
     card = <>
+      {(revealed || feedback) && <WordPicture id={target.refId} />}
       <h2 className="rl-review-prompt">
         {phrase && !textHelp && !revealed && !feedback ? 'Послушай фразу' : <RomanianText>{word.ro}</RomanianText>}
         {' '}<SayButton key={key} text={word.ro}
@@ -663,6 +665,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     </>;
   } else {
     card = <>
+      {!ending && <WordPicture id={target.refId} />}
       <h2 className="rl-review-prompt">{ending ? <RomanianText>{ending.prompt}</RomanianText> : word?.recall?.prompt}</h2>
       {ending ? <p>{ending.cue} · {ending.ru}</p> : word?.recall?.hint && <p>{word.recall.hint}</p>}
       {!feedback && <form className="rl-review-answer" onSubmit={event => {
@@ -713,7 +716,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         event.preventDefault();
         navigate('legacy-review');
       }}>Открыть <span className="sr-only">задания прежних уроков</span></a>
-      <p>На следующий день здесь появятся слова пройденного урока, до 10 новых в день, и до 5 из «Моих слов».</p>
+      <p>На следующий день здесь появятся слова пройденного урока, до 10 новых в день, до 5 из «Моих слов» и слова из набора.</p>
       <p>Когда ты дважды подряд вспомнишь перевод, слово вернётся с заданием написать его по-румынски. Свои карточки остаются с переводом.</p>
       <p>Слова, окончания и задания прежних уроков повторяются через 1, 3, 7, 14 и 30 дней. Правила — через 1, 7 и 21 день, затем через 60, 120 и 240 дней.</p>
     </aside>

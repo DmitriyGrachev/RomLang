@@ -284,7 +284,7 @@ test('check:lexicon fails on a broken lexicon directory', () => {
 test('verb cards show the infinitive marker and recall grades «a desena», not the bare lemma', () => {
   assert.equal(cardWord(verb), 'a desena');
   assert.equal(cardWord({...verb, verb: {...verb.verb!, reflexive: 'se'}}), 'a se desena');
-  assert.equal(cardWord({...verb, verb: {...verb.verb!, reflexive: 'și'}}), 'a și desena');
+  assert.equal(cardWord({...verb, verb: {...verb.verb!, reflexive: 'și'}}), 'a-și desena');
   assert.equal(cardWord(casa), 'casă');
   const [, added] = mergeLexicon([card('T.1', 'oraș')], [verb]);
   assert.equal(added.word, 'a desena');
