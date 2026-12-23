@@ -91,6 +91,6 @@ test('persisted exposure prevents an already-due recall streak advancing and kee
  assert.equal(s.snapshot.wordReviews[wordId+':recall'].streak,3);
  s.send('wordReview',{wordId,mode:'recognition',recalled:true});const recognition={...s.snapshot.wordReviews[wordId+':recognition']};s.send('wordExposure',{wordId,mode:'recall'});
  s.send('wordReview',{wordId,mode:'recall',answer},'2026-10-25T12:01:00Z');
- assert.equal(s.snapshot.wordReviews[wordId+':recall'].streak,0);assert.equal(s.snapshot.wordReviews[wordId+':recall'].due,'2026-10-26T12:01:00.000Z');assert.deepEqual(s.snapshot.wordReviews[wordId+':recognition'],recognition);
+ assert.equal(s.snapshot.wordReviews[wordId+':recall'].streak,0);assert.equal(s.snapshot.wordReviews[wordId+':recall'].due,'2026-10-25T22:00:00.000Z');assert.deepEqual(s.snapshot.wordReviews[wordId+':recognition'],recognition);
  assert.deepEqual(reduceEvents(s.snapshot.events,catalog).wordReviews,s.snapshot.wordReviews);
 });

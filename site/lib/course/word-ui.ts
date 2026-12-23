@@ -1,3 +1,5 @@
+import {stillHelps} from './review-schedules.ts';
+
 export type WordPoolSource='due'|'level'|'saved';
 type SeenAttempt={mode:'recognition'|'recall';correct:boolean;assisted:boolean;at:string};
 
@@ -17,16 +19,13 @@ export function recallQuestion(prompt: string) {
 
 /** Re-entry after a miss or a helped answer is still prompted by recent exposure. */
 export function recentWordHelp(history:SeenAttempt[],mode:SeenAttempt['mode'],now:number):boolean{
- const day=86_400_000;
- return history.some(a=>a.mode===mode&&(!a.correct||a.assisted)&&Date.parse(a.at)<=now&&now-Date.parse(a.at)<day);
+ return history.some(a=>a.mode===mode&&(!a.correct||a.assisted)&&stillHelps(Date.parse(a.at),now));
 }
 
 export function hasRecentWordExposure(wordId:string,mode:SeenAttempt['mode'],exposed:Record<string,number>|undefined,now:number):boolean{
- const at=exposed?.[`${wordId}:${mode}`];
- return at!==undefined&&at<=now&&now-at<86_400_000;
+ return stillHelps(exposed?.[`${wordId}:${mode}`],now);
 }
 
 export function wordIsAssisted(wordId:string,mode:SeenAttempt['mode'],exposed:Map<string,number>,missedIds:string[],history:SeenAttempt[],now:number,persisted:Record<string,number>={}):boolean{
- const exposure=exposed.get(`${wordId}:${mode}`);
- return (exposure!==undefined&&exposure<=now&&now-exposure<86_400_000)||hasRecentWordExposure(wordId,mode,persisted,now)||missedIds.includes(wordId)||recentWordHelp(history,mode,now);
+ return stillHelps(exposed.get(`${wordId}:${mode}`),now)||hasRecentWordExposure(wordId,mode,persisted,now)||missedIds.includes(wordId)||recentWordHelp(history,mode,now);
 }

@@ -1,7 +1,6 @@
-import {ASSISTED_RETRY_DAYS,DAY_MS,spacedDueAfterCorrect} from './review-schedules.ts';
+import {addDays,ASSISTED_RETRY_DAYS,MIN_REST_MS,spacedDays,stillHelps,studyDayStart,studyDue} from './review-schedules.ts';
+import {bucharestDay} from './daily-event.ts';
 import type {LearningEvent, Snapshot, WordReviewMode, WordReviewState} from './types.ts';
-
-const day=DAY_MS;
 
 export function wordReviewKey(wordId:string,mode:WordReviewMode){return `${wordId}:${mode}`}
 
@@ -43,11 +42,10 @@ export function hasPhraseHelp(
 ) {
   const entries = snapshot.phraseExposures?.[wordId];
   if (!entries) return (['recognition', 'recall'] as const).some(direction => {
-    const at = snapshot.wordExposures[wordReviewKey(wordId, direction)];
-    return at <= now && now - at < DAY_MS;
+    return stillHelps(snapshot.wordExposures[wordReviewKey(wordId, direction)], now);
   });
   return entries.some(({at, id, audio}) => {
-    if (at > now || now - at >= DAY_MS || (audio && mode === 'recognition')) return false;
+    if (!stillHelps(at, now) || (audio && mode === 'recognition')) return false;
     if (at !== now || !answerId || !id) return true;
     return mode === 'recognition' ? answerId !== phraseAnswerId(id) : id !== phraseSolutionId(answerId);
   });
@@ -78,10 +76,19 @@ export function copyPhraseMemory(snapshot: PhraseMemory) {
   )} : {};
 }
 
-export function scheduleWordPractice(prior:WordReviewState|undefined,correct:boolean,assisted:boolean,at:string):WordReviewState{
+/** An answer given on the exact 24-hour schedule may be continued at any hour of the day it is due. */
+function opensAt({due, lastAt}: WordReviewState) {
+ const at = Date.parse(due);
+ return Math.min(at, Math.max(studyDayStart(bucharestDay(at)!), Date.parse(lastAt) + MIN_REST_MS));
+}
+
+export function scheduleWordPractice(
+ prior: WordReviewState | undefined, correct: boolean, assisted: boolean, at: string, byStudyDay = false,
+): WordReviewState {
+ const later = byStudyDay ? studyDue : addDays;
  const attempts=(prior?.attempts??0)+1;
  const timestamp = Date.parse(at);
- const priorDue = prior ? Date.parse(prior.due) : undefined;
+ const priorDue = prior ? byStudyDay ? opensAt(prior) : Date.parse(prior.due) : undefined;
  // Restoring an older event after newer work still records the attempt, without rewinding the due date.
  if (prior && timestamp < Date.parse(prior.lastAt)) return {...prior, attempts};
  if (prior && priorDue !== undefined && correct && !assisted && timestamp < priorDue) {
@@ -91,12 +98,12 @@ export function scheduleWordPractice(prior:WordReviewState|undefined,correct:boo
  const metadata = check ? {attempts, lastIndependentCheck: check} : {attempts};
  if(!correct)return {due:at,streak:0,lastAt:at,...metadata};
  if(assisted){
-  const tomorrow=timestamp+ASSISTED_RETRY_DAYS*day;
+  const tomorrow = later(timestamp, ASSISTED_RETRY_DAYS);
   // A helper-assisted retry cannot push an existing due date later.
   const due = priorDue !== undefined && timestamp < priorDue ? Math.min(priorDue, tomorrow) : tomorrow;
   return {due:new Date(due).toISOString(),streak:0,lastAt:at,...metadata};
  }
  const streak=(prior?.streak??0)+1;
- const due=new Date(spacedDueAfterCorrect(timestamp,streak)).toISOString();
+ const due = new Date(later(timestamp, spacedDays(streak))).toISOString();
  return {due,streak,lastAt:at,...metadata};
 }

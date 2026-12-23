@@ -68,16 +68,13 @@ test('validation stamps current rules on graded events only', () => {
     event('study', {chapterId, action: 'listening', answers: chapter.listening.questions.map(question => question.answers[0])}),
     event('attempt', {exerciseId: legacy.id, answer: legacy.answers[0], rules: 999}),
     event('wordReview', {wordId: word.wordId, mode: 'recall', answer: word.answers[0]}),
+    event('wordReview', {wordId: word.wordId, mode: 'recognition', recalled: true, rules: 999}),
     event('endingReview', {cardId: card.id, answer: card.answers[0]}),
   ]) {
     assert.equal(validateEvent(input, catalog, state).payload.rules, GRADING_RULES, `${input.type} ${input.payload.action ?? ''}`);
   }
-  for (const input of [
-    event('study', {chapterId, action: 'view', rules: 999}),
-    event('wordReview', {wordId: word.wordId, mode: 'recognition', recalled: true, rules: 999}),
-  ]) {
-    assert.equal(Object.hasOwn(validateEvent(input, catalog, state).payload, 'rules'), false);
-  }
+  const view = event('study', {chapterId, action: 'view', rules: 999});
+  assert.equal(Object.hasOwn(validateEvent(view, catalog, state).payload, 'rules'), false);
 });
 
 test('stored spelling feedback retains the answer variant matched by the grader', () => {
@@ -782,6 +779,8 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
       return [id, {...chapter, exercises}];
     })),
   };
+  // An answer shown the evening before still counted as help the next morning: the window was exactly 24 hours.
+  const helpedNextDay = new Set(['1a42be88f50699d41c9444913e9d42c8', '76b892a4ce66287fd5f26e2820ac72ba']);
   for (const {size, seed, hash} of cases) {
     const {events, rejections} = generate(size, seed, undefined, historicalCatalog);
     assert.deepEqual(rejections, {});
@@ -791,6 +790,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
       delete payload.schedulePolicy;
       delete payload.exposurePolicy;
       delete payload.explicitHelp;
+      if (helpedNextDay.has(event.id)) payload.assisted = true;
       if (event.type === 'study') {
         delete payload.canonical;
         // The generator never requested training. Policy 5 adds this stamp

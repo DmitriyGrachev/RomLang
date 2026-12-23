@@ -1,5 +1,6 @@
 import {wordAliases} from './lesson-words.ts';
-import {DAY_MS, spacedDueAfterCorrect} from './review-schedules.ts';
+import {bucharestDay, shiftCalendarDay} from './daily-event.ts';
+import {helpEnds, spacedDays, studyDayStart} from './review-schedules.ts';
 import type {Snapshot, WordReviewMode, WordReviewState} from './types.ts';
 import {wordReviewKey} from './word-memory.ts';
 
@@ -30,9 +31,9 @@ export function wordTurn(id: string, {wordReviews: reviews, wordAttempts}: WordH
     const missed = wordAttempts[id]?.some(({mode, correct}) => mode === 'recall' && !correct);
     const steps = written.streak + (missed ? 1 : known.streak);
     // Count from the answer that earned the date. An early repetition changes lastAt, but not the date.
-    const next = written.streak
-      ? spacedDueAfterCorrect(Date.parse(written.due) - spacedDueAfterCorrect(0, written.streak), steps) : 0;
-    const due = Math.max(Date.parse(written.due), next, Date.parse(known.lastAt) + DAY_MS);
+    const day = written.streak > 0
+      && shiftCalendarDay(bucharestDay(written.due)!, spacedDays(steps) - spacedDays(written.streak));
+    const due = Math.max(Date.parse(written.due), day ? studyDayStart(day) : 0, helpEnds(Date.parse(known.lastAt)));
     return {mode: 'recall', due: new Date(due).toISOString(), state: written};
   }
   // A saved form or sentence has no checked question. A linked card may already be a writing card.

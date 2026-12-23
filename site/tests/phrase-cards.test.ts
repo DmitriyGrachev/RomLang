@@ -12,7 +12,8 @@ import {serverCatalog} from '../lib/course/server-catalog.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {phraseMap} from '../lib/course/phrase-catalog.ts';
 import {createAccumulator, emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
-import {DAY_MS} from '../lib/course/review-schedules.ts';
+import {DAY_MS, studyDayStart} from '../lib/course/review-schedules.ts';
+import {bucharestDay} from '../lib/course/daily-event.ts';
 import {
   deferWordBundle, newReviewCheckpoint, phraseAudioExposure, phraseSolutionExposure,
   preparePhraseReveal, prepareReviewAnswer, reviewQueueData, restoreReviewPortion,
@@ -23,6 +24,8 @@ import {generate} from '../scripts/bench-event-log.mjs';
 const id = 'phrase.A0.09.01';
 const start = Date.parse('2026-10-24T12:00:00Z');
 const at = (day: number) => new Date(start + day * DAY_MS).toISOString();
+/** Cards come due at the start of the study day. */
+const dayStart = (day: number) => studyDayStart(bucharestDay(at(day))!);
 const chapters = ['G.A0.09', 'G.A0.13'].map(id => ({
   id, objectives: [], phraseIds: ['phrase.A0.09.01'],
   exercises: ['a', 'b'].map(key => ({id: id + '.' + key, mode: 'practice'})),
@@ -30,7 +33,7 @@ const chapters = ['G.A0.09', 'G.A0.13'].map(id => ({
 const projection = {chapters, wordIds: [id]} as unknown as TodayProjection;
 const index = {lessonExercises: {}, fragmentOwners: {exerciseBundles: {}}} as unknown as ContentIndex;
 
-test('Два направления через сутки после первой полной практики, без дублей и фиктивных попыток', () => {
+test('Два направления на следующий день после первой полной практики, без дублей и фиктивных попыток', () => {
   const {snapshot, append} = createAccumulator(catalog);
   const queue = (now: number) => reviewQueueData({projection, index, snapshot, now, chapters: new Map()});
   function attempt(chapterId: string, key: string, day: number) {
@@ -41,12 +44,13 @@ test('Два направления через сутки после перво�
   attempt('G.A0.13', 'b', 0);
   assert.equal(queue(start).nextDue, Infinity);
   attempt('G.A0.13', 'a', -1);
-  attempt('G.A0.13', 'b', 0.5);
-  attempt('G.A0.09', 'a', 0.25);
-  attempt('G.A0.09', 'b', 0.5);
-  const before = queue(start + DAY_MS - 1);
-  assert.equal(before.nextDue, start + DAY_MS);
+  attempt('G.A0.13', 'b', 0.3);
+  attempt('G.A0.09', 'a', 0.2);
+  attempt('G.A0.09', 'b', 0.3);
+  const before = queue(dayStart(1) - 1);
+  assert.equal(before.nextDue, dayStart(1));
   assert.equal(before.totalDue, 0);
+  assert.equal(queue(dayStart(1)).totalDue, 1);
   // Two cards of one phrase never share a study day: listening goes first, writing waits for the next day.
   assert.deepEqual(queue(start + DAY_MS).dueItems.map(item => item.key), ['word:' + id + ':recognition']);
   assert.deepEqual(snapshot.wordReviews, {});
@@ -56,12 +60,12 @@ test('Два направления через сутки после перво�
       append(validateEvent({type: 'wordReview', id: 'check.' + day, at: at(day),
         payload: {wordId: id, mode, ...answer}}, catalog, snapshot));
       assert.equal(queue(Date.parse(at(day))).totalDue, 0);
-      assert.equal(snapshot.wordReviews[id + ':' + mode].due, at(day + step));
+      assert.equal(Date.parse(snapshot.wordReviews[id + ':' + mode].due), dayStart(day + step));
     };
     check('recognition', day, {recalled: true});
     check('recall', day + 1, {answer: 'Bună ziua!'});
   }
-  assert.equal(queue(Date.parse(at(28))).nextDue, Date.parse(at(57)));
+  assert.equal(queue(Date.parse(at(28))).nextDue, dayStart(57));
 });
 
 test('Фразы не меняют старые колоды и не открываются по одному импортированному ответу', () => {
@@ -91,7 +95,7 @@ test('Ошибочный импорт до практики не обходит 
     snapshot.study.push({chapterId: chapters[0].id, chapterVersion: DEEP_VERSION, exerciseId: exercise.id,
       at: at(0), id: exercise.id, action: 'attempt', mode: 'practice', skill: 'listening', assisted: false});
   }
-  const boundary = start + DAY_MS;
+  const boundary = dayStart(1);
   for (const now of [start, boundary - 1]) {
     assert.equal(queue(now).totalDue, 0);
     assert.equal(queue(now).nextDue, boundary);
@@ -99,11 +103,11 @@ test('Ошибочный импорт до практики не обходит 
   const due = queue(boundary);
   assert.equal(due.nextDue, Infinity);
   assert.deepEqual(due.dueItems.map(item => item.key), ['word:' + id + ':recognition']);
-  assert.ok(due.dueItems.every(item => item.due === at(1) && item.overdueDays === 0));
+  assert.ok(due.dueItems.every(item => Date.parse(item.due) === boundary && item.overdueDays === 0));
   assert.equal(snapshot.wordReviews[id + ':recall'].due, at(-5));
   const heard = snapshot.wordReviews[id + ':recognition'] = {due: at(2), lastAt: at(1), attempts: 1, streak: 1};
   const writing = queue(start + 2 * DAY_MS).dueItems;
-  assert.deepEqual(writing.map(item => [item.key, item.due]), [['word:' + id + ':recall', at(1)]]);
+  assert.deepEqual(writing.map(item => [item.key, Date.parse(item.due)]), [['word:' + id + ':recall', boundary]]);
   snapshot.wordReviews[id + ':recall'].due = at(3);
   assert.deepEqual(queue(start + 2 * DAY_MS).items.map(item => item.key), ['word:' + id + ':recognition']);
   heard.due = at(8);
@@ -154,7 +158,7 @@ test('Сервер принимает оба направления, повто�
     {id: 'hear', at: new Date(start + 1).toISOString(), type: 'wordExposure', payload: {wordId: id, mode: 'recognition'}},
     {id: 'show', at: new Date(start + 1).toISOString(), type: 'wordExposure', payload: {wordId: id, mode: 'recall'}},
     {id: 'listen', at: at(0), type: 'wordReview', payload: {wordId: id, mode: 'recognition', recalled: true}},
-    {id: 'answer', at: at(0.5), type: 'wordReview', payload: {wordId: id, mode: 'recall', answer: 'Bună ziua!'}},
+    {id: 'answer', at: at(0.3), type: 'wordReview', payload: {wordId: id, mode: 'recall', answer: 'Bună ziua!'}},
   ];
   const send = () => postEventsV2(store, 'test', grading, {events, baseRevision: 0}, at(1));
   assert.equal((await send()).accepted.length, 4);
@@ -210,7 +214,9 @@ function compareAt(time: number) {
 
 test('V2 проверяет устаревшую самооценку на момент сравнения, исключая только собственное раскрытие', async () => {
   const grading = serverCatalog();
-  for (const delta of [-DAY_MS, -DAY_MS + 1, -60_000, 0, 1]) {
+  // Help lasts until the start of the next study day.
+  const yesterday = dayStart(0) - start;
+  for (const delta of [yesterday - 1, yesterday, -60_000, 0, 1]) {
     const store = new MemoryLearningStore();
     const send = (events: LearningEvent[]) =>
       postEventsV2(store, 'race', grading, {events, baseRevision: 0}, at(2));
@@ -220,7 +226,7 @@ test('V2 проверяет устаревшую самооценку на мо�
     await send([own.audio, own.show]);
     // A newer reveal from a third device must not hide an earlier one or help retroactively.
     await send([compareAt(start + 60_000).show]);
-    const assisted = delta <= 0 && delta > -DAY_MS;
+    const assisted = delta <= 0 && delta >= yesterday;
     const before = (await getStateV2(store, 'race', grading)).envelope;
     assert.equal(resumeEnvelope(catalog, before).validate(own.answer).payload.assisted, assisted);
     const receipt = await send([own.answer]);
@@ -247,10 +253,11 @@ test('V2 защищает RU → RO после звука, показа текс
       assert.equal(saved.payload.assisted, false);
       assert.equal(saved.payload.rules, GRADING_RULES);
     }
-    for (const delta of [0, DAY_MS - 1, DAY_MS]) {
+    const tomorrow = dayStart(1) - start;
+    for (const delta of [0, tomorrow - 1, tomorrow]) {
       const stale = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start + delta);
       const receipt = (await send([stale])).accepted[0];
-      assert.equal(receipt.payload.assisted, delta < DAY_MS);
+      assert.equal(receipt.payload.assisted, delta < tomorrow);
       assert.equal((await send([stale])).accepted.length, 0);
     }
     const {state} = (await getStateV2(store, 'recall', grading)).envelope;
@@ -312,11 +319,11 @@ test('Импорт более ранней подсказки с дублем у
   assert.equal(state.wordReviews[id + ':recognition'].streak, 1);
 });
 
-test('V2 и импорт сохраняют срок ровно через сутки от самостоятельного сравнения', async () => {
+test('V2 и импорт считают срок по учебным дням, даже если на следующий день ученик пришёл раньше', async () => {
   const grading = serverCatalog();
   const store = new MemoryLearningStore();
   for (const day of [0, 1]) {
-    const {audio, show, answer} = compareAt(start + day * DAY_MS);
+    const {audio, show, answer} = compareAt(start + day * 20 * 3_600_000);
     const events = [audio, show, answer];
     assert.equal((await importEvents(store, 'import', grading, events, at(2))).accepted, 3);
     await postEventsV2(store, 'live', grading, {events, baseRevision: day * 3}, at(2));
@@ -325,7 +332,7 @@ test('V2 и импорт сохраняют срок ровно через су�
     const {state} = (await getStateV2(store, user, grading)).envelope;
     const review = state.wordReviews[id + ':recognition'];
     assert.equal(review.streak, 2);
-    assert.equal(review.due, at(4));
+    assert.equal(Date.parse(review.due), dayStart(4));
   }
 });
 

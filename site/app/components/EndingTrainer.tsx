@@ -10,6 +10,7 @@ import type {EndingCard, EndingGroup} from '../../lib/course/ending-cards';
 import {buildEndingRound, endingCardMap, endingGroups, endingRoundSize, gradeEndingAnswer} from '../../lib/course/ending-practice';
 import type {Grade, LearningEvent, Snapshot} from '../../lib/course/types';
 import {scheduleWordPractice} from '../../lib/course/word-memory';
+import {stillHelps} from '../../lib/course/review-schedules';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
 import {useRoundReceipts} from './useRoundReceipts';
@@ -22,7 +23,6 @@ type Feedback = Grade & {revealed: boolean};
 const groups: Group[] = ['all', ...endingGroups];
 const label = (group: Group) => group === 'all' ? 'Все формы' : group === 'articles' ? 'Артикли' : `Глаголы на -${group}`;
 const cardCount = (count: number) => russianCount(count, ['карточка', 'карточки', 'карточек']);
-const day = 86_400_000;
 
 export default function EndingTrainer(props: Props) {
   if (props.learning.status === 'loading') return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем карточки…</p></section>;
@@ -111,9 +111,8 @@ function TrainerWorkspace({learning, navigate, initialGroup, checkpointKey: key,
       let at = new Date().toISOString();
       if (guest) {
         const previous = guestReviews[current.id];
-        const elapsed = Date.parse(at) - (previous?.lastHelpAt ?? -Infinity);
-        if (elapsed >= 0 && elapsed < day) assisted = true;
-        const scheduled = scheduleWordPractice(previous, result.correct, assisted, at);
+        if (stillHelps(previous?.lastHelpAt, Date.parse(at))) assisted = true;
+        const scheduled = scheduleWordPractice(previous, result.correct, assisted, at, true);
         const lastHelpAt = result.correct ? previous?.lastHelpAt : Date.parse(at);
         setGuestReviews(prev => ({...prev, [current.id]: {...scheduled, lastHelpAt}}));
       } else {

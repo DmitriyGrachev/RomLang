@@ -349,6 +349,7 @@ for (const help of ['текст', 'звук', 'прерванный звук']) 
   test('Черновик RU → RO после помощи в другой вкладке · ' + help, async t => {
     const {learning, navigate, storage, record, check} = driver(t);
     unlockPhrase(learning);
+    record('wordReview', {wordId: phrase.id, mode: 'recognition', recalled: true}, -4);
     record('wordReview', {wordId: phrase.id, mode: 'recall', answer: phrase.ro}, -1);
     record('wordReview', {wordId: phrase.id, mode: 'recognition', recalled: true}, -1 + 1 / 1440);
     const props = {learning, navigate};

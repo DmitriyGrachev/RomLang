@@ -8,4 +8,5 @@
 // 9: before G.A1.24.practice.04 accepted „după care”.
 // 10: before the short A2 hints and explanations. The grading keys are unchanged.
 // 11: before a typed sentence could lack its final mark. The grading keys are unchanged.
-export const GRADING_RULES = 12;
+// 12: before reviews came due by study day instead of exactly 24 hours later. The grading keys are unchanged.
+export const GRADING_RULES = 13;

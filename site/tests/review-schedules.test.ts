@@ -104,8 +104,13 @@ function replayView(events: LearningEvent[]) {
 // Captured from the code before the schedules were moved into review-schedules.ts.
 const expected = JSON.parse('{"wordReview":{"due":"2026-05-30T12:00:00.000Z","streak":6,"lastAt":"2026-04-30T12:00:00.000Z","attempts":8,"lastIndependentCheck":{"at":"2026-04-30T12:00:00.000Z","correct":true}},"endingReview":{"due":"2026-05-30T12:00:00.000Z","streak":6,"lastAt":"2026-04-30T12:00:00.000Z","attempts":8,"lastIndependentCheck":{"at":"2026-04-30T12:00:00.000Z","correct":true},"lastHelpAt":1769774400000},"legacy":{"due":"2026-02-17T12:00:00.000Z","streak":3},"objective":[[{"id":"G.A1.01.o1","checks":[{"mode":"retention","due":"2026-04-10T12:00:00.000Z","reason":"failed-recently"}],"lastCheck":"2026-04-10T12:00:00.000Z"}]]}');
 
+/** The same answers as they were saved before reviews came due by study day. */
+const underRules = (events: LearningEvent[], rules?: number) =>
+  events.map(event => ({...event, payload: {...event.payload, rules}}));
+
 test('a fixed history replays into the same snapshot and due dates', () => {
-  const actual = replayView(fixedHistory());
+  for (const rules of [undefined, 11]) assert.deepEqual(replayView(underRules(fixedHistory(), rules)), replayView(underRules(fixedHistory(), 12)));
+  const actual = replayView(underRules(fixedHistory(), 12));
   if (process.env.PRINT_GOLDEN) console.log(JSON.stringify(actual));
   // The due control is an alternative for the same objective. All captured
   // dates, including the nominal date of the delayed check, stay unchanged.
@@ -113,6 +118,56 @@ test('a fixed history replays into the same snapshot and due dates', () => {
   const checks = withAlternative.objective[0][0].checks;
   checks.push({...checks[0], mode: 'control'});
   assert.deepEqual(actual, withAlternative);
+});
+
+test('cards come due at the start of the study day, after at least eight hours of rest', () => {
+  const at = (iso: string) => Date.parse(iso);
+  const iso = (time: number) => new Date(time).toISOString();
+  // Bucharest is two hours ahead of UTC in winter and three in summer.
+  assert.equal(iso(schedules.studyDue(at('2026-01-10T15:00:00Z'), 1)), '2026-01-10T23:00:00.000Z');
+  assert.equal(iso(schedules.studyDue(at('2026-01-10T09:00:00Z'), 1)), '2026-01-10T22:00:00.000Z');
+  assert.equal(iso(schedules.studyDue(at('2026-01-10T21:30:00Z'), 3)), '2026-01-12T22:00:00.000Z');
+  assert.equal(iso(schedules.studyDue(at('2026-01-10T22:30:00Z'), 1)), '2026-01-11T22:00:00.000Z');
+  // The clocks change on March 29 and October 25.
+  assert.equal(iso(schedules.studyDue(at('2026-03-28T09:00:00Z'), 1)), '2026-03-28T22:00:00.000Z');
+  assert.equal(iso(schedules.studyDue(at('2026-03-28T09:00:00Z'), 3)), '2026-03-30T21:00:00.000Z');
+  assert.equal(iso(schedules.studyDue(at('2026-10-24T09:00:00Z'), 1)), '2026-10-24T21:00:00.000Z');
+  assert.equal(iso(schedules.studyDue(at('2026-10-24T09:00:00Z'), 3)), '2026-10-26T22:00:00.000Z');
+  const shown = at('2026-01-10T09:00:00Z');
+  assert.equal(schedules.stillHelps(shown, shown - 1), false);
+  assert.equal(schedules.stillHelps(shown, shown), true);
+  assert.equal(schedules.stillHelps(shown, at('2026-01-10T21:59:59Z')), true);
+  assert.equal(schedules.stillHelps(shown, at('2026-01-10T22:00:00Z')), false);
+  assert.equal(schedules.stillHelps(undefined, shown), false);
+});
+
+test('coming earlier every day still moves the cards on; older answers keep their exact dates', () => {
+  // Every visit is an hour and a half earlier than the last one.
+  const visit = (day: number, visits: number) => new Date(anchor + day * DAY - visits * 5_400_000).toISOString();
+  const {snapshot, append} = createAccumulator(catalog);
+  [0, 1, 4, 11, 25].forEach((day, visits) => {
+    for (const [type, payload] of [
+      ['wordReview', {wordId, mode: 'recall', answer: 'carte'}],
+      ['wordReview', {wordId, mode: 'recognition', recalled: true}],
+      ['endingReview', {cardId: ending.id, answer: ending.answers[0]}],
+    ] as const) append(validateEvent({id: type + visits + snapshot.events.length, type, at: visit(day, visits), payload}, catalog, snapshot));
+  });
+  const streaks = (events: LearningEvent[]) => {
+    const {wordReviews, endingReviews} = reduceEvents(events, catalog);
+    return [wordReviews[wordId + ':recall'], wordReviews[wordId + ':recognition'], endingReviews[ending.id]].map(({streak}) => streak);
+  };
+  assert.deepEqual(streaks(snapshot.events), [5, 5, 5]);
+  // Under older rules the second visit was an hour and a half too early and did not count.
+  for (const rules of [undefined, 12]) assert.deepEqual(streaks(underRules(snapshot.events, rules)), [4, 4, 4]);
+  assert.deepEqual(reduceEvents(snapshot.events, catalog), snapshot);
+});
+
+test('a card from the exact schedule opens at the start of its day once the new rules apply', () => {
+  const old = scheduleWordPractice(undefined, true, false, '2026-01-10T19:00:00.000Z');
+  assert.equal(old.due, '2026-01-11T19:00:00.000Z');
+  assert.equal(scheduleWordPractice(old, true, false, '2026-01-11T08:00:00.000Z').streak, 1);
+  const next = scheduleWordPractice(old, true, false, '2026-01-11T08:00:00.000Z', true);
+  assert.deepEqual([next.streak, next.due], [2, '2026-01-13T22:00:00.000Z']);
 });
 
 test('the word ladder from scheduleWordPractice is unchanged', () => {

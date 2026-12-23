@@ -6,7 +6,7 @@ import {catalog} from '../lib/course/data.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {phraseMap, phraseRecall} from '../lib/course/phrase-catalog.ts';
 import {createAccumulator, validateEvent} from '../lib/course/records.ts';
-import {DAY_MS, SPACED_STEPS_DAYS} from '../lib/course/review-schedules.ts';
+import {DAY_MS, SPACED_STEPS_DAYS, studyDayStart} from '../lib/course/review-schedules.ts';
 import type {LearningEvent, WordReviewMode} from '../lib/course/types.ts';
 import {
   newReviewCheckpoint, phraseAudioExposure, phraseSolutionExposure, preparePhraseReveal, prepareReviewAnswer,
@@ -16,6 +16,7 @@ import {
 const index = {lessonExercises: {}, fragmentOwners: {exerciseBundles: {}}} as unknown as ContentIndex;
 const hour = 3_600_000;
 const iso = (time: number) => new Date(time).toISOString();
+const dayStart = (time: number) => studyDayStart(bucharestDay(time)!);
 
 /** Phrases of one finished lesson. Every answer goes through the same steps as on the review screen. */
 function review(phraseIds: string[], lessonAt: number) {
@@ -69,7 +70,7 @@ const writing = 'word:' + id + ':recall';
 const keys = (data: ReturnType<ReturnType<typeof review>['queue']>) => data.items.map(item => item.key);
 
 test('Обе карточки фразы при верных ответах проходят шаги 1, 3, 7, 14 и 30 дней', () => {
-  const start = Date.parse('2026-05-10T15:00:00Z');
+  const start = Date.parse('2026-05-10T09:00:00Z');
   const {queue, answer, state} = review([id], start);
   const steps = {recognition: [] as number[], recall: [] as number[]};
   const order: string[] = [];
@@ -79,7 +80,7 @@ test('Обе карточки фразы при верных ответах пр
       const {mode, assisted, correct} = answer(item.key, now);
       assert.equal(assisted, false, `${mode}, day ${day}`);
       assert.equal(correct, true);
-      steps[mode].push((Date.parse(state(id, mode).due) - now) / DAY_MS);
+      steps[mode].push((Date.parse(state(id, mode).due) - dayStart(now)) / DAY_MS);
       order.push(mode);
     }
     assert.deepEqual(keys(queue(now)), [], 'the other card waits for another day');
@@ -135,38 +136,39 @@ test('За учебный день открывается одна карточ�
 test('Неверный ответ возвращается в тот же день, а завтра первой идёт вторая карточка', () => {
   const start = Date.parse('2026-05-10T15:00:00Z');
   const {queue, answer, state} = review([id], start);
-  const now = start + DAY_MS;
+  const now = dayStart(start) + DAY_MS + 9 * hour;
   assert.deepEqual(keys(queue(now)), [listening]);
   assert.equal(queue(now).nextDue, Infinity, 'the second card has no date before the first answer');
   answer(listening, now, false);
-  const evening = now + 2 * hour;
+  const evening = now + 12 * hour;
+  const morning = evening + 8 * hour;
   assert.deepEqual(keys(queue(evening)), [listening]);
   assert.equal(answer(listening, evening).assisted, true);
   assert.deepEqual(keys(queue(evening)), []);
-  // The retry showed the phrase again, so the full day counts from it.
-  assert.equal(queue(evening).nextDue, evening + DAY_MS);
-  assert.deepEqual(keys(queue(evening + DAY_MS - 1)), []);
-  const next = queue(evening + DAY_MS);
+  // The retry showed the phrase again, so the night's rest counts from it.
+  assert.equal(queue(evening).nextDue, morning);
+  assert.deepEqual(keys(queue(morning - 1)), []);
+  const next = queue(morning);
   assert.deepEqual(keys(next), [writing]);
-  assert.equal(next.items[0].due, iso(now));
+  assert.equal(next.items[0].due, iso(start + 8 * hour));
   assert.equal(next.items[0].overdueDays, 1);
-  assert.equal(answer(writing, evening + DAY_MS).assisted, false);
+  assert.equal(answer(writing, morning).assisted, false);
   assert.equal(state(id, 'recall').streak, 1);
 });
 
 test('Неповторённая ошибка не вытесняет вторую карточку на следующее утро', () => {
   const start = Date.parse('2026-05-10T15:00:00Z');
   const {queue, answer} = review([id], start);
-  const now = start + DAY_MS + hour;
+  const now = dayStart(start) + DAY_MS + 22 * hour;
   answer(listening, now, false);
   // The phrase still counts as shown, and a new listening answer would postpone writing once more.
-  assert.deepEqual(keys(queue(now + 22 * hour)), []);
-  assert.equal(queue(now + 22 * hour).nextDue, now + DAY_MS);
-  assert.deepEqual(keys(queue(now + DAY_MS)), [writing]);
+  assert.deepEqual(keys(queue(now + 7 * hour)), []);
+  assert.equal(queue(now + 7 * hour).nextDue, now + 8 * hour);
+  assert.deepEqual(keys(queue(now + 8 * hour)), [writing]);
 });
 
 test('Раскрытый без оценки перевод откладывает только письмо', () => {
-  const start = Date.parse('2026-05-10T15:00:00Z');
+  const start = Date.parse('2026-05-10T09:00:00Z');
   const {queue, answer, snapshot} = review([id], start);
   answer(listening, start + DAY_MS);
   const now = start + 2 * DAY_MS;
@@ -176,11 +178,12 @@ test('Раскрытый без оценки перевод откладывае
   const {append} = createAccumulator(catalog, [], {xpItems: [], snapshot});
   append(validateEvent(shown, catalog, snapshot));
   assert.deepEqual(keys(queue(now)), []);
-  assert.equal(queue(now).nextDue, now + DAY_MS);
-  assert.deepEqual(keys(queue(now + DAY_MS)), [writing]);
+  const tomorrow = dayStart(now) + DAY_MS;
+  assert.equal(queue(now).nextDue, tomorrow);
+  assert.deepEqual(keys(queue(tomorrow)), [writing]);
 });
 
-test('В сутках из 25 часов вторая карточка ждёт полуночи, а не ровно 24 часа', () => {
+test('В сутках из 25 часов вторая карточка ждёт полуночи, а не 24 часа', () => {
   const lessonAt = Date.parse('2026-10-23T20:00:00Z');
   const {queue, answer} = review([id], lessonAt);
   const justAfterMidnight = Date.parse('2026-10-24T21:10:00Z');

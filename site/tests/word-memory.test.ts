@@ -43,7 +43,7 @@ test('review schedules are isolated by direction and duplicate events have no ef
  assert.equal(s.wordAttempts[id].length,2);
  assert.equal(s.wordAttempts[id][0].source,'self');
  assert.equal(s.wordAttempts[id][1].source,'checked');
- assert.equal(s.wordReviews[id+':recognition'].due,'2026-10-29T12:00:00.000Z');
+ assert.equal(s.wordReviews[id+':recognition'].due,'2026-10-28T22:00:00.000Z');
  assert.equal(s.wordReviews[id+':recall'].due,at);
  assert.equal(s.wordReviews[id+':recognition'].attempts,1);
  assert.equal(s.xp,0);

@@ -3,7 +3,9 @@ import test from 'node:test';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import type {ContentIndex, TodayProjection} from '../lib/course/content-client.ts';
 import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
+import {bucharestDay} from '../lib/course/daily-event.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
+import {studyDayStart} from '../lib/course/review-schedules.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {isRetiredExercise} from '../lib/course/learner-path.ts';
@@ -36,6 +38,8 @@ const sources = [wordSource, endingSource, objectiveSource];
 const dayMs = 86_400_000;
 const anchor = Date.parse('2026-01-30T12:00:00Z');
 const atDay = (days: number) => new Date(anchor + days * dayMs).toISOString();
+/** Cards come due at the start of the study day. */
+const dayStart = (days: number) => new Date(studyDayStart(bucharestDay(atDay(days))!)).toISOString();
 
 function seed(activeCatalog: Catalog = catalog) {
   const {snapshot, append} = createAccumulator(activeCatalog);
@@ -266,14 +270,14 @@ test('word and ending adapters reuse projected due instants for validated card h
   const now = Date.parse(atDay(57));
   const words = wordSource.items(snapshot, now, catalog);
   assert.deepEqual(words.map(({key, refId, due, reason}) => ({key, refId, due, reason})), [
-    // The recognition answer of the same moment helps for a day.
-    {key: `word:${wordId}:recall`, refId: wordId, due: atDay(28), reason: 'failed-recently'},
+    // The recognition answer of the same moment helps until the next study day.
+    {key: `word:${wordId}:recall`, refId: wordId, due: dayStart(28), reason: 'failed-recently'},
     {key: `word:${customId}:recognition`, refId: customId, due: atDay(27), reason: 'failed-recently'},
   ]);
   const [item] = endingSource.items(snapshot, now, catalog);
   assert.equal(item.due, snapshot.endingReviews[ending.id].due);
-  assert.equal(item.due, atDay(57));
-  assert.deepEqual(endingSource.items(snapshot, now - 1, catalog), []);
+  assert.equal(item.due, dayStart(57));
+  assert.deepEqual(endingSource.items(snapshot, Date.parse(dayStart(57)) - 1, catalog), []);
   assert.deepEqual(wordSource.items(snapshot, now - 1, catalog).map(item => item.reason), ['failed-recently', 'failed-recently']);
   record('customCard', atDay(58), {cardId: customId, action: 'delete'});
   assert.equal(wordSource.items(snapshot, Date.parse(atDay(58)), catalog).some(item => item.refId === customId), false);
@@ -317,8 +321,8 @@ test('assisted corrections keep word and ending failures at the front of the que
   const results = (state: typeof snapshot) => buildDailyQueue(sources, state, catalog, now, 1).items;
   assert.deepEqual(results(replay), results(snapshot));
   assert.deepEqual(results(replay).map(({refId, due, reason}) => ({refId, due, reason})), [
-    {refId: wordId, due: atDay(2), reason: 'failed-recently'},
-    {refId: ending.id, due: atDay(2), reason: 'failed-recently'},
+    {refId: wordId, due: dayStart(2), reason: 'failed-recently'},
+    {refId: ending.id, due: dayStart(2), reason: 'failed-recently'},
   ]);
 
   record('wordReview', atDay(2), {wordId, mode: 'recall', answer: 'carte'});
@@ -336,12 +340,12 @@ test('an independent success before the deadline leaves word and ending failures
   };
   review(0, false);
   review(1, true, true);
-  review(1.5, true);
+  review(1.3, true);
 
   const replay = reduceEvents(snapshot.events, catalog);
   const states = [replay.wordReviews[`${wordId}:recall`], replay.endingReviews[ending.id]];
   for (const state of states) {
-    assert.equal(state.due, atDay(2));
+    assert.equal(state.due, dayStart(2));
     assert.equal(state.streak, 0);
     assert.equal(state.attempts, 3);
     assert.deepEqual(state.lastIndependentCheck, {at: atDay(0), correct: false});

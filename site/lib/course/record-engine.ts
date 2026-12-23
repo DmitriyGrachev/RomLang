@@ -1,7 +1,7 @@
 import {gradeEndingAnswer,type EndingAnswerKey} from './ending-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
 import {grade,scheduleReview} from './engine.ts';
-import {hasRecentWordExposure} from './word-ui.ts';
+import {DAY_MS,stillHelps,usesStudyDays} from './review-schedules.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
 import {bucharestDay, DAILY_MINUTES, dailyEventKey, dailyRetentionStart, dialogueActivityKey} from './daily-event.ts';
@@ -60,6 +60,12 @@ function knownWord(v: unknown, c: GradingCatalog, s: Snapshot) {
 }
 export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,context:boolean | 'receipt' | 'import'=false,contentRefreshed=false):LearningEvent{
  const replay = context === true;
+ // A saved answer keeps the help window of its own rules.
+ const helps = (shownAt: number | undefined) => {
+  const now = Date.parse(e.at);
+  if (!replay || usesStudyDays(e.payload?.rules)) return stillHelps(shownAt, now);
+  return shownAt !== undefined && shownAt <= now && now - shownAt < DAY_MS;
+ };
  if(replay&&c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  const limit = Date.now() + MAX_CLOCK_SKEW;
@@ -159,8 +165,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
   const answer=text(p.answer,200).trim();
   if(!answer && p.assisted!==true)throw new Error('Введите форму или откройте ответ');
   const seen=s.endingReviews[cardId]?.lastHelpAt;
-  const elapsed=seen===undefined?Infinity:Date.parse(e.at)-seen;
-  q={cardId,answer,assisted:p.assisted===true||(elapsed>=0&&elapsed<86_400_000),result:replay?p.result:gradeEndingAnswer(answer,card)};
+  q={cardId,answer,assisted:p.assisted===true||helps(seen),result:replay?p.result:gradeEndingAnswer(answer,card)};
   break;
  }
  case 'wordReview':{
@@ -169,7 +174,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
   const mode=p.mode;
   const assisted=p.assisted===true||(wordId.startsWith('phrase.A0.')
    ? !replay && hasPhraseHelp(s,wordId,mode,Date.parse(e.at),e.id)
-   : hasRecentWordExposure(wordId,mode,s.wordExposures,Date.parse(e.at)));
+   : helps(s.wordExposures[wordReviewKey(wordId,mode)]));
   if(mode==='recognition'){
    if(typeof p.recalled!=='boolean')throw new Error('Укажите, вспомнил ли слово');
    q={wordId,mode,recalled:p.recalled,answer:'',assisted,source:'self',result:{correct:p.recalled,spelling:false,canonical:''}};
@@ -236,7 +241,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
  case 'report':q={exerciseId:known(p.exerciseId,c.exercises,'задание',contentError),text:text(p.text,3000)};break;
  default:throw new Error('Неизвестный тип события');
  }
- if(e.type==='attempt'||e.type==='endingReview'||(e.type==='wordReview'&&q.mode==='recall')
+ if(e.type==='attempt'||e.type==='endingReview'||e.type==='wordReview'
   ||(e.type==='study'&&(q.action==='attempt'||q.action==='listening'))){
   // Imported old-edition study attempts already carry their original rules (possibly absent).
   if(replay){if(p.rules!==undefined)q.rules=p.rules}
@@ -372,7 +377,7 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
   if (indexTime) s.endingActivity ??= {};
   const result=(p.result as Grade|undefined)??gradeEndingAnswer(String(p.answer??''),card);
   const prior=s.endingReviews[id];
-  const next=scheduleWordPractice(prior,result.correct,p.assisted===true,e.at);
+  const next=scheduleWordPractice(prior,result.correct,p.assisted===true,e.at,usesStudyDays(p.rules));
   const lastHelpAt=result.correct?prior?.lastHelpAt:Math.max(prior?.lastHelpAt??0,Date.parse(e.at));
   s.endingReviews[id]={...next,lastHelpAt};break;
  }
@@ -391,7 +396,7 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],ini
   const attempt={wordId,mode,answer,correct:result.correct,spelling:result.spelling,canonical:result.canonical,assisted,source:mode==='recall'?'checked' as const:'self' as const,at:e.at};
   (s.wordAttempts[wordId]??=[]).push(attempt);
   const key=wordReviewKey(wordId,mode);
-  s.wordReviews[key]=scheduleWordPractice(s.wordReviews[key],result.correct,assisted,e.at);
+  s.wordReviews[key]=scheduleWordPractice(s.wordReviews[key],result.correct,assisted,e.at,usesStudyDays(p.rules));
   break;
  }
  case 'note':s.notes[String(p.wordId)]=String(p.text);break;

@@ -14,6 +14,10 @@ const catalog = {wordIds: new Set(ids)};
 const day = 86_400_000;
 const start = Date.parse('2026-01-10T17:00:00.000Z');
 const iso = (at: number) => new Date(at).toISOString();
+/** The start of a Bucharest study day, counted from the day of `start`. */
+const midnight = (days: number) => Date.parse('2026-01-09T22:00:00.000Z') + days * day;
+/** An evening answer rests for eight hours, so the next day opens at three in the morning. */
+const nextMorning = start + 8 * 3_600_000;
 const history = (wordReviews: Snapshot['wordReviews']) => ({wordReviews, wordAttempts: {}});
 const keys = (snapshot: Snapshot, now: number) => wordSource.items(snapshot, now, catalog).map(item => item.key);
 
@@ -45,17 +49,17 @@ function learner() {
   };
 }
 
-test('a saved word enters review a day after its translation was shown', () => {
+test('a saved word enters review the day after its translation was shown', () => {
   const {snapshot, send} = learner();
   send('wordExposure', start, {wordId: 'saved0', mode: 'recognition'});
   send('wordExposure', start, {wordId: 'saved0', mode: 'recall'});
   send('word', start, {wordId: 'saved0', saved: true});
-  assert.deepEqual(keys(snapshot, start + day - 1), []);
-  assert.equal(newWordSchedules(snapshot, catalog, start).nextDue, start + day);
-  assert.equal(newWordSchedules(snapshot, catalog, start + day - 1).nextDue, start + day);
-  assert.deepEqual(keys(snapshot, start + day), ['word:saved0:recognition']);
+  assert.deepEqual(keys(snapshot, nextMorning - 1), []);
+  assert.equal(newWordSchedules(snapshot, catalog, start).nextDue, nextMorning);
+  assert.equal(newWordSchedules(snapshot, catalog, nextMorning - 1).nextDue, nextMorning);
+  assert.deepEqual(keys(snapshot, nextMorning), ['word:saved0:recognition']);
   const [preview] = newWordSchedules(snapshot, catalog, start, true).items;
-  assert.equal(preview.due, iso(start + day));
+  assert.equal(preview.due, iso(nextMorning));
   send('word', start + day, {wordId: 'saved0', saved: false});
   assert.deepEqual(keys(snapshot, start + day), []);
 });
@@ -119,18 +123,20 @@ test('the third card of a word asks to write it, without a hint from the other d
   const {snapshot, recognize, write} = learner();
   recognize('saved0', start);
   recognize('saved0', start + day);
-  assert.deepEqual(keys(snapshot, start + 4 * day - 1), []);
-  assert.deepEqual(keys(snapshot, start + 4 * day), ['word:saved0:recall']);
+  assert.deepEqual(keys(snapshot, midnight(4) - 1), []);
+  assert.deepEqual(keys(snapshot, midnight(4)), ['word:saved0:recall']);
   assert.equal(wordSource.items(snapshot, start + 4 * day, catalog)[0].estSeconds, 15);
 
-  let at = start + 4 * day;
+  let on = 4;
   // Recognition has already covered the steps of 1 and 3 days.
   for (const days of [7, 14, 30]) {
+    // Every time an hour earlier than the last one: the card is ready anyway.
+    const at = start + on * day - days * 600_000;
     assert.deepEqual(keys(snapshot, at), ['word:saved0:recall']);
     assert.equal(write('saved0', at).payload.assisted, false);
-    assert.deepEqual(keys(snapshot, at + days * day - 1), []);
-    // The shown answer stops helping one millisecond after the card is due.
-    at += days * day + 1;
+    on += days;
+    assert.deepEqual(keys(snapshot, midnight(on) - 1), []);
+    assert.deepEqual(keys(snapshot, midnight(on)), ['word:saved0:recall']);
   }
   assert.equal(snapshot.wordReviews['saved0:recall'].streak, 3);
 });
@@ -144,13 +150,16 @@ test('a wrong written answer returns the same day as writing', () => {
   assert.deepEqual(keys(snapshot, at + 1), ['word:saved0:recall']);
   assert.equal(write('saved0', at + 60_000).payload.assisted, true);
   assert.deepEqual(keys(snapshot, at + 60_000), []);
-  let next = at + 60_000 + day;
+  let on = 5;
+  assert.deepEqual(keys(snapshot, at + 59_999 + 8 * 3_600_000), []);
+  assert.deepEqual(keys(snapshot, at + 60_000 + 8 * 3_600_000), ['word:saved0:recall']);
   for (const days of [3, 7, 14]) {
+    const next = start + on * day;
     assert.deepEqual(keys(snapshot, next), ['word:saved0:recall']);
-    next += 1000;
     assert.equal(write('saved0', next).payload.assisted, false);
-    assert.deepEqual(keys(snapshot, next + days * day - 1), []);
-    next += days * day;
+    on += days;
+    assert.deepEqual(keys(snapshot, midnight(on) - 1), []);
+    assert.deepEqual(keys(snapshot, midnight(on)), ['word:saved0:recall']);
   }
 });
 
@@ -159,11 +168,11 @@ test('an early right answer does not bring the next written card closer', () => 
   recognize('saved0', start);
   recognize('saved0', start + day);
   write('saved0', start + 4 * day);
-  write('saved0', start + 11 * day + 1);
+  write('saved0', start + 11 * day);
   const due = () => Date.parse(wordTurn('saved0', snapshot)!.due);
-  assert.equal(due(), start + 25 * day + 1);
-  assert.equal(write('saved0', start + 14 * day).payload.assisted, false);
-  assert.equal(due(), start + 25 * day + 1);
+  assert.equal(due(), midnight(25));
+  assert.equal(write('saved0', start + 13 * day).payload.assisted, false);
+  assert.equal(due(), midnight(25));
 });
 
 test('the due deck shows the same cards as the review queue', () => {
@@ -199,9 +208,9 @@ test('after recognition catches up, an older written card waits until the shown 
   recognize('saved0', start);
   assert.deepEqual(keys(snapshot, start + day), ['word:saved0:recognition']);
   recognize('saved0', start + day);
-  assert.deepEqual(keys(snapshot, start + 2 * day - 1), []);
-  assert.deepEqual(keys(snapshot, start + 2 * day + 1), ['word:saved0:recall']);
-  assert.equal(write('saved0', start + 2 * day + 1).payload.assisted, false);
+  assert.deepEqual(keys(snapshot, nextMorning + day - 1), []);
+  assert.deepEqual(keys(snapshot, nextMorning + day), ['word:saved0:recall']);
+  assert.equal(write('saved0', nextMorning + day + 1).payload.assisted, false);
 });
 
 test('two right written answers make the recognition card unnecessary', () => {

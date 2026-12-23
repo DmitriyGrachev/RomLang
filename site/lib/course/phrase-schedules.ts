@@ -3,7 +3,7 @@ import {lessonCompletions, lessonWordIds, preferredWord, wordAliases} from './le
 import {DEEP_VERSION} from './deep-grading.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
-import {DAY_MS} from './review-schedules.ts';
+import {helpEnds, studyDayStart} from './review-schedules.ts';
 import type {Snapshot} from './types.ts';
 import {pairedPhraseExposure, wordReviewKey} from './word-memory.ts';
 
@@ -38,7 +38,7 @@ function firstCompletion(chapter: Chapter, study: StudyEvidence[]) {
 export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now: number) {
   const today = bucharestDay(now);
   if (!today) return [];
-  const tomorrow = midnight(shiftCalendarDay(today, 1)!);
+  const tomorrow = studyDayStart(shiftCalendarDay(today, 1)!);
   const first = new Map<string, number>();
   const chapters: Iterable<Chapter> = catalog.phraseChapters ?? catalog.studyChapters?.values() ?? [];
   for (const chapter of chapters) {
@@ -47,7 +47,7 @@ export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now:
     const completed = firstCompletion(chapter, snapshot.study);
     if (completed === undefined) continue;
     for (const id of ids) {
-      if (catalog.wordIds.has(id)) first.set(id, Math.min(first.get(id) ?? Infinity, completed + DAY_MS));
+      if (catalog.wordIds.has(id)) first.set(id, Math.min(first.get(id) ?? Infinity, helpEnds(completed)));
     }
   }
   return [...first].flatMap(([id, start]) => {
@@ -59,7 +59,7 @@ export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now:
     }).sort((a, b) => Date.parse(a.due) - Date.parse(b.due));
     const answered = other.state && bucharestDay(other.state.lastAt) === today ? other.state : undefined;
     const shownAt = pairedPhraseExposure(snapshot, id, next.mode, next.state?.lastAt);
-    const opensAt = Math.max(shownAt + DAY_MS, answered || bucharestDay(shownAt) === today ? tomorrow : -Infinity);
+    const opensAt = Math.max(shownAt === -Infinity ? shownAt : helpEnds(shownAt), answered ? tomorrow : -Infinity);
     if (opensAt > Date.parse(next.due)) next.availableAt = new Date(opensAt).toISOString();
     // Only a wrong answer is due at the moment it was given. It still comes back today, the next card waits.
     const failed = answered && Date.parse(answered.due) <= Date.parse(answered.lastAt);
@@ -71,25 +71,12 @@ export function phraseSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now:
 export const lessonWordsPerDay = 10;
 export const savedWordsPerDay = 5;
 
-// Find the first instant of the local date even across a 23- or 25-hour day.
-function midnight(day: string): number {
-  let high = Date.parse(day);
-  let low = high - DAY_MS;
-  while (high - low > 1) {
-    const middle = Math.floor((high + low) / 2);
-    if (bucharestDay(middle)! < day) low = middle;
-    else high = middle;
-  }
-  return high;
-}
-
 type NewWord = {id: string; day: string; from?: number};
 
 /** Deals waiting words out by day. `opened` is how many of today's places are already used. */
 function dealNewWords(waiting: readonly NewWord[], limit: number, opened: number, now: number, includeFuture: boolean) {
   const today = bucharestDay(now)!;
   const items: {id: string; key: string; due: string}[] = [];
-  const starts = new Map<string, number>();
   let nextDue = Infinity;
   let slots = limit - opened;
   let batch = today;
@@ -103,8 +90,7 @@ function dealNewWords(waiting: readonly NewWord[], limit: number, opened: number
     }
     slots--;
     const start = batch === today ? day : batch;
-    const midnightAt = starts.get(start) ?? midnight(start);
-    starts.set(start, midnightAt);
+    const midnightAt = studyDayStart(start);
     const due = Math.max(midnightAt, from ?? midnightAt);
     if (due > now) nextDue = Math.min(nextDue, due);
     // The dictionary can preview later batches. The queue only receives today's batch.
@@ -132,11 +118,11 @@ function firstReview(snapshot: Snapshot, group: readonly string[]): number {
   return first;
 }
 
-/** Saving or tapping a word shows its translation, and that counts as help for a day. */
-function helpEnds(snapshot: Snapshot, group: readonly string[]): number | undefined {
+/** Saving or tapping a word shows its translation, and that counts as help until the next day. */
+function firstCheckAfter(snapshot: Snapshot, group: readonly string[]): number | undefined {
   const shownAt = Math.max(...group.flatMap(id => (['recognition', 'recall'] as const)
     .map(mode => snapshot.wordExposures[wordReviewKey(id, mode)] ?? -Infinity)));
-  return shownAt === -Infinity ? undefined : shownAt + DAY_MS;
+  return shownAt === -Infinity ? undefined : helpEnds(shownAt);
 }
 
 /** Cards of words that were never reviewed: from finished lessons and from «Мои слова». */
@@ -164,7 +150,7 @@ export function newWordSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now
       seen.add(group[0]);
       const first = firstReview(snapshot, group);
       if (first === Infinity) {
-        const from = helpEnds(snapshot, group);
+        const from = firstCheckAfter(snapshot, group);
         const opens = from === undefined ? day : bucharestDay(from) ?? day;
         lessons.push({id: preferredWord(available, snapshot), day: opens > day ? opens : day, from});
       } else if (day <= today && bucharestDay(first) === today) openedLessons++;
@@ -183,7 +169,7 @@ export function newWordSchedules(snapshot: Snapshot, catalog: PhraseCatalog, now
       if (bucharestDay(first) === today) openedSaved++;
       continue;
     }
-    const from = helpEnds(snapshot, group);
+    const from = firstCheckAfter(snapshot, group);
     saved.push({id, day: from === undefined ? today : bucharestDay(from) ?? today, from});
   }
   // A word without a recorded translation was saved before this rule, so it has waited the longest.

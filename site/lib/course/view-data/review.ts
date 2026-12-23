@@ -16,6 +16,7 @@ import {reviewPortionMaxItems} from '../round-checkpoint.ts';
 import {copyPhraseMemory, hasPhraseHelp, isPhraseAudio, phraseAnswerId, phraseSolutionId} from '../word-memory.ts';
 import {recentWordHelp, wordIsAssisted} from '../word-ui.ts';
 import {reviewBudgetMinutes, reviewRoundMinutes} from '../day-plan.ts';
+import {helpEnds, stillHelps} from '../review-schedules.ts';
 
 /** The earlier-course exercises that can come back for review, and which of them are bank-only. */
 export function legacyReviewCatalog(index: ContentIndex): LegacyReviewCatalog {
@@ -194,7 +195,6 @@ export function deferWordBundle(
 }
 
 export const reviewPortionResumeMs = 30 * 60_000;
-const helpAge = 86_400_000;
 
 export function isReviewPortionRecent(portion: ReviewPortion | null, now: number) {
   if (!portion || !Number.isFinite(portion.updatedAt)) return false;
@@ -305,7 +305,7 @@ function validReviewWrite(write: ReviewWrite) {
 export function recentReviewHelp(shownAt: ReviewOutbox['shownAt'] | undefined, now: number) {
   return Object.assign(Object.create(null) as ReviewOutbox['shownAt'], Object.fromEntries(
     Object.entries(shownAt ?? {}).filter(([id, at]) => id.length > 0 && id.length <= 100
-      && Number.isFinite(at) && now - at < helpAge).map(([id, at]) => [id, Math.min(at, now)]),
+      && Number.isFinite(at) && now < helpEnds(at)).map(([id, at]) => [id, Math.min(at, now)]),
   ));
 }
 
@@ -351,10 +351,11 @@ export function withReviewHelpShown(outbox: ReviewOutbox, key: string, now: numb
 
 export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, target: ReviewAnswerTarget, now: number) {
   const {kind, refId} = target;
-  if (kind === 'ending') return now - (outbox.endingShownAt[refId] ?? -Infinity) < helpAge;
-  if (refId.startsWith('phrase.A0.')) return now - (outbox.shownAt[refId] ?? -Infinity) < helpAge
-    || (target.mode === 'recall' && now - (outbox.shownAt[refId + ':recall'] ?? -Infinity) < helpAge);
-  return portion.shownWordIds.includes(refId) || now - (outbox.shownAt[refId] ?? -Infinity) < helpAge;
+  const helps = (at: number | undefined) => at !== undefined && now < helpEnds(at);
+  if (kind === 'ending') return helps(outbox.endingShownAt[refId]);
+  if (refId.startsWith('phrase.A0.')) return helps(outbox.shownAt[refId])
+    || (target.mode === 'recall' && helps(outbox.shownAt[refId + ':recall']));
+  return portion.shownWordIds.includes(refId) || helps(outbox.shownAt[refId]);
 }
 
 type WordTarget = Extract<ReviewAnswerTarget, {kind: 'word'}>;
@@ -435,9 +436,8 @@ export function prepareReviewAnswer(
 ) {
   const at = new Date(now).toISOString();
   if (target.kind === 'ending') {
-    const elapsed = now - (snapshot.endingReviews[target.refId]?.lastHelpAt ?? -Infinity);
     return newLearningEvent('endingReview', {
-      cardId: target.refId, answer, assisted: helped || (elapsed >= 0 && elapsed < 86_400_000),
+      cardId: target.refId, answer, assisted: helped || stillHelps(snapshot.endingReviews[target.refId]?.lastHelpAt, now),
     }, at);
   }
   const {refId: wordId, mode} = target;

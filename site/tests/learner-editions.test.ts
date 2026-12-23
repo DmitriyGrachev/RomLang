@@ -60,8 +60,8 @@ test('A1.24 keeps the three rule-9 answers on import and offline sync until rule
   assert.deepEqual(item.answers, [...old, answer]);
   for (const source of [catalog, serverCatalog()]) {
     const live = validateEvent(attempt(id, 9, answer), source, emptySnapshot(), false);
-    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [12, 'correct', answer]);
-    for (const rules of [undefined, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+    assert.deepEqual([live.payload.rules, live.payload.status, live.payload.canonical], [13, 'correct', answer]);
+    for (const rules of [undefined, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
       const expected = rules === undefined ? ['apoi'] : rules >= 10 ? item.answers : old;
       for (const candidate of item.answers) {
         const raw = attempt(id, rules, candidate);
