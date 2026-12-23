@@ -1,4 +1,4 @@
-import { dialogueVoice } from "./talk-resources.ts";
+import { speakerVoices } from "./talk-resources.ts";
 
 export const audioRoot = "/audio/v1";
 export const audioMime = "audio/ogg";
@@ -10,22 +10,12 @@ export type CourseCue = { text: string; pace?: Pace; role?: number };
 // Два собеседника говорят по очереди. Число — голос первого: 0 — женский, 1 — мужской.
 const paragraphDialogs = new Map([["G.B2.34.main", 1], ["G.B2.34.transfer", 0], ["G.B2.35.transfer", 1], ["G.B2.37.transfer", 1]]);
 
-/** One voice per speaker. Two men or two women still get different voices. */
-function speakerRoles(names: string[]) {
-  const speakers = [...new Set(names)];
-  const roles = speakers.map(name => dialogueVoice(name, ""));
-  const distinct = new Set(roles).size > 1;
-  return names.map(name => {
-    const i = speakers.indexOf(name);
-    return distinct ? roles[i] : (roles[0] + i) % 2;
-  });
-}
-
 export function studioCues(key: string, script: string, pace: Pace = "normal"): CourseCue[] {
   const label = /^(\p{Lu}[\p{L}-]*):\s*/u;
   const spoken = (lines: string[]) => {
-    const roles = speakerRoles(lines.map(line => label.exec(line)?.[1] ?? ""));
-    return lines.map((line, i) => ({ text: line.replace(label, ""), pace, ...(new Set(roles).size > 1 && { role: roles[i] }) }));
+    const names = lines.map(line => label.exec(line)?.[1] ?? "");
+    const voices = speakerVoices(names);
+    return lines.map((line, i) => ({ text: line.replace(label, ""), pace, ...(voices.size > 1 && { role: voices.get(names[i]) }) }));
   };
   const lines = script.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   if (key.startsWith("G.A0.01.") && lines.length === 1) {

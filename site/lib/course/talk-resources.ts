@@ -43,6 +43,14 @@ export function dialogueVoice(who: string, you: string) {
   return Number(who === you);
 }
 
+/** One voice per speaker. Two men or two women still get different voices, the first one keeps its own. */
+export function speakerVoices(names: string[]) {
+  const speakers = [...new Set(names)];
+  const own = speakers.map(name => dialogueVoice(name, ''));
+  const distinct = new Set(own).size > 1;
+  return new Map(speakers.map((name, i) => [name, distinct ? own[i] : (own[0] + i) % 2]));
+}
+
 export function hidePartnerText(step: number, shown: boolean, review: boolean, audible: boolean) {
   return step === 4 && !shown && !review && audible;
 }

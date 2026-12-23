@@ -6,7 +6,7 @@ import type { Learning } from '../components/useLearning';
 import { WordTap } from '../ds/WordTap';
 import { useLessonSound } from './lesson-audio';
 import { playCourseAudio, stopCourseAudio } from '../../lib/course/audio-playback';
-import { dialogueVoice, hidePartnerText } from '../../lib/course/talk-resources';
+import { hidePartnerText, speakerVoices } from '../../lib/course/talk-resources';
 import { useRomanianVoice } from '../../lib/course/lesson-sound';
 import {
   dialogueTurns, missingLine, resumeStep, talkPrompt, type Dialogue, type TalkStep,
@@ -172,7 +172,8 @@ function Turn({ dialogue: d, learning, step, index, previous, next, retry }: Tur
   const busy = mic.phase === 'recording' || mic.phase === 'asking';
   const review = mic.phase === 'review';
   const line = d.lines[index];
-  const role = (i: number) => dialogueVoice(d.lines[i].who, d.you);
+  const voices = speakerVoices([d.partner.name, d.you]);
+  const role = (i: number) => voices.get(d.lines[i].who);
   const end = step === 1 ? d.lines.length : index + 1;
   const play = (i: number, slow = false) => {
     mic.player.current?.pause();
@@ -291,6 +292,7 @@ export function DialogueTrainer({ dialogue: d, learning, level, close, after }: 
   const [turn, setTurn] = useState(0);
   const [error, setError] = useState('');
   const sound = useLessonSound();
+  const voices = speakerVoices([d.partner.name, d.you]);
   const turns = dialogueTurns(d, step);
   const last = turns[turns.length - 1];
   const closing = step >= 3 ? d.lines.slice(last + 1) : [];
@@ -339,7 +341,7 @@ export function DialogueTrainer({ dialogue: d, learning, level, close, after }: 
   useEffect(() => {
     if (!done || !closing.length || !sound.enabled) return;
     return playCourseAudio({
-      cues: closing.map(l => ({ text: l.ro })), role: dialogueVoice(d.partner.name, d.you), rate: 0.9, browserOnly: true,
+      cues: closing.map(l => ({ text: l.ro })), role: voices.get(d.partner.name), rate: 0.9, browserOnly: true,
       automatic: true, onFallback: () => {},
     });
   }, [done, d, step, sound.enabled]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -364,7 +366,7 @@ export function DialogueTrainer({ dialogue: d, learning, level, close, after }: 
     {error && <p role="alert">{error}</p>}
     {done ? <div className="rl-talk-panel">
       {closing.map((l, i) => <div key={i} className="rl-talk-row">
-        <button className="rl-talk-say" aria-label="Послушать ответ" onClick={() => sound.play(l.ro, false, dialogueVoice(l.who, d.you))}><Play size={14}/></button>
+        <button className="rl-talk-say" aria-label="Послушать ответ" onClick={() => sound.play(l.ro, false, voices.get(l.who))}><Play size={14}/></button>
         {step === 4 ? <details><summary>Показать ответ</summary><WordTap text={l.ro} chapterId={d.chapterId} learning={learning}/></details>
           : <WordTap text={l.ro} chapterId={d.chapterId} learning={learning}/>}
       </div>)}

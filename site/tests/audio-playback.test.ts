@@ -562,3 +562,46 @@ test("пробник перепроверяет таймер и лимит пр�
   assert.equal(b.synth.cancel.mock.callCount(), 0);
   assert.deepEqual(sent, [{ kind: "exam", payload: { sessionId: session.id, action: "listen", blockId } }]);
 });
+
+test("без интернета реплику и весь разговор дочитывает голос из Windows, выбор голоса возвращает прежний", async t => {
+  const b = browser(t, "missing");
+  const alina = { ...voice, name: "Alina", voiceURI: "alina", localService: false };
+  const emil = { ...voice, name: "Emil", voiceURI: "emil", localService: false };
+  b.voices.push(alina, emil, voice);
+  b.synth.speak = u => {
+    b.spoken.push(u);
+    queueMicrotask(() => {
+      if (!u.voice?.localService) return u.onerror?.({ error: "network" });
+      u.onstart?.();
+      u.onend?.();
+    });
+  };
+  const dialog = { ...b.attempt, cues: studioCues("G.A1.02.main", "Dan: Bună!\nAna: Bună seara!") };
+  playCourseAudio(dialog);
+  await until(() => b.attempt.onComplete.mock.callCount() === 1);
+  const names = () => b.spoken.map(u => u.voice?.name);
+  assert.deepEqual(names(), ["Emil", "Emil", "Andrei", "Andrei"]);
+  assert.deepEqual(b.errors, []);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 1);
+  // The next lines do not wait for the network again.
+  playCourseAudio({ ...b.attempt, role: 0 });
+  await until(() => b.attempt.onComplete.mock.callCount() === 2);
+  assert.deepEqual(names().slice(4), ["Andrei"]);
+  preferVoice("alina");
+  playCourseAudio(b.attempt);
+  await until(() => b.attempt.onComplete.mock.callCount() === 3);
+  assert.deepEqual(names().slice(5), ["Alina", "Alina", "Andrei"]);
+});
+
+test("совет проверить интернет виден только при сбое онлайн-голоса", async t => {
+  for (const localService of [true, false]) {
+    const b = browser(t, "missing");
+    b.voices.push({ ...voice, localService });
+    b.synth.speak = u => { b.spoken.push(u); queueMicrotask(() => u.onerror?.({ error: "synthesis-failed" })); };
+    playCourseAudio(b.attempt);
+    await until(() => b.errors.length === 1);
+    assert.match(b.errors[0], /Голос не ответил/);
+    assert.equal(/интернет/.test(b.errors[0]), !localService);
+    assert.equal(b.spoken.length, 2);
+  }
+});

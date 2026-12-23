@@ -344,8 +344,11 @@ test('an independent success before the deadline leaves word and ending failures
 
   const replay = reduceEvents(snapshot.events, catalog);
   const states = [replay.wordReviews[`${wordId}:recall`], replay.endingReviews[ending.id]];
+  // The last practice was at 21:12, so the card waits eight hours instead of coming back at midnight.
+  const rested = new Date(Date.parse(atDay(1.3)) + 8 * 3_600_000).toISOString();
+  assert.ok(rested > dayStart(2) && rested < atDay(2));
   for (const state of states) {
-    assert.equal(state.due, dayStart(2));
+    assert.equal(state.due, rested);
     assert.equal(state.streak, 0);
     assert.equal(state.attempts, 3);
     assert.deepEqual(state.lastIndependentCheck, {at: atDay(0), correct: false});

@@ -179,3 +179,19 @@ test('the word ladder from scheduleWordPractice is unchanged', () => {
   }
   assert.deepEqual(days, [1, 3, 7, 14, 30, 30, 30]);
 });
+
+test('practice shortly before midnight does not make the next day an easy check', () => {
+  // 15:00, then 23:50 and 00:05 in Bucharest.
+  const first = scheduleWordPractice(undefined, true, false, '2026-01-10T13:00:00.000Z', true);
+  assert.equal(first.due, '2026-01-10T22:00:00.000Z');
+  const evening = scheduleWordPractice(first, true, false, '2026-01-10T21:50:00.000Z', true);
+  assert.deepEqual([evening.streak, evening.due], [1, '2026-01-11T05:50:00.000Z']);
+  const midnight = scheduleWordPractice(evening, true, false, '2026-01-10T22:05:00.000Z', true);
+  assert.deepEqual([midnight.streak, midnight.due], [1, '2026-01-11T06:05:00.000Z']);
+  const morning = scheduleWordPractice(midnight, true, false, '2026-01-11T07:00:00.000Z', true);
+  assert.deepEqual([morning.streak, morning.due], [2, '2026-01-13T22:00:00.000Z']);
+  // Practice in the afternoon leaves the date alone, and so do answers under older rules.
+  assert.equal(scheduleWordPractice(first, true, false, '2026-01-10T13:30:00.000Z', true).due, first.due);
+  const old = scheduleWordPractice(undefined, true, false, '2026-01-10T13:00:00.000Z');
+  assert.equal(scheduleWordPractice(old, true, false, '2026-01-11T12:50:00.000Z').due, old.due);
+});

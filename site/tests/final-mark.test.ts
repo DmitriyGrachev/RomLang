@@ -152,3 +152,15 @@ test('grades saved before the change replay as they were, while an import is che
     assert.deepEqual([imported.payload.rules, imported.payload.status], [rules, 'correct']);
   }
 });
+
+test('two later question-mark tasks keep an earlier accepted answer on import', () => {
+  for (const id of ['G.B2.21.control.09', 'G.B2.22.retention.06']) {
+    const {item} = find(id);
+    const answer = bare(item.answers[0]);
+    const status = (rules: number | undefined) =>
+      validateEvent(attempt(id, answer, {rules}), catalog, emptySnapshot(), 'import').payload.status;
+    assert.deepEqual([status(12), status(GRADING_RULES)], ['correct', 'incorrect'], id);
+    assert.equal(gradeDeepAnswer(answer, item).status, 'incorrect');
+    assert.equal(validateEvent(attempt(id, answer), catalog, emptySnapshot()).payload.status, 'incorrect');
+  }
+});

@@ -92,7 +92,10 @@ export function scheduleWordPractice(
  // Restoring an older event after newer work still records the attempt, without rewinding the due date.
  if (prior && timestamp < Date.parse(prior.lastAt)) return {...prior, attempts};
  if (prior && priorDue !== undefined && correct && !assisted && timestamp < priorDue) {
-  return {...prior, lastAt: at, attempts};
+  if (!byStudyDay) return {...prior, lastAt: at, attempts};
+  // Practice shortly before the due day still leaves eight hours to forget before the next check.
+  const due = new Date(Math.max(Date.parse(prior.due), timestamp + MIN_REST_MS)).toISOString();
+  return {...prior, due, lastAt: at, attempts};
  }
  const check = assisted ? prior?.lastIndependentCheck : {at, correct};
  const metadata = check ? {attempts, lastIndependentCheck: check} : {attempts};

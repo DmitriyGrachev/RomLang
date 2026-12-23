@@ -1,5 +1,6 @@
 import {omitsRomanianMarks} from './engine.ts';
 import type {DeepExercise,StudyEvidence} from './deep-types.ts';
+import {GRADING_RULES} from './grading-rules.ts';
 
 export const DEEP_VERSION='3.0.0';
 export const studyIssueCategories={spelling:'Написание',form:'Форма слова',syntax:'Построение фразы',vocabulary:'Выбор слова',cohesion:'Связность',register:'Регистр и тон'};
@@ -44,8 +45,11 @@ function commaVariant(value: string, expected: string, item: DeepAnswerKey) {
 const questionMarkTasks: ReadonlySet<string> = new Set([
  'G.A0.01.practice.11', 'G.A0.01.control.05', 'G.A1.01.control.03', 'G.A1.01.retention.02',
  'G.A1.10.control.05', 'G.A1.12.control.03', 'G.A1.12.retention.02',
- 'G.B2.21.control.09', 'G.B2.22.retention.06',
 ]);
+// These two asked for the mark later. Earlier answers without it stay accepted on import.
+const laterQuestionMarkTasks: ReadonlySet<string> = new Set(['G.B2.21.control.09', 'G.B2.22.retention.06']);
+const needsQuestionMark = (id: string, rules: unknown) => questionMarkTasks.has(id)
+ || (laterQuestionMarkTasks.has(id) && typeof rules === 'number' && rules >= 13);
 const finalMarks: Readonly<Record<string, string>> = {
  '.': 'Пропущена точка в конце.',
  '?': 'Пропущен вопросительный знак в конце.',
@@ -55,8 +59,8 @@ const finalMarks: Readonly<Record<string, string>> = {
 // A statement can end in a period even when the example uses an exclamation
 // mark. Never infer a question from a period or let a command add emphasis
 // to an explicitly requested statement. Standalone punctuation demos have no ID.
-function finalMarkVariant(value: string, answers: readonly string[], item: DeepAnswerKey) {
- if (!item.id || item.caseSensitive || item.kind === 'explain' || questionMarkTasks.has(item.id)) return;
+function finalMarkVariant(value: string, answers: readonly string[], item: DeepAnswerKey, rules: unknown) {
+ if (!item.id || item.caseSensitive || item.kind === 'explain' || needsQuestionMark(item.id, rules)) return;
  // The first checks in these 12 phrase lessons used to require a typed reply.
  // Accept an otherwise exact saved draft without its last mark on import.
  if (item.kind === 'choice') {
@@ -90,14 +94,14 @@ export function punctuationSlip(answer: string, item: DeepAnswerKey, receipt?: P
      || (receipt.status !== 'correct' && receipt.status !== 'spelling')) return;
  const value = normalizeForAnswerKey(answer, item);
  const comma = commaVariant(value, normalizeForAnswerKey(receipt.canonical, item), item);
- const final = comma ? undefined : finalMarkVariant(value, [receipt.canonical], item);
+ const final = comma ? undefined : finalMarkVariant(value, [receipt.canonical], item, receipt.rules);
  const match = comma ?? final;
  if (!match) return;
  const note = final ? final.note : comma?.count === 1 ? 'Пропущена запятая.' : 'Пропущены запятые.';
  return match.marks ? note + ' Обрати внимание и на диакритику.' : note;
 }
 
-export function gradeDeepAnswer(answer:string,item:DeepAnswerKey):{status:'correct'|'spelling'|'incorrect'|'pending';canonical:string}{
+export function gradeDeepAnswer(answer:string,item:DeepAnswerKey,rules:unknown=GRADING_RULES):{status:'correct'|'spelling'|'incorrect'|'pending';canonical:string}{
  if(item.kind==='explain')return {status:'pending',canonical:''};
  const value=normalizeForAnswerKey(answer,item);const canonical=item.answers.find(a=>normalizeForAnswerKey(a,item)===value);
  if(value&&canonical)return {status:'correct',canonical};
@@ -110,7 +114,7 @@ export function gradeDeepAnswer(answer:string,item:DeepAnswerKey):{status:'corre
   const match = commaVariant(value, normalizeForAnswerKey(candidate, item), item);
   if (match) return {status: match.marks && !item.acceptMissingMarks ? 'spelling' : 'correct', canonical: candidate};
  }
- const unfinished = finalMarkVariant(value, item.answers, item);
+ const unfinished = finalMarkVariant(value, item.answers, item, rules);
  if (unfinished) {
   return {status: unfinished.marks && !item.acceptMissingMarks ? 'spelling' : 'correct', canonical: unfinished.canonical};
  }

@@ -35,6 +35,12 @@ export function lessonReason(item: DeepExercise, answer: string, canonical: stri
   return mainPoint(item);
 }
 
+/** Two Russian words outside the quotes, all of them closed: enough to say something about the example. */
+function isStatement(text: string) {
+  if (text.split('«').length !== text.split('»').length) return false;
+  return (text.replace(/«[^»]*»/gu, ' ').match(/[а-яё]{3,}/giu)?.length ?? 0) >= 2;
+}
+
 /** The first statement in Russian. The rest of a long explanation opens on request. */
 export function mainPoint(item: Pick<DeepExercise, 'id' | 'explanation'>) {
   if (item.id.startsWith('G.A1.')) return item.explanation;
@@ -43,7 +49,11 @@ export function mainPoint(item: Pick<DeepExercise, 'id' | 'explanation'>) {
   // An explanation can open with a Romanian example. The reason in Russian must not stay hidden behind it.
   if (sentences.length && !russian(sentences[0].segment) && item.explanation.length <= 200) return item.explanation;
   const statement = sentences.find(({segment}) => russian(segment) && !/\?\s*$/u.test(segment)) ?? sentences[0];
-  const first = statement && item.explanation.slice(0, statement.index + statement.segment.length).trim();
+  // A full stop inside a Romanian example or its translation does not end the statement.
+  const end = statement && sentences.slice(sentences.indexOf(statement))
+    .map(({index, segment}) => index + segment.length)
+    .find(length => isStatement(item.explanation.slice(0, length)));
+  const first = end && item.explanation.slice(0, end).trim();
   return first && first.split(/\s+/u).length >= 4 ? first : item.explanation;
 }
 

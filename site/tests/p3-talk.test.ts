@@ -8,7 +8,9 @@ import { dialoguePayload } from '../lib/course/dialogue-ids.ts';
 import type { Snapshot, DialoguePayload } from '../lib/course/types.ts';
 import { readFileSync } from 'node:fs';
 import { speakingPath } from '../lib/course/speaking-route.ts';
-import { dialogueVoice, hidePartnerText, resourcesForLevel, talkResources } from '../lib/course/talk-resources.ts';
+import {
+  dialogueVoice, hidePartnerText, resourcesForLevel, speakerVoices, talkResources,
+} from '../lib/course/talk-resources.ts';
 
 const first: Dialogue = {
   id: 'D.A1.03.1', chapterId: 'G.A1.03', title: 'В кафе', scene: 'Закажи чай.',
@@ -136,4 +138,17 @@ test('20 разных ссылок и 15 минут на каждое задан
     assert.match(access, /^[AB][12]/);
     assert.equal([...task.matchAll(/(\d+) —/g)].reduce((sum, match) => sum + Number(match[1]), 0), 15);
   }
+});
+
+test('в каждом разговоре у собеседников разные голоса, у партнёра голос по имени', () => {
+  const dialogues = ['A0', 'A1', 'A2', 'B1', 'B2', 'topics'].flatMap(name =>
+    JSON.parse(readFileSync(new URL('../content/dialogues/' + name + '.json', import.meta.url), 'utf8')) as Dialogue[]);
+  assert.equal(dialogues.length, 202);
+  for (const { id, you, partner, lines } of dialogues) {
+    const voices = speakerVoices([partner.name, you]);
+    assert.notEqual(voices.get(partner.name), voices.get(you), id);
+    for (const { who } of lines) assert.ok(voices.has(who), id + ' ' + who);
+  }
+  assert.deepEqual([...speakerVoices(['Maria', 'Ana'])], [['Maria', 0], ['Ana', 1]]);
+  assert.deepEqual([...speakerVoices(['Dan', 'Paul'])], [['Dan', 1], ['Paul', 0]]);
 });

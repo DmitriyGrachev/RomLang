@@ -7,6 +7,8 @@ const missingVoice = "Румынский голос недоступен. Поп
 // Голос есть, но реплика не прозвучала: Edge озвучивает её через интернет.
 const dropped = "Голос не ответил. Проверь интернет и нажми «Послушать» ещё раз.";
 const silent = "Голос не отвечает. Проверь интернет и попробуй позже.";
+// Голос из Windows работает без интернета, поэтому совет про сеть не поможет.
+const localFailure = "Голос не ответил. Нажми «Послушать» ещё раз. Если не поможет, перезапусти браузер.";
 const retry = "Браузер заблокировал звук. Нажми «Послушать» ещё раз.";
 const interrupted = "Звук прервался. Повтори реплику.";
 const unsuitable = "Для этого фрагмента нет образца произношения.";
@@ -14,8 +16,13 @@ const unsuitable = "Для этого фрагмента нет образца �
 export const isRomanian = ({ lang }: { lang: string }) => /^ro(?:[-_]|$)/i.test(lang);
 
 let preferred = "";
+// После сбоя онлайн-голоса пару минут читает голос из Windows. Выбор ученика это отменяет.
+const offlineMs = 2 * 60_000;
+let offlineUntil = 0;
+
 export function preferVoice(uri: string) {
   preferred = uri;
+  offlineUntil = 0;
 }
 
 export function selectVoice(voices: readonly SpeechSynthesisVoice[]) {
@@ -32,11 +39,16 @@ export function roleVoice(voices: readonly SpeechSynthesisVoice[], role: number)
   return role % 2 && second ? second : first;
 }
 
+function chooseVoice(voices: readonly SpeechSynthesisVoice[], role?: number) {
+  const local = Date.now() < offlineUntil ? voices.filter(v => v.localService && isRomanian(v)) : [];
+  const usable = local.length ? local : voices;
+  return role === undefined ? selectVoice(usable) : roleVoice(usable, role);
+}
+
 function waitForVoice(synth: SpeechSynthesis, signal: AbortSignal, role?: number, timeout = 2000) {
   const choose = () => {
     try {
-      const voices = synth.getVoices();
-      return role === undefined ? selectVoice(voices) : roleVoice(voices, role);
+      return chooseVoice(synth.getVoices(), role);
     } catch {
       return undefined;
     }
@@ -229,18 +241,34 @@ async function speakReliably(text: string, voice: SpeechSynthesisVoice, attempt:
   }
 }
 
-async function browserVoice(signal: AbortSignal, options: PlayOptions, role = options.role) {
+async function browserVoice(signal: AbortSignal, options: PlayOptions, role?: number) {
   const synth = window.speechSynthesis;
   const voice = synth && await waitForVoice(synth, signal, role, options.browserOnly ? 5000 : 2000);
   if (!voice) throw missingVoice;
   return voice;
 }
 
-async function speakCue(cue: CourseCue, attempt: Attempt, voice: SpeechSynthesisVoice) {
+function offlineVoice(role?: number) {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.some(v => v.localService && isRomanian(v))) return;
+  offlineUntil = Date.now() + offlineMs;
+  return chooseVoice(voices, role);
+}
+
+async function speakCue(cue: CourseCue, attempt: Attempt, voice: SpeechSynthesisVoice, role?: number) {
   const rate = attempt.rate * paceRate(cue.pace);
-  for (const sentence of cue.text.split(/(?<=[.!?])\s+/u)) {
-    if (attempt.signal.aborted) return;
-    await speakReliably(sentence, voice, { ...attempt, rate });
+  const sentences = cue.text.split(/(?<=[.!?])\s+/u);
+  for (let i = 0; i < sentences.length && !attempt.signal.aborted;) {
+    try {
+      await speakReliably(sentences[i], voice, { ...attempt, rate });
+      i++;
+    } catch (reason) {
+      if (reason !== dropped && reason !== silent) throw reason;
+      if (voice.localService) throw localFailure;
+      const local = offlineVoice(role);
+      if (!local) throw reason;
+      voice = local;
+    }
   }
 }
 
@@ -292,9 +320,10 @@ export function playCourseAudio(options: PlayOptions) {
         const played = file && await playFile(file, attempt);
         if (signal.aborted) return;
         if (!played) {
-          const voice = await browserVoice(signal, options, cue.role);
+          const role = cue.role ?? options.role;
+          const voice = await browserVoice(signal, options, role);
           if (!allowed()) return;
-          await speakCue(cue, attempt, voice);
+          await speakCue(cue, attempt, voice, role);
         }
         if (signal.aborted) return;
       }
