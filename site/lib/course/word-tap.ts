@@ -47,6 +47,29 @@ export function tapSegments(
   });
 }
 
+export type TapGroup = { before: string; text: string; word?: TapWord; after: string };
+
+/**
+ * A word on the screen is a button, and the browser may break the line between a button and a full stop.
+ * Punctuation without a space therefore goes into one unbreakable group with its word.
+ */
+export function tapGroups(segments: readonly { text: string; word?: TapWord }[]): TapGroup[] {
+  const groups: TapGroup[] = [];
+  for (const { text, word } of segments) {
+    const previous = groups.at(-1);
+    if (word) {
+      const before = previous && !previous.word ? previous.text.match(/[^\s\p{L}\p{N}]+$/u)?.[0] ?? '' : '';
+      if (previous && before) previous.text = previous.text.slice(0, -before.length);
+      groups.push({ before, text, word, after: '' });
+      continue;
+    }
+    const after = previous?.word ? text.match(/^[^\s\p{L}\p{N}]+/u)?.[0] ?? '' : '';
+    if (previous && after) previous.after = after;
+    groups.push({ before: '', text: text.slice(after.length), after: '' });
+  }
+  return groups.filter(group => group.word || group.text);
+}
+
 type PersonalWords = Pick<Snapshot, 'customCards' | 'savedWords'>;
 
 function translationKey(text: string) {

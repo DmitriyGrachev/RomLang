@@ -21,6 +21,14 @@ button.rl-tap:is(:hover, :focus-visible, [aria-expanded="true"]) {
   color: var(--rl-ds-blue);
 }
 
+.rl-tap-group {
+  white-space: nowrap;
+}
+
+.rl-tap-group > * {
+  white-space: normal;
+}
+
 .rl-ds.rl-tap-panel {
   position: fixed;
   inset: auto;

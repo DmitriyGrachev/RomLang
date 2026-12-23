@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createGlossaryMatcher } from '../lib/course/glossary-match.ts';
 import { createAccumulator, reduceEvents, validateEvent, type GradingCatalog } from '../lib/course/record-engine.ts';
 import type { LearningEvent } from '../lib/course/types.ts';
-import { exposeTapWord, personalFirst, saveTapWord, tapCardId, tapPanelPosition, tapSegments } from '../lib/course/word-tap.ts';
+import { exposeTapWord, personalFirst, saveTapWord, tapCardId, tapGroups, tapPanelPosition, tapSegments } from '../lib/course/word-tap.ts';
 
 const matcher = createGlossaryMatcher([
   { word: 'doriți', ru: 'желаете', note: 'Doriți o pungă?' },
@@ -179,4 +179,17 @@ test('personal cards keep the displayed translation and the original example', (
   const card = snapshot.customCards[snapshot.savedWords[0]];
   assert.equal(card.ru, tapped.meaning);
   assert.equal(card.example, 'O pungă?');
+});
+
+test('punctuation stays on the line of its word and the visible text does not change', () => {
+  const help = {} as NonNullable<Parameters<typeof tapGroups>[0][number]['word']>;
+  const segments = [
+    {text: 'Spune: „'}, {text: 'Bună', word: help}, {text: ' '}, {text: 'ziua', word: help}, {text: '!” ('},
+    {text: 'azi', word: help}, {text: '). '}, {text: 'Da', word: help}, {text: ' — nu.'},
+  ];
+  const groups = tapGroups(segments);
+  assert.equal(groups.map(({before, text, after}) => before + text + after).join(''), segments.map(({text}) => text).join(''));
+  assert.deepEqual(groups.filter(({word: found}) => found).map(({before, text, after}) => [before, text, after]),
+    [['„', 'Bună', ''], ['', 'ziua', '!”'], ['(', 'azi', ').'], ['', 'Da', '']]);
+  assert.deepEqual(tapGroups([]), []);
 });

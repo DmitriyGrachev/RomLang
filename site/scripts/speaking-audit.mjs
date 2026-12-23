@@ -67,7 +67,7 @@ const body = [
   '| Уровень | Заданий | Ввод | Выбор | Плитки | На слух | Доля ввода |',
   '|---|---:|---:|---:|---:|---:|---:|',
   ...rows.map((counts,i)=>row(levels[i],counts)), row('Всего',total), '',
-  'В ' + Object.keys(read('lesson-words')).length + ' уроках выбрано ' + words.length + ' слов для повторения. В ' + topics.length + ' темах ' + topics.reduce((sum,t)=>sum+t.words.length,0) + ' карточек. Всего ' + talks.length + ' разговоров и ' + Object.values(read('extra-practice')).flat().length + ' дополнительных фраз.', '',
+  'В ' + Object.keys(read('lesson-words')).length + ' уроках выбрано ' + words.length + ' слов для повторения. В ' + topics.length + ' темах ' + topics.reduce((sum,t)=>sum+t.words.length,0) + ' карточек. Разговоров: ' + talks.length + ', дополнительных фраз: ' + Object.values(read('extra-practice')).flat().length + '.', '',
   '## Исключения', '',
   'В указанных главах B2 четыре развёрнутых объяснения идут подряд. Ученик формулирует ответ сам. Числа обозначают последние части ID заданий.', '',
   ...result.map(t=>'- ' + t), '',

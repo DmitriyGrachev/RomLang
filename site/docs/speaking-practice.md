@@ -10,7 +10,7 @@
 | B2 | 836 | 380 | 238 | 87 | 131 | 45,5 % |
 | Всего | 2165 | 955 | 448 | 395 | 367 | 44,1 % |
 
-В 136 уроках выбрано 928 слов для повторения. В 13 темах 176 карточек. Всего 127 разговоров и 445 дополнительных фраз.
+В 136 уроках выбрано 928 слов для повторения. В 13 темах 176 карточек. Разговоров: 202, дополнительных фраз: 445.
 
 ## Исключения
 
@@ -37,34 +37,29 @@
 
 Проверены латинские слова в исходных условиях, контексте и вариантах практики, а также все реплики. Повторы учтены. Имена, сокращения, фрагменты слов и обозначения тоже попадают в подсчёт. До проверки ответа приложение дополнительно скрывает слова, которые могут его выдать.
 
-- Условия практики A1–B2 — 10846 из 11516 (94,2 %).
-- Разговоры — 4528 из 4532 (99,9 %).
+- Условия практики A1–B2 — 10944 из 11522 (95,0 %).
+- Разговоры — 10734 из 10738 (100,0 %).
 
 ### Формы без отдельного перевода
 
 Рядом приведены первые три места, где встретилась форма. Список можно обновить из site командой `node --experimental-strip-types scripts/speaking-audit.mjs`.
 
-- abia — G.B2.38
-- actorul — G.B1.07
 - adâncă — G.B2.38
 - admitere — G.B1.34
 - adoptat — G.B2.36
 - adoptată — G.B2.36
 - adună — G.A2.32
 - aflați — G.B2.21
-- agenda — G.B2.33
 - aglomerația — G.B2.39
 - aha — G.B1.25
 - ajutam — G.B1.02
 - alături — G.B2.39
 - album — G.B2.36
-- aleargă — G.B1.30
 - alegarea — G.B2.17
 - altcineva — G.B2.33
 - amb — G.B2.26
 - amintești — G.B2.34
 - andreiului — G.B2.08
-- anunțați — G.B2.12
 - apăsând — G.B2.38
 - aprinzi — G.A2.33
 - apucăm — G.B2.40
@@ -80,23 +75,19 @@
 - așezat — G.B2.39
 - atâtea — G.B1.32, G.B2.40
 - atelierului — G.B2.39
-- aude — G.B2.40
 - autoare — G.B2.33
 - autonomia — G.B2.20
 - autor — G.B2.26
 - b — G.B1.34, G.B2.26, G.B2.40
 - balet — G.B2.40
-- baltă — G.B2.38
 - barbă — G.B1.32
 - bazat — G.B2.39
 - băiatul — G.B2.38
 - bărbatul — G.B1.32
 - bătăi — G.B2.40
 - bătea — G.B1.19
-- bâta — G.B2.38
 - bibliotecara — G.B1.35
 - bibliotecii — G.B2.39
-- biciclete — G.B1.33, G.B2.39
 - biletului — G.A2.35
 - bis — G.B2.40
 - bravo — G.A2.33
@@ -113,7 +104,6 @@
 - cartes — G.A1.04
 - carton — G.B2.40
 - casăul — G.A1.06
-- cazul — G.B2.33, G.B2.12
 - călătoriei — G.B2.26
 - cănilor — G.B2.39
 - câinele — G.B2.38
@@ -127,19 +117,11 @@
 - cercetători — G.B2.36
 - cerul — G.B2.38
 - cheltuit — G.A2.29
-- chemat — G.B1.30
 - chipul — G.B2.40
-- chiria — G.B2.34
 - chitaristul — G.B2.40
 - citit — G.B2.18
-- cititori — G.B1.35
-- cititorii — G.B2.39
 - clasă — G.B2.35
 - clădiri — G.B2.40
-- clientul — G.B1.20
-- clientului — G.B2.35
-- club — G.B2.36
-- clubul — G.B2.39
 - clubului — G.B2.37
 - cluburi — G.B2.37
 - coada — G.B2.37
@@ -147,7 +129,6 @@
 - coasă — G.B2.40
 - codul — G.B1.02, G.B1.30, G.B2.34
 - coincidența — G.B2.39
-- comandat — G.B1.13
 - comandăm — G.B2.19
 - comentați — G.B2.34
 - comisionul — G.A2.35
@@ -159,7 +140,6 @@
 - construit-o — G.B1.13
 - consultarea — G.B2.36
 - consumăm — G.B2.34
-- contorul — G.B2.39
 - controlul — G.B2.10
 - controlului — G.B2.35
 - coordonatorul — G.B1.30
@@ -184,8 +164,6 @@
 - curățătorie — G.B2.38
 - curățenia — G.A2.34
 - curentul — G.B2.35
-- cursuri — G.B2.37
-- cutia — G.B2.38
 - dans — G.B1.31
 - dansatorii — G.B2.40
 - dansează — G.B2.40
@@ -200,8 +178,6 @@
 - debutat — G.B2.36
 - declarația — G.B2.37
 - declarației — G.B2.36
-- decursul — G.B2.35
-- degetele — G.B2.38
 - delegați — G.B2.33
 - depășit — G.B2.39
 - deranjează — G.B1.32
@@ -215,9 +191,7 @@
 - dincolo — G.B2.40
 - diplomă — G.B1.34
 - diplome — G.B1.05
-- directorului — G.B2.39
 - discutată — G.B1.35
-- dispare — G.B2.39, G.B2.40
 - dispariția — G.B1.35
 - disputa — G.B2.37
 - distanța — G.B2.40
@@ -242,14 +216,12 @@
 - examenul — G.B1.05
 - excursiei — G.A2.29
 - expedierea — G.B1.34
-- expert — G.B2.34
 - explicată-o — G.B2.06
 - explică-ne-le — G.B2.07
 - extinderea — G.B2.39
 - familii — G.A2.32
 - familiile — G.A2.32
 - fantomă — G.B2.34
-- farfurie — G.A2.29
 - farfurii — G.A2.30
 - fata — G.A2.31, G.B2.36, G.B2.40
 - făceam — G.B2.36, G.B2.38
@@ -267,23 +239,20 @@
 - fotoliu — G.B2.39
 - fruct — G.B1.33
 - furat — G.B1.35
-- furnizorul — G.B2.35
 - furt — G.B1.35
 - galbenă — G.A2.34
 - gaze — G.B2.39
 - gene — G.B2.40
-- gestul — G.B2.36
 - ghișeului — G.B2.39
 - gidul — G.B1.30
 - golul — G.B2.33
 - gratuite — G.B2.37
 - grăbește — G.B2.34
 - gulerul — G.B2.40
-- i — G.A1.25, G.B2.33, G.B2.18
+- i — G.A1.25
 - impresia — G.B2.39
 - in — G.B2.28
 - inclusiv — G.B2.39
-- indiferent — G.B2.13
 - inflație — G.B2.39
 - inflației — G.B2.39
 - insignele — G.B1.35
@@ -302,20 +271,16 @@
 - încălzirea — G.A2.34
 - închidem — G.B2.39
 - închiderea — G.B2.39
-- închiria — G.B1.21
 - închiriază — G.B2.36
 - închizi — G.B1.34
 - încredințat — G.B2.33
 - îndepărtată — G.B2.40
 - înghețe — G.B2.38
-- înlocuit — G.B2.40
 - înotat — G.A2.29
-- însă — G.B2.40
 - înscrie — G.A2.32
 - înscrierii — G.B2.36
 - înscriși — G.B1.35
 - întâlnit — G.B2.18
-- întâmplă — G.B2.40
 - întâmplările — G.B2.40
 - întârzierile — G.B2.35
 - întindă — G.B2.38
@@ -334,7 +299,6 @@
 - lacrimă — G.B2.40
 - lacrimi — G.B2.38
 - lanterna — G.B2.35
-- laudă — G.B2.26
 - lămpile — G.B1.18
 - lecției — G.B1.34
 - legate — G.B2.39
@@ -349,7 +313,6 @@
 - m-au — G.B1.29
 - magazinului — G.B2.36
 - margine — G.B2.38
-- martie — G.B2.36
 - materiale — G.B2.33, G.B2.39
 - mănușile — G.B2.38
 - măsoară — G.B1.26
@@ -359,7 +322,6 @@
 - meci — G.A2.29
 - medicul — G.B1.02
 - melodie — G.B2.40
-- membrii — G.B2.37
 - mergut — G.A1.21
 - meșteri — G.B2.33
 - mi-a-o — G.B2.06, G.B2.32
@@ -370,7 +332,6 @@
 - minunat — G.A2.33, G.B2.38
 - mira — G.A1.25
 - montare — G.B2.40
-- montat — G.B2.18
 - muncitorii — G.B1.13
 - munții — G.B2.40
 - munților — G.B2.40
@@ -385,7 +346,6 @@
 - ni-a — G.B2.06
 - ninge — G.B2.37
 - noroi — G.B2.38
-- nu-mi — G.B1.32
 - numerelor — G.B2.39
 - oana — G.B2.40
 - oaspeții — G.B2.35
@@ -405,10 +365,7 @@
 - pană — G.B2.35
 - panglica — G.B2.36
 - parada — G.B2.35
-- parca — G.B1.13
-- parcare — G.B1.20
 - parcarea — G.B1.32
-- parcă — G.B2.34
 - participante — G.B2.33
 - participanților — G.B2.39
 - părinților — G.B2.33
@@ -421,7 +378,6 @@
 - piața — G.B2.40
 - piesei — G.B2.40
 - pisoiul — G.B1.32
-- pista — G.B2.10
 - plantăm — G.B1.31
 - plante — G.A1.06
 - planului — G.B2.38
@@ -431,14 +387,9 @@
 - plecării — G.B1.35
 - plicuri — G.A1.05
 - plouăm — G.B1.10
-- podeaua — G.B2.37, G.B2.40
 - pompă — G.A2.34
-- pornit — G.B2.38, G.B2.40
-- portar — G.B1.35
 - porții — G.B2.19
-- poștală — G.B2.36
 - poștale — G.A2.30
-- pote — G.B1.22
 - povestim — G.B1.16
 - predarea — G.B2.37
 - prefăcea — G.B2.38
@@ -456,7 +407,6 @@
 - privit — G.B2.38, G.B2.40
 - privitor — G.B2.40
 - procentul — G.B2.39
-- procesul-verbal — G.B1.35, G.B2.39
 - profesoarei — G.B1.17
 - pronunțat — G.B2.36
 - proporția — G.B2.37
@@ -469,14 +419,12 @@
 - publica — G.B2.37
 - publicate — G.B2.36
 - publicul — G.B2.40
-- pune — G.B2.39
 - purtăm — G.B2.34
 - puterea — G.B2.39
 - r — G.A1.25, G.A2.32
 - rama — G.B2.40
 - ră — G.B2.01, G.B2.32
 - răci — G.B1.18
-- rămână — G.B2.36
 - rări — G.B2.40
 - răspundă — G.B2.40
 - răspunsurile — G.A2.22
@@ -493,7 +441,6 @@
 - renunță — G.B1.20
 - repar — G.B1.34
 - repartizare — G.B1.35
-- respecte — G.B2.35
 - responsabilnost — G.B2.28
 - restituie — G.B2.37
 - restituite — G.B1.35
@@ -506,7 +453,6 @@
 - rolul — G.B2.33
 - rucsacul — G.B1.20
 - rute — G.B2.26
-- s-ar — G.B2.02
 - sac — G.A2.30
 - salariu — G.A2.29
 - salt — G.B2.38
@@ -517,9 +463,7 @@
 - schema — G.B1.33
 - schiez — G.A1.26
 - schimbările — G.B2.40
-- scos — G.B2.38
 - scrieți-ne — G.B2.35
-- scumpit — G.B2.39
 - secret — G.B2.10
 - semestrul — G.B2.35
 - semnalat — G.B1.35
@@ -527,23 +471,19 @@
 - senină — G.B2.38
 - simpatic — G.B1.32
 - simptome — G.A2.35
-- simte — G.B2.38
 - sincere — G.B1.32
 - singurele — G.B2.39
 - solicitanților — G.B2.37
 - sonor — G.B2.35
 - spălarea — G.B2.39
-- stabilim — G.B2.39
 - stagiar — G.B2.33
 - statutul — G.B2.10
 - stațiile — G.B1.35
-- stă — G.A2.29, G.B1.32
 - stea — G.B2.38
 - stinge — G.B2.35
 - strângem — G.A2.34
 - strigă — G.B1.06
 - succes — G.B1.35, G.B2.33
-- sunetul — G.B1.34
 - supere — G.B1.32
 - surorile — G.B1.29
 - susținătorii — G.B2.37
@@ -557,14 +497,11 @@
 - tei — G.B1.31
 - telefonului — G.B1.34
 - tenis — G.A2.29
-- titlul — G.B1.34
-- toată — G.B2.38, G.B2.40
 - toba — G.B2.40
 - toma — G.B2.40
 - tonul — G.B2.38
 - traducem — G.B1.30
 - transmitem — G.B1.32
-- trebuia — G.B2.38
 - treia — G.B2.37
 - tremură — G.B2.34
 - tremurând — G.B2.38
@@ -577,12 +514,10 @@
 - turnul — G.B2.40
 - tururile — G.B2.35
 - ți-ai — G.B2.38
-- ți-au — G.B1.32
 - țineam — G.B2.38
 - uf — G.B1.25
 - ultimul — G.B1.30, G.B2.38
 - umple — G.B2.40
-- unii — G.B2.36, G.B2.33, G.B2.39
 - urăm — G.B2.33
 - urmărim — G.B2.40
 - urmărit — G.B2.38, G.B2.40
@@ -602,6 +537,4 @@
 - voluntari — G.B1.35, G.B2.34
 - votul — G.B2.10
 - zborul — G.B1.32
-- zeci — G.B2.37
 - zgomotului — G.B2.39
-- zilele — G.B2.37

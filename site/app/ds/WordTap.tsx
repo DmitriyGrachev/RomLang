@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { loadDictionaryWords } from '../../lib/course/word-lookup.ts';
-import { exposeTapWord, saveTapWord, tapCardId, tapPanelPosition, tapSegments, type TapWord } from '../../lib/course/word-tap.ts';
+import { exposeTapWord, saveTapWord, tapCardId, tapGroups, tapPanelPosition, tapSegments, type TapWord } from '../../lib/course/word-tap.ts';
 import type { Learning } from '../components/useLearning';
 import { loadLessonLanguage } from '../screens/lesson-help.tsx';
 import { SayButton } from './SayButton.tsx';
@@ -26,13 +26,15 @@ export function WordTap({ text, chapterId, learning, onHelp, mask, meanings }: P
     return () => { active = false; };
   }, [chapterId]);
 
-  const segments = useMemo(() => matcher && tapSegments(matcher, text, chapterId, mask, meanings),
+  const groups = useMemo(() => matcher && tapGroups(tapSegments(matcher, text, chapterId, mask, meanings)),
     [matcher, text, chapterId, mask, meanings]);
-  if (!segments) return <>{text}</>;
-  return <>{segments.map(({ text: part, word }, index) => word
-    ? <Trigger key={JSON.stringify([index, learning.accountScope, chapterId, text, mask])}
-        word={word} learning={learning} onHelp={onHelp} surface={part} />
-    : part)}</>;
+  if (!groups) return <>{text}</>;
+  return <>{groups.map(({ before, text: part, word, after }, index) => {
+    if (!word) return part;
+    const key = JSON.stringify([index, learning.accountScope, chapterId, text, mask]);
+    const trigger = <Trigger key={key} word={word} learning={learning} onHelp={onHelp} surface={part} />;
+    return before || after ? <span key={key} className="rl-tap-group">{before}{trigger}{after}</span> : trigger;
+  })}</>;
 }
 
 type TriggerProps = Pick<Props, 'learning' | 'onHelp'> & { word: TapWord; surface: string };

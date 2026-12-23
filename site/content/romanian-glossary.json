@@ -4706,7 +4706,7 @@
   },
   {
     "word": "tehnice",
-    "ru": "технические",
+    "ru": "технической; технические",
     "note": "Probleme tehnice — технические проблемы.",
     "source": "Course: conversation words"
   },
@@ -4718,7 +4718,7 @@
   },
   {
     "word": "pierzi",
-    "ru": "теряешь; опаздываешь",
+    "ru": "теряешь; пропускаешь; опаздываешь",
     "note": "От a pierde. Pierzi trenul — ты опоздаешь на поезд.",
     "source": "Course: conversation words"
   },
@@ -5036,7 +5036,7 @@
   },
   {
     "word": "marcat",
-    "ru": "отметил; отмечен",
+    "ru": "отметил; отмечен; кассовый (casa de marcat)",
     "note": "Casa de marcat — кассовый аппарат, касса.",
     "source": "Course: conversation words"
   },
@@ -5072,7 +5072,7 @@
   },
   {
     "word": "undeva",
-    "ru": "где-то; куда-то",
+    "ru": "где-то; где-нибудь; куда-то",
     "note": "E undeva aici — это где-то здесь.",
     "source": "Course: conversation words"
   },
@@ -5205,7 +5205,7 @@
   {
     "word": "gabriela",
     "ru": "Габриела",
-    "note": "Женское имя: Ea e Gabriela — это Габриела.",
+    "note": "Женское имя: Ea e Gabriela — это Габриэла.",
     "source": "Course: conversation words"
   },
   {
@@ -5540,7 +5540,7 @@
   },
   {
     "word": "scria",
-    "ru": "писал; писала; писать (после a, putea)",
+    "ru": "писал; писала",
     "note": "От a scrie. El scria — он писал.",
     "source": "Course: conversation words"
   },
@@ -6092,7 +6092,7 @@
   },
   {
     "word": "lente",
-    "ru": "медленные",
+    "ru": "медленной; медленные",
     "note": "Livrările sunt lente — доставка медленная.",
     "source": "Course: conversation words"
   },
@@ -6404,7 +6404,7 @@
   },
   {
     "word": "cere-ți",
-    "ru": "попроси; проси (для себя)",
+    "ru": "попроси для себя; извинись (cere-ți scuze)",
     "note": "Cere-ți scuze! — Извинись!",
     "source": "Course: conversation words"
   },
@@ -6590,7 +6590,7 @@
   },
   {
     "word": "anunță",
-    "ru": "сообщает; объявляет; сообщи",
+    "ru": "сообщает; сообщают; объявляет; сообщи",
     "note": "От a anunța. Anunță-mă! — Сообщи мне!",
     "source": "Course: conversation words"
   },
@@ -6764,7 +6764,7 @@
   },
   {
     "word": "tras",
-    "ru": "тянул; потянул",
+    "ru": "тянул; потянул; сделал (вывод)",
     "note": "От a trage. Am tras o concluzie — я сделал или сделала вывод.",
     "source": "Course: conversation words"
   },
@@ -6836,13 +6836,13 @@
   },
   {
     "word": "confuz",
-    "ru": "непонятный; растерянный",
+    "ru": "запутанный; непонятный; растерянный",
     "note": "Un mesaj confuz — непонятное сообщение.",
     "source": "Course: conversation words"
   },
   {
     "word": "încuie",
-    "ru": "запирает; запри",
+    "ru": "запирает; запри; запереть (после să)",
     "note": "От a încuia. Încuie ușa! — Запри дверь!",
     "source": "Course: conversation words"
   },
@@ -6873,7 +6873,7 @@
   {
     "word": "pună",
     "ru": "положить; поставить (после să)",
-    "note": "От a pune. Să pună cartea aici — пусть положит книгу сюда.",
+    "note": "От a pune. Să pună cartea aici — пусть положит книгу сюда. Să ne pună pe gânduri — чтобы заставить нас задуматься.",
     "source": "Course: conversation words"
   },
   {
@@ -7262,7 +7262,7 @@
   },
   {
     "word": "venea",
-    "ru": "приходил; шёл; ехал",
+    "ru": "приходил; шёл; ехал; хотелось (îmi venea să)",
     "note": "От a veni. Îmi venea să plâng — мне хотелось плакать.",
     "source": "Course: conversation words"
   },
@@ -7610,7 +7610,7 @@
   },
   {
     "word": "mers",
-    "ru": "ходил; ездил; пошёл; поехал",
+    "ru": "ходил; ездил; пошёл; поехал; работал (о приборе)",
     "note": "От a merge. Am mers la mare — я ездил или ездила на море.",
     "source": "Course: conversation words"
   },
@@ -7628,13 +7628,13 @@
   },
   {
     "word": "venit",
-    "ru": "пришёл; пришла; приехал; приехала",
+    "ru": "пришёл; пришла; приехал; приехала; bun venit — добро пожаловать",
     "note": "От a veni. A venit ieri — он приехал вчера, она приехала вчера.",
     "source": "Course: conversation words"
   },
   {
     "word": "întârziat",
-    "ru": "опоздал; опоздала",
+    "ru": "опоздал; опоздала; задержался",
     "note": "От a întârzia. Am întârziat — я опоздал или опоздала.",
     "source": "Course: conversation words"
   },
@@ -7652,7 +7652,7 @@
   },
   {
     "word": "intrat",
-    "ru": "вошёл; вошла; вошли",
+    "ru": "вошёл; вошла; вошли; въехал",
     "note": "От a intra. Am intrat în casă — я вошёл или вошла в дом.",
     "source": "Course: conversation words"
   },
@@ -7712,7 +7712,7 @@
   },
   {
     "word": "mutat",
-    "ru": "переехал; переехала; передвинул",
+    "ru": "переехал; переехала; передвинул; перенёс (о встрече)",
     "note": "От a muta. S-a mutat — он переехал, она переехала.",
     "source": "Course: conversation words"
   }

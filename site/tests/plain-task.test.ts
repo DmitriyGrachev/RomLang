@@ -23,7 +23,7 @@ test('a repeated template becomes the meaning and one short request', () => {
     '«Соседи получают посылку.» Заполни пропуск и напиши фразу целиком.\nVecinii ___ un colet.');
   assert.equal(task('G.A2.01.practice.o1.3').prompt,
     '«Я читаю адрес.» Исправь румынское слово в кавычках и напиши фразу целиком.\nEu «citește» adresa.');
-  assert.match(task('G.A2.04.practice.o1.4').prompt, /^Потренируй умение «маркировать имя»\. Придумай две короткие фразы/u);
+  assert.match(task('G.A2.04.practice.o1.4').prompt, /^Цель: «маркировать имя»\. Придумай две свои короткие фразы/u);
 });
 
 test('a condition of one particular task stays next to the meaning', () => {
@@ -43,7 +43,7 @@ test('short prompts preserve the lesson rule, original examples and the person i
   assert.doesNotMatch(name.context ?? '', /вещи|артиклем/u);
   assert.match(task('G.A2.01.practice.o2.1').context ?? '', /артиклем/u);
   for (const id of ['G.A2.04.practice.o2.4', 'G.B1.02.practice.o1.4']) {
-    assert.match(task(id).prompt, /Не копируй примеры.*В первой используй правило урока.*роль участника/u);
+    assert.match(task(id).prompt, /две свои короткие фразы.*Во второй поменяй что-то одно.*понадобилась другая форма/u);
   }
 });
 
