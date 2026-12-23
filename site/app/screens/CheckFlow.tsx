@@ -26,6 +26,7 @@ import {queueStudyHelp, SavedStudyAnswer} from '../components/SavedStudyAnswer';
 import {AnswerDetail} from '../components/AnswerDetail.tsx';
 import ChoiceOptions from '../components/ChoiceOptions';
 import {WordBank} from '../ds/WordBank.tsx';
+import {mainPoint} from '../../lib/course/lesson-display.ts';
 import {LessonAudio, audioChoiceLanguage, savedMarksNote} from './lesson-audio.tsx';
 import type {Learning} from '../components/useLearning';
 import type {Navigate} from '../components/CourseApp';
@@ -361,7 +362,9 @@ export function CheckRun({chapter, learning, navigate, id, legacy}: Props & {
             {result.canonical && <p lang="ro">{normalizeRomanianDiacritics(answerSentence(item, result.canonical))}</p>}
             {savedMarksNote(item, result.receipt)}
             <AnswerDetail chapter={chapter} item={item} receipt={result.receipt} learning={learning}/>
-            <p>{shown.explanation}</p>
+            <p>{mainPoint(shown)}</p>
+            {mainPoint(shown) !== shown.explanation && <details key={result.receipt.id}><summary>Подробнее</summary>
+              <p>{shown.explanation.slice(mainPoint(shown).length).trim()}</p></details>}
             {(result.receipt.assisted || result.receipt.intent === 'training') && <p>Этот ответ — только для тренировки.</p>}
           </div>
           <button className="rl-check-main" onClick={next}>{index + 1 === ids.length ? 'Итог' : 'Дальше'}</button>

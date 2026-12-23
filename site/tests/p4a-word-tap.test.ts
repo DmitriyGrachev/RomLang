@@ -54,6 +54,26 @@ test('dictionary saves only once and a second lookup cannot remove a word or cre
   assert.deepEqual(reduceEvents(snapshot.events, catalog).savedWords, ['w1']);
 });
 
+test('a longer or reordered translation finds its card, another meaning of the same spelling does not', () => {
+  const {snapshot} = session();
+  const find = (shown: string, card: string) =>
+    tapCardId({ro: 'stație', ru: shown, example: ''}, [{id: 'w1', word: 'stație', ru: card, examples: []}], snapshot);
+  for (const [shown, card] of [
+    ['остановка; станция; остановка общественного транспорта', 'остановка; станция'],
+    ['вниз; внизу', 'внизу; вниз'],
+    ['двенадцать (мужской род)', 'двенадцать'],
+    ['спасибо!', 'спасибо'],
+    ['рецепт', 'рецепт (врачебный или кулинарный)'],
+  ]) assert.equal(find(shown, card), 'w1', shown);
+  for (const [shown, card] of [
+    ['болят; тоска', 'тоска'],
+    ['тоска', 'болят; тоска'],
+    ['я прихожу; они приходят; вино', 'вино'],
+    ['мы; новые', 'мы'],
+    ['май', 'ещё; больше'],
+  ]) assert.equal(find(shown, card), undefined, shown);
+});
+
 test('custom card belongs to the current profile, can be reused and survives replay', () => {
   const { snapshot, send } = session();
   const other = session();

@@ -16,7 +16,7 @@ const bare = (answer: string) => answer.replace(/[.!?]$/, '');
 
 // A statement becomes a question here, so the mark is what the task checks.
 const questions = ['G.A0.01.practice.11', 'G.A0.01.control.05', 'G.A1.01.control.03', 'G.A1.01.retention.02',
-  'G.A1.10.control.05', 'G.A1.12.control.03', 'G.A1.12.retention.02'];
+  'G.A1.10.control.05', 'G.A1.12.control.03', 'G.A1.12.retention.02', 'G.B2.21.control.09', 'G.B2.22.retention.06'];
 
 function find(id: string) {
   const chapter = chapters.find(entry => id.startsWith(entry.id + '.'))!;

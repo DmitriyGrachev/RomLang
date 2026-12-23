@@ -7,7 +7,7 @@ import { mount } from "./fixtures/lesson-hook-harness.mjs";
 import {
   playCourseAudio, preferVoice, selectVoice, stopCourseAudio,
 } from "../lib/course/audio-playback.ts";
-import { clipUrl, lookupKey, type CourseCue } from "../lib/course/audio-manifest.ts";
+import { clipUrl, lookupKey, studioCues, type CourseCue } from "../lib/course/audio-manifest.ts";
 import { collect, collectExercises, inventory, sha, voiceProfile } from "../scripts/build-audio-manifest.mjs";
 import { gapWord } from "../lib/course/gap-word.ts";
 
@@ -296,7 +296,7 @@ test("ответы A0 на экране, в описи и в голосе бра
   }
 });
 
-test("два отказа синтезатора после сбоя файла и конец без onstart не расходуют лимит", async t => {
+test("отказы синтезатора после сбоя файла и два конца без onstart не расходуют лимит", async t => {
   const b = browser(t, "decode");
   b.voices.push(voice);
   b.synth.speak = u => b.spoken.push(u);
@@ -306,14 +306,64 @@ test("два отказа синтезатора после сбоя файла 
     const u = b.spoken[i];
     const lateStart = u.onstart;
     if (i < 2) u.onerror?.({ error: "not-allowed" });
-    else u.onend?.();
+    else {
+      // A line that ends without a start is said once more.
+      u.onend?.();
+      await until(() => b.spoken.length === i + 2);
+      assert.equal(b.errors.length, i);
+      b.spoken[i + 1].onend?.();
+    }
     lateStart?.();
     await until(() => b.errors.length === i + 1);
   }
   assert.match(b.errors[0], /ещё раз/);
+  assert.match(b.errors[2], /Голос не ответил/);
   assert.equal(b.sources.length, 0);
   assert.equal(b.attempt.onPlay.mock.callCount(), 0);
   assert.equal(b.attempt.onComplete.mock.callCount(), 0);
+});
+
+test("потерянная реплика звучит со второй попытки, а остановка отменяет повтор", async t => {
+  const b = browser(t, "missing");
+  b.voices.push(voice);
+  b.synth.speak = u => b.spoken.push(u);
+  playCourseAudio(b.attempt);
+  await until(() => b.spoken.length === 1);
+  b.spoken[0].onerror?.({ error: "interrupted" });
+  await until(() => b.spoken.length === 2);
+  assert.equal(b.spoken[1].text, phrase);
+  b.spoken[1].onstart?.();
+  b.spoken[1].onend?.();
+  await until(() => b.attempt.onComplete.mock.callCount() === 1);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 1);
+  const stop = playCourseAudio(b.attempt);
+  await until(() => b.spoken.length === 3);
+  b.spoken[2].onerror?.({ error: "synthesis-failed" });
+  await setImmediate();
+  stop();
+  await new Promise(resolve => setTimeout(resolve, 400));
+  assert.equal(b.spoken.length, 3);
+  assert.deepEqual(b.errors, []);
+});
+
+test("у каждого собеседника свой голос: женский и мужской по имени, одинаковых различает очередь", async t => {
+  const roles = (script: string, key = "G.A1.02.main") => studioCues(key, script).map(cue => cue.role);
+  assert.deepEqual(roles("Dan: Bună!\nAna: Bună!\nDan: Ce faci?"), [1, 0, 1]);
+  assert.deepEqual(roles("Ana: Bună!\nLuca: Bună!"), [0, 1]);
+  assert.deepEqual(roles("Mara: Bună!\nAna: Bună!\nMara: Pa!"), [0, 1, 0]);
+  assert.deepEqual(roles("Paul: Bună!\nDan: Bună!"), [1, 0]);
+  assert.deepEqual(roles("Ana merge la gară. Trenul pleacă la opt."), [undefined]);
+  assert.deepEqual(roles("Ai un minut, Ana?\nSigur, Paul.", "G.B2.37.transfer"), [1, 0]);
+  const b = browser(t, "missing");
+  const alina = { ...voice, name: "Alina", voiceURI: "alina" };
+  const emil = { ...voice, name: "Emil", voiceURI: "emil" };
+  b.voices.push(emil, alina);
+  playCourseAudio({ ...b.attempt, cues: studioCues("G.A1.02.main", "Dan: Bună!\nAna: Bună seara!") });
+  await until(() => b.spoken.length === 1);
+  assert.equal(b.spoken[0].voice?.name, "Emil");
+  b.spoken[0].onend?.();
+  await until(() => b.spoken.length === 2);
+  assert.equal(b.spoken[1].voice?.name, "Alina");
 });
 
 test("запоздалый playing после ошибки файла, откат на голос и следующий файл списывают один старт", async t => {

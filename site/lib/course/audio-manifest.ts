@@ -1,22 +1,40 @@
+import { dialogueVoice } from "./talk-resources.ts";
+
 export const audioRoot = "/audio/v1";
 export const audioMime = "audio/ogg";
 export type Pace = "normal" | "slow" | "brisk";
-export type CourseCue = { text: string; pace?: Pace };
+/** `role` picks one of two voices, so the learner hears who is speaking. */
+export type CourseCue = { text: string; pace?: Pace; role?: number };
 
 // Сборщик сверяет проекцию со всеми listening-cues. В клиент не попадает каталог сценариев.
-const paragraphDialogs = new Set(["G.B2.34.main", "G.B2.34.transfer", "G.B2.35.transfer", "G.B2.37.transfer"]);
+// Два собеседника говорят по очереди. Число — голос первого: 0 — женский, 1 — мужской.
+const paragraphDialogs = new Map([["G.B2.34.main", 1], ["G.B2.34.transfer", 0], ["G.B2.35.transfer", 1], ["G.B2.37.transfer", 1]]);
+
+/** One voice per speaker. Two men or two women still get different voices. */
+function speakerRoles(names: string[]) {
+  const speakers = [...new Set(names)];
+  const roles = speakers.map(name => dialogueVoice(name, ""));
+  const distinct = new Set(roles).size > 1;
+  return names.map(name => {
+    const i = speakers.indexOf(name);
+    return distinct ? roles[i] : (roles[0] + i) % 2;
+  });
+}
 
 export function studioCues(key: string, script: string, pace: Pace = "normal"): CourseCue[] {
+  const label = /^(\p{Lu}[\p{L}-]*):\s*/u;
+  const spoken = (lines: string[]) => {
+    const roles = speakerRoles(lines.map(line => label.exec(line)?.[1] ?? ""));
+    return lines.map((line, i) => ({ text: line.replace(label, ""), pace, ...(new Set(roles).size > 1 && { role: roles[i] }) }));
+  };
   const lines = script.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   if (key.startsWith("G.A0.01.") && lines.length === 1) {
-    return lines[0].split(/(?<=[.!?])\s+(?=(?:Ana|Dan|Paul|Irina):\s)/)
-      .map(line => ({ text: line.replace(/^\p{Lu}[\p{L}-]*:\s*/u, ""), pace }));
+    return spoken(lines[0].split(/(?<=[.!?])\s+(?=(?:Ana|Dan|Paul|Irina):\s)/));
   }
-  const label = /^\p{Lu}[\p{L}-]*:\s*/u;
-  if (lines.length > 1 && lines.every(line => label.test(line))) {
-    return lines.map(line => ({ text: line.replace(label, ""), pace }));
-  }
-  return (paragraphDialogs.has(key) ? lines : [script.trim()]).map(text => ({ text, pace }));
+  if (lines.length > 1 && lines.every(line => label.test(line))) return spoken(lines);
+  const first = paragraphDialogs.get(key);
+  if (first === undefined) return [{ text: script.trim(), pace }];
+  return lines.map((text, i) => ({ text, pace, role: (first + i) % 2 }));
 }
 
 export type VoiceProfile = {

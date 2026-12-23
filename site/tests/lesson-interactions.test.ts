@@ -657,7 +657,9 @@ test('CheckRun hides objective clues and shows the explanation only with its res
       submitPractice(screen, item.answers[0]);
       publish();
       const result = find(screen.render(), node => node.props['data-grade'] === 'correct');
-      assert.ok(renderToStaticMarkup(result).includes(escaped(shown.explanation)), id);
+      // A long explanation opens with its main point, the rest is one click away.
+      const said = renderToStaticMarkup(result).replace('Подробнее', '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      assert.ok(said.includes(escaped(shown.explanation).replace(/\s+/g, ' ')), id);
       screen.unmount();
     });
   }

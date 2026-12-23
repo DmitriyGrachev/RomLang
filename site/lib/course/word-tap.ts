@@ -55,6 +55,19 @@ function translationKey(text: string) {
 
 type TapEntry = CardCatalogEntry & {lexiconId?: string};
 
+const plainWords = (text: string) => ' ' + text.replace(/[^\p{L}\p{N}-]+/gu, ' ').trim() + ' ';
+
+/** Every alternative of one translation appears in the other, perhaps with a longer explanation. */
+function covers(card: string, shown: string) {
+  const known = card.split('; ').map(plainWords);
+  return shown.split('; ').map(plainWords).every(part => known.some(own => own.includes(part) || part.includes(own)));
+}
+
+/** The pop-up can list the meanings of a card in another order or explain them at more length. */
+function sameMeanings(card: string, shown: string) {
+  return covers(card, shown) && (shown.includes('; ') || covers(shown, card));
+}
+
 export function tapCardId(draft: CardDraft, words: readonly TapEntry[], profile: PersonalWords) {
   const spelling = normalizeRomanianWord(draft.ro);
   const translation = translationKey(draft.ru);
@@ -64,6 +77,7 @@ export function tapCardId(draft: CardDraft, words: readonly TapEntry[], profile:
 
   const exact: TapEntry[] = [];
   const expanded: TapEntry[] = [];
+  const similar: TapEntry[] = [];
   for (const word of words) {
     if (normalizeRomanianWord(word.word) !== spelling) continue;
     const gloss = translationKey(word.ru);
@@ -71,8 +85,9 @@ export function tapCardId(draft: CardDraft, words: readonly TapEntry[], profile:
     // A shared alternative («болят; тоска» vs «тоска») cannot identify the sense.
     if (gloss === translation) exact.push(word);
     else if (gloss.startsWith(translation + '; ')) expanded.push(word);
+    else if (sameMeanings(gloss, translation)) similar.push(word);
   }
-  const pool = exact.length ? exact : expanded;
+  const pool = [exact, expanded, similar].find(found => found.length) ?? [];
   const saved = pool.find(word => profile.savedWords.includes(word.id));
   if (saved) return saved.id;
   const match = pool[0];

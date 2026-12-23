@@ -145,14 +145,15 @@ export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled
         <option value="1">1×</option><option value="1.1">1,1×</option>
       </select></label>
     </div>
-    <label className="deep-voice-select">Румынский голос<select value={voiceURI}
+    {/* В разговоре у каждого собеседника свой голос. */}
+    {!(cues?.some(cue => cue.role !== undefined) && voices.length > 1) && <label className="deep-voice-select">Румынский голос<select value={voiceURI}
       disabled={playing || !voices.length} onChange={e => {
         preferVoice(e.target.value);
         setVoiceURI(e.target.value);
       }}>
       {!voices.length ? <option value="">В браузере нет румынского голоса</option>
         : voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
-    </select></label>
+    </select></label>}
     {failure && <p role="alert" className="error-text">{failure.message}</p>}
   </div>
 }

@@ -4,6 +4,9 @@ import {
 } from "./audio-manifest.ts";
 
 const missingVoice = "Румынский голос недоступен. Попробуй Edge. Если голоса нет и там, добавь румынский голос Andrei в параметрах речи Windows и перезапусти браузер.";
+// Голос есть, но реплика не прозвучала: Edge озвучивает её через интернет.
+const dropped = "Голос не ответил. Проверь интернет и нажми «Послушать» ещё раз.";
+const silent = "Голос не отвечает. Проверь интернет и попробуй позже.";
 const retry = "Браузер заблокировал звук. Нажми «Послушать» ещё раз.";
 const interrupted = "Звук прервался. Повтори реплику.";
 const unsuitable = "Для этого фрагмента нет образца произношения.";
@@ -193,7 +196,7 @@ function speakSentence(text: string, voice: SpeechSynthesisVoice, { signal, star
       window.speechSynthesis.cancel();
     };
     const timer = setTimeout(() => {
-      finish(started ? interrupted : missingVoice);
+      finish(started ? interrupted : silent);
       window.speechSynthesis.cancel();
     }, 12000 + text.length * 250 / rate);
     signal.addEventListener("abort", cancel, { once: true });
@@ -202,19 +205,33 @@ function speakSentence(text: string, voice: SpeechSynthesisVoice, { signal, star
       started = true;
       start("Браузер · " + voice.name + " · " + voice.lang + (voice.localService ? " · локально" : " · онлайн"));
     };
-    utterance.onend = () => finish(started ? undefined : missingVoice);
-    utterance.onerror = e => finish(e.error === "not-allowed" ? retry : started ? interrupted : missingVoice);
+    utterance.onend = () => finish(started ? undefined : dropped);
+    utterance.onerror = e => finish(e.error === "not-allowed" ? retry : started ? interrupted
+      : /^(?:voice|language)-unavailable$/.test(e.error) ? missingVoice : dropped);
     try {
       window.speechSynthesis.speak(utterance);
     } catch (error) {
-      finish(error instanceof Error && error.name === "NotAllowedError" ? retry : missingVoice);
+      finish(error instanceof Error && error.name === "NotAllowedError" ? retry : dropped);
     }
   });
 }
 
-async function browserVoice(signal: AbortSignal, options: PlayOptions) {
+const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+/** A line sent right after another one was stopped can get lost. Say it once more before reporting a failure. */
+async function speakReliably(text: string, voice: SpeechSynthesisVoice, attempt: Attempt) {
+  try {
+    await speakSentence(text, voice, attempt);
+  } catch (reason) {
+    if (reason !== dropped) throw reason;
+    await pause(300);
+    if (!attempt.signal.aborted) await speakSentence(text, voice, attempt);
+  }
+}
+
+async function browserVoice(signal: AbortSignal, options: PlayOptions, role = options.role) {
   const synth = window.speechSynthesis;
-  const voice = synth && await waitForVoice(synth, signal, options.role, options.browserOnly ? 5000 : 2000);
+  const voice = synth && await waitForVoice(synth, signal, role, options.browserOnly ? 5000 : 2000);
   if (!voice) throw missingVoice;
   return voice;
 }
@@ -223,7 +240,7 @@ async function speakCue(cue: CourseCue, attempt: Attempt, voice: SpeechSynthesis
   const rate = attempt.rate * paceRate(cue.pace);
   for (const sentence of cue.text.split(/(?<=[.!?])\s+/u)) {
     if (attempt.signal.aborted) return;
-    await speakSentence(sentence, voice, { ...attempt, rate });
+    await speakReliably(sentence, voice, { ...attempt, rate });
   }
 }
 
@@ -275,7 +292,7 @@ export function playCourseAudio(options: PlayOptions) {
         const played = file && await playFile(file, attempt);
         if (signal.aborted) return;
         if (!played) {
-          const voice = await browserVoice(signal, options);
+          const voice = await browserVoice(signal, options, cue.role);
           if (!allowed()) return;
           await speakCue(cue, attempt, voice);
         }

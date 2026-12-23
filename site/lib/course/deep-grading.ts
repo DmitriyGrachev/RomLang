@@ -44,6 +44,7 @@ function commaVariant(value: string, expected: string, item: DeepAnswerKey) {
 const questionMarkTasks: ReadonlySet<string> = new Set([
  'G.A0.01.practice.11', 'G.A0.01.control.05', 'G.A1.01.control.03', 'G.A1.01.retention.02',
  'G.A1.10.control.05', 'G.A1.12.control.03', 'G.A1.12.retention.02',
+ 'G.B2.21.control.09', 'G.B2.22.retention.06',
 ]);
 const finalMarks: Readonly<Record<string, string>> = {
  '.': 'Пропущена точка в конце.',
